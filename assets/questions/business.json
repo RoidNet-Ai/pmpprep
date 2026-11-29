@@ -490,6 +490,136 @@
    "explanation": "The PM enables benefits tracking (metrics, baselines, handover) while accountability for realizing benefits sits with the business owner/sponsor.",
    "source": "PMI ECO Business domain (benefits)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-b-036",
+   "q": "Two candidate projects: A pays back in 2 years with NPV 300k; B pays back in 4 years with NPV 900k. What should the PM advise?",
+   "choices": [
+    "Always pick the faster payback",
+    "NPV is the stronger selection criterion; payback ignores value after the payback point",
+    "Pick neither",
+    "Flip a coin"
+   ],
+   "answer": 0,
+   "explanation": "Payback ignores the time value of money and all cash flows after payback; NPV captures total value, so B is the better economic case.",
+   "source": "PMBOK Guide, business case; project selection methods"
+  },
+  {
+   "id": "pm-b-037",
+   "q": "At a phase gate, the sponsor argues to continue 'because we already spent 2 million'. What fallacy is this?",
+   "choices": [
+    "Opportunity cost",
+    "Sunk cost fallacy - prior spend is unrecoverable and irrelevant to the forward-looking decision",
+    "Net present value",
+    "Benefits realization"
+   ],
+   "answer": 1,
+   "explanation": "Sunk costs cannot be recovered; gate decisions should weigh remaining cost against remaining benefits only.",
+   "source": "PMBOK Guide, business documents; decision governance"
+  },
+  {
+   "id": "pm-b-038",
+   "q": "What is the purpose of a benefits register?",
+   "choices": [
+    "Tracking team bonuses",
+    "Recording each planned benefit with owner, measure, baseline and target so realization can be tracked",
+    "Logging defects",
+    "Listing stakeholders"
+   ],
+   "answer": 2,
+   "explanation": "The benefits register operationalizes the benefits management plan: each benefit gets an owner, metric, baseline and target date.",
+   "source": "PMI Benefits Realization Management practice guide"
+  },
+  {
+   "id": "pm-b-039",
+   "q": "Before closing, what confirms the project is ready to hand over to operations?",
+   "choices": [
+    "The budget is exhausted",
+    "Transition criteria met: documentation, training, support model and operational acceptance complete",
+    "The team is bored",
+    "The contract ends"
+   ],
+   "answer": 3,
+   "explanation": "A controlled transition requires operational readiness: trained support, runbooks, SLAs and formal acceptance by the receiving organization.",
+   "source": "PMBOK Guide, project closure; transition to operations"
+  },
+  {
+   "id": "pm-b-040",
+   "q": "Your public-sector project must follow formal procurement rules with mandatory open tendering. What is the main planning impact?",
+   "choices": [
+    "No impact",
+    "Longer procurement lead times and rigid evaluation steps must be built into the schedule",
+    "Lower quality",
+    "Fewer stakeholders"
+   ],
+   "answer": 0,
+   "explanation": "Regulated procurement adds fixed steps (notice periods, evaluation, standstill) that drive schedule and limit negotiation flexibility.",
+   "source": "PMBOK Guide, procurement management; public procurement practice"
+  },
+  {
+   "id": "pm-b-041",
+   "q": "A vendor's proprietary format would make switching providers nearly impossible later. What kind of business risk is this?",
+   "choices": [
+    "Vendor lock-in",
+    "Scope creep",
+    "Gold plating",
+    "Fast tracking"
+   ],
+   "answer": 1,
+   "explanation": "Lock-in concentrates long-term power and switching cost with one supplier; it should be assessed and mitigated contractually and technically.",
+   "source": "PMBOK Guide, risk and procurement management"
+  },
+  {
+   "id": "pm-b-042",
+   "q": "What is regulatory horizon scanning and why does it matter to multi-year projects?",
+   "choices": [
+    "Watching competitors' ads",
+    "Systematically tracking upcoming legislation so compliance changes enter planning early, not as crises",
+    "A testing technique",
+    "An audit of old projects"
+   ],
+   "answer": 2,
+   "explanation": "Multi-year projects face mid-flight regulatory change; scanning feeds the risk register and backlog before rules take effect.",
+   "source": "PMI risk management guidance; compliance planning"
+  },
+  {
+   "id": "pm-b-043",
+   "q": "When should success metrics (KPIs) for a project's outcomes be defined?",
+   "choices": [
+    "After go-live",
+    "Before delivery starts, so design and measurement are aligned to the business case",
+    "Only if the sponsor asks",
+    "At project close"
+   ],
+   "answer": 3,
+   "explanation": "KPIs defined up front anchor scope, design decisions and benefits measurement to the value the business case promised.",
+   "source": "PMI Benefits Realization Management practice guide"
+  },
+  {
+   "id": "pm-b-044",
+   "q": "Who owns a post-implementation review and when does it happen?",
+   "choices": [
+    "The PM, before closure",
+    "The business/benefit owner, after enough operating time to measure actual outcomes",
+    "The vendor, during build",
+    "Nobody"
+   ],
+   "answer": 0,
+   "explanation": "PIR happens months after handover, when real usage data exists; the business owner who owns benefits runs it, not the disbanded project team.",
+   "source": "PMI Benefits Realization Management practice guide"
+  },
+  {
+   "id": "pm-b-045",
+   "q": "Choosing project X means project Y cannot be funded this year. What is Y's forgone value called?",
+   "choices": [
+    "Sunk cost",
+    "Opportunity cost",
+    "Fixed cost",
+    "Management reserve"
+   ],
+   "answer": 1,
+   "explanation": "Opportunity cost is the value of the best alternative given up; portfolio selection should account for it.",
+   "source": "PMBOK Guide, business case; project selection"
   }
  ]
 }

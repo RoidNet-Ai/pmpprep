@@ -840,6 +840,201 @@
    "explanation": "RACI assigns Responsible, Accountable, Consulted, Informed per activity, eliminating role ambiguity.",
    "source": "PMI ECO People/Process domains (roles)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-r-061",
+   "q": "Testing software before release is an example of which cost-of-quality category?",
+   "choices": [
+    "Prevention cost",
+    "Appraisal cost",
+    "External failure cost",
+    "Sunk cost"
+   ],
+   "answer": 0,
+   "explanation": "Appraisal costs find defects before the customer does (inspection, testing); prevention avoids them; failure costs occur after escape.",
+   "source": "PMBOK Guide, quality management; cost of quality"
+  },
+  {
+   "id": "pm-r-062",
+   "q": "Which quality tool organizes potential causes into categories to brainstorm a defect's root cause?",
+   "choices": [
+    "Control chart",
+    "Cause-and-effect (Ishikawa/fishbone) diagram",
+    "Pareto chart",
+    "Run chart"
+   ],
+   "answer": 1,
+   "explanation": "The fishbone diagram groups candidate causes (people, process, materials, machines...) to structure root-cause analysis.",
+   "source": "PMBOK Guide, quality management tools"
+  },
+  {
+   "id": "pm-r-063",
+   "q": "What is the difference between resource leveling and resource smoothing?",
+   "choices": [
+    "They are identical",
+    "Leveling can move the critical path to resolve overallocation; smoothing only uses free/total float",
+    "Smoothing changes scope",
+    "Leveling removes resources"
+   ],
+   "answer": 2,
+   "explanation": "Leveling resolves over-allocation even at the cost of extending the schedule; smoothing adjusts within float so dates never move.",
+   "source": "PMBOK Guide, schedule management; resource optimization"
+  },
+  {
+   "id": "pm-r-064",
+   "q": "In the critical chain method, what do project and feeding buffers protect against?",
+   "choices": [
+    "Scope creep",
+    "Statistical schedule uncertainty, replacing per-activity padding",
+    "Vendor failure",
+    "Budget overrun only"
+   ],
+   "answer": 3,
+   "explanation": "Critical chain strips safety from individual activities and pools it into buffers that protect the delivery date and the critical chain.",
+   "source": "Goldratt, Critical Chain; PMBOK Guide schedule methods"
+  },
+  {
+   "id": "pm-r-065",
+   "q": "What does 'free float' measure for an activity?",
+   "choices": [
+    "Delay tolerable before the project end date slips",
+    "Delay tolerable before any successor's early start is delayed",
+    "The budget remaining",
+    "The team's idle time"
+   ],
+   "answer": 0,
+   "explanation": "Free float is the slip an activity can absorb without delaying any successor's early start; total float is measured against the project end date.",
+   "source": "PMBOK Guide, schedule management; network analysis"
+  },
+  {
+   "id": "pm-r-066",
+   "q": "A night-shift security handover cannot end until the day shift starts. Which dependency type is this?",
+   "choices": [
+    "Finish-to-start",
+    "Start-to-finish",
+    "Finish-to-finish",
+    "Start-to-start"
+   ],
+   "answer": 1,
+   "explanation": "Start-to-finish: the successor's finish depends on the predecessor's start - the rarest relationship, classic in shift handovers.",
+   "source": "PMBOK Guide, schedule management; precedence diagramming"
+  },
+  {
+   "id": "pm-r-067",
+   "q": "Which document contains the detailed scope description, acceptance criteria, deliverables and exclusions?",
+   "choices": [
+    "Project charter",
+    "Project scope statement",
+    "Business case",
+    "Stakeholder register"
+   ],
+   "answer": 2,
+   "explanation": "The scope statement carries the detailed scope, deliverables, acceptance criteria and exclusions; the charter only authorizes at high level.",
+   "source": "PMBOK Guide, scope management"
+  },
+  {
+   "id": "pm-r-068",
+   "q": "What is the difference between product scope and project scope?",
+   "choices": [
+    "They are synonyms",
+    "Product scope is the features of the result; project scope is the work to deliver it",
+    "Project scope is the features",
+    "Product scope covers cost"
+   ],
+   "answer": 3,
+   "explanation": "Product scope = characteristics of the product; project scope = the work performed to deliver that product. Each has its own completion measure.",
+   "source": "PMBOK Guide, scope management"
+  },
+  {
+   "id": "pm-r-069",
+   "q": "Who controls the release of contingency reserve versus management reserve?",
+   "choices": [
+    "Both are released by the sponsor",
+    "Contingency reserve is within the PM's baseline for known risks; management reserve needs sponsor/change approval",
+    "The team controls both",
+    "Finance controls both"
+   ],
+   "answer": 0,
+   "explanation": "Contingency covers identified risks and sits in the baseline under PM control; management reserve covers unknown-unknowns and requires management approval.",
+   "source": "PMBOK Guide, cost and risk management; reserve analysis"
+  },
+  {
+   "id": "pm-r-070",
+   "q": "What is the main output of Perform Qualitative Risk Analysis?",
+   "choices": [
+    "A Monte Carlo distribution",
+    "Prioritized risks ranked by probability and impact for further action",
+    "A contract clause list",
+    "A detailed cost model"
+   ],
+   "answer": 1,
+   "explanation": "Qualitative analysis prioritizes individual risks using probability-impact assessment so the team focuses response effort where it matters.",
+   "source": "PMBOK Guide, risk management"
+  },
+  {
+   "id": "pm-r-071",
+   "q": "Risk A: 30% chance of losing 40,000. Risk B: 10% chance of losing 100,000. Which has the higher expected monetary value?",
+   "choices": [
+    "Risk A (12,000)",
+    "Risk B (10,000)",
+    "They are equal",
+    "EMV cannot be compared"
+   ],
+   "answer": 2,
+   "explanation": "EMV = probability x impact. A: 0.3 x 40k = 12k; B: 0.1 x 100k = 10k. A ranks higher.",
+   "source": "PMBOK Guide, risk management; EMV"
+  },
+  {
+   "id": "pm-r-072",
+   "q": "BAC = 200,000; EV = 80,000; AC = 100,000. What is the TCPI to hit the BAC?",
+   "choices": [
+    "0.8",
+    "1.0",
+    "1.2",
+    "2.5"
+   ],
+   "answer": 3,
+   "explanation": "TCPI(BAC) = (BAC - EV) / (BAC - AC) = 120k / 100k = 1.2 - the remaining work must be done 20% more efficiently.",
+   "source": "PMBOK Guide, cost management; earned value"
+  },
+  {
+   "id": "pm-r-073",
+   "q": "How does configuration management relate to change control?",
+   "choices": [
+    "They are unrelated",
+    "Configuration management identifies and tracks deliverable versions; change control governs modifications to baselines",
+    "Configuration management replaces change control",
+    "Change control only covers code"
+   ],
+   "answer": 0,
+   "explanation": "Configuration management keeps item versions and baselines identifiable; integrated change control decides whether baselined items may change.",
+   "source": "PMBOK Guide, integration management"
+  },
+  {
+   "id": "pm-r-074",
+   "q": "What is the purpose of source selection criteria in procurement?",
+   "choices": [
+    "Advertising the tender",
+    "Defining how seller proposals will be evaluated before proposals arrive",
+    "Writing the seller's contract",
+    "Choosing the cheapest bid automatically"
+   ],
+   "answer": 1,
+   "explanation": "Predefined criteria (capability, price, approach, references) keep seller evaluation objective and defensible.",
+   "source": "PMBOK Guide, procurement management"
+  },
+  {
+   "id": "pm-r-075",
+   "q": "What is the difference between a residual risk and a secondary risk?",
+   "choices": [
+    "They are the same",
+    "Residual risk remains after a response; a secondary risk is caused by implementing the response",
+    "Secondary risk is smaller",
+    "Residual risk is always positive"
+   ],
+   "answer": 2,
+   "explanation": "Residual risk is what is left after treatment; secondary risk is new exposure created by the response itself (e.g. a workaround's side effects).",
+   "source": "PMBOK Guide, risk management"
   }
  ]
 }

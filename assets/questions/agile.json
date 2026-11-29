@@ -770,6 +770,201 @@
    "explanation": "Fixing criteria at refinement attacks the root cause; later or siloed testing just catches the same ambiguity downstream.",
    "source": "PMI ECO Process domain (quality, refinement)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-a-056",
+   "q": "What is the main benefit of user story mapping?",
+   "choices": [
+    "Replacing the backlog entirely",
+    "Visualizing the user journey as a backbone so releases can be sliced by value",
+    "Estimating stories faster",
+    "Removing the product owner role"
+   ],
+   "answer": 0,
+   "explanation": "Story maps arrange activities along the user journey, making it easy to see gaps and slice coherent releases by value.",
+   "source": "PMI Agile Practice Guide, user story mapping"
+  },
+  {
+   "id": "pm-a-057",
+   "q": "What does 'DEEP' describe about a healthy product backlog?",
+   "choices": [
+    "A budget rule",
+    "Detailed appropriately, estimated, emergent and prioritized",
+    "A testing depth metric",
+    "A documentation standard"
+   ],
+   "answer": 1,
+   "explanation": "DEEP is the classic backlog quality test: items are detailed appropriately, estimated, emergent and prioritized.",
+   "source": "PMI Agile Practice Guide, backlog refinement"
+  },
+  {
+   "id": "pm-a-058",
+   "q": "In Kanban, what is the difference between lead time and cycle time?",
+   "choices": [
+    "They are identical",
+    "Lead time spans request to delivery; cycle time spans work started to done",
+    "Cycle time includes queueing before start",
+    "Lead time is measured in hours only"
+   ],
+   "answer": 2,
+   "explanation": "Lead time is customer-visible (order to delivery); cycle time starts when work begins. The gap between them is waiting in the backlog.",
+   "source": "PMI Agile Practice Guide, Kanban metrics"
+  },
+  {
+   "id": "pm-a-059",
+   "q": "On a cumulative flow diagram, one band keeps widening over several weeks. What does that signal?",
+   "choices": [
+    "Balanced flow",
+    "Work accumulating in that stage - a bottleneck forming",
+    "The team is overstaffed",
+    "The chart is broken"
+   ],
+   "answer": 3,
+   "explanation": "A widening band means arrivals into that stage exceed departures: WIP is piling up there and needs investigation.",
+   "source": "PMI Agile Practice Guide, cumulative flow diagrams"
+  },
+  {
+   "id": "pm-a-060",
+   "q": "Why do agile teams prefer vertical story slices over horizontal ones?",
+   "choices": [
+    "Horizontal slices are illegal",
+    "Each vertical slice delivers end-to-end usable value, not one technical layer",
+    "They need fewer tests",
+    "They avoid all design"
+   ],
+   "answer": 0,
+   "explanation": "A vertical slice cuts through all layers to deliver something demonstrable; horizontal slices (UI only, DB only) deliver no standalone value.",
+   "source": "PMI Agile Practice Guide, story splitting"
+  },
+  {
+   "id": "pm-a-061",
+   "q": "When should a team's definition of done change?",
+   "choices": [
+    "Never, once written",
+    "Only at project close",
+    "When the team agrees quality expectations have risen or regulation adds criteria",
+    "Whenever a story is hard to finish"
+   ],
+   "answer": 1,
+   "explanation": "DoD evolves deliberately through retrospection or new compliance needs - never relaxed mid-sprint to fit work in.",
+   "source": "PMI Agile Practice Guide; Scrum Guide, definition of done"
+  },
+  {
+   "id": "pm-a-062",
+   "q": "What is the primary purpose of a product vision statement?",
+   "choices": [
+    "Listing every feature",
+    "Aligning stakeholders on who the product serves and why it matters before any backlog work",
+    "Defining the release date",
+    "Replacing the business case"
+   ],
+   "answer": 2,
+   "explanation": "A vision anchors purpose and target users; backlog, roadmap and trade-offs all trace back to it.",
+   "source": "PMI Agile Practice Guide, product vision"
+  },
+  {
+   "id": "pm-a-063",
+   "q": "How does agile release planning differ from a predictive schedule baseline?",
+   "choices": [
+    "It is a fixed commitment with dates per feature",
+    "It forecasts ranges from empirical throughput/velocity and re-plans each increment",
+    "It is done once and frozen",
+    "It removes all milestones"
+   ],
+   "answer": 3,
+   "explanation": "Agile release plans are rolling forecasts built on observed delivery rates, updated as evidence accumulates, not fixed contractual baselines.",
+   "source": "PMI Agile Practice Guide, release planning"
+  },
+  {
+   "id": "pm-a-064",
+   "q": "A team forecasts with throughput (stories per week) instead of estimates. What is the main requirement for this to work?",
+   "choices": [
+    "Stories must be roughly similar in size",
+    "All stories must be estimated in points anyway",
+    "Only managers may count",
+    "Sprints must be abandoned"
+   ],
+   "answer": 0,
+   "explanation": "Throughput forecasting assumes reasonably consistent story sizes, usually achieved by splitting anything too big.",
+   "source": "PMI Agile Practice Guide, probabilistic forecasting"
+  },
+  {
+   "id": "pm-a-065",
+   "q": "A critical story is blocked and the rest of the sprint work is flowing. What does 'swarming' mean here?",
+   "choices": [
+    "Ignoring the blocker",
+    "Multiple team members focus together on the blocked item to finish it",
+    "Hiring contractors",
+    "Cancelling the sprint"
+   ],
+   "answer": 1,
+   "explanation": "Swarming concentrates team capacity on the highest-priority stuck item, maximizing flow over individual utilization.",
+   "source": "PMI Agile Practice Guide, flow-based practices"
+  },
+  {
+   "id": "pm-a-066",
+   "q": "Why do continuous integration and trunk-based development matter to agile delivery?",
+   "choices": [
+    "They make code prettier",
+    "Small frequent integrations surface conflicts immediately, keeping the product releasable",
+    "They remove the need for testers",
+    "They are only for open source"
+   ],
+   "answer": 2,
+   "explanation": "Long-lived branches delay integration pain; CI on a shared trunk keeps the codebase continuously mergeable and releasable.",
+   "source": "PMI Agile Practice Guide, technical excellence; Accelerate research"
+  },
+  {
+   "id": "pm-a-067",
+   "q": "What is an 'enabler' in scaled agile work?",
+   "choices": [
+    "A management bonus",
+    "Work that builds the infrastructure, architecture or exploration needed for future features",
+    "A type of defect",
+    "A stakeholder role"
+   ],
+   "answer": 3,
+   "explanation": "Enablers create the technical runway (architecture, tooling, spikes) that upcoming features depend on.",
+   "source": "PMI Agile Practice Guide; SAFe enabler concept"
+  },
+  {
+   "id": "pm-a-068",
+   "q": "Which contract style fits an agile engagement with evolving scope?",
+   "choices": [
+    "Fixed everything up front",
+    "Capacity-based or target-cost contracts with prioritized scope flexing",
+    "Oral agreements only",
+    "Cost plus unlimited fee"
+   ],
+   "answer": 0,
+   "explanation": "Agile contracts fix capacity or a target cost and let the prioritized backlog flex, preserving adaptation while bounding spend.",
+   "source": "PMI Agile Practice Guide, agile procurement"
+  },
+  {
+   "id": "pm-a-069",
+   "q": "What are the 'three C's' of a user story?",
+   "choices": [
+    "Code, compile, commit",
+    "Card, conversation, confirmation",
+    "Cost, calendar, contract",
+    "Create, check, close"
+   ],
+   "answer": 1,
+   "explanation": "Card (the written token), conversation (the discussion that adds detail) and confirmation (acceptance criteria) define a story.",
+   "source": "PMI Agile Practice Guide; Ron Jeffries, user stories"
+  },
+  {
+   "id": "pm-a-070",
+   "q": "Why are information radiators (visible boards, charts) preferred over status reports in agile teams?",
+   "choices": [
+    "They look modern",
+    "They give everyone real-time, low-effort visibility into work and blockers",
+    "They hide bad news",
+    "They replace standups"
+   ],
+   "answer": 2,
+   "explanation": "Radiators make current state continuously visible to the team and stakeholders without reporting overhead.",
+   "source": "PMI Agile Practice Guide, information radiators"
   }
  ]
 }

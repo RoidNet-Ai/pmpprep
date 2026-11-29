@@ -700,6 +700,136 @@
    "explanation": "Proactive stakeholder management: agreed turnaround times, pre-briefing and a defined escalation path prevent critical-path stalls.",
    "source": "PMI ECO People/Process domains (stakeholder engagement)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-p-051",
+   "q": "In vendor negotiations, why does the PM establish a BATNA before negotiating?",
+   "choices": [
+    "To threaten the vendor",
+    "Knowing the best alternative to a negotiated agreement defines the walk-away point and negotiating power",
+    "To delay the contract",
+    "It is legally required"
+   ],
+   "answer": 0,
+   "explanation": "A clear best alternative tells you the minimum acceptable deal; without it you negotiate blind.",
+   "source": "Fisher and Ury, Getting to Yes; PMI negotiation guidance"
+  },
+  {
+   "id": "pm-p-052",
+   "q": "A PM with deep domain expertise gets the team to follow technical advice readily. Which power type is this?",
+   "choices": [
+    "Legitimate power",
+    "Expert power",
+    "Coercive power",
+    "Positional power"
+   ],
+   "answer": 1,
+   "explanation": "Expert power flows from valued knowledge, independent of title; referent power flows from personal admiration.",
+   "source": "French and Raven, bases of power; PMBOK Guide team leadership"
+  },
+  {
+   "id": "pm-p-053",
+   "q": "Under expectancy theory, what must a team member believe to be motivated by a reward?",
+   "choices": [
+    "That effort leads to performance, performance earns the reward and the reward is valued",
+    "That rewards are random",
+    "That everyone gets the same bonus",
+    "That effort is invisible"
+   ],
+   "answer": 2,
+   "explanation": "Expectancy theory: motivation = expectancy (effort leads to performance) x instrumentality (performance earns reward) x valence (reward is valued).",
+   "source": "Vroom, expectancy theory; PMI team motivation guidance"
+  },
+  {
+   "id": "pm-p-054",
+   "q": "Which feedback model structures corrective input as situation, behavior, impact?",
+   "choices": [
+    "SWOT",
+    "SBI",
+    "RACI",
+    "MoSCoW"
+   ],
+   "answer": 3,
+   "explanation": "SBI (situation-behavior-impact) keeps feedback specific and non-personal: when, what was observed, and its effect.",
+   "source": "Center for Creative Leadership, SBI feedback model"
+  },
+  {
+   "id": "pm-p-055",
+   "q": "A workshop keeps derailing into one participant's side issue. What facilitation tool fits?",
+   "choices": [
+    "Ban the participant",
+    "Use a parking lot to capture the topic for later and return to the agenda",
+    "End the meeting",
+    "Vote immediately"
+   ],
+   "answer": 0,
+   "explanation": "A parking lot acknowledges the concern, records it visibly for follow-up and keeps the session on its objective.",
+   "source": "PMI facilitation guidance"
+  },
+  {
+   "id": "pm-p-056",
+   "q": "Your architect who holds all system knowledge resigns with four weeks' notice. First action?",
+   "choices": [
+    "Start hiring immediately",
+    "Plan structured knowledge transfer: documentation, walkthroughs and paired work during notice",
+    "Offer counter-salary only",
+    "Escalate to the sponsor"
+   ],
+   "answer": 1,
+   "explanation": "Securing the knowledge through deliberate transfer sessions and pairing is the first loss-control step; hiring follows.",
+   "source": "PMBOK Guide, resource management; knowledge transfer"
+  },
+  {
+   "id": "pm-p-057",
+   "q": "How should recognition be matched to team members for best effect?",
+   "choices": [
+    "Always in public, always cash",
+    "Match the individual's preference - some value public praise, others private thanks or time off",
+    "Never recognize individuals",
+    "Only at project close"
+   ],
+   "answer": 2,
+   "explanation": "Effective recognition is timely, specific and tailored: public celebration motivates some and embarrasses others.",
+   "source": "PMBOK Guide, resource management; recognition and rewards"
+  },
+  {
+   "id": "pm-p-058",
+   "q": "A team spans cultures with very different norms about direct criticism. What should the PM do?",
+   "choices": [
+    "Impose one cultural norm",
+    "Agree explicit team norms for feedback and check understanding, adapting delivery per person",
+    "Avoid feedback entirely",
+    "Let conflicts resolve themselves"
+   ],
+   "answer": 3,
+   "explanation": "Cultural intelligence means agreeing explicit working agreements for feedback so neither silence nor bluntness damages trust.",
+   "source": "PMBOK Guide, team management; cultural awareness"
+  },
+  {
+   "id": "pm-p-059",
+   "q": "A newly formed virtual team feels transactional and guarded. What builds trust earliest?",
+   "choices": [
+    "More status meetings",
+    "Early face-to-face or rich-video kickoff with personal working agreements and rapid small wins",
+    "Detailed monitoring dashboards",
+    "Individual performance rankings"
+   ],
+   "answer": 0,
+   "explanation": "Trust forms through early rich interaction, clear mutual commitments and shared early successes - not surveillance.",
+   "source": "PMBOK Guide, virtual teams; PMI team building guidance"
+  },
+  {
+   "id": "pm-p-060",
+   "q": "A recurring disagreement keeps resurfacing because earlier resolutions were never recorded. What prevents this?",
+   "choices": [
+    "Stronger personalities",
+    "Documenting decisions in a decision log with owner and rationale, reviewed when topics recur",
+    "More meetings",
+    "Rotating facilitators"
+   ],
+   "answer": 1,
+   "explanation": "A decision log stops relitigating: the team can point to what was decided, why and by whom.",
+   "source": "PMBOK Guide, integration management; decision log"
   }
  ]
 }
