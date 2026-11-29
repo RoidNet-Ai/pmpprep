@@ -1,1030 +1,1355 @@
 {
-  "category": "people",
-  "questions": [
-    {
-      "id": "pm-p-001",
-      "q": "Two senior developers argue loudly in standup about the API design, and it is blocking the team. As project manager, what should you do FIRST?",
-      "choices": [
-        "Escalate to their functional managers",
-        "Let the argument run its course in the standup, since heated debate proves the team is passionate and engaged",
-        "Remove one developer from the team",
-        "Meet with both privately to understand each view, then facilitate a working agreement"
-      ],
-      "answer": 3,
-      "explanation": "A servant leader addresses conflict directly and early, privately first, treating it as a team issue to resolve collaboratively. Escalation and removal are last resorts; deciding for them kills ownership.",
-      "source": "PMP ECO 2021, People domain: manage conflict",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-002",
-      "q": "A new team member is quiet in meetings but delivers excellent work. What is the best way to engage them?",
-      "choices": [
-        "Assign a mentor to watch them",
-        "Call on them publicly in every meeting until they speak, since visibility equals engagement",
-        "Offer multiple ways to contribute, such as written updates and smaller discussions",
-        "Note it as a performance issue"
-      ],
-      "answer": 2,
-      "explanation": "Servant leadership adapts to individuals: provide safe channels for contribution rather than forcing one communication style or pathologizing introversion.",
-      "source": "PMP ECO 2021, People: build a team / servant leadership",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-003",
-      "q": "Mid-project, a key stakeholder who was supportive becomes resistant after a reorganization. What should the project manager do first?",
-      "choices": [
-        "Re-analyze the stakeholder's new position, interests and influence, and update the engagement plan",
-        "Escalate to their line manager immediately and route all future communication with them through the sponsor's office",
-        "Log the issue and continue",
-        "Send them the weekly status report"
-      ],
-      "answer": 0,
-      "explanation": "Stakeholder positions change; reassess their current interests, influence and concerns, then adapt the engagement strategy. Reports alone do not address the cause.",
-      "source": "PMP ECO 2021, People: engage stakeholders",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-004",
-      "q": "A team member's poor performance is hurting sprint outcomes. Others start covering for them. What is the best action?",
-      "choices": [
-        "Let the covering continue, since team solidarity matters more than individual accountability",
-        "Reassign all their work",
-        "Wait for the retrospective",
-        "Coach the team member privately, agree on improvement steps and follow up"
-      ],
-      "answer": 3,
-      "explanation": "Address performance directly and privately with coaching and clear expectations; escalate only if improvement does not follow. Waiting lets resentment grow.",
-      "source": "PMP ECO 2021, People: manage team performance",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-005",
-      "q": "During a storming phase, what leadership behavior helps the team most?",
-      "choices": [
-        "Facilitate norms, clarify roles, and model constructive conflict resolution",
-        "Tighten control and assign every task",
-        "Step back entirely and let the team fight it out, since intervention always delays norming",
-        "Cancel team meetings"
-      ],
-      "answer": 0,
-      "explanation": "In storming the team needs help establishing working agreements and psychological safety. Pure hands-off prolongs conflict; command-and-control prevents norming.",
-      "source": "PMBOK Guide 7th, team development; Tuckman model",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-006",
-      "q": "A functional manager keeps pulling your best engineer onto urgent operational work. What should you do?",
-      "choices": [
-        "Meet the manager, explain the project impact, and negotiate a solution honoring both commitments",
-        "Accept the reassignment silently and re-plan around it, since functional managers always outrank project needs in a matrix organization",
-        "Accept it; operations always wins",
-        "Hire a contractor without asking"
-      ],
-      "answer": 0,
-      "explanation": "Negotiate resource conflicts directly with the functional manager first, using the project's business case. Escalation comes after a direct attempt fails.",
-      "source": "PMP ECO 2021, People: negotiate resources",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-007",
-      "q": "What is the PRIMARY value of a daily standup?",
-      "choices": [
-        "Reviewing the full backlog",
-        "The standup's primary value is letting the PM collect individual status for the sponsor report",
-        "Status reporting to the project manager",
-        "Team synchronization, surfacing impediments, and replanning the day's work"
-      ],
-      "answer": 3,
-      "explanation": "The standup is a planning/sync event by and for the team: what changed, what is next, what blocks me. It is not a status meeting for the PM.",
-      "source": "Scrum Guide 2020: Daily Scrum; PMP ECO People: daily team practices",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-008",
-      "q": "A stakeholder with high power and low interest should be:",
-      "choices": [
-        "Managed closely with daily meetings, since power requires constant attention regardless of interest",
-        "Given every raw project metric weekly",
-        "Kept satisfied with appropriate, not excessive, communication",
-        "Only monitored"
-      ],
-      "answer": 2,
-      "explanation": "The power/interest grid: high power + low interest = keep satisfied. High power + high interest = manage closely; low power + low interest = monitor.",
-      "source": "PMP ECO 2021, People: stakeholder analysis (power/interest grid)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-009",
-      "q": "What does 'emotional intelligence' primarily help a project manager do?",
-      "choices": [
-        "Remove all conflict from the team",
-        "Recognize and manage their own and others' emotions to communicate and lead effectively",
-        "Predict the schedule more accurately",
-        "It mainly helps a project manager negotiate harder contract terms with difficult vendors"
-      ],
-      "answer": 1,
-      "explanation": "EQ is self-awareness, self-management, social awareness and relationship management - the foundation of stakeholder and team leadership, not manipulation.",
-      "source": "PMBOK Guide 7th, interpersonal skills",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-010",
-      "q": "A team celebrates individual heroics that break shared code ownership. As an agile leader, what should you encourage instead?",
-      "choices": [
-        "Celebrate the heroics louder, since visible individual wins motivate the rest of the team",
-        "Swarming, pairing, and shared accountability for the sprint goal",
-        "Individual velocity tracking",
-        "More individual stretch goals"
-      ],
-      "answer": 1,
-      "explanation": "Agile teams succeed as a unit: swarm on priorities, share ownership, measure team outcomes not individual heroics.",
-      "source": "PMP ECO 2021, People: build shared understanding / agile team practices",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-011",
-      "q": "Which conflict resolution technique produces a lasting, win-win result?",
-      "choices": [
-        "Compromise, since both sides giving up equal ground always produces the most durable agreement",
-        "Smoothing",
-        "Forcing",
-        "Collaborating/problem-solving"
-      ],
-      "answer": 3,
-      "explanation": "Collaborating confronts the problem and integrates both viewpoints into a durable solution. Smoothing and withdrawing postpone; forcing breeds resentment.",
-      "source": "PMBOK Guide 7th, conflict management",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-012",
-      "q": "A virtual team across three time zones keeps missing handoffs. What should the project manager do first?",
-      "choices": [
-        "Co-locate the team",
-        "Establish communication norms: overlap hours, async tools, response expectations",
-        "Add more status meetings",
-        "Add more written status reports, since documentation always substitutes for overlap time"
-      ],
-      "answer": 1,
-      "explanation": "Distributed teams need explicit working agreements on communication windows and channels before adding meetings or escalating.",
-      "source": "PMP ECO 2021, People: virtual teams / communications",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-013",
-      "q": "What is the best way to recognize and reward a high-performing agile team?",
-      "choices": [
-        "Timely, specific recognition tied to team outcomes",
-        "Extra work as a reward",
-        "Give a cash bonus to the single best performer, since individual rewards drive team behavior",
-        "Public ranking of members"
-      ],
-      "answer": 0,
-      "explanation": "Recognition works when it is timely, specific and reinforces team behavior and outcomes, not individual competition.",
-      "source": "PMP ECO 2021, People: recognize and reward",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-014",
-      "q": "A sponsor wants to cut the testing week to hit the date. The team says quality will suffer. What should the PM do?",
-      "choices": [
-        "Cut testing as asked",
-        "Present quality/risk impact and options (scope, date, resources) for a decision",
-        "Cut the testing week as asked, since the sponsor owns the date and the team can test in production",
-        "Refuse and escalate"
-      ],
-      "answer": 1,
-      "explanation": "The PM's job is to make trade-offs explicit with data and let the sponsor decide among scope/schedule/cost/quality options, not to silently absorb or refuse.",
-      "source": "PMP ECO 2021, Process+People: influencing and trade-offs",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-015",
-      "q": "What is a servant leader's primary focus?",
-      "choices": [
-        "A servant leader's primary focus is removing the team's accountability so nobody feels pressured",
-        "Directing daily tasks",
-        "Owning the product backlog",
-        "Removing impediments and enabling the team to self-organize and grow"
-      ],
-      "answer": 3,
-      "explanation": "Servant leaders serve the team: clear blockers, protect focus, coach, and create conditions for self-organization rather than command.",
-      "source": "Scrum Guide 2020; PMP ECO People: servant leadership",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-016",
-      "q": "During planning, the team cannot agree on estimates. Which technique builds consensus fastest?",
-      "choices": [
-        "PM assigns estimates",
-        "Planning poker to surface assumptions and converge",
-        "Averaging everyone's estimates, since the arithmetic mean is the fastest path to consensus",
-        "Average the loudest voices"
-      ],
-      "answer": 1,
-      "explanation": "Planning poker makes estimates simultaneously, exposes differing assumptions in discussion, and converges on team-owned estimates.",
-      "source": "Agile Practice Guide (PMI): estimation techniques",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-017",
-      "q": "A stakeholder demands a feature mid-sprint and the product owner is away. What should the team do?",
-      "choices": [
-        "Refuse all changes forever",
-        "Start it if someone is free",
-        "Record it in the backlog for the product owner to prioritize; protect the current sprint goal",
-        "Add the feature to the sprint quietly, since refusing a stakeholder's request in the product owner's absence looks obstructive"
-      ],
-      "answer": 2,
-      "explanation": "The product owner owns ordering. New work goes to the backlog; the sprint goal stays protected unless the PO renegotiates it.",
-      "source": "Scrum Guide 2020: product backlog ownership",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-018",
-      "q": "What is the main risk of 'groupthink' on a project team?",
-      "choices": [
-        "Premature consensus that suppresses dissent and hides risks",
-        "Meetings run long",
-        "Too many ideas",
-        "Groupthink mainly risks meetings running over time, since agreement takes longer than debate"
-      ],
-      "answer": 0,
-      "explanation": "Groupthink silences minority views, so risks and better options stay unspoken. Leaders counter it by inviting dissent and anonymous input.",
-      "source": "PMBOK Guide 7th, team dynamics / decision making",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-019",
-      "q": "A team member says the retrospective is a waste of time because nothing changes. Best response?",
-      "choices": [
-        "Cancel retrospectives",
-        "Ensure each retro produces 1-2 owned, tracked improvement actions and review them next retro",
-        "Cancel the retrospective permanently, since the team member has demonstrated convincingly that it produces no value",
-        "Shorten it to 5 minutes"
-      ],
-      "answer": 1,
-      "explanation": "Retros fail when actions are not owned or followed up. Few, owned, revisited improvements restore trust in the event.",
-      "source": "Scrum Guide 2020: Sprint Retrospective purpose",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-020",
-      "q": "Which is the best example of active listening with a frustrated stakeholder?",
-      "choices": [
-        "Repeating their point back accurately before responding, showing the concern was actually heard",
-        "Sending a follow-up email instead",
-        "Paraphrasing their concern back and asking clarifying questions before responding",
-        "Interrupting with solutions"
-      ],
-      "answer": 2,
-      "explanation": "Active listening = fully attending, paraphrasing to confirm understanding, then responding. It de-escalates and surfaces the real concern.",
-      "source": "PMBOK Guide 7th, communication skills",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-021",
-      "q": "A matrixed team member's line manager gives them conflicting priorities weekly. What tool/agreement clarifies this best?",
-      "choices": [
-        "Let the two managers resolve it between themselves, since the PM should never interfere in line management",
-        "Asking the member to choose daily",
-        "Ignoring it as normal matrix life",
-        "A responsibility assignment agreed by both managers and communicated, with escalation path"
-      ],
-      "answer": 3,
-      "explanation": "In a matrix, the PM negotiates clear priorities with the functional manager so the team member gets one coherent set of expectations.",
-      "source": "PMP ECO 2021, People: organizational structures / negotiation",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-022",
-      "q": "What does 'Tuckman's norming stage' look like?",
-      "choices": [
-        "Team disbands",
-        "Norming looks like open conflict over roles and leadership, as the team keeps testing its boundaries daily",
-        "Team resolves differences, agrees on norms, starts trusting and collaborating",
-        "Chaos and politeness"
-      ],
-      "answer": 2,
-      "explanation": "Forming, storming, norming, performing, adjourning. Norming = norms settle and collaboration begins; performing is the later high-output stage.",
-      "source": "PMBOK Guide 7th, team development model",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-023",
-      "q": "The sponsor keeps changing priorities weekly, whipsawing the team. What should the agile PM do?",
-      "choices": [
-        "Re-plan the backlog fully each week as asked, since responding immediately to every sponsor change is the true definition of agility",
-        "Lock the backlog for the year",
-        "Comply each week silently",
-        "Show the cost of churn (wip, lost focus), agree on a stable cadence for reprioritization at backlog level"
-      ],
-      "answer": 3,
-      "explanation": "Make the cost of constant reprioritization visible, and channel change through the product backlog at cadence boundaries rather than mid-iteration.",
-      "source": "Agile Practice Guide: managing change; PMP ECO People: stakeholder engagement",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-024",
-      "q": "What is the primary purpose of a kickoff meeting?",
-      "choices": [
-        "Signing the contract",
-        "Demoing the product",
-        "Align stakeholders on objectives, roles, approach and communication expectations",
-        "The kickoff's primary purpose is signing the project charter in front of the whole team"
-      ],
-      "answer": 2,
-      "explanation": "Kickoff aligns everyone on why, what, who and how the project runs; detailed scheduling happens in planning work, not the kickoff.",
-      "source": "PMBOK Guide 7th, project meetings",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-025",
-      "q": "A junior member makes a costly mistake. Best leadership response?",
-      "choices": [
-        "Documenting a warning",
-        "Public correction so others learn",
-        "Review the mistake in front of the team so everyone learns what not to do",
-        "Blameless review focused on the process gap, plus coaching"
-      ],
-      "answer": 3,
-      "explanation": "Psychological safety: treat errors as learning and system improvements. Public blame suppresses reporting of future problems.",
-      "source": "PMP ECO 2021, People: team culture / servant leadership",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-026",
-      "q": "Which leadership style fits a mature, self-organizing team?",
-      "choices": [
-        "Directive leadership, since even mature teams need daily task assignments to stay productive",
-        "Micromanaging",
-        "Delegating/laissez-faire with support on request",
-        "Directing"
-      ],
-      "answer": 2,
-      "explanation": "Situational leadership: as competence and commitment grow, move from directing through coaching and supporting to delegating.",
-      "source": "PMP ECO 2021, People: leadership styles (situational)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-027",
-      "q": "A stakeholder speaks a different native language and often misreads status emails. Best adaptation?",
-      "choices": [
-        "Keep the same format but send them more often, since repetition fixes comprehension problems",
-        "Use simpler language, visuals, confirm understanding, and prefer calls for complex topics",
-        "Stop sending updates",
-        "Send longer emails"
-      ],
-      "answer": 1,
-      "explanation": "Adapt communication to the receiver: plain language, visual summaries, feedback loops to confirm understanding.",
-      "source": "PMP ECO 2021, People: communications management",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-028",
-      "q": "What is the difference between coaching and mentoring on a project?",
-      "choices": [
-        "Coaching unlocks performance on current tasks; mentoring is longer-term career guidance",
-        "They are identical",
-        "Coaching transfers deep career wisdom over years; mentoring gives short task-level feedback",
-        "Mentoring is disciplinary"
-      ],
-      "answer": 0,
-      "explanation": "Coaching is short-term, performance-focused questioning; mentoring is a longer relationship transferring experience and career guidance.",
-      "source": "PMP ECO 2021, People: coaching and mentoring",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-029",
-      "q": "A remote team's camera-off meetings hide disengagement. What norm helps most without surveillance?",
-      "choices": [
-        "Mandatory cameras always",
-        "Tracking keyboard activity",
-        "Mandate cameras-on for all meetings, since visibility is the only reliable engagement signal",
-        "Shorter purposeful meetings, rotating facilitation, and direct check-ins"
-      ],
-      "answer": 3,
-      "explanation": "Engagement comes from purpose and participation, not forced cameras. Rotate roles, keep meetings lean, and follow up individually.",
-      "source": "PMP ECO 2021, People: virtual team engagement",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-030",
-      "q": "The team estimates 30 story points but the sponsor demands 50 this sprint. What should happen?",
-      "choices": [
-        "Commit only to the team's capacity; show the forecast and negotiate scope",
-        "Pad all estimates next time",
-        "Split the difference at 40 points, since negotiation between team and sponsor is how velocity is set",
-        "Work unpaid overtime"
-      ],
-      "answer": 0,
-      "explanation": "Sustainable pace and honest forecasting are core; overcommitment destroys predictability and quality. Negotiate scope, not silent overtime.",
-      "source": "Agile Practice Guide: sustainable pace; PMP ECO People: negotiation",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-031",
-      "q": "Which is a hygienic (hygiene) factor in Herzberg's theory that the PM should fix before expecting motivation?",
-      "choices": [
-        "Recognition and achievement, since praise fixes morale even when basics are broken",
-        "Fair pay and working conditions",
-        "Recognition",
-        "Growth"
-      ],
-      "answer": 1,
-      "explanation": "Hygiene factors (pay, conditions, policies) cause dissatisfaction when absent but do not motivate; motivators (achievement, recognition, growth) do.",
-      "source": "PMP ECO 2021, People: motivation theory",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-032",
-      "q": "A decision is stuck between two executives. What should the PM do to unblock it?",
-      "choices": [
-        "Pick the option you prefer yourself and inform both executives, since any fast decision beats a slow shared one",
-        "Frame the decision with options, impacts and a deadline, and escalate through the governance path",
-        "Wait indefinitely",
-        "Pick an option quietly"
-      ],
-      "answer": 1,
-      "explanation": "PMs drive decisions: clarify options, consequences, and a needed-by date, then use the agreed escalation/governance route.",
-      "source": "PMP ECO 2021, People: influence and escalation",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-033",
-      "q": "What is the primary benefit of colocation or a team charter for a new team?",
-      "choices": [
-        "Shared norms, faster trust-building and fewer misunderstandings",
-        "Lower salaries",
-        "It mainly reduces the office rental cost by packing the team into one room",
-        "Faster computers"
-      ],
-      "answer": 0,
-      "explanation": "A charter (or colocation) accelerates shared expectations on communication, values and decision-making, reducing friction later.",
-      "source": "PMBOK Guide 7th, team charter",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-034",
-      "q": "During execution, you discover a team member lacks a skill critical to upcoming work. First step?",
-      "choices": [
-        "Reassign the upcoming work quietly to a more experienced colleague, avoiding an awkward conversation about the gap",
-        "Replace them",
-        "Outsource their role",
-        "Assess the gap and arrange training, pairing or mentoring as part of the resource plan"
-      ],
-      "answer": 3,
-      "explanation": "Develop the team: identify gaps early and close them with training, pairing or mentoring before they block delivery.",
-      "source": "PMP ECO 2021, People: develop team / training",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-035",
-      "q": "A stakeholder keeps bypassing the PM and giving tasks directly to developers. Best first step?",
-      "choices": [
-        "Report them to the sponsor",
-        "Discuss the impact privately and agree how requests will flow (e.g., through the PO/backlog)",
-        "Send the stakeholder a formal written warning about process violations and copy their line manager",
-        "Accept it to keep the peace"
-      ],
-      "answer": 1,
-      "explanation": "Address the behavior privately, explain the disruption, and agree on a channel that keeps stakeholders heard without derailing the team.",
-      "source": "PMP ECO 2021, People: stakeholder engagement",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-036",
-      "q": "Which approach best resolves a requirements disagreement between two key users?",
-      "choices": [
-        "Pick the senior user's view",
-        "Build both versions",
-        "Facilitate a session where both users test their assumptions against the same scenarios and agree observable criteria",
-        "Facilitate a session to agree on the business outcome and criteria, then decide against them"
-      ],
-      "answer": 3,
-      "explanation": "Facilitate toward shared outcomes and explicit decision criteria instead of politics or costly duplication.",
-      "source": "PMP ECO 2021, People: facilitation / consensus",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-037",
-      "q": "What does 'managing up' mean for a project manager?",
-      "choices": [
-        "Flattering the sponsor",
-        "Avoiding bad news",
-        "Proactively informing and involving sponsors so they can support and decide effectively",
-        "Managing up means reporting only good news upward so executives stay confident in the project and its leadership"
-      ],
-      "answer": 2,
-      "explanation": "Managing up = keeping sponsors informed with honest, timely information and clear asks so governance works.",
-      "source": "PMBOK Guide 7th, stakeholder engagement",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-038",
-      "q": "A high performer is burning out from sustained overtime. What should the PM do?",
-      "choices": [
-        "Wait for them to ask for help",
-        "Praise and continue",
-        "Praise the dedication publicly and add backup resources only if deadlines actually start slipping",
-        "Rebalance workload, enforce sustainable pace, and discuss recovery with them"
-      ],
-      "answer": 3,
-      "explanation": "Sustainable pace protects people and throughput. Act early: rebalance, encourage time off, fix the systemic cause.",
-      "source": "PMP ECO 2021, People: team wellbeing / sustainable pace",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-039",
-      "q": "Which negotiation outcome should a PM aim for with a vendor dispute over scope?",
-      "choices": [
-        "Win at any cost",
-        "Integrative (win-win): trade priorities so both sides gain on what they value most",
-        "Aim to win the dispute outright, since vendor relationships recover from firm negotiation",
-        "Split everything 50/50"
-      ],
-      "answer": 1,
-      "explanation": "Integrative negotiation expands value by trading differently-valued items; positional win-lose tactics damage delivery relationships.",
-      "source": "PMBOK Guide 7th, negotiation",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-040",
-      "q": "The team is newly formed and uncertain. Which leadership style fits the forming stage?",
-      "choices": [
-        "Directing: clear structure, roles and goals",
-        "Delegating",
-        "Laissez-faire, since a new team figures out norms fastest when left completely alone",
-        "Laissez-faire"
-      ],
-      "answer": 0,
-      "explanation": "Forming teams need clarity and direction; as they mature the style shifts to coaching, supporting, then delegating.",
-      "source": "PMP ECO 2021, People: situational leadership",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-041",
-      "q": "A high performer suddenly misses deadlines after a personal loss. As PM, what is the best first action?",
-      "choices": [
-        "Speak privately with empathy, adjust workload temporarily and agree on a realistic plan",
-        "Issue a written warning",
-        "Ask about the missed deadlines in the next one-on-one and set tighter daily monitoring to prevent a recurrence",
-        "Announce it in standup"
-      ],
-      "answer": 0,
-      "explanation": "Compassionate private conversation plus temporary adjustment retains a valuable team member and addresses the real cause.",
-      "source": "PMI ECO People domain (team leadership, emotional intelligence)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-042",
-      "q": "A stakeholder bypasses the PM and gives developers tasks directly. Priorities are now chaotic. Best response?",
-      "choices": [
-        "Publicly call them out",
-        "Report the bypass to the stakeholder's manager, since escalation is the fastest way to restore process discipline",
-        "Meet the stakeholder, explain the impact on priorities and agree on routing requests through the backlog/PO",
-        "Escalate to the CEO immediately"
-      ],
-      "answer": 2,
-      "explanation": "Direct conversation about impact plus an agreed intake path fixes the system, not the person; chaos came from bypassing prioritization.",
-      "source": "PMI ECO People domain (stakeholder engagement)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-043",
-      "q": "Two team members have a long-standing personal conflict that now delays handoffs. What conflict approach fits when the deadline is critical?",
-      "choices": [
-        "Remove both from the project",
-        "Avoid the conflict forever",
-        "First facilitate a direct conversation; if unresolved and the deadline is at risk, use a forcing decision with clear rationale",
-        "Separate them onto different shifts permanently, since long-standing conflicts can never be resolved and only containment works"
-      ],
-      "answer": 2,
-      "explanation": "Collaborating/problem-solving first; when time-critical and unresolved, forcing with transparency is the appropriate fallback per conflict-mode guidance.",
-      "source": "PMI ECO People domain (conflict management)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-044",
-      "q": "A junior member never speaks in meetings but produces excellent analysis. How do you get their input on a key decision?",
-      "choices": [
-        "Ask the loudest member instead",
-        "Decide without them",
-        "Ask for their written input beforehand and invite them specifically on their topic",
-        "Ask them to present their analysis at the next all-hands, since public exposure builds confidence fastest"
-      ],
-      "answer": 2,
-      "explanation": "Different participation styles: asynchronous input plus a targeted invitation uses their strength without forcing an uncomfortable format.",
-      "source": "PMI ECO People domain (inclusive leadership)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-045",
-      "q": "A remote team shows signs of burnout after months of crunch. What is the PM's most responsible move?",
-      "choices": [
-        "Offer meaningless praise",
-        "Raise the sustainability issue with data, negotiate scope/schedule relief and protect recovery time",
-        "Push through the crunch with completion bonuses for the team, since the committed deadline justifies a period of temporary exhaustion",
-        "Order pizza and continue"
-      ],
-      "answer": 1,
-      "explanation": "Sustainable pace is a delivery issue: present the data, adjust scope/schedule with the sponsor, and protect recovery to protect quality.",
-      "source": "PMI ECO People domain (team health, sustainable pace)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-046",
-      "q": "A new team member breaks the build repeatedly in their first week. What is the best response?",
-      "choices": [
-        "Publicly list broken builds",
-        "Pair them with a buddy on the pipeline and treat it as a system/onboarding gap, not a personal failure",
-        "Restrict their commit rights immediately for a probation period, since protecting the build always outweighs one person's confidence",
-        "Wait for them to quit"
-      ],
-      "answer": 1,
-      "explanation": "Blameless culture: repeated early failures indicate missing onboarding/guardrails; fix the system and mentor the person.",
-      "source": "PMI ECO People domain (psychological safety)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-047",
-      "q": "A functional manager keeps pulling your key engineer for 'urgent' operational work. What is the best approach?",
-      "choices": [
-        "Pull the engineer back without discussion, since the project's needs always outrank operational work in every organization",
-        "Accept it silently",
-        "Negotiate explicit capacity allocation with the manager, backed by the impact on committed milestones",
-        "Complain to the engineer"
-      ],
-      "answer": 2,
-      "explanation": "Matrix reality: negotiate allocation at the manager level with milestone impact as the shared language; silent acceptance erodes the plan.",
-      "source": "PMI ECO People domain (matrix negotiation)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-048",
-      "q": "During planning poker, one dominant voice anchors every estimate. Facilitation fix?",
-      "choices": [
-        "Stop estimating",
-        "Collect estimates simultaneously (cards down, reveal together) and invite quieter members first in discussion",
-        "Estimate by email to the PM only",
-        "Have the dominant voice estimate the stories alone in advance, since a strong anchor speeds up planning and improves overall estimate accuracy"
-      ],
-      "answer": 1,
-      "explanation": "Simultaneous reveal prevents anchoring; structured turns give quieter expertise space before the dominant view lands.",
-      "source": "PMI ECO People/Process domains (facilitation)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-049",
-      "q": "A team member shares that a teammate privately disclosed a serious health condition affecting availability. What should you do with that information?",
-      "choices": [
-        "Tell the team to explain absences",
-        "Share the condition with the team discreetly so everyone can plan their own work around the expected absences compassionately and practically",
-        "Keep it confidential; adjust plans generically and encourage the member to share only what they choose with HR/PM",
-        "Ask for medical proof"
-      ],
-      "answer": 2,
-      "explanation": "Health information is private: protect confidentiality, plan around capacity neutrally, and let the individual choose disclosure.",
-      "source": "PMI ECO People domain (ethics, confidentiality)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-050",
-      "q": "A decision needs sign-off from a notoriously slow approver and blocks the critical path. Best handling?",
-      "choices": [
-        "Send daily angry emails",
-        "Agree upfront on response SLAs, escalate early at the agreed threshold and pre-brief the approver on the decision",
-        "Wait indefinitely",
-        "Escalate every pending approval to the sponsor immediately, since escalation is always the fastest route to a signature"
-      ],
-      "answer": 1,
-      "explanation": "Proactive stakeholder management: agreed turnaround times, pre-briefing and a defined escalation path prevent critical-path stalls.",
-      "source": "PMI ECO People/Process domains (stakeholder engagement)",
-      "sh": "ok"
-    },
-    {
-      "id": "pm-p-051",
-      "q": "In vendor negotiations, why does the PM establish a BATNA before negotiating?",
-      "choices": [
-        "To threaten the vendor",
-        "Knowing the best alternative to a negotiated agreement defines the walk-away point and negotiating power",
-        "To delay the contract",
-        "It is legally required"
-      ],
-      "answer": 0,
-      "explanation": "A clear best alternative tells you the minimum acceptable deal; without it you negotiate blind.",
-      "source": "Fisher and Ury, Getting to Yes; PMI negotiation guidance"
-    },
-    {
-      "id": "pm-p-052",
-      "q": "A PM with deep domain expertise gets the team to follow technical advice readily. Which power type is this?",
-      "choices": [
-        "Legitimate power",
-        "Expert power",
-        "Coercive power",
-        "Positional power"
-      ],
-      "answer": 1,
-      "explanation": "Expert power flows from valued knowledge, independent of title; referent power flows from personal admiration.",
-      "source": "French and Raven, bases of power; PMBOK Guide team leadership"
-    },
-    {
-      "id": "pm-p-053",
-      "q": "Under expectancy theory, what must a team member believe to be motivated by a reward?",
-      "choices": [
-        "That effort leads to performance, performance earns the reward and the reward is valued",
-        "That rewards are random",
-        "That everyone gets the same bonus",
-        "That effort is invisible"
-      ],
-      "answer": 2,
-      "explanation": "Expectancy theory: motivation = expectancy (effort leads to performance) x instrumentality (performance earns reward) x valence (reward is valued).",
-      "source": "Vroom, expectancy theory; PMI team motivation guidance"
-    },
-    {
-      "id": "pm-p-054",
-      "q": "Which feedback model structures corrective input as situation, behavior, impact?",
-      "choices": [
-        "Weighted shortest job first",
-        "SBI",
-        "RACI",
-        "MoSCoW"
-      ],
-      "answer": 3,
-      "explanation": "SBI (situation-behavior-impact) keeps feedback specific and non-personal: when, what was observed, and its effect.",
-      "source": "Center for Creative Leadership, SBI feedback model"
-    },
-    {
-      "id": "pm-p-055",
-      "q": "A workshop keeps derailing into one participant's side issue. What facilitation tool fits?",
-      "choices": [
-        "Ban the participant",
-        "Use a parking lot to capture the topic for later and return to the agenda",
-        "End the meeting",
-        "Vote immediately"
-      ],
-      "answer": 0,
-      "explanation": "A parking lot acknowledges the concern, records it visibly for follow-up and keeps the session on its objective.",
-      "source": "PMI facilitation guidance"
-    },
-    {
-      "id": "pm-p-056",
-      "q": "Your architect who holds all system knowledge resigns with four weeks' notice. First action?",
-      "choices": [
-        "Start hiring immediately",
-        "Plan structured knowledge transfer: documentation, walkthroughs and paired work during notice",
-        "Start the replacement hiring process immediately, since headcount continuity matters more than knowledge continuity",
-        "Escalate to the sponsor"
-      ],
-      "answer": 1,
-      "explanation": "Securing the knowledge through deliberate transfer sessions and pairing is the first loss-control step; hiring follows.",
-      "source": "PMBOK Guide, resource management; knowledge transfer"
-    },
-    {
-      "id": "pm-p-057",
-      "q": "How should recognition be matched to team members for best effect?",
-      "choices": [
-        "Always in public, always cash",
-        "Match the individual's preference - some value public praise, others private thanks or time off",
-        "Never recognize individuals",
-        "Only at project close"
-      ],
-      "answer": 2,
-      "explanation": "Effective recognition is timely, specific and tailored: public celebration motivates some and embarrasses others.",
-      "source": "PMBOK Guide, resource management; recognition and rewards"
-    },
-    {
-      "id": "pm-p-058",
-      "q": "A team spans cultures with very different norms about direct criticism. What should the PM do?",
-      "choices": [
-        "Impose one cultural norm",
-        "Agree explicit team norms for feedback and check understanding, adapting delivery per person",
-        "Avoid feedback entirely",
-        "Let conflicts resolve themselves"
-      ],
-      "answer": 3,
-      "explanation": "Cultural intelligence means agreeing explicit working agreements for feedback so neither silence nor bluntness damages trust.",
-      "source": "PMBOK Guide, team management; cultural awareness"
-    },
-    {
-      "id": "pm-p-059",
-      "q": "A newly formed virtual team feels transactional and guarded. What builds trust earliest?",
-      "choices": [
-        "More status meetings",
-        "Early face-to-face or rich-video kickoff with personal working agreements and rapid small wins",
-        "Detailed monitoring dashboards",
-        "Individual performance rankings"
-      ],
-      "answer": 0,
-      "explanation": "Trust forms through early rich interaction, clear mutual commitments and shared early successes - not surveillance.",
-      "source": "PMBOK Guide, virtual teams; PMI team building guidance"
-    },
-    {
-      "id": "pm-p-060",
-      "q": "A recurring disagreement keeps resurfacing because earlier resolutions were never recorded. What prevents this?",
-      "choices": [
-        "Relitigate the topic each time it surfaces, since fresh discussion always produces better decisions than old records",
-        "Documenting decisions in a decision log with owner and rationale, reviewed when topics recur",
-        "More meetings",
-        "Rotating facilitators"
-      ],
-      "answer": 1,
-      "explanation": "A decision log stops relitigating: the team can point to what was decided, why and by whom.",
-      "source": "PMBOK Guide, integration management; decision log"
-    },
-    {
-      "id": "pm-p-061",
-      "q": "A team member consistently misses commitments. The project manager should FIRST...",
-      "choices": [
-        "Meet privately to understand the root cause before deciding on any corrective action",
-        "Escalate to the functional manager and request a replacement immediately",
-        "Escalate to the functional manager and formally request an immediate replacement for the member",
-        "Document a formal warning in the performance appraisal system"
-      ],
-      "answer": 0,
-      "explanation": "PMI's people-first stance: understand causes (workload, skills, personal issues) through direct conversation before escalation or reassignment; early private feedback resolves most issues.",
-      "source": "PMI PMP Examination Content Outline - People domain"
-    },
-    {
-      "id": "pm-p-062",
-      "q": "According to Tuckman's model, a team that begins resolving disagreements and working well together has reached...",
-      "choices": [
-        "The norming stage, where the team agrees on working practices and starts to cooperate",
-        "The forming stage, where members are still polite and dependent",
-        "The forming stage, where members are still polite, guarded and highly dependent on external direction",
-        "The adjourning stage, where the team's work is complete"
-      ],
-      "answer": 0,
-      "explanation": "Tuckman's stages: forming, storming, norming, performing, adjourning. Norming is where consensus and working agreements emerge; performing follows as productivity peaks.",
-      "source": "Tuckman's team development model"
-    },
-    {
-      "id": "pm-p-063",
-      "q": "Two senior team members strongly disagree on a technical approach. The best conflict-resolution technique for a durable solution is...",
-      "choices": [
-        "Collaborate/problem-solve: confront the issue together and reach a solution both support",
-        "Smooth/accommodate: emphasise agreement and downplay the differences",
-        "Force/direct: the project manager picks one side to save time",
-        "Smooth/accommodate: emphasise the points of agreement and downplay the existing differences"
-      ],
-      "answer": 0,
-      "explanation": "Collaborating (confronting the problem) seeks win-win outcomes and lasting commitment; forcing and avoidance create resentment or leave the issue to resurface later.",
-      "source": "PMI PMP Examination Content Outline - conflict management"
-    },
-    {
-      "id": "pm-p-064",
-      "q": "A virtual team across four time zones struggles with misunderstandings. The most effective improvement is to...",
-      "choices": [
-        "Agree on a team charter with communication norms, response times and core overlap hours",
-        "Move all communication to email so that everything is documented in writing from now on by default",
-        "Ask members to work night shifts to match the main office hours",
-        "Reduce the number of meetings so members are disturbed less often"
-      ],
-      "answer": 0,
-      "explanation": "A team charter sets shared norms - channels, response expectations, overlap windows - which is the standard remedy for distributed-team friction.",
-      "source": "PMI PMP Examination Content Outline - team charter"
-    },
-    {
-      "id": "pm-p-065",
-      "q": "Recognising and rewarding the team is most effective when rewards are...",
-      "choices": [
-        "Timely, specific to the behaviour and matched to what the team members actually value",
-        "Given only at project closure so nobody loses motivation focus",
-        "Given only at project closure so that nobody loses focus on the work during delivery and testing",
-        "Kept confidential so other teams do not feel demotivated"
-      ],
-      "answer": 0,
-      "explanation": "Recognition works when it is prompt, linked to concrete achievements and culturally/personally meaningful; generic or late rewards have little motivational effect.",
-      "source": "PMI PMP Examination Content Outline - team performance"
-    },
-    {
-      "id": "pm-p-066",
-      "q": "Emotional intelligence in a project manager is shown most clearly by...",
-      "choices": [
-        "Recognising their own emotions and others', and managing responses to keep relationships productive",
-        "Suppressing all emotional expression so as to appear fully rational and neutral at work at all times",
-        "Agreeing with every stakeholder to avoid any uncomfortable moment",
-        "Delegating all difficult conversations to the functional managers"
-      ],
-      "answer": 0,
-      "explanation": "Emotional intelligence (self-awareness, self-management, social awareness, relationship management) lets the PM navigate conflict, motivation and negotiation effectively.",
-      "source": "PMI PMP Examination Content Outline - leadership"
-    },
-    {
-      "id": "pm-p-067",
-      "q": "Which is an example of mentoring rather than coaching?",
-      "choices": [
-        "A senior project manager shares long-term career guidance and experience with a junior PM",
-        "A facilitator helps the team find its own answer to a specific problem in the current sprint",
-        "A trainer teaches the team how to configure the new build server",
-        "A manager sets quarterly objectives and reviews them formally"
-      ],
-      "answer": 0,
-      "explanation": "Mentoring is a longer-term developmental relationship sharing experience; coaching is goal- or skill-specific and draws out the person's own solutions.",
-      "source": "PMI PMP Examination Content Outline - mentoring and coaching"
-    },
-    {
-      "id": "pm-p-068",
-      "q": "A stakeholder with high power and high interest in the project should be...",
-      "choices": [
-        "Managed closely, with frequent engagement and involvement in key decisions",
-        "Kept satisfied with minimal effort, receiving only occasional high-level summaries by email",
-        "Monitored passively with the annual report sent by email",
-        "Kept informed but excluded from any decision-making forums"
-      ],
-      "answer": 0,
-      "explanation": "The power/interest grid directs engagement: high power + high interest means manage closely; high power + low interest means keep satisfied; low/low means monitor.",
-      "source": "PMBOK Guide 7th ed. - stakeholder analysis"
-    },
-    {
-      "id": "pm-p-069",
-      "q": "A team member lacks a skill needed for an upcoming work package. The BEST first response is to...",
-      "choices": [
-        "Arrange training or pair them with someone who has the skill, developing team capability",
-        "Remove the member from the team before they slow the project down",
-        "Remove the member from the project team before they start to slow the schedule down any further",
-        "Descope the work package so the skill is no longer required"
-      ],
-      "answer": 0,
-      "explanation": "Developing team members (training, pairing, mentoring) builds capability and morale; replacement or descoping are last resorts after development options are weighed.",
-      "source": "PMBOK Guide 7th ed. - develop team"
-    },
-    {
-      "id": "pm-p-070",
-      "q": "Ground rules for a project team are most effective when...",
-      "choices": [
-        "The team creates them together and holds itself accountable for following them",
-        "The project manager writes them alone and emails them to everyone",
-        "The project manager writes them alone and emails them to everyone on the distribution list",
-        "They are kept unwritten so they can evolve informally over time"
-      ],
-      "answer": 0,
-      "explanation": "Co-created working agreements create ownership and peer accountability; imposed rules get ignored. The charter records them and the team reviews them in retrospectives.",
-      "source": "PMI PMP Examination Content Outline - team charter"
-    },
-    {
-      "id": "pm-p-071",
-      "q": "A new team member joins mid-project. The project manager should FIRST...",
-      "choices": [
-        "Onboard them: share the charter, plan, ground rules and current status, and introduce the team",
-        "Assign them a large work package immediately to test their skills",
-        "Assign them a large work package immediately in order to test their real skills under delivery pressure right away",
-        "Wait until the next phase gate before letting them contribute"
-      ],
-      "answer": 0,
-      "explanation": "Structured onboarding (context, documents, norms, introductions) shortens ramp-up and prevents mistakes; dumping work or isolation wastes the new capacity.",
-      "source": "PMBOK Guide 7th ed. - resource management"
-    },
-    {
-      "id": "pm-p-072",
-      "q": "Which leadership style is most appropriate for an experienced, self-managing agile team?",
-      "choices": [
-        "Delegating - trusting the team with decisions while the leader removes obstacles",
-        "Directing - giving the team detailed instructions for every task on a daily basis",
-        "Selling - persuading the team of every decision the leader makes",
-        "Micromanaging - reviewing each small piece of work personally"
-      ],
-      "answer": 0,
-      "explanation": "Situational leadership matches style to maturity: experienced self-organising teams need delegation and support, not direction; directing suits new, inexperienced teams.",
-      "source": "PMI PMP Examination Content Outline - leadership styles"
-    },
-    {
-      "id": "pm-p-073",
-      "q": "During negotiation with a vendor, the project manager's preparation should centre on...",
-      "choices": [
-        "Knowing the objectives, limits, alternatives (BATNA) and the interests behind each position",
-        "Planning to concede on price first to appear cooperative early",
-        "Planning to concede on the price first in order to appear cooperative and flexible early in the talks",
-        "Avoiding any written record until the final contract is signed"
-      ],
-      "answer": 0,
-      "explanation": "Effective negotiation rests on preparation: objectives, ranges, alternatives and underlying interests; BATNA defines when to walk away and protects value.",
-      "source": "PMI PMP Examination Content Outline - negotiation"
-    },
-    {
-      "id": "pm-p-074",
-      "q": "A project manager notices rising tension between two sub-teams. Early intervention should...",
-      "choices": [
-        "Bring the issue into the open informally and facilitate a conversation before positions harden",
-        "Wait for the next performance review cycle to address the tension in a formal setting with HR present",
-        "Separate the sub-teams permanently so they never interact again",
-        "Send a written warning to both leads reminding them of deadlines"
-      ],
-      "answer": 0,
-      "explanation": "Conflict is addressed early and directly: facilitated discussion surfaces causes while relationships are still repairable; delays and warnings let positions entrench.",
-      "source": "PMI PMP Examination Content Outline - conflict management"
-    },
-    {
-      "id": "pm-p-075",
-      "q": "An engaged stakeholder suddenly stops attending reviews. The project manager should...",
-      "choices": [
-        "Reach out directly to understand the change and adjust the engagement approach as needed",
-        "Remove them from the stakeholder register to keep it accurate",
-        "Remove them from the stakeholder register so that the register stays accurate and current",
-        "Send more frequent reports until they start responding again"
-      ],
-      "answer": 0,
-      "explanation": "Engagement changes are investigated personally: priorities or concerns may have shifted. The register and engagement plan are updated based on what is learned.",
-      "source": "PMBOK Guide 7th ed. - stakeholder engagement"
-    }
-  ]
+ "category": "people",
+ "questions": [
+  {
+   "id": "pm-p-001",
+   "q": "Two senior developers argue loudly in standup about the API design, and it is blocking the team. As project manager, what should you do FIRST?",
+   "choices": [
+    "Escalate to their functional managers",
+    "Let the argument run its course in the standup, since heated debate proves the team is passionate and engaged",
+    "Remove one developer from the team",
+    "Meet with both privately to understand each view, then facilitate a working agreement"
+   ],
+   "answer": 3,
+   "explanation": "A servant leader addresses conflict directly and early, privately first, treating it as a team issue to resolve collaboratively. Escalation and removal are last resorts; deciding for them kills ownership.",
+   "source": "PMP ECO 2021, People domain: manage conflict",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-002",
+   "q": "A new team member is quiet in meetings but delivers excellent work. What is the best way to engage them?",
+   "choices": [
+    "Assign a mentor to watch them",
+    "Call on them publicly in every meeting until they speak, since visibility equals engagement",
+    "Offer multiple ways to contribute, such as written updates and smaller discussions",
+    "Note it as a performance issue"
+   ],
+   "answer": 2,
+   "explanation": "Servant leadership adapts to individuals: provide safe channels for contribution rather than forcing one communication style or pathologizing introversion.",
+   "source": "PMP ECO 2021, People: build a team / servant leadership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-003",
+   "q": "Mid-project, a key stakeholder who was supportive becomes resistant after a reorganization. What should the project manager do first?",
+   "choices": [
+    "Re-analyze the stakeholder's new position, interests and influence, and update the engagement plan",
+    "Escalate to their line manager immediately and route all future communication with them through the sponsor's office",
+    "Log the issue and continue",
+    "Send them the weekly status report"
+   ],
+   "answer": 0,
+   "explanation": "Stakeholder positions change; reassess their current interests, influence and concerns, then adapt the engagement strategy. Reports alone do not address the cause.",
+   "source": "PMP ECO 2021, People: engage stakeholders",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-004",
+   "q": "A team member's poor performance is hurting sprint outcomes. Others start covering for them. What is the best action?",
+   "choices": [
+    "Let the covering continue, since team solidarity matters more than individual accountability",
+    "Reassign all their work",
+    "Wait for the retrospective",
+    "Coach the team member privately, agree on improvement steps and follow up"
+   ],
+   "answer": 3,
+   "explanation": "Address performance directly and privately with coaching and clear expectations; escalate only if improvement does not follow. Waiting lets resentment grow.",
+   "source": "PMP ECO 2021, People: manage team performance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-005",
+   "q": "During a storming phase, what leadership behavior helps the team most?",
+   "choices": [
+    "Facilitate norms, clarify roles, and model constructive conflict resolution",
+    "Tighten control and assign every task",
+    "Step back entirely and let the team fight it out, since intervention always delays norming",
+    "Cancel team meetings"
+   ],
+   "answer": 0,
+   "explanation": "In storming the team needs help establishing working agreements and psychological safety. Pure hands-off prolongs conflict; command-and-control prevents norming.",
+   "source": "PMBOK Guide 7th, team development; Tuckman model",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-006",
+   "q": "A functional manager keeps pulling your best engineer onto urgent operational work. What should you do?",
+   "choices": [
+    "Meet the manager, explain the project impact, and negotiate a solution honoring both commitments",
+    "Accept the reassignment silently and re-plan around it, since functional managers always outrank project needs in a matrix organization",
+    "Accept it; operations always wins",
+    "Hire a contractor without asking"
+   ],
+   "answer": 0,
+   "explanation": "Negotiate resource conflicts directly with the functional manager first, using the project's business case. Escalation comes after a direct attempt fails.",
+   "source": "PMP ECO 2021, People: negotiate resources",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-007",
+   "q": "What is the PRIMARY value of a daily standup?",
+   "choices": [
+    "Reviewing the full backlog",
+    "The standup's primary value is letting the PM collect individual status for the sponsor report",
+    "Status reporting to the project manager",
+    "Team synchronization, surfacing impediments, and replanning the day's work"
+   ],
+   "answer": 3,
+   "explanation": "The standup is a planning/sync event by and for the team: what changed, what is next, what blocks me. It is not a status meeting for the PM.",
+   "source": "Scrum Guide 2020: Daily Scrum; PMP ECO People: daily team practices",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-008",
+   "q": "A stakeholder with high power and low interest should be:",
+   "choices": [
+    "Managed closely with daily meetings, since power requires constant attention regardless of interest",
+    "Given every raw project metric weekly",
+    "Kept satisfied with appropriate, not excessive, communication",
+    "Only monitored"
+   ],
+   "answer": 2,
+   "explanation": "The power/interest grid: high power + low interest = keep satisfied. High power + high interest = manage closely; low power + low interest = monitor.",
+   "source": "PMP ECO 2021, People: stakeholder analysis (power/interest grid)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-009",
+   "q": "What does 'emotional intelligence' primarily help a project manager do?",
+   "choices": [
+    "Remove all conflict from the team",
+    "Recognize and manage their own and others' emotions to communicate and lead effectively",
+    "Predict the schedule more accurately",
+    "It mainly helps a project manager negotiate harder contract terms with difficult vendors"
+   ],
+   "answer": 1,
+   "explanation": "EQ is self-awareness, self-management, social awareness and relationship management - the foundation of stakeholder and team leadership, not manipulation.",
+   "source": "PMBOK Guide 7th, interpersonal skills",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-010",
+   "q": "A team celebrates individual heroics that break shared code ownership. As an agile leader, what should you encourage instead?",
+   "choices": [
+    "Celebrate the heroics louder, since visible individual wins motivate the rest of the team",
+    "Swarming, pairing, and shared accountability for the sprint goal",
+    "Individual velocity tracking",
+    "More individual stretch goals"
+   ],
+   "answer": 1,
+   "explanation": "Agile teams succeed as a unit: swarm on priorities, share ownership, measure team outcomes not individual heroics.",
+   "source": "PMP ECO 2021, People: build shared understanding / agile team practices",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-011",
+   "q": "Which conflict resolution technique produces a lasting, win-win result?",
+   "choices": [
+    "Compromise, since both sides giving up equal ground always produces the most durable agreement",
+    "Smoothing",
+    "Forcing",
+    "Collaborating/problem-solving"
+   ],
+   "answer": 3,
+   "explanation": "Collaborating confronts the problem and integrates both viewpoints into a durable solution. Smoothing and withdrawing postpone; forcing breeds resentment.",
+   "source": "PMBOK Guide 7th, conflict management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-012",
+   "q": "A virtual team across three time zones keeps missing handoffs. What should the project manager do first?",
+   "choices": [
+    "Co-locate the team",
+    "Establish communication norms: overlap hours, async tools, response expectations",
+    "Add more status meetings",
+    "Add more written status reports, since documentation always substitutes for overlap time"
+   ],
+   "answer": 1,
+   "explanation": "Distributed teams need explicit working agreements on communication windows and channels before adding meetings or escalating.",
+   "source": "PMP ECO 2021, People: virtual teams / communications",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-013",
+   "q": "What is the best way to recognize and reward a high-performing agile team?",
+   "choices": [
+    "Timely, specific recognition tied to team outcomes",
+    "Extra work as a reward",
+    "Give a cash bonus to the single best performer, since individual rewards drive team behavior",
+    "Public ranking of members"
+   ],
+   "answer": 0,
+   "explanation": "Recognition works when it is timely, specific and reinforces team behavior and outcomes, not individual competition.",
+   "source": "PMP ECO 2021, People: recognize and reward",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-014",
+   "q": "A sponsor wants to cut the testing week to hit the date. The team says quality will suffer. What should the PM do?",
+   "choices": [
+    "Cut testing as asked",
+    "Present quality/risk impact and options (scope, date, resources) for a decision",
+    "Cut the testing week as asked, since the sponsor owns the date and the team can test in production",
+    "Refuse and escalate"
+   ],
+   "answer": 1,
+   "explanation": "The PM's job is to make trade-offs explicit with data and let the sponsor decide among scope/schedule/cost/quality options, not to silently absorb or refuse.",
+   "source": "PMP ECO 2021, Process+People: influencing and trade-offs",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-015",
+   "q": "What is a servant leader's primary focus?",
+   "choices": [
+    "A servant leader's primary focus is removing the team's accountability so nobody feels pressured",
+    "Directing daily tasks",
+    "Owning the product backlog",
+    "Removing impediments and enabling the team to self-organize and grow"
+   ],
+   "answer": 3,
+   "explanation": "Servant leaders serve the team: clear blockers, protect focus, coach, and create conditions for self-organization rather than command.",
+   "source": "Scrum Guide 2020; PMP ECO People: servant leadership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-016",
+   "q": "During planning, the team cannot agree on estimates. Which technique builds consensus fastest?",
+   "choices": [
+    "PM assigns estimates",
+    "Planning poker to surface assumptions and converge",
+    "Averaging everyone's estimates, since the arithmetic mean is the fastest path to consensus",
+    "Average the loudest voices"
+   ],
+   "answer": 1,
+   "explanation": "Planning poker makes estimates simultaneously, exposes differing assumptions in discussion, and converges on team-owned estimates.",
+   "source": "Agile Practice Guide (PMI): estimation techniques",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-017",
+   "q": "A stakeholder demands a feature mid-sprint and the product owner is away. What should the team do?",
+   "choices": [
+    "Refuse all changes forever",
+    "Start it if someone is free",
+    "Record it in the backlog for the product owner to prioritize; protect the current sprint goal",
+    "Add the feature to the sprint quietly, since refusing a stakeholder's request in the product owner's absence looks obstructive"
+   ],
+   "answer": 2,
+   "explanation": "The product owner owns ordering. New work goes to the backlog; the sprint goal stays protected unless the PO renegotiates it.",
+   "source": "Scrum Guide 2020: product backlog ownership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-018",
+   "q": "What is the main risk of 'groupthink' on a project team?",
+   "choices": [
+    "Premature consensus that suppresses dissent and hides risks",
+    "Meetings run long",
+    "Too many ideas",
+    "Groupthink mainly risks meetings running over time, since agreement takes longer than debate"
+   ],
+   "answer": 0,
+   "explanation": "Groupthink silences minority views, so risks and better options stay unspoken. Leaders counter it by inviting dissent and anonymous input.",
+   "source": "PMBOK Guide 7th, team dynamics / decision making",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-019",
+   "q": "A team member says the retrospective is a waste of time because nothing changes. Best response?",
+   "choices": [
+    "Cancel retrospectives",
+    "Ensure each retro produces 1-2 owned, tracked improvement actions and review them next retro",
+    "Cancel the retrospective permanently, since the team member has demonstrated convincingly that it produces no value",
+    "Shorten it to 5 minutes"
+   ],
+   "answer": 1,
+   "explanation": "Retros fail when actions are not owned or followed up. Few, owned, revisited improvements restore trust in the event.",
+   "source": "Scrum Guide 2020: Sprint Retrospective purpose",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-020",
+   "q": "Which is the best example of active listening with a frustrated stakeholder?",
+   "choices": [
+    "Repeating their point back accurately before responding, showing the concern was actually heard",
+    "Sending a follow-up email instead",
+    "Paraphrasing their concern back and asking clarifying questions before responding",
+    "Interrupting with solutions"
+   ],
+   "answer": 2,
+   "explanation": "Active listening = fully attending, paraphrasing to confirm understanding, then responding. It de-escalates and surfaces the real concern.",
+   "source": "PMBOK Guide 7th, communication skills",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-021",
+   "q": "A matrixed team member's line manager gives them conflicting priorities weekly. What tool/agreement clarifies this best?",
+   "choices": [
+    "Let the two managers resolve it between themselves, since the PM should never interfere in line management",
+    "Asking the member to choose daily",
+    "Ignoring it as normal matrix life",
+    "A responsibility assignment agreed by both managers and communicated, with escalation path"
+   ],
+   "answer": 3,
+   "explanation": "In a matrix, the PM negotiates clear priorities with the functional manager so the team member gets one coherent set of expectations.",
+   "source": "PMP ECO 2021, People: organizational structures / negotiation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-022",
+   "q": "What does 'Tuckman's norming stage' look like?",
+   "choices": [
+    "Team disbands",
+    "Norming looks like open conflict over roles and leadership, as the team keeps testing its boundaries daily",
+    "Team resolves differences, agrees on norms, starts trusting and collaborating",
+    "Chaos and politeness"
+   ],
+   "answer": 2,
+   "explanation": "Forming, storming, norming, performing, adjourning. Norming = norms settle and collaboration begins; performing is the later high-output stage.",
+   "source": "PMBOK Guide 7th, team development model",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-023",
+   "q": "The sponsor keeps changing priorities weekly, whipsawing the team. What should the agile PM do?",
+   "choices": [
+    "Re-plan the backlog fully each week as asked, since responding immediately to every sponsor change is the true definition of agility",
+    "Lock the backlog for the year",
+    "Comply each week silently",
+    "Show the cost of churn (wip, lost focus), agree on a stable cadence for reprioritization at backlog level"
+   ],
+   "answer": 3,
+   "explanation": "Make the cost of constant reprioritization visible, and channel change through the product backlog at cadence boundaries rather than mid-iteration.",
+   "source": "Agile Practice Guide: managing change; PMP ECO People: stakeholder engagement",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-024",
+   "q": "What is the primary purpose of a kickoff meeting?",
+   "choices": [
+    "Signing the contract",
+    "Demoing the product",
+    "Align stakeholders on objectives, roles, approach and communication expectations",
+    "The kickoff's primary purpose is signing the project charter in front of the whole team"
+   ],
+   "answer": 2,
+   "explanation": "Kickoff aligns everyone on why, what, who and how the project runs; detailed scheduling happens in planning work, not the kickoff.",
+   "source": "PMBOK Guide 7th, project meetings",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-025",
+   "q": "A junior member makes a costly mistake. Best leadership response?",
+   "choices": [
+    "Documenting a warning",
+    "Public correction so others learn",
+    "Review the mistake in front of the team so everyone learns what not to do",
+    "Blameless review focused on the process gap, plus coaching"
+   ],
+   "answer": 3,
+   "explanation": "Psychological safety: treat errors as learning and system improvements. Public blame suppresses reporting of future problems.",
+   "source": "PMP ECO 2021, People: team culture / servant leadership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-026",
+   "q": "Which leadership style fits a mature, self-organizing team?",
+   "choices": [
+    "Directive leadership, since even mature teams need daily task assignments to stay productive",
+    "Micromanaging",
+    "Delegating/laissez-faire with support on request",
+    "Directing"
+   ],
+   "answer": 2,
+   "explanation": "Situational leadership: as competence and commitment grow, move from directing through coaching and supporting to delegating.",
+   "source": "PMP ECO 2021, People: leadership styles (situational)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-027",
+   "q": "A stakeholder speaks a different native language and often misreads status emails. Best adaptation?",
+   "choices": [
+    "Keep the same format but send them more often, since repetition fixes comprehension problems",
+    "Use simpler language, visuals, confirm understanding, and prefer calls for complex topics",
+    "Stop sending updates",
+    "Send longer emails"
+   ],
+   "answer": 1,
+   "explanation": "Adapt communication to the receiver: plain language, visual summaries, feedback loops to confirm understanding.",
+   "source": "PMP ECO 2021, People: communications management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-028",
+   "q": "What is the difference between coaching and mentoring on a project?",
+   "choices": [
+    "Coaching unlocks performance on current tasks; mentoring is longer-term career guidance",
+    "They are identical",
+    "Coaching transfers deep career wisdom over years; mentoring gives short task-level feedback",
+    "Mentoring is disciplinary"
+   ],
+   "answer": 0,
+   "explanation": "Coaching is short-term, performance-focused questioning; mentoring is a longer relationship transferring experience and career guidance.",
+   "source": "PMP ECO 2021, People: coaching and mentoring",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-029",
+   "q": "A remote team's camera-off meetings hide disengagement. What norm helps most without surveillance?",
+   "choices": [
+    "Mandatory cameras always",
+    "Tracking keyboard activity",
+    "Mandate cameras-on for all meetings, since visibility is the only reliable engagement signal",
+    "Shorter purposeful meetings, rotating facilitation, and direct check-ins"
+   ],
+   "answer": 3,
+   "explanation": "Engagement comes from purpose and participation, not forced cameras. Rotate roles, keep meetings lean, and follow up individually.",
+   "source": "PMP ECO 2021, People: virtual team engagement",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-030",
+   "q": "The team estimates 30 story points but the sponsor demands 50 this sprint. What should happen?",
+   "choices": [
+    "Commit only to the team's capacity; show the forecast and negotiate scope",
+    "Pad all estimates next time",
+    "Split the difference at 40 points, since negotiation between team and sponsor is how velocity is set",
+    "Work unpaid overtime"
+   ],
+   "answer": 0,
+   "explanation": "Sustainable pace and honest forecasting are core; overcommitment destroys predictability and quality. Negotiate scope, not silent overtime.",
+   "source": "Agile Practice Guide: sustainable pace; PMP ECO People: negotiation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-031",
+   "q": "Which is a hygienic (hygiene) factor in Herzberg's theory that the PM should fix before expecting motivation?",
+   "choices": [
+    "Recognition and achievement, since praise fixes morale even when basics are broken",
+    "Fair pay and working conditions",
+    "Recognition",
+    "Growth"
+   ],
+   "answer": 1,
+   "explanation": "Hygiene factors (pay, conditions, policies) cause dissatisfaction when absent but do not motivate; motivators (achievement, recognition, growth) do.",
+   "source": "PMP ECO 2021, People: motivation theory",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-032",
+   "q": "A decision is stuck between two executives. What should the PM do to unblock it?",
+   "choices": [
+    "Pick the option you prefer yourself and inform both executives, since any fast decision beats a slow shared one",
+    "Frame the decision with options, impacts and a deadline, and escalate through the governance path",
+    "Wait indefinitely",
+    "Pick an option quietly"
+   ],
+   "answer": 1,
+   "explanation": "PMs drive decisions: clarify options, consequences, and a needed-by date, then use the agreed escalation/governance route.",
+   "source": "PMP ECO 2021, People: influence and escalation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-033",
+   "q": "What is the primary benefit of colocation or a team charter for a new team?",
+   "choices": [
+    "Shared norms, faster trust-building and fewer misunderstandings",
+    "Lower salaries",
+    "It mainly reduces the office rental cost by packing the team into one room",
+    "Faster computers"
+   ],
+   "answer": 0,
+   "explanation": "A charter (or colocation) accelerates shared expectations on communication, values and decision-making, reducing friction later.",
+   "source": "PMBOK Guide 7th, team charter",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-034",
+   "q": "During execution, you discover a team member lacks a skill critical to upcoming work. First step?",
+   "choices": [
+    "Reassign the upcoming work quietly to a more experienced colleague, avoiding an awkward conversation about the gap",
+    "Replace them",
+    "Outsource their role",
+    "Assess the gap and arrange training, pairing or mentoring as part of the resource plan"
+   ],
+   "answer": 3,
+   "explanation": "Develop the team: identify gaps early and close them with training, pairing or mentoring before they block delivery.",
+   "source": "PMP ECO 2021, People: develop team / training",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-035",
+   "q": "A stakeholder keeps bypassing the PM and giving tasks directly to developers. Best first step?",
+   "choices": [
+    "Report them to the sponsor",
+    "Discuss the impact privately and agree how requests will flow (e.g., through the PO/backlog)",
+    "Send the stakeholder a formal written warning about process violations and copy their line manager",
+    "Accept it to keep the peace"
+   ],
+   "answer": 1,
+   "explanation": "Address the behavior privately, explain the disruption, and agree on a channel that keeps stakeholders heard without derailing the team.",
+   "source": "PMP ECO 2021, People: stakeholder engagement",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-036",
+   "q": "Which approach best resolves a requirements disagreement between two key users?",
+   "choices": [
+    "Pick the senior user's view",
+    "Build both versions",
+    "Facilitate a session where both users test their assumptions against the same scenarios and agree observable criteria",
+    "Facilitate a session to agree on the business outcome and criteria, then decide against them"
+   ],
+   "answer": 3,
+   "explanation": "Facilitate toward shared outcomes and explicit decision criteria instead of politics or costly duplication.",
+   "source": "PMP ECO 2021, People: facilitation / consensus",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-037",
+   "q": "What does 'managing up' mean for a project manager?",
+   "choices": [
+    "Flattering the sponsor",
+    "Avoiding bad news",
+    "Proactively informing and involving sponsors so they can support and decide effectively",
+    "Managing up means reporting only good news upward so executives stay confident in the project and its leadership"
+   ],
+   "answer": 2,
+   "explanation": "Managing up = keeping sponsors informed with honest, timely information and clear asks so governance works.",
+   "source": "PMBOK Guide 7th, stakeholder engagement",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-038",
+   "q": "A high performer is burning out from sustained overtime. What should the PM do?",
+   "choices": [
+    "Wait for them to ask for help",
+    "Praise and continue",
+    "Praise the dedication publicly and add backup resources only if deadlines actually start slipping",
+    "Rebalance workload, enforce sustainable pace, and discuss recovery with them"
+   ],
+   "answer": 3,
+   "explanation": "Sustainable pace protects people and throughput. Act early: rebalance, encourage time off, fix the systemic cause.",
+   "source": "PMP ECO 2021, People: team wellbeing / sustainable pace",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-039",
+   "q": "Which negotiation outcome should a PM aim for with a vendor dispute over scope?",
+   "choices": [
+    "Win at any cost",
+    "Integrative (win-win): trade priorities so both sides gain on what they value most",
+    "Aim to win the dispute outright, since vendor relationships recover from firm negotiation",
+    "Split everything 50/50"
+   ],
+   "answer": 1,
+   "explanation": "Integrative negotiation expands value by trading differently-valued items; positional win-lose tactics damage delivery relationships.",
+   "source": "PMBOK Guide 7th, negotiation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-040",
+   "q": "The team is newly formed and uncertain. Which leadership style fits the forming stage?",
+   "choices": [
+    "Directing: clear structure, roles and goals",
+    "Delegating",
+    "Laissez-faire, since a new team figures out norms fastest when left completely alone",
+    "Laissez-faire"
+   ],
+   "answer": 0,
+   "explanation": "Forming teams need clarity and direction; as they mature the style shifts to coaching, supporting, then delegating.",
+   "source": "PMP ECO 2021, People: situational leadership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-041",
+   "q": "A high performer suddenly misses deadlines after a personal loss. As PM, what is the best first action?",
+   "choices": [
+    "Speak privately with empathy, adjust workload temporarily and agree on a realistic plan",
+    "Issue a written warning",
+    "Ask about the missed deadlines in the next one-on-one and set tighter daily monitoring to prevent a recurrence",
+    "Announce it in standup"
+   ],
+   "answer": 0,
+   "explanation": "Compassionate private conversation plus temporary adjustment retains a valuable team member and addresses the real cause.",
+   "source": "PMI ECO People domain (team leadership, emotional intelligence)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-042",
+   "q": "A stakeholder bypasses the PM and gives developers tasks directly. Priorities are now chaotic. Best response?",
+   "choices": [
+    "Publicly call them out",
+    "Report the bypass to the stakeholder's manager, since escalation is the fastest way to restore process discipline",
+    "Meet the stakeholder, explain the impact on priorities and agree on routing requests through the backlog/PO",
+    "Escalate to the CEO immediately"
+   ],
+   "answer": 2,
+   "explanation": "Direct conversation about impact plus an agreed intake path fixes the system, not the person; chaos came from bypassing prioritization.",
+   "source": "PMI ECO People domain (stakeholder engagement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-043",
+   "q": "Two team members have a long-standing personal conflict that now delays handoffs. What conflict approach fits when the deadline is critical?",
+   "choices": [
+    "Remove both from the project",
+    "Avoid the conflict forever",
+    "First facilitate a direct conversation; if unresolved and the deadline is at risk, use a forcing decision with clear rationale",
+    "Separate them onto different shifts permanently, since long-standing conflicts can never be resolved and only containment works"
+   ],
+   "answer": 2,
+   "explanation": "Collaborating/problem-solving first; when time-critical and unresolved, forcing with transparency is the appropriate fallback per conflict-mode guidance.",
+   "source": "PMI ECO People domain (conflict management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-044",
+   "q": "A junior member never speaks in meetings but produces excellent analysis. How do you get their input on a key decision?",
+   "choices": [
+    "Ask the loudest member instead",
+    "Decide without them",
+    "Ask for their written input beforehand and invite them specifically on their topic",
+    "Ask them to present their analysis at the next all-hands, since public exposure builds confidence fastest"
+   ],
+   "answer": 2,
+   "explanation": "Different participation styles: asynchronous input plus a targeted invitation uses their strength without forcing an uncomfortable format.",
+   "source": "PMI ECO People domain (inclusive leadership)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-045",
+   "q": "A remote team shows signs of burnout after months of crunch. What is the PM's most responsible move?",
+   "choices": [
+    "Offer meaningless praise",
+    "Raise the sustainability issue with data, negotiate scope/schedule relief and protect recovery time",
+    "Push through the crunch with completion bonuses for the team, since the committed deadline justifies a period of temporary exhaustion",
+    "Order pizza and continue"
+   ],
+   "answer": 1,
+   "explanation": "Sustainable pace is a delivery issue: present the data, adjust scope/schedule with the sponsor, and protect recovery to protect quality.",
+   "source": "PMI ECO People domain (team health, sustainable pace)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-046",
+   "q": "A new team member breaks the build repeatedly in their first week. What is the best response?",
+   "choices": [
+    "Publicly list broken builds",
+    "Pair them with a buddy on the pipeline and treat it as a system/onboarding gap, not a personal failure",
+    "Restrict their commit rights immediately for a probation period, since protecting the build always outweighs one person's confidence",
+    "Wait for them to quit"
+   ],
+   "answer": 1,
+   "explanation": "Blameless culture: repeated early failures indicate missing onboarding/guardrails; fix the system and mentor the person.",
+   "source": "PMI ECO People domain (psychological safety)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-047",
+   "q": "A functional manager keeps pulling your key engineer for 'urgent' operational work. What is the best approach?",
+   "choices": [
+    "Pull the engineer back without discussion, since the project's needs always outrank operational work in every organization",
+    "Accept it silently",
+    "Negotiate explicit capacity allocation with the manager, backed by the impact on committed milestones",
+    "Complain to the engineer"
+   ],
+   "answer": 2,
+   "explanation": "Matrix reality: negotiate allocation at the manager level with milestone impact as the shared language; silent acceptance erodes the plan.",
+   "source": "PMI ECO People domain (matrix negotiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-048",
+   "q": "During planning poker, one dominant voice anchors every estimate. Facilitation fix?",
+   "choices": [
+    "Stop estimating",
+    "Collect estimates simultaneously (cards down, reveal together) and invite quieter members first in discussion",
+    "Estimate by email to the PM only",
+    "Have the dominant voice estimate the stories alone in advance, since a strong anchor speeds up planning and improves overall estimate accuracy"
+   ],
+   "answer": 1,
+   "explanation": "Simultaneous reveal prevents anchoring; structured turns give quieter expertise space before the dominant view lands.",
+   "source": "PMI ECO People/Process domains (facilitation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-049",
+   "q": "A team member shares that a teammate privately disclosed a serious health condition affecting availability. What should you do with that information?",
+   "choices": [
+    "Tell the team to explain absences",
+    "Share the condition with the team discreetly so everyone can plan their own work around the expected absences compassionately and practically",
+    "Keep it confidential; adjust plans generically and encourage the member to share only what they choose with HR/PM",
+    "Ask for medical proof"
+   ],
+   "answer": 2,
+   "explanation": "Health information is private: protect confidentiality, plan around capacity neutrally, and let the individual choose disclosure.",
+   "source": "PMI ECO People domain (ethics, confidentiality)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-050",
+   "q": "A decision needs sign-off from a notoriously slow approver and blocks the critical path. Best handling?",
+   "choices": [
+    "Send daily angry emails",
+    "Agree upfront on response SLAs, escalate early at the agreed threshold and pre-brief the approver on the decision",
+    "Wait indefinitely",
+    "Escalate every pending approval to the sponsor immediately, since escalation is always the fastest route to a signature"
+   ],
+   "answer": 1,
+   "explanation": "Proactive stakeholder management: agreed turnaround times, pre-briefing and a defined escalation path prevent critical-path stalls.",
+   "source": "PMI ECO People/Process domains (stakeholder engagement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-051",
+   "q": "In vendor negotiations, why does the PM establish a BATNA before negotiating?",
+   "choices": [
+    "To threaten the vendor",
+    "Knowing the best alternative to a negotiated agreement defines the walk-away point and negotiating power",
+    "To delay the contract",
+    "It is legally required"
+   ],
+   "answer": 0,
+   "explanation": "A clear best alternative tells you the minimum acceptable deal; without it you negotiate blind.",
+   "source": "Fisher and Ury, Getting to Yes; PMI negotiation guidance"
+  },
+  {
+   "id": "pm-p-052",
+   "q": "A PM with deep domain expertise gets the team to follow technical advice readily. Which power type is this?",
+   "choices": [
+    "Legitimate power",
+    "Expert power",
+    "Coercive power",
+    "Positional power"
+   ],
+   "answer": 1,
+   "explanation": "Expert power flows from valued knowledge, independent of title; referent power flows from personal admiration.",
+   "source": "French and Raven, bases of power; PMBOK Guide team leadership"
+  },
+  {
+   "id": "pm-p-053",
+   "q": "Under expectancy theory, what must a team member believe to be motivated by a reward?",
+   "choices": [
+    "That effort leads to performance, performance earns the reward and the reward is valued",
+    "That rewards are random",
+    "That everyone gets the same bonus",
+    "That effort is invisible"
+   ],
+   "answer": 2,
+   "explanation": "Expectancy theory: motivation = expectancy (effort leads to performance) x instrumentality (performance earns reward) x valence (reward is valued).",
+   "source": "Vroom, expectancy theory; PMI team motivation guidance"
+  },
+  {
+   "id": "pm-p-054",
+   "q": "Which feedback model structures corrective input as situation, behavior, impact?",
+   "choices": [
+    "Weighted shortest job first",
+    "SBI",
+    "RACI",
+    "MoSCoW"
+   ],
+   "answer": 3,
+   "explanation": "SBI (situation-behavior-impact) keeps feedback specific and non-personal: when, what was observed, and its effect.",
+   "source": "Center for Creative Leadership, SBI feedback model"
+  },
+  {
+   "id": "pm-p-055",
+   "q": "A workshop keeps derailing into one participant's side issue. What facilitation tool fits?",
+   "choices": [
+    "Ban the participant",
+    "Use a parking lot to capture the topic for later and return to the agenda",
+    "End the meeting",
+    "Vote immediately"
+   ],
+   "answer": 0,
+   "explanation": "A parking lot acknowledges the concern, records it visibly for follow-up and keeps the session on its objective.",
+   "source": "PMI facilitation guidance"
+  },
+  {
+   "id": "pm-p-056",
+   "q": "Your architect who holds all system knowledge resigns with four weeks' notice. First action?",
+   "choices": [
+    "Start hiring immediately",
+    "Plan structured knowledge transfer: documentation, walkthroughs and paired work during notice",
+    "Start the replacement hiring process immediately, since headcount continuity matters more than knowledge continuity",
+    "Escalate to the sponsor"
+   ],
+   "answer": 1,
+   "explanation": "Securing the knowledge through deliberate transfer sessions and pairing is the first loss-control step; hiring follows.",
+   "source": "PMBOK Guide, resource management; knowledge transfer"
+  },
+  {
+   "id": "pm-p-057",
+   "q": "How should recognition be matched to team members for best effect?",
+   "choices": [
+    "Always in public, always cash",
+    "Match the individual's preference - some value public praise, others private thanks or time off",
+    "Never recognize individuals",
+    "Only at project close"
+   ],
+   "answer": 2,
+   "explanation": "Effective recognition is timely, specific and tailored: public celebration motivates some and embarrasses others.",
+   "source": "PMBOK Guide, resource management; recognition and rewards"
+  },
+  {
+   "id": "pm-p-058",
+   "q": "A team spans cultures with very different norms about direct criticism. What should the PM do?",
+   "choices": [
+    "Impose one cultural norm",
+    "Agree explicit team norms for feedback and check understanding, adapting delivery per person",
+    "Avoid feedback entirely",
+    "Let conflicts resolve themselves"
+   ],
+   "answer": 3,
+   "explanation": "Cultural intelligence means agreeing explicit working agreements for feedback so neither silence nor bluntness damages trust.",
+   "source": "PMBOK Guide, team management; cultural awareness"
+  },
+  {
+   "id": "pm-p-059",
+   "q": "A newly formed virtual team feels transactional and guarded. What builds trust earliest?",
+   "choices": [
+    "More status meetings",
+    "Early face-to-face or rich-video kickoff with personal working agreements and rapid small wins",
+    "Detailed monitoring dashboards",
+    "Individual performance rankings"
+   ],
+   "answer": 0,
+   "explanation": "Trust forms through early rich interaction, clear mutual commitments and shared early successes - not surveillance.",
+   "source": "PMBOK Guide, virtual teams; PMI team building guidance"
+  },
+  {
+   "id": "pm-p-060",
+   "q": "A recurring disagreement keeps resurfacing because earlier resolutions were never recorded. What prevents this?",
+   "choices": [
+    "Relitigate the topic each time it surfaces, since fresh discussion always produces better decisions than old records",
+    "Documenting decisions in a decision log with owner and rationale, reviewed when topics recur",
+    "More meetings",
+    "Rotating facilitators"
+   ],
+   "answer": 1,
+   "explanation": "A decision log stops relitigating: the team can point to what was decided, why and by whom.",
+   "source": "PMBOK Guide, integration management; decision log"
+  },
+  {
+   "id": "pm-p-061",
+   "q": "A team member consistently misses commitments. The project manager should FIRST...",
+   "choices": [
+    "Meet privately to understand the root cause before deciding on any corrective action",
+    "Escalate to the functional manager and request a replacement immediately",
+    "Escalate to the functional manager and formally request an immediate replacement for the member",
+    "Document a formal warning in the performance appraisal system"
+   ],
+   "answer": 0,
+   "explanation": "PMI's people-first stance: understand causes (workload, skills, personal issues) through direct conversation before escalation or reassignment; early private feedback resolves most issues.",
+   "source": "PMI PMP Examination Content Outline - People domain"
+  },
+  {
+   "id": "pm-p-062",
+   "q": "According to Tuckman's model, a team that begins resolving disagreements and working well together has reached...",
+   "choices": [
+    "The norming stage, where the team agrees on working practices and starts to cooperate",
+    "The forming stage, where members are still polite and dependent",
+    "The forming stage, where members are still polite, guarded and highly dependent on external direction",
+    "The adjourning stage, where the team's work is complete"
+   ],
+   "answer": 0,
+   "explanation": "Tuckman's stages: forming, storming, norming, performing, adjourning. Norming is where consensus and working agreements emerge; performing follows as productivity peaks.",
+   "source": "Tuckman's team development model"
+  },
+  {
+   "id": "pm-p-063",
+   "q": "Two senior team members strongly disagree on a technical approach. The best conflict-resolution technique for a durable solution is...",
+   "choices": [
+    "Collaborate/problem-solve: confront the issue together and reach a solution both support",
+    "Smooth/accommodate: emphasise agreement and downplay the differences",
+    "Force/direct: the project manager picks one side to save time",
+    "Smooth/accommodate: emphasise the points of agreement and downplay the existing differences"
+   ],
+   "answer": 0,
+   "explanation": "Collaborating (confronting the problem) seeks win-win outcomes and lasting commitment; forcing and avoidance create resentment or leave the issue to resurface later.",
+   "source": "PMI PMP Examination Content Outline - conflict management"
+  },
+  {
+   "id": "pm-p-064",
+   "q": "A virtual team across four time zones struggles with misunderstandings. The most effective improvement is to...",
+   "choices": [
+    "Agree on a team charter with communication norms, response times and core overlap hours",
+    "Move all communication to email so that everything is documented in writing from now on by default",
+    "Ask members to work night shifts to match the main office hours",
+    "Reduce the number of meetings so members are disturbed less often"
+   ],
+   "answer": 0,
+   "explanation": "A team charter sets shared norms - channels, response expectations, overlap windows - which is the standard remedy for distributed-team friction.",
+   "source": "PMI PMP Examination Content Outline - team charter"
+  },
+  {
+   "id": "pm-p-065",
+   "q": "Recognising and rewarding the team is most effective when rewards are...",
+   "choices": [
+    "Timely, specific to the behaviour and matched to what the team members actually value",
+    "Given only at project closure so nobody loses motivation focus",
+    "Given only at project closure so that nobody loses focus on the work during delivery and testing",
+    "Kept confidential so other teams do not feel demotivated"
+   ],
+   "answer": 0,
+   "explanation": "Recognition works when it is prompt, linked to concrete achievements and culturally/personally meaningful; generic or late rewards have little motivational effect.",
+   "source": "PMI PMP Examination Content Outline - team performance"
+  },
+  {
+   "id": "pm-p-066",
+   "q": "Emotional intelligence in a project manager is shown most clearly by...",
+   "choices": [
+    "Recognising their own emotions and others', and managing responses to keep relationships productive",
+    "Suppressing all emotional expression so as to appear fully rational and neutral at work at all times",
+    "Agreeing with every stakeholder to avoid any uncomfortable moment",
+    "Delegating all difficult conversations to the functional managers"
+   ],
+   "answer": 0,
+   "explanation": "Emotional intelligence (self-awareness, self-management, social awareness, relationship management) lets the PM navigate conflict, motivation and negotiation effectively.",
+   "source": "PMI PMP Examination Content Outline - leadership"
+  },
+  {
+   "id": "pm-p-067",
+   "q": "Which is an example of mentoring rather than coaching?",
+   "choices": [
+    "A senior project manager shares long-term career guidance and experience with a junior PM",
+    "A facilitator helps the team find its own answer to a specific problem in the current sprint",
+    "A trainer teaches the team how to configure the new build server",
+    "A manager sets quarterly objectives and reviews them formally"
+   ],
+   "answer": 0,
+   "explanation": "Mentoring is a longer-term developmental relationship sharing experience; coaching is goal- or skill-specific and draws out the person's own solutions.",
+   "source": "PMI PMP Examination Content Outline - mentoring and coaching"
+  },
+  {
+   "id": "pm-p-068",
+   "q": "A stakeholder with high power and high interest in the project should be...",
+   "choices": [
+    "Managed closely, with frequent engagement and involvement in key decisions",
+    "Kept satisfied with minimal effort, receiving only occasional high-level summaries by email",
+    "Monitored passively with the annual report sent by email",
+    "Kept informed but excluded from any decision-making forums"
+   ],
+   "answer": 0,
+   "explanation": "The power/interest grid directs engagement: high power + high interest means manage closely; high power + low interest means keep satisfied; low/low means monitor.",
+   "source": "PMBOK Guide 7th ed. - stakeholder analysis"
+  },
+  {
+   "id": "pm-p-069",
+   "q": "A team member lacks a skill needed for an upcoming work package. The BEST first response is to...",
+   "choices": [
+    "Arrange training or pair them with someone who has the skill, developing team capability",
+    "Remove the member from the team before they slow the project down",
+    "Remove the member from the project team before they start to slow the schedule down any further",
+    "Descope the work package so the skill is no longer required"
+   ],
+   "answer": 0,
+   "explanation": "Developing team members (training, pairing, mentoring) builds capability and morale; replacement or descoping are last resorts after development options are weighed.",
+   "source": "PMBOK Guide 7th ed. - develop team"
+  },
+  {
+   "id": "pm-p-070",
+   "q": "Ground rules for a project team are most effective when...",
+   "choices": [
+    "The team creates them together and holds itself accountable for following them",
+    "The project manager writes them alone and emails them to everyone",
+    "The project manager writes them alone and emails them to everyone on the distribution list",
+    "They are kept unwritten so they can evolve informally over time"
+   ],
+   "answer": 0,
+   "explanation": "Co-created working agreements create ownership and peer accountability; imposed rules get ignored. The charter records them and the team reviews them in retrospectives.",
+   "source": "PMI PMP Examination Content Outline - team charter"
+  },
+  {
+   "id": "pm-p-071",
+   "q": "A new team member joins mid-project. The project manager should FIRST...",
+   "choices": [
+    "Onboard them: share the charter, plan, ground rules and current status, and introduce the team",
+    "Assign them a large work package immediately to test their skills",
+    "Assign them a large work package immediately in order to test their real skills under delivery pressure right away",
+    "Wait until the next phase gate before letting them contribute"
+   ],
+   "answer": 0,
+   "explanation": "Structured onboarding (context, documents, norms, introductions) shortens ramp-up and prevents mistakes; dumping work or isolation wastes the new capacity.",
+   "source": "PMBOK Guide 7th ed. - resource management"
+  },
+  {
+   "id": "pm-p-072",
+   "q": "Which leadership style is most appropriate for an experienced, self-managing agile team?",
+   "choices": [
+    "Delegating - trusting the team with decisions while the leader removes obstacles",
+    "Directing - giving the team detailed instructions for every task on a daily basis",
+    "Selling - persuading the team of every decision the leader makes",
+    "Micromanaging - reviewing each small piece of work personally"
+   ],
+   "answer": 0,
+   "explanation": "Situational leadership matches style to maturity: experienced self-organising teams need delegation and support, not direction; directing suits new, inexperienced teams.",
+   "source": "PMI PMP Examination Content Outline - leadership styles"
+  },
+  {
+   "id": "pm-p-073",
+   "q": "During negotiation with a vendor, the project manager's preparation should centre on...",
+   "choices": [
+    "Knowing the objectives, limits, alternatives (BATNA) and the interests behind each position",
+    "Planning to concede on price first to appear cooperative early",
+    "Planning to concede on the price first in order to appear cooperative and flexible early in the talks",
+    "Avoiding any written record until the final contract is signed"
+   ],
+   "answer": 0,
+   "explanation": "Effective negotiation rests on preparation: objectives, ranges, alternatives and underlying interests; BATNA defines when to walk away and protects value.",
+   "source": "PMI PMP Examination Content Outline - negotiation"
+  },
+  {
+   "id": "pm-p-074",
+   "q": "A project manager notices rising tension between two sub-teams. Early intervention should...",
+   "choices": [
+    "Bring the issue into the open informally and facilitate a conversation before positions harden",
+    "Wait for the next performance review cycle to address the tension in a formal setting with HR present",
+    "Separate the sub-teams permanently so they never interact again",
+    "Send a written warning to both leads reminding them of deadlines"
+   ],
+   "answer": 0,
+   "explanation": "Conflict is addressed early and directly: facilitated discussion surfaces causes while relationships are still repairable; delays and warnings let positions entrench.",
+   "source": "PMI PMP Examination Content Outline - conflict management"
+  },
+  {
+   "id": "pm-p-075",
+   "q": "An engaged stakeholder suddenly stops attending reviews. The project manager should...",
+   "choices": [
+    "Reach out directly to understand the change and adjust the engagement approach as needed",
+    "Remove them from the stakeholder register to keep it accurate",
+    "Remove them from the stakeholder register so that the register stays accurate and current",
+    "Send more frequent reports until they start responding again"
+   ],
+   "answer": 0,
+   "explanation": "Engagement changes are investigated personally: priorities or concerns may have shifted. The register and engagement plan are updated based on what is learned.",
+   "source": "PMBOK Guide 7th ed. - stakeholder engagement"
+  },
+  {
+   "id": "pm-p-076",
+   "q": "A team member consistently misses deadlines and others are picking up the slack. What should the project manager do FIRST?",
+   "choices": [
+    "Meet privately with the team member to understand the root cause before deciding on any corrective action",
+    "Reassign the missed tasks to stronger performers so the project schedule stops slipping further",
+    "Document the performance issue and escalate it to the team member's functional manager for discipline with a formal warning recorded in the file notes",
+    "Raise the issue at the next retrospective so the whole team can agree on how to handle the situation"
+   ],
+   "answer": 0,
+   "explanation": "Understand the cause first through a private conversation; reassignment, escalation, or public discussion may follow based on facts.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-077",
+   "q": "Two senior team members disagree publicly about the technical approach, and the stand-up has become tense. What is the BEST action?",
+   "choices": [
+    "Facilitate a focused discussion where both present trade-offs and the team agrees on decision criteria together",
+    "Decide the approach yourself immediately so the conflict stops consuming the team's limited meeting time",
+    "Ask each person to write their position down and defer the decision to the next scheduled steering meeting where the sponsor can review both positions fairly",
+    "Privately tell both members to keep technical disagreements out of the daily stand-up from now on"
+   ],
+   "answer": 0,
+   "explanation": "Facilitated problem-solving with shared decision criteria resolves the conflict constructively and keeps ownership with the team.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-078",
+   "q": "A new agile team is struggling to self-organize and keeps asking the project manager to assign tasks. How should the project manager respond?",
+   "choices": [
+    "Coach the team through pulling work themselves, gradually stepping back as their confidence grows",
+    "Assign tasks during planning for now and revisit self-organization after the project has stabilized",
+    "Bring in the product owner to assign tasks, since the project manager should stay out of team work",
+    "Extend the sprint length so the team has more time to learn how to distribute the work themselves"
+   ],
+   "answer": 0,
+   "explanation": "Coaching toward self-organization builds the team's capability; assigning work reinforces the dependency the team needs to outgrow.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-079",
+   "q": "Which conflict resolution technique results in a lasting solution where both parties' concerns are fully addressed?",
+   "choices": [
+    "Collaborating / problem-solving",
+    "Compromising between the two positions",
+    "Smoothing over the differences temporarily",
+    "Forcing a decision based on authority"
+   ],
+   "answer": 0,
+   "explanation": "Collaborating addresses underlying concerns of both parties and produces a durable, committed resolution.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-080",
+   "q": "A remote team member has become quiet in meetings and responses have slowed. What should the project manager do?",
+   "choices": [
+    "Schedule a one-on-one to check in on workload, engagement, and any obstacles the member is facing",
+    "Move the member to less critical tasks until their participation returns to its previous level",
+    "Ask the other team members whether they have also noticed the change in the member's behavior",
+    "Wait two more weeks to see whether the pattern reverses itself before intervening with the member"
+   ],
+   "answer": 0,
+   "explanation": "A direct, private check-in surfaces issues early; waiting or reassigning without facts risks losing the member entirely.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-081",
+   "q": "The sponsor wants to add a high-profile stakeholder's requests without change control. How should the project manager respond?",
+   "choices": [
+    "Welcome the stakeholder's engagement, then route the requests through the established change control process",
+    "Implement the requests quietly to preserve the sponsor relationship and avoid a political confrontation",
+    "Refuse the requests outright and remind the sponsor that scope was baselined at the start of the project and approved by the full steering committee board",
+    "Ask the stakeholder to fund the extra work directly so the project budget baseline remains untouched"
+   ],
+   "answer": 0,
+   "explanation": "Engaging the stakeholder positively while enforcing change control protects the baseline without damaging the relationship.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-082",
+   "q": "Which leadership style is MOST appropriate during the norming stage of team development?",
+   "choices": [
+    "Facilitating and supporting as the team builds trust and starts to collaborate effectively on its own",
+    "Directing each member's daily work closely because roles and expectations are still being established",
+    "Delegating nearly all decisions because the team is already performing at its highest possible level",
+    "Withdrawing from the team entirely so members learn to resolve every problem without any guidance"
+   ],
+   "answer": 0,
+   "explanation": "In norming, the team is forming working agreements; a facilitative style supports the emerging collaboration.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-083",
+   "q": "A team member has the technical skills but lacks confidence presenting to stakeholders. What is the BEST support?",
+   "choices": [
+    "Pair them with a mentor and create low-risk presentation opportunities to build the skill gradually",
+    "Remove presenting from their responsibilities so they can focus on the technical work they do well",
+    "Enroll them in a mandatory public speaking course and require a presentation at the next review",
+    "Have the project manager present their work instead, crediting them verbally during the stakeholder meeting"
+   ],
+   "answer": 0,
+   "explanation": "Mentoring plus graduated low-stakes practice builds capability without removing growth opportunities or forcing exposure.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-084",
+   "q": "During planning, the team estimates a story at 3 points; one member insists it is 13. What should happen next?",
+   "choices": [
+    "The member explains their reasoning, the team discusses the differences, and estimation continues to consensus",
+    "The project manager averages the estimates and records 8 points so planning can proceed on schedule",
+    "The highest estimate is recorded because conservative planning protects the team from overcommitting and reduces the chance of mid-sprint surprises later",
+    "The member's estimate is overruled by the majority and the story is recorded at 3 points as proposed"
+   ],
+   "answer": 0,
+   "explanation": "Wide estimate spreads signal different understanding; discussion of the reasoning is the point of planning poker.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-085",
+   "q": "What is the primary purpose of a team charter?",
+   "choices": [
+    "It establishes shared values, working agreements, and decision rules the team commits to uphold",
+    "It documents each member's job description and the performance metrics their manager will use",
+    "It authorizes the project manager to spend the budget and assign resources to project activities",
+    "It lists the project deliverables and the acceptance criteria the customer will apply at handover"
+   ],
+   "answer": 0,
+   "explanation": "The team charter captures how the team works together; the project charter authorizes the project itself.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-086",
+   "q": "A stakeholder who was supportive has started blocking decisions in meetings. What should the project manager do FIRST?",
+   "choices": [
+    "Meet them individually to understand what changed in their priorities or concerns about the project",
+    "Escalate their behavior to the sponsor and ask for intervention at the next steering committee",
+    "Reclassify them as resistant in the stakeholder register and reduce the frequency of their updates until their attitude toward the project improves again",
+    "Route decisions around them by moving approvals to an asynchronous email-based process instead"
+   ],
+   "answer": 0,
+   "explanation": "A private conversation reveals the changed interest or concern; escalation before understanding damages trust.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-087",
+   "q": "Which approach best builds emotional intelligence within a project team?",
+   "choices": [
+    "Modeling self-awareness and empathy as the leader, and giving feedback that connects behavior to impact",
+    "Sending the full team to a one-day training course on emotional intelligence at the project kickoff followed by a written assessment of each participant",
+    "Including an emotional intelligence score in each member's annual performance review documentation",
+    "Rotating team leadership weekly so every member experiences the pressure of managing other people"
+   ],
+   "answer": 0,
+   "explanation": "Emotional intelligence grows through modeled behavior and specific behavior-impact feedback, not one-off training.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-088",
+   "q": "A functional manager pulls a key resource for operational work mid-sprint. What should the project manager do?",
+   "choices": [
+    "Negotiate with the functional manager for a solution that protects the sprint goal, escalating only if needed",
+    "Accept the loss silently and descope the sprint backlog items the resource was working on that week",
+    "Immediately escalate to the sponsor that the functional manager is actively sabotaging the project timeline and demand the resource be returned immediately back",
+    "Ask the resource to work overtime on the project after finishing their operational duties each day"
+   ],
+   "answer": 0,
+   "explanation": "Negotiation at the peer level preserves relationships and sprint commitments; escalation is the fallback, not the opener.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-089",
+   "q": "What distinguishes coaching from mentoring in team development?",
+   "choices": [
+    "Coaching targets specific skills and performance in the short term, while mentoring guides longer career growth",
+    "Coaching can only be delivered by external professionals, while mentoring is always done by the direct manager and covers personal life topics as well as work ones",
+    "Coaching focuses on correcting poor performers, while mentoring is reserved for high-potential team members",
+    "Coaching is a group activity for the whole team, while mentoring always happens in one-on-one sessions"
+   ],
+   "answer": 0,
+   "explanation": "Coaching builds specific capabilities for current performance; mentoring is a longer-term developmental relationship.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-090",
+   "q": "The team wants to adopt pair programming but the sponsor sees it as doubling cost. How should the project manager respond?",
+   "choices": [
+    "Present evidence on defect reduction and knowledge sharing, and propose a time-boxed pilot with metrics",
+    "Implement pair programming anyway since technical practices are the team's decision, not the sponsor's and the sponsor should not interfere with their choices",
+    "Drop the proposal because the sponsor's budget authority means their view on practices must prevail",
+    "Compromise by pairing only on the most complex stories so the perceived extra cost is cut in half"
+   ],
+   "answer": 0,
+   "explanation": "A pilot with agreed metrics turns a values argument into evidence the sponsor can evaluate on business terms.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-091",
+   "q": "Which is the BEST indicator that a team has reached the performing stage?",
+   "choices": [
+    "Members resolve disagreements constructively and deliver consistent results with minimal external direction",
+    "Members have stopped disagreeing in meetings and follow the project manager's instructions without question",
+    "The team completes every sprint exactly on plan with no carry-over and no defects reported by users",
+    "Individual members have each developed deep expertise in their own specialty area of the project work"
+   ],
+   "answer": 0,
+   "explanation": "Performing teams self-manage, handle conflict internally, and deliver reliably; absence of conflict is not the marker.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-092",
+   "q": "A project manager notices tension between the design and QA groups over defect reports. What is the BEST first step?",
+   "choices": [
+    "Bring both groups together to agree on what a good defect report contains and how triage should work",
+    "Ask QA to soften the language in defect reports so designers stop taking the findings personally",
+    "Route all defect reports through the project manager so conflicts are filtered before reaching the designers",
+    "Suggest the designers review their own work more carefully so QA finds fewer defects to report"
+   ],
+   "answer": 0,
+   "explanation": "A joint working agreement on report quality and triage addresses the process friction at its source.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-093",
+   "q": "When should recognition and rewards be given to be most effective?",
+   "choices": [
+    "As close as possible to the behavior being recognized, linked explicitly to what the person did",
+    "At the end of the project, so rewards can be based on each member's total contribution to the outcome",
+    "At fixed monthly intervals, so every team member has an equal expectation of being recognized in turn",
+    "Only after measurable results are achieved, since rewarding effort alone sends the wrong message"
+   ],
+   "answer": 0,
+   "explanation": "Timely, specific recognition reinforces the exact behavior; delayed generic rewards lose their motivating power.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-094",
+   "q": "A new team member from a different culture avoids disagreeing in meetings. What should the project manager do?",
+   "choices": [
+    "Create multiple feedback channels, including anonymous and one-on-one options, so every voice is heard",
+    "Explain the meeting norms publicly and ask the member to adapt to the team's communication style",
+    "Exclude sensitive topics from team meetings so the member never faces pressure to disagree openly in front of colleagues they do not yet know very well",
+    "Ask a more senior member to speak on the new member's behalf until they feel more comfortable"
+   ],
+   "answer": 0,
+   "explanation": "Adapting the feedback channels respects cultural differences while ensuring the member's input reaches the team.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-095",
+   "q": "What is the main benefit of colocating a team or creating a virtual equivalent?",
+   "choices": [
+    "Faster informal communication and stronger relationships that reduce misunderstanding and delay",
+    "Lower facilities cost because the organization can plan office space around the project schedule",
+    "Easier performance monitoring because managers can directly observe each member's daily work habits",
+    "Simplified timekeeping because everyone works the same hours in the same time zone each day"
+   ],
+   "answer": 0,
+   "explanation": "Colocation's value is osmotic communication and trust; the same effect needs deliberate design in remote teams.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-096",
+   "q": "During a retrospective, the team identifies that code reviews are bottlenecks. What should the project manager encourage?",
+   "choices": [
+    "The team picks a concrete improvement, such as review-time limits or pairing, and trials it next iteration",
+    "The project manager assigns the two fastest reviewers to handle all code reviews for the next sprint while the rest of the team focuses on new features only",
+    "The team drops code review for low-risk changes so the remaining reviews complete much faster",
+    "The project manager adds the bottleneck to the risk register and monitors it for the next quarter"
+   ],
+   "answer": 0,
+   "explanation": "Retrospectives should end with an owned, concrete experiment the team itself chose and can evaluate.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-097",
+   "q": "A team member's spouse is seriously ill and their work has suffered. What is the MOST appropriate response?",
+   "choices": [
+    "Discuss workload flexibility privately and connect them with available employee support resources",
+    "Remove them from the project so they can focus on their family and the team can plan reliably",
+    "Say nothing about the performance change since personal circumstances are strictly private matters",
+    "Tell the team about the situation so everyone understands why they must cover the member's tasks"
+   ],
+   "answer": 0,
+   "explanation": "Compassionate flexibility plus official support resources helps the member without breaching their privacy.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-098",
+   "q": "Which conflict situation should a project manager escalate rather than resolve at the team level?",
+   "choices": [
+    "A conflict involving harassment or policy violations that require formal organizational investigation",
+    "A heated disagreement between two developers about which framework best fits the project needs",
+    "A recurring complaint from a senior member that junior members slow down the code review process and suggests pairing juniors together instead of reviews",
+    "A dispute between the team and the product owner about the acceptance criteria for a user story"
+   ],
+   "answer": 0,
+   "explanation": "Harassment and policy violations carry legal and organizational obligations beyond the project manager's authority.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-099",
+   "q": "What is the purpose of a kickoff meeting with the project team?",
+   "choices": [
+    "To align everyone on objectives, roles, communication norms, and how the team will work together",
+    "To present the approved budget in detail so every member knows the cost baseline for their work and understands exactly how the funds will be tracked",
+    "To have the sponsor announce the team assignments so members cannot negotiate their involvement",
+    "To review each member's past performance so the project manager can calibrate task assignments"
+   ],
+   "answer": 0,
+   "explanation": "Kickoff aligns the team on goals, roles and working agreements, setting the foundation for collaboration.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-100",
+   "q": "A high-performing member is offered a role on another project. The current project still needs them. What is the BEST approach?",
+   "choices": [
+    "Support their growth while negotiating a transition plan that protects the project's critical path",
+    "Block the transfer until the project ends because their departure would put the delivery at risk",
+    "Ask the sponsor to offer the member a bonus that makes staying more attractive than the new role",
+    "Accept the transfer immediately and redistribute their work among the remaining team members evenly"
+   ],
+   "answer": 0,
+   "explanation": "Supporting development while planning the transition serves both the person and the project's needs.",
+   "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  }
+ ]
 }
