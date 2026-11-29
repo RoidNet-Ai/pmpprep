@@ -7,6 +7,7 @@ import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
 import 'features/about/disclaimer_page.dart';
+import 'features/guide/guide_pages.dart';
 import 'features/exam/exam_page.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
@@ -60,6 +61,14 @@ final _router = GoRouter(
       path: '/paywall',
       builder: (_, state) => PaywallPage(
           args: state.extra as PaywallArgs? ?? const PaywallArgs()),
+    ),
+    GoRoute(
+      path: '/whatsnew',
+      builder: (_, _) => const WhatsNewPage(),
+    ),
+    GoRoute(
+      path: '/guides',
+      builder: (_, _) => const StudyGuidesPage(),
     ),
     GoRoute(
       path: '/disclaimer',

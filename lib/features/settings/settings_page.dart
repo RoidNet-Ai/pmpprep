@@ -191,6 +191,16 @@ class SettingsPage extends ConsumerWidget {
                   onTap: () => context.push('/disclaimer'),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.new_releases_outlined),
+                  title: Text(context.tr('settingsWhatsNew')),
+                  onTap: () => context.push('/whatsnew'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: Text(context.tr('settingsGuides')),
+                  onTap: () => context.push('/guides'),
+                ),
+                ListTile(
                   leading: const Icon(Icons.lock_outline),
                   title: Text(context.tr('settingsPrivacy')),
                   onTap: () => showDialog<void>(

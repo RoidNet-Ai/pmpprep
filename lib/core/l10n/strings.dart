@@ -252,6 +252,40 @@ class Strings {
       'cat_business': 'Business Environment',
       'cat_agile': 'Agile & Hybrid',
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
+      'settingsWhatsNew': '''What's new''',
+      'whatsNewTitle': '''What's new''',
+      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across the four PMP domains: People, Process, Business Environment and Agile.
+
+Every question carries its own explanation and a source reference to the exam content outline or PMBOK topic it aligns with.
+
+New: a short study guide for each domain - find it under Settings > Study guides.''',
+      'settingsGuides': '''Study guides''',
+      'guidesTitle': '''Study guides''',
+      'guidesSub': '''A short orientation for each domain before you start drilling.''',
+      'guide_people_title': '''People''',
+      'guide_people_body': '''The People domain covers leading teams: conflict resolution, coaching, motivation, negotiation, emotional intelligence and stakeholder engagement.
+
+How to study: PMP people questions reward the servant-leader answer. When two options look right, pick the one that has the PM talk directly to the person first, before escalating or documenting. Drill scenarios in Practice mode and read every explanation.
+
+Watch for: the conflict-resolution ladder (collaborate wins long-term), Tuckman's stages in order, and when coaching ends and performance management begins.''',
+      'guide_process_title': '''Process''',
+      'guide_process_body': '''The Process domain is the technical core: scope, schedule, cost, quality, risk, procurement and integration.
+
+How to study: learn the earned-value formulas until they are instant - CPI, SPI, EAC, VAC, TCPI - and know what each one says in plain words. For every 'what next?' question, ask which process you are in and what its next output is.
+
+Watch for: the difference between crashing and fast-tracking, contingency vs management reserve, and validate scope (customer acceptance) vs control quality (internal checks).''',
+      'guide_business_title': '''Business Environment''',
+      'guide_business_body': '''The Business Environment domain is the smallest but most strategic: business cases, benefits realization, governance, compliance and organizational change.
+
+How to study: anchor every question to value. The right answer usually protects the business case, escalates outside the PM's authority or follows governance, rather than fixing things locally. These questions are quick wins once you adopt the 'project serves the business' frame.
+
+Watch for: who owns benefits after closing (not the PM), what a phase gate decides, and when a project should be stopped.''',
+      'guide_agile_title': '''Agile''',
+      'guide_agile_body': '''Roughly half the modern PMP exam is agile or hybrid. This category covers Scrum events and roles, Kanban flow, estimation, metrics and lean thinking.
+
+How to study: internalize the agile mindset first - deliver value early, welcome change, let the team self-organize. Then learn the mechanics: what each Scrum event is for, what velocity and cycle time tell you, and how hybrid projects split predictive and agile parts.
+
+Watch for: questions where the 'agile' answer and the 'process' answer both look right; in an agile context the team decides, the PM removes obstacles.''',
     },
     'es': {
       'appName': 'PMP Prep',
@@ -456,6 +490,40 @@ class Strings {
       'cat_business': 'Entorno de negocio',
       'cat_agile': 'Agile e híbrido',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
+      'settingsWhatsNew': '''Novedades''',
+      'whatsNewTitle': '''Novedades''',
+      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en los cuatro dominios PMP: Personas, Procesos, Entorno de Negocio y Agile.
+
+Cada pregunta incluye su explicacion y una referencia al temario oficial o al tema del PMBOK con el que se alinea.
+
+Nuevo: una guia de estudio breve por dominio, en Ajustes > Guias de estudio.''',
+      'settingsGuides': '''Guias de estudio''',
+      'guidesTitle': '''Guias de estudio''',
+      'guidesSub': '''Una orientacion breve para cada dominio antes de empezar a practicar.''',
+      'guide_people_title': '''Personas''',
+      'guide_people_body': '''El dominio Personas cubre el liderazgo de equipos: resolucion de conflictos, coaching, motivacion, negociacion, inteligencia emocional y gestion de interesados.
+
+Como estudiar: las preguntas de personas del PMP premian la respuesta de lider servicial. Si dos opciones parecen correctas, elige la que hace que el PM hable primero directamente con la persona, antes de escalar o documentar.
+
+Atencion a: la escalera de resolucion de conflictos (colaborar gana a largo plazo), las etapas de Tuckman en orden, y cuando el coaching cede paso a la gestion del rendimiento.''',
+      'guide_process_title': '''Procesos''',
+      'guide_process_body': '''El dominio Procesos es el nucleo tecnico: alcance, cronograma, costes, calidad, riesgos, adquisiciones e integracion.
+
+Como estudiar: aprende las formulas de valor ganado hasta que sean instantaneas - CPI, SPI, EAC, VAC, TCPI - y lo que cada una dice en palabras sencillas. En cada pregunta de '¿que sigue?', preguntate en que proceso estas y cual es su siguiente salida.
+
+Atencion a: la diferencia entre compresion (crashing) y ejecucion rapida (fast-tracking), reserva de contingencia frente a de gestion, y validar el alcance (aceptacion del cliente) frente a controlar la calidad (revisiones internas).''',
+      'guide_business_title': '''Entorno de Negocio''',
+      'guide_business_body': '''El dominio Entorno de Negocio es el mas pequeno pero el mas estrategico: casos de negocio, realizacion de beneficios, gobernanza, cumplimiento y cambio organizacional.
+
+Como estudiar: ancla cada pregunta al valor. La respuesta correcta suele proteger el caso de negocio, escalar lo que excede la autoridad del PM o seguir la gobernanza, en vez de arreglar las cosas localmente.
+
+Atencion a: quien es dueno de los beneficios tras el cierre (no el PM), que decide una puerta de fase y cuando debe detenerse un proyecto.''',
+      'guide_agile_title': '''Agile''',
+      'guide_agile_body': '''Cerca de la mitad del examen PMP actual es agile o hibrido. Esta categoria cubre eventos y roles de Scrum, flujo Kanban, estimacion, metricas y pensamiento lean.
+
+Como estudiar: interioriza primero la mentalidad agile - entregar valor pronto, acoger el cambio, dejar que el equipo se autoorganice. Despues aprende la mecanica: para que sirve cada evento Scrum, que te dicen la velocidad y el tiempo de ciclo, y como los proyectos hibridos dividen lo predictivo y lo agil.
+
+Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correctas; en un contexto agil el equipo decide y el PM elimina obstaculos.''',
     },
     'ar': {
       'appName': 'تحضير PMP',
@@ -660,6 +728,40 @@ class Strings {
       'cat_business': 'بيئة الأعمال',
       'cat_agile': 'أجايل والهجين',
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
+      'settingsWhatsNew': '''ما الجديد''',
+      'whatsNewTitle': '''ما الجديد''',
+      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر مجالات PMP الاربعة: الاشخاص والعمليات وبيئة الاعمال واجايل.
+
+كل سؤال يحمل شرحه الخاص ومرجعا الى مخطط محتوى الامتحان او موضوع PMBOK الذي يتوافق معه.
+
+جديد: دليل دراسة قصير لكل مجال، تجده في الاعدادات ثم ادلة الدراسة.''',
+      'settingsGuides': '''ادلة الدراسة''',
+      'guidesTitle': '''ادلة الدراسة''',
+      'guidesSub': '''توجيه قصير لكل مجال قبل بدء التدريب.''',
+      'guide_people_title': '''الاشخاص''',
+      'guide_people_body': '''يغطي مجال الاشخاص قيادة الفرق: حل النزاعات والتدريب والتحفيز والتفاوض والذكاء العاطفي واشراك اصحاب المصلحة.
+
+طريقة الدراسة: اسئلة الاشخاص في PMP تكافئ اجابة القائد الخادم. عندما تبدو اجابتان صحيحتين، اختر التي تجعل مدير المشروع يتحدث مباشرة مع الشخص اولا قبل التصعيد او التوثيق.
+
+انتبه الى: سلم حل النزاعات (التعاون يفوز على المدى الطويل)، ومراحل تاكمان بالترتيب، ومتى ينتهي التدريب ويبدا ادب الاداء.''',
+      'guide_process_title': '''العمليات''',
+      'guide_process_body': '''مجال العمليات هو الجوهر التقني: النطاق والجدول والتكلفة والجودة والمخاطر والمشتريات والتكامل.
+
+طريقة الدراسة: تعلم صيغ القيمة المكتسبة حتى تصبح فورية - CPI و SPI و EAC و VAC و TCPI - وما تعنيه كل منها بكلمات بسيطة. في كل سؤال 'ما التالي؟' اسال نفسك في اي عملية انت وما مخرجها التالي.
+
+انتبه الى: الفرق بين الضغط (crashing) والمسار السريع (fast-tracking)، واحتياطي الطوارئ مقابل احتياطي الادارة، والتحقق من النطاق (قبول العميل) مقابل ضبط الجودة (فحوص داخلية).''',
+      'guide_business_title': '''بيئة الاعمال''',
+      'guide_business_body': '''مجال بيئة الاعمال هو الاصغر لكنه الاكثر استراتيجية: حالات الاعمال وتحقيق المنافع والحوكمة والامتثال والتغيير التنظيمي.
+
+طريقة الدراسة: اربط كل سؤال بالقيمة. الاجابة الصحيحة عادة تحمي حالة العمل او تصعد ما يتجاوز صلاحية مدير المشروع او تتبع الحوكمة، بدل اصلاح الامور محليا.
+
+انتبه الى: من يملك المنافع بعد الاغلاق (ليس مدير المشروع)، وماذا تقرر بوابة المرحلة، ومتى يجب ايقاف المشروع.''',
+      'guide_agile_title': '''اجايل''',
+      'guide_agile_body': '''نحو نصف امتحان PMP الحديث اجايل او هجين. تغطي هذه الفئة فعاليات Scrum وادوارها وتدفق كانبان والتقدير والمقاييس والتفكير الرشيق.
+
+طريقة الدراسة: استبطن عقلية اجايل اولا - سلّم القيمة مبكرا، ورحب بالتغيير، ودع الفريق ينظم نفسه. ثم تعلم الالية: الغرض من كل فعالية، وماذا تخبرك السرعة وزمن الدورة، وكيف تقسم المشاريع الهجينة بين التنبؤي والاجايل.
+
+انتبه الى: اسئلة تبدو فيها الاجابة 'الاجايل' واجابة 'العمليات' صحيحتين؛ في سياق اجايل الفريق يقرر ومدير المشروع يزيل العوائق.''',
     },
   };
 }
