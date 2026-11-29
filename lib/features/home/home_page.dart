@@ -96,7 +96,9 @@ class HomePage extends ConsumerWidget {
                         'done': '${progress.todayCount}',
                         'goal': '${progress.dailyGoal}'
                       })),
-                      Text(context.tr('homeStreak', {'n': '${progress.streak}'})),
+                      Text(context.tr(
+                          progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
+                          {'n': '${progress.streak}'})),
                     ],
                   ),
                 ],
