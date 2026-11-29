@@ -52,4 +52,31 @@ void main() {
     const cleared = ProgressData(missedStreak: {});
     expect(cleared.missed, isEmpty);
   });
+
+  test('weakestCategoryId picks the lowest-accuracy category above threshold',
+      () {
+    final cat = {
+      for (var i = 0; i < 6; i++) 'a$i': 'agile',
+      for (var i = 0; i < 6; i++) 'b$i': 'business',
+    };
+    final attempts = {for (var i = 0; i < 6; i++) 'a$i': 1}
+      ..addAll({for (var i = 0; i < 6; i++) 'b$i': 1});
+    // agile: 1/6 correct, business: 5/6 correct -> agile is weakest.
+    final correct = {'a0': 1}
+      ..addAll({for (var i = 0; i < 5; i++) 'b$i': 1});
+    expect(weakestCategoryId(attempts, correct, cat), 'agile');
+  });
+
+  test('weakestCategoryId returns null when nothing meets the threshold', () {
+    final cat = {'a0': 'agile', 'a1': 'agile'};
+    final attempts = {'a0': 1, 'a1': 1};
+    expect(weakestCategoryId(attempts, const {}, cat), isNull);
+  });
+
+  test('categoryTallies ignores unknown questions and zero attempts', () {
+    final cat = {'a0': 'agile', 'x9': 'agile'};
+    final tallies = categoryTallies(
+        {'a0': 2, 'gone': 1, 'x9': 0}, {'a0': 1, 'gone': 1}, cat);
+    expect(tallies, {'agile': (1, 1)});
+  });
 }

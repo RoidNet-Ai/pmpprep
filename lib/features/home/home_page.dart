@@ -104,6 +104,8 @@ class HomePage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
+          _WeakestCard(icons: _icons),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -153,6 +155,58 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 8),
           for (final c in cats) _CategoryTile(category: c, icons: _icons),
         ],
+      ),
+    );
+  }
+}
+
+/// Weakest-area card: highlights the category with the lowest accuracy
+/// (among those with enough answers) and jumps straight into practicing it.
+class _WeakestCard extends ConsumerWidget {
+  const _WeakestCard({required this.icons});
+  final Map<String, IconData> icons;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final progress = ref.watch(progressProvider);
+    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
+    final byCat = {for (final q in all) q.id: q.categoryId};
+    final weak =
+        weakestCategoryId(progress.attempts, progress.correct, byCat);
+    if (weak == null) return const SizedBox.shrink();
+    final tallies = categoryTallies(progress.attempts, progress.correct, byCat);
+    final t = tallies[weak] ?? (0, 0);
+    final pct = t.$1 == 0 ? 0 : (t.$2 / t.$1 * 100).round();
+    final cat = cats.where((c) => c.id == weak).firstOrNull;
+    final title =
+        cat == null ? weak : context.cat(cat.id, cat.title);
+    final questions =
+        ref.watch(categoryQuestionsProvider(weak)).value ?? const <Question>[];
+
+    return Card(
+      child: ListTile(
+        leading: Icon(Icons.trending_down,
+            color: Theme.of(context).colorScheme.error),
+        title: Text(context.tr('weakestTitle')),
+        subtitle: Text(
+            '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}'),
+        trailing: Icon(icons[cat?.icon ?? 'school'] ?? Icons.school,
+            color: Theme.of(context).colorScheme.primary),
+        onTap: questions.isEmpty
+            ? null
+            : () {
+                ref.read(progressProvider.notifier).setLastCategory(weak);
+                context.push(
+                  '/quiz',
+                  extra: QuizConfig(
+                    title: title,
+                    questions: List.of(questions)..shuffle(),
+                    mode: QuizMode.practice,
+                    categoryId: weak,
+                  ),
+                );
+              },
       ),
     );
   }

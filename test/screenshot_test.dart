@@ -85,23 +85,33 @@ void main() {
 
   testWidgets('generate store screenshots', (tester) async {
     await _loadFonts();
-    // Seed realistic progress so the home screenshot shows a live app.
+    // Seed realistic progress from real bank ids so the home screenshot
+    // shows a live app, including the weakest-area card.
     final today = DateTime.now().toIso8601String().substring(0, 10);
+    final bank = QuestionRepository();
+    final all = await tester.runAsync(() => bank.allQuestions()) ?? [];
+    final catIds = <String>[];
+    for (final q in all) {
+      if (!catIds.contains(q.categoryId)) catIds.add(q.categoryId);
+    }
+    final catA = all.where((q) => q.categoryId == catIds.first).toList();
+    final catB = catIds.length > 1
+        ? all.where((q) => q.categoryId == catIds[1]).toList()
+        : <Question>[];
     final demoAttempts = <String, int>{
-      for (var i = 1; i <= 22; i++)
-        'gk-${i.toString().padLeft(3, '0')}': 1,
-      'ab-001': 1, 'ab-002': 1, 'ab-003': 1, 'ab-004': 1,
+      for (final q in catA.take(14)) q.id: 1,
+      for (final q in catB.take(12)) q.id: 1,
     };
     final demoCorrect = <String, int>{
-      for (var i = 1; i <= 18; i++)
-        'gk-${i.toString().padLeft(3, '0')}': 1,
-      'ab-001': 1, 'ab-002': 1,
+      for (final q in catA.take(11)) q.id: 1,
+      for (final q in catB.take(4)) q.id: 1,
     };
+    final demoMissed = {for (final q in catB.skip(4).take(2)) q.id: 0};
     SharedPreferences.setMockInitialValues({
       'progress_v1': jsonEncode({
         'attempts': demoAttempts,
         'correct': demoCorrect,
-        'missedStreak': {'gk-020': 0, 'gk-021': 0},
+        'missedStreak': demoMissed,
         'bookmarks': <String>[],
         'exams': <dynamic>[
           {

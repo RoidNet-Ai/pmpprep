@@ -9,6 +9,44 @@ final prefsProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('override in main'),
 );
 
+/// Per-category (answered, correct) question tallies from the per-question
+/// counters. [questionCategory] maps question id -> category id.
+Map<String, (int, int)> categoryTallies(
+  Map<String, int> attempts,
+  Map<String, int> correct,
+  Map<String, String> questionCategory,
+) {
+  final out = <String, (int, int)>{};
+  attempts.forEach((qid, a) {
+    final cat = questionCategory[qid];
+    if (cat == null || a <= 0) return;
+    final prev = out[cat] ?? (0, 0);
+    out[cat] = (prev.$1 + 1, prev.$2 + ((correct[qid] ?? 0) > 0 ? 1 : 0));
+  });
+  return out;
+}
+
+/// Weakest area: the category with the lowest accuracy among those where the
+/// user answered at least [minAnswered] questions. Null when none qualifies.
+String? weakestCategoryId(
+  Map<String, int> attempts,
+  Map<String, int> correct,
+  Map<String, String> questionCategory, {
+  int minAnswered = 5,
+}) {
+  String? weakest;
+  var weakestAcc = 2.0;
+  categoryTallies(attempts, correct, questionCategory).forEach((cat, t) {
+    if (t.$1 < minAnswered) return;
+    final acc = t.$2 / t.$1;
+    if (acc < weakestAcc) {
+      weakestAcc = acc;
+      weakest = cat;
+    }
+  });
+  return weakest;
+}
+
 /// One finished exam record.
 class ExamResult {
   const ExamResult({
