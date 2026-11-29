@@ -1,625 +1,820 @@
 {
- "category": "business",
- "questions": [
-  {
-   "id": "pm-b-001",
-   "q": "A new data-protection regulation takes effect mid-project. What should the PM do FIRST?",
-   "choices": [
-    "Wait for the next audit",
-    "Ignore until legal calls",
-    "Note it in the risk register and continue as planned, since legal compliance applies only after project closure",
-    "Assess compliance impact on scope, data handling and deliverables; raise changes and risks as needed"
-   ],
-   "answer": 3,
-   "explanation": "Regulatory changes are external business environment factors: evaluate impact early, involve legal/compliance, and route consequences through change control.",
-   "source": "PMP ECO 2021, Business Environment: compliance",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-002",
-   "q": "What is the purpose of a benefits management plan?",
-   "choices": [
-    "List project tasks",
-    "It documents the project team's bonus structure so benefits can be paid out when the schedule is met",
-    "Track invoices",
-    "Define the target benefits, how and when they are measured, and who owns realizing them"
-   ],
-   "answer": 3,
-   "explanation": "The benefits plan defines measurable benefits, metrics, timeframes and ownership so value is verified after delivery, not assumed.",
-   "source": "PMI: benefits realization management",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-003",
-   "q": "The project will deliver a system that changes how 300 employees work daily. What maximizes adoption?",
-   "choices": [
-    "Make usage mandatory by policy only",
-    "Send a single launch-day email announcing the new system, since informed employees adopt change on their own",
-    "Engage users early, plan training and change management, and involve champions through delivery",
-    "Email the manual on go-live day"
-   ],
-   "answer": 2,
-   "explanation": "Organizational change management - early engagement, champions, training, feedback - drives adoption; the system alone delivers no benefits.",
-   "source": "PMP ECO 2021, Business Environment: organizational change",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-004",
-   "q": "A competitor launches a similar product, shrinking the window for your project's value. What is the right PM response?",
-   "choices": [
-    "Cancel the project immediately",
-    "Add features secretly",
-    "Accelerate by cutting scope and quality checks immediately, since being first to market always matters more than being correct or compliant",
-    "Inform the sponsor with an updated business case view and options (accelerate, re-scope, reprioritize)"
-   ],
-   "answer": 3,
-   "explanation": "The business case is revisited when the environment shifts; the PM presents viability options and lets governance decide.",
-   "source": "PMP ECO 2021, Business Environment: business case review",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-005",
-   "q": "Which document links the project to the organization's strategy?",
-   "choices": [
-    "Team charter",
-    "Business case (and the charter it feeds)",
-    "Issue log",
-    "The project charter alone, without any other supporting document"
-   ],
-   "answer": 1,
-   "explanation": "The business case justifies the investment against strategic goals; the charter then authorizes the project to pursue those objectives.",
-   "source": "PMP ECO 2021, Business Environment: strategy alignment",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-006",
-   "q": "A deliverable will process children's data. Beyond consent, what class of requirement applies in many jurisdictions?",
-   "choices": [
-    "Stricter legal/regulatory protections for minors' data that must be designed in",
-    "Only marketing rules",
-    "Standard adult-consent rules, since children's data carries no special regulatory class in most jurisdictions",
-    "None extra"
-   ],
-   "answer": 0,
-   "explanation": "Children's data typically triggers higher statutory protection (age verification, parental consent, minimization). Treat as compliance requirements, not optional features.",
-   "source": "PMP ECO 2021, Business Environment: regulatory compliance",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-007",
-   "q": "What is the difference between project success and product success?",
-   "choices": [
-    "There is no real difference between them; project success and product success are simply two names for meeting the approved deadline",
-    "Project success is delivery against constraints; product success is benefits/outcomes realized over time",
-    "Project success is measured after 5 years",
-    "They are the same"
-   ],
-   "answer": 1,
-   "explanation": "A project can finish on time and budget yet deliver no adoption. Product/benefits success is measured against outcomes after delivery.",
-   "source": "PMI: benefits realization; PMBOK Guide 7th value focus",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-008",
-   "q": "A key regulation is ambiguous for your industry. Best approach?",
-   "choices": [
-    "Delay the project indefinitely",
-    "Engage compliance/legal experts early and document the chosen interpretation and controls",
-    "Assume the lenient reading",
-    "Pick the most convenient interpretation internally and proceed at full speed to avoid schedule impact"
-   ],
-   "answer": 1,
-   "explanation": "Ambiguity is resolved with expert judgment and documented decisions, not assumptions or imitation.",
-   "source": "PMP ECO 2021, Business Environment: compliance management",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-009",
-   "q": "Who typically owns benefits realization after the project closes?",
-   "choices": [
-    "The project manager",
-    "The business owner/sponsor (often via the PMO), since benefits accrue after delivery",
-    "The vendor",
-    "The project manager, who personally owns benefits measurement and reporting for as long as the product is in use"
-   ],
-   "answer": 1,
-   "explanation": "The PM enables benefits; the business owner/sponsor owns realizing them post-delivery, tracked against the benefits plan.",
-   "source": "PMI: benefits realization roles",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-010",
-   "q": "An acquisition doubles the company's size mid-project. Likely business-environment impact?",
-   "choices": [
-    "No impact is expected on the project; acquisitions only affect shareholders and corporate structure and never touch running delivery work",
-    "Only the logo changes",
-    "New stakeholders, governance changes, possible reprioritization or duplicate systems to reconcile",
-    "None"
-   ],
-   "answer": 2,
-   "explanation": "Mergers change stakeholders, priorities and system landscapes; reassess the business case and stakeholder map.",
-   "source": "PMP ECO 2021, Business Environment: organizational change",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-011",
-   "q": "What does 'value delivery' mean in PMBOK 7's principle-based view?",
-   "choices": [
-    "Delivering the maximum number of features per release, regardless of whether anyone uses them",
-    "Finishing tasks fast",
-    "Continually optimizing for the outcomes and benefits stakeholders actually value",
-    "Writing thick plans"
-   ],
-   "answer": 2,
-   "explanation": "PMBOK 7 shifts from deliverable output to value outcomes; every decision optimizes delivered value.",
-   "source": "PMBOK Guide 7th: value delivery system",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-012",
-   "q": "A regulation requires data residency in-country, but the chosen vendor hosts abroad. What is the correct move?",
-   "choices": [
-    "Hide the data category",
-    "Sign the contract anyway",
-    "Keep the vendor and encrypt the data, since encryption removes all residency obligations in every jurisdiction",
-    "Treat residency as a hard compliance constraint: re-evaluate vendor/architecture and document the decision"
-   ],
-   "answer": 3,
-   "explanation": "Legal constraints override preference; architecture and vendor selection must satisfy residency, with the decision documented.",
-   "source": "PMP ECO 2021, Business Environment: compliance",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-013",
-   "q": "What is the primary purpose of a phase gate in governance?",
-   "choices": [
-    "Compare current viability, risk and benefits against the business case to decide continue/adjust/stop",
-    "Delay projects",
-    "Sign timesheets",
-    "A phase gate exists mainly to release the next tranche of team bonuses and vendor payments once the phase's deliverables are demonstrated"
-   ],
-   "answer": 0,
-   "explanation": "Gates are decision points where governance re-confirms the investment or changes course - not ceremony.",
-   "source": "PMP ECO 2021, Business Environment: governance",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-014",
-   "q": "The project meets its date but adoption is 15% of target. Where was the gap most likely?",
-   "choices": [
-    "The gap was in development speed; faster coding would have raised adoption automatically",
-    "Scheduling",
-    "Estimation",
-    "Benefits and change management: users were not engaged, trained or incentivized"
-   ],
-   "answer": 3,
-   "explanation": "Low adoption after on-time delivery points to missing change management and benefits planning, not delivery mechanics.",
-   "source": "PMP ECO 2021, Business Environment: change management",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-015",
-   "q": "Which factor MOST affects which delivery approach (predictive/agile/hybrid) to choose?",
-   "choices": [
-    "Team size only",
-    "Requirements volatility, compliance needs, organizational culture and delivery cadence constraints",
-    "The PM's certification",
-    "The project manager's personal experience, certifications and preferred style of working, since consistency matters more than context"
-   ],
-   "answer": 1,
-   "explanation": "Approach selection (tailoring) weighs requirement stability, regulatory constraints, culture, team distribution and value-delivery cadence.",
-   "source": "PMBOK Guide 7th: tailoring; Agile Practice Guide",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-016",
-   "q": "A sponsor wants to start without a business case to 'save time'. Best response?",
-   "choices": [
-    "Explain that the case protects the investment - draft a lightweight version and confirm value, cost and risk before committing",
-    "Agree and start the work immediately, writing the business case retrospectively once the funding has been spent and the first deliverables exist",
-    "Refuse to work",
-    "Agree; speed matters"
-   ],
-   "answer": 0,
-   "explanation": "Even a lean business case forces the value conversation and creates the baseline for later go/no-go decisions.",
-   "source": "PMP ECO 2021, Business Environment: business case",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-017",
-   "q": "What does ESG/compliance reporting mean for project documentation?",
-   "choices": [
-    "Only marketing cares",
-    "It means extra paperwork with no decision value, so it should be delegated to the most junior analyst",
-    "Nothing changes",
-    "Required evidence (audits, approvals, data handling records) must be planned and retained"
-   ],
-   "answer": 3,
-   "explanation": "Compliance obligations translate into planned artifacts and retention duties inside the project's documentation approach.",
-   "source": "PMP ECO 2021, Business Environment: compliance",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-018",
-   "q": "A government project loses its sponsoring minister after elections. Biggest immediate risk?",
-   "choices": [
-    "The budget doubles automatically, since new ministers always fund their predecessors' projects",
-    "Loss of sponsorship and funding priority - reconfirm mandate and stakeholder map urgently",
-    "Longer holidays",
-    "Nothing changes"
-   ],
-   "answer": 1,
-   "explanation": "Political transition threatens sponsorship; the PM must reconfirm the mandate, funding and stakeholder positions quickly.",
-   "source": "PMP ECO 2021, Business Environment: external environment",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-019",
-   "q": "When should benefits measurement start?",
-   "choices": [
-    "Baseline before delivery, then measure as capabilities roll out",
-    "Never",
-    "Only at the end",
-    "Benefits measurement starts after the product has been live for a full financial year"
-   ],
-   "answer": 0,
-   "explanation": "You cannot show improvement without a baseline; measure before, during and after rollout per the benefits plan.",
-   "source": "PMI: benefits realization measurement",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-020",
-   "q": "What is a 'constraint' in the business environment context?",
-   "choices": [
-    "A team preference",
-    "A suggestion",
-    "A limiting factor (budget, deadline, regulation, contract) the project must operate within",
-    "A constraint is simply a risk that has already occurred and been logged in the issue register for tracking"
-   ],
-   "answer": 2,
-   "explanation": "Constraints bound options; assumptions are taken as true pending validation. Mixing them up breaks planning.",
-   "source": "PMBOK: constraints vs assumptions",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-021",
-   "q": "A competitor launches a similar product six months before your planned release. What should the PM do FIRST?",
-   "choices": [
-    "Cancel the project immediately",
-    "Reassess the business case and value proposition with the sponsor before changing scope or schedule",
-    "Cut testing and documentation to release before them, since market timing always outweighs quality in a competitive launch",
-    "Cut testing to launch faster"
-   ],
-   "answer": 1,
-   "explanation": "Changed market conditions call for re-validating value: does the project still meet its business case? Scope/schedule moves come after that decision.",
-   "source": "PMI ECO Business Environment domain (business case)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-022",
-   "q": "A key benefit in the business case will only materialize after project closure. Who should own tracking it?",
-   "choices": [
-    "The QA lead",
-    "The project manager should own it, since they wrote the business case and know the numbers best",
-    "The PM forever",
-    "The sponsor/business owner, with the PM handing over a benefits measurement plan"
-   ],
-   "answer": 3,
-   "explanation": "Benefits realization is a business ownership matter beyond the PM's mandate; the PM ensures a measurement plan and owner are in place at transition.",
-   "source": "PMI ECO Business domain (benefits management)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-023",
-   "q": "During execution, a regulator reclassifies your product category, adding certification steps. What is the correct first response?",
-   "choices": [
-    "Hide the classification from stakeholders",
-    "Perform an impact assessment on scope, schedule, cost and compliance, then raise a change request",
-    "Continue operating under the old category until the regulator sends a formal cease-and-desist letter forcing a change",
-    "Fire the compliance officer"
-   ],
-   "answer": 1,
-   "explanation": "New regulatory constraints go through integrated change control after assessing impacts; ignoring them risks a non-compliant deliverable.",
-   "source": "PMI ECO Business domain (compliance, change)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-024",
-   "q": "The sponsor wants the project to 'support the company strategy' but cannot say how. What should the PM do?",
-   "choices": [
-    "Guess the strategy",
-    "Refuse to start",
-    "Translate 'support the strategy' into a generic slide and proceed, since alignment cannot be measured anyway",
-    "Work with the sponsor to define measurable strategic objectives and success criteria for the charter"
-   ],
-   "answer": 3,
-   "explanation": "A charter needs measurable objectives tied to strategy; facilitating that definition is core initiation work, not an excuse to stall.",
-   "source": "PMI ECO Business domain (project charter)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-025",
-   "q": "Your project depends on another team's platform migration that keeps slipping. Escalations go nowhere. What is the best next step?",
-   "choices": [
-    "Replan the project to build its own replacement platform in parallel with delivery, eliminating the dependency on the other program entirely at any cost",
-    "Build the platform yourself",
-    "Wait silently",
-    "Quantify the impact on your milestones and bring options (re-sequence, de-scope dependency, accept risk) to the steering committee"
-   ],
-   "answer": 3,
-   "explanation": "When local escalation fails, bring decision-ready options with quantified impact to governance; silent waiting converts their slip into your failure.",
-   "source": "PMI ECO Business/Process domains (dependencies, governance)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-026",
-   "q": "A stakeholder demands a feature that conflicts with the product's accessibility compliance commitment. How should the PM respond?",
-   "choices": [
-    "Ask legal to take the blame",
-    "Deliver the feature exactly as requested and note the conflict in the issue log, since explicit stakeholder demands always override compliance concerns",
-    "Explain the compliance obligation, assess the conflict and offer compliant alternatives through change control",
-    "Implement it quietly"
-   ],
-   "answer": 2,
-   "explanation": "Compliance obligations are constraints; the PM surfaces the conflict, seeks compliant alternatives and uses change control for any real trade-off.",
-   "source": "PMI ECO Business domain (compliance, stakeholders)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-027",
-   "q": "Which artifact best communicates ongoing alignment between project outcomes and business value to executives?",
-   "choices": [
-    "The weekly status report's traffic-light summary prepared for the sponsor each Friday",
-    "A benefits realization summary tied to the business case metrics",
-    "The team's timesheets",
-    "The bug tracker"
-   ],
-   "answer": 1,
-   "explanation": "Executives need value evidence: benefits metrics traced to the business case, not operational artifacts.",
-   "source": "PMI ECO Business domain (value communication)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-028",
-   "q": "Exchange rate shifts raise the cost of imported equipment 18% mid-project. What is the correct first step?",
-   "choices": [
-    "Hide it until closing",
-    "Absorb the increase silently within the budget and recover it later by reducing testing scope in the final phase",
-    "Update the cost forecast and check contingency/management reserves and contract currency clauses",
-    "Stop all procurement forever"
-   ],
-   "answer": 2,
-   "explanation": "Assess the variance, apply reserve analysis and contract terms, then escalate options through change control if baselines break.",
-   "source": "PMI ECO Process/Business domains (cost management)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-029",
-   "q": "A vendor offers a cheaper component that would void the product's safety certification. The schedule is tight. Decision?",
-   "choices": [
-    "Reject it: compliance and safety constraints override cost savings; document the decision",
-    "Accept the component for the savings and manage the certification risk through the issue log as it develops",
-    "Accept it secretly",
-    "Accept it and hope"
-   ],
-   "answer": 0,
-   "explanation": "Safety certification is a hard constraint; cost pressure never justifies non-compliance, and the rationale is recorded.",
-   "source": "PMI ECO Business domain (compliance, procurement)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-030",
-   "q": "The CFO asks for a single number: is this project still worth funding at gate 3? What do you present?",
-   "choices": [
-    "Present the earned value CPI alone, since cost efficiency is the only number a CFO gate review ever needs to see",
-    "Lines of code written",
-    "Updated business case: forecast cost at completion vs. expected benefits with risks and assumptions",
-    "Team happiness score"
-   ],
-   "answer": 2,
-   "explanation": "Gate decisions need the refreshed value equation: EAC against benefits with explicit risks and assumptions.",
-   "source": "PMI ECO Business domain (business case, governance)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-031",
-   "q": "A new CIO questions why the project exists. What document directly answers this?",
-   "choices": [
-    "The risk register",
-    "The WBS dictionary",
-    "The risk register, because it lists every reason the project might fail",
-    "The project charter with its business justification"
-   ],
-   "answer": 3,
-   "explanation": "The charter records purpose, objectives and business justification; the other artifacts detail execution, not rationale.",
-   "source": "PMI ECO Business domain (initiation)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-032",
-   "q": "Post-launch survey shows users value a minor feature far above the flagship one. What should feed the next planning cycle?",
-   "choices": [
-    "Nothing; the plan is fixed",
-    "This validated value data, reprioritizing the product backlog/roadmap",
-    "Removal of the minor feature",
-    "Hide the survey result, since roadmap commitments cannot change after approval"
-   ],
-   "answer": 1,
-   "explanation": "Validated learning about real value should reshape priorities; plans serve value, not the reverse.",
-   "source": "PMI ECO Business domain (value delivery)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-033",
-   "q": "Your project must cut 10% of budget. What is the most professional approach?",
-   "choices": [
-    "Cut 10% from every work package evenly across the board and tell the team to absorb the reduction through efficiency and voluntary overtime",
-    "Stop paying vendors",
-    "Analyze options (de-scope low-value items, renegotiate contracts, adjust schedule) and present trade-offs for a sponsor decision",
-    "Reduce QA to zero"
-   ],
-   "answer": 2,
-   "explanation": "Across-the-board cuts ignore value; a trade-off analysis that protects high-value scope gives the sponsor a real decision.",
-   "source": "PMI ECO Business/Process domains (cost trade-offs)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-034",
-   "q": "A law firm warns that planned data collection may breach privacy rules in two markets. What should the PM do FIRST?",
-   "choices": [
-    "Delete the warning email",
-    "Proceed exactly as planned and let the legal team handle any fines or takedown orders after launch",
-    "Engage legal/privacy experts to assess and adjust requirements before that scope is built",
-    "Collect the data anyway"
-   ],
-   "answer": 2,
-   "explanation": "Privacy compliance shapes requirements; expert assessment before building avoids expensive rework and liability.",
-   "source": "PMI ECO Business domain (compliance)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-035",
-   "q": "Which statement best describes the PM's role in benefits realization?",
-   "choices": [
-    "The PM personally owns every benefit forever, including operating the product after handover",
-    "Facilitate measurement planning and handover; the business owns the benefits themselves",
-    "Benefits are irrelevant to projects",
-    "Only track costs"
-   ],
-   "answer": 1,
-   "explanation": "The PM enables benefits tracking (metrics, baselines, handover) while accountability for realizing benefits sits with the business owner/sponsor.",
-   "source": "PMI ECO Business domain (benefits)",
-   "sh": "ok"
-  },
-  {
-   "id": "pm-b-036",
-   "q": "Two candidate projects: A pays back in 2 years with NPV 300k; B pays back in 4 years with NPV 900k. What should the PM advise?",
-   "choices": [
-    "Always pick the faster payback",
-    "NPV is the stronger selection criterion; payback ignores value after the payback point",
-    "Pick neither",
-    "Flip a coin"
-   ],
-   "answer": 0,
-   "explanation": "Payback ignores the time value of money and all cash flows after payback; NPV captures total value, so B is the better economic case.",
-   "source": "PMBOK Guide, business case; project selection methods"
-  },
-  {
-   "id": "pm-b-037",
-   "q": "At a phase gate, the sponsor argues to continue 'because we already spent 2 million'. What fallacy is this?",
-   "choices": [
-    "Opportunity cost",
-    "Sunk cost fallacy - prior spend is unrecoverable and irrelevant to the forward-looking decision",
-    "Net present value",
-    "It is sound financial reasoning; past investment is the strongest argument for continuing a project"
-   ],
-   "answer": 1,
-   "explanation": "Sunk costs cannot be recovered; gate decisions should weigh remaining cost against remaining benefits only.",
-   "source": "PMBOK Guide, business documents; decision governance"
-  },
-  {
-   "id": "pm-b-038",
-   "q": "What is the purpose of a benefits register?",
-   "choices": [
-    "Tracking team bonuses",
-    "Recording each planned benefit with owner, measure, baseline and target so realization can be tracked",
-    "Logging defects",
-    "Listing stakeholders"
-   ],
-   "answer": 2,
-   "explanation": "The benefits register operationalizes the benefits management plan: each benefit gets an owner, metric, baseline and target date.",
-   "source": "PMI Benefits Realization Management practice guide"
-  },
-  {
-   "id": "pm-b-039",
-   "q": "Before closing, what confirms the project is ready to hand over to operations?",
-   "choices": [
-    "The budget is exhausted",
-    "Transition criteria met: documentation, training, support model and operational acceptance complete",
-    "The team is bored",
-    "The contract ends"
-   ],
-   "answer": 3,
-   "explanation": "A controlled transition requires operational readiness: trained support, runbooks, SLAs and formal acceptance by the receiving organization.",
-   "source": "PMBOK Guide, project closure; transition to operations"
-  },
-  {
-   "id": "pm-b-040",
-   "q": "Your public-sector project must follow formal procurement rules with mandatory open tendering. What is the main planning impact?",
-   "choices": [
-    "No impact",
-    "Longer procurement lead times and rigid evaluation steps must be built into the schedule",
-    "Lower quality",
-    "Fewer stakeholders"
-   ],
-   "answer": 0,
-   "explanation": "Regulated procurement adds fixed steps (notice periods, evaluation, standstill) that drive schedule and limit negotiation flexibility.",
-   "source": "PMBOK Guide, procurement management; public procurement practice"
-  },
-  {
-   "id": "pm-b-041",
-   "q": "A vendor's proprietary format would make switching providers nearly impossible later. What kind of business risk is this?",
-   "choices": [
-    "Vendor lock-in",
-    "Scope creep",
-    "Gold plating",
-    "Fast tracking"
-   ],
-   "answer": 1,
-   "explanation": "Lock-in concentrates long-term power and switching cost with one supplier; it should be assessed and mitigated contractually and technically.",
-   "source": "PMBOK Guide, risk and procurement management"
-  },
-  {
-   "id": "pm-b-042",
-   "q": "What is regulatory horizon scanning and why does it matter to multi-year projects?",
-   "choices": [
-    "Watching competitors' ads",
-    "Systematically tracking upcoming legislation so compliance changes enter planning early, not as crises",
-    "A testing technique",
-    "An audit of old projects"
-   ],
-   "answer": 2,
-   "explanation": "Multi-year projects face mid-flight regulatory change; scanning feeds the risk register and backlog before rules take effect.",
-   "source": "PMI risk management guidance; compliance planning"
-  },
-  {
-   "id": "pm-b-043",
-   "q": "When should success metrics (KPIs) for a project's outcomes be defined?",
-   "choices": [
-    "After go-live",
-    "Before delivery starts, so design and measurement are aligned to the business case",
-    "Only if the sponsor asks",
-    "At project close"
-   ],
-   "answer": 3,
-   "explanation": "KPIs defined up front anchor scope, design decisions and benefits measurement to the value the business case promised.",
-   "source": "PMI Benefits Realization Management practice guide"
-  },
-  {
-   "id": "pm-b-044",
-   "q": "Who owns a post-implementation review and when does it happen?",
-   "choices": [
-    "The PM, before closure",
-    "The business/benefit owner, after enough operating time to measure actual outcomes",
-    "The vendor, during build",
-    "Nobody"
-   ],
-   "answer": 0,
-   "explanation": "PIR happens months after handover, when real usage data exists; the business owner who owns benefits runs it, not the disbanded project team.",
-   "source": "PMI Benefits Realization Management practice guide"
-  },
-  {
-   "id": "pm-b-045",
-   "q": "Choosing project X means project Y cannot be funded this year. What is Y's forgone value called?",
-   "choices": [
-    "Sunk cost",
-    "Opportunity cost",
-    "Fixed cost",
-    "Management reserve"
-   ],
-   "answer": 1,
-   "explanation": "Opportunity cost is the value of the best alternative given up; portfolio selection should account for it.",
-   "source": "PMBOK Guide, business case; project selection"
-  }
- ]
+  "category": "business",
+  "questions": [
+    {
+      "id": "pm-b-001",
+      "q": "A new data-protection regulation takes effect mid-project. What should the PM do FIRST?",
+      "choices": [
+        "Wait for the next audit",
+        "Ignore until legal calls",
+        "Note it in the risk register and continue as planned, since legal compliance applies only after project closure",
+        "Assess compliance impact on scope, data handling and deliverables; raise changes and risks as needed"
+      ],
+      "answer": 3,
+      "explanation": "Regulatory changes are external business environment factors: evaluate impact early, involve legal/compliance, and route consequences through change control.",
+      "source": "PMP ECO 2021, Business Environment: compliance",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-002",
+      "q": "What is the purpose of a benefits management plan?",
+      "choices": [
+        "List project tasks",
+        "It documents the project team's bonus structure so benefits can be paid out when the schedule is met",
+        "Track invoices",
+        "Define the target benefits, how and when they are measured, and who owns realizing them"
+      ],
+      "answer": 3,
+      "explanation": "The benefits plan defines measurable benefits, metrics, timeframes and ownership so value is verified after delivery, not assumed.",
+      "source": "PMI: benefits realization management",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-003",
+      "q": "The project will deliver a system that changes how 300 employees work daily. What maximizes adoption?",
+      "choices": [
+        "Make usage mandatory by policy only",
+        "Send a single launch-day email announcing the new system, since informed employees adopt change on their own",
+        "Engage users early, plan training and change management, and involve champions through delivery",
+        "Email the manual on go-live day"
+      ],
+      "answer": 2,
+      "explanation": "Organizational change management - early engagement, champions, training, feedback - drives adoption; the system alone delivers no benefits.",
+      "source": "PMP ECO 2021, Business Environment: organizational change",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-004",
+      "q": "A competitor launches a similar product, shrinking the window for your project's value. What is the right PM response?",
+      "choices": [
+        "Cancel the project immediately",
+        "Add features secretly",
+        "Accelerate by cutting scope and quality checks immediately, since being first to market always matters more than being correct or compliant",
+        "Inform the sponsor with an updated business case view and options (accelerate, re-scope, reprioritize)"
+      ],
+      "answer": 3,
+      "explanation": "The business case is revisited when the environment shifts; the PM presents viability options and lets governance decide.",
+      "source": "PMP ECO 2021, Business Environment: business case review",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-005",
+      "q": "Which document links the project to the organization's strategy?",
+      "choices": [
+        "Team charter",
+        "Business case (and the charter it feeds)",
+        "Issue log",
+        "The project charter alone, without any other supporting document"
+      ],
+      "answer": 1,
+      "explanation": "The business case justifies the investment against strategic goals; the charter then authorizes the project to pursue those objectives.",
+      "source": "PMP ECO 2021, Business Environment: strategy alignment",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-006",
+      "q": "A deliverable will process children's data. Beyond consent, what class of requirement applies in many jurisdictions?",
+      "choices": [
+        "Stricter legal/regulatory protections for minors' data that must be designed in",
+        "Only marketing rules",
+        "Standard adult-consent rules, since children's data carries no special regulatory class in most jurisdictions",
+        "None extra"
+      ],
+      "answer": 0,
+      "explanation": "Children's data typically triggers higher statutory protection (age verification, parental consent, minimization). Treat as compliance requirements, not optional features.",
+      "source": "PMP ECO 2021, Business Environment: regulatory compliance",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-007",
+      "q": "What is the difference between project success and product success?",
+      "choices": [
+        "There is no real difference between them; project success and product success are simply two names for meeting the approved deadline",
+        "Project success is delivery against constraints; product success is benefits/outcomes realized over time",
+        "Project success is measured after 5 years",
+        "They are the same"
+      ],
+      "answer": 1,
+      "explanation": "A project can finish on time and budget yet deliver no adoption. Product/benefits success is measured against outcomes after delivery.",
+      "source": "PMI: benefits realization; PMBOK Guide 7th value focus",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-008",
+      "q": "A key regulation is ambiguous for your industry. Best approach?",
+      "choices": [
+        "Delay the project indefinitely",
+        "Engage compliance/legal experts early and document the chosen interpretation and controls",
+        "Assume the lenient reading",
+        "Pick the most convenient interpretation internally and proceed at full speed to avoid schedule impact"
+      ],
+      "answer": 1,
+      "explanation": "Ambiguity is resolved with expert judgment and documented decisions, not assumptions or imitation.",
+      "source": "PMP ECO 2021, Business Environment: compliance management",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-009",
+      "q": "Who typically owns benefits realization after the project closes?",
+      "choices": [
+        "The project manager",
+        "The business owner/sponsor (often via the PMO), since benefits accrue after delivery",
+        "The vendor",
+        "The project manager, who personally owns benefits measurement and reporting for as long as the product is in use"
+      ],
+      "answer": 1,
+      "explanation": "The PM enables benefits; the business owner/sponsor owns realizing them post-delivery, tracked against the benefits plan.",
+      "source": "PMI: benefits realization roles",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-010",
+      "q": "An acquisition doubles the company's size mid-project. Likely business-environment impact?",
+      "choices": [
+        "No impact is expected on the project; acquisitions only affect shareholders and corporate structure and never touch running delivery work",
+        "Only the logo changes",
+        "New stakeholders, governance changes, possible reprioritization or duplicate systems to reconcile",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "Mergers change stakeholders, priorities and system landscapes; reassess the business case and stakeholder map.",
+      "source": "PMP ECO 2021, Business Environment: organizational change",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-011",
+      "q": "What does 'value delivery' mean in PMBOK 7's principle-based view?",
+      "choices": [
+        "Delivering the maximum number of features per release, regardless of whether anyone uses them",
+        "Finishing tasks fast",
+        "Continually optimizing for the outcomes and benefits stakeholders actually value",
+        "Writing thick plans"
+      ],
+      "answer": 2,
+      "explanation": "PMBOK 7 shifts from deliverable output to value outcomes; every decision optimizes delivered value.",
+      "source": "PMBOK Guide 7th: value delivery system",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-012",
+      "q": "A regulation requires data residency in-country, but the chosen vendor hosts abroad. What is the correct move?",
+      "choices": [
+        "Hide the data category",
+        "Sign the contract anyway",
+        "Keep the vendor and encrypt the data, since encryption removes all residency obligations in every jurisdiction",
+        "Treat residency as a hard compliance constraint: re-evaluate vendor/architecture and document the decision"
+      ],
+      "answer": 3,
+      "explanation": "Legal constraints override preference; architecture and vendor selection must satisfy residency, with the decision documented.",
+      "source": "PMP ECO 2021, Business Environment: compliance",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-013",
+      "q": "What is the primary purpose of a phase gate in governance?",
+      "choices": [
+        "Compare current viability, risk and benefits against the business case to decide continue/adjust/stop",
+        "Delay projects",
+        "Sign timesheets",
+        "A phase gate exists mainly to release the next tranche of team bonuses and vendor payments once the phase's deliverables are demonstrated"
+      ],
+      "answer": 0,
+      "explanation": "Gates are decision points where governance re-confirms the investment or changes course - not ceremony.",
+      "source": "PMP ECO 2021, Business Environment: governance",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-014",
+      "q": "The project meets its date but adoption is 15% of target. Where was the gap most likely?",
+      "choices": [
+        "The gap was in development speed; faster coding would have raised adoption automatically",
+        "Scheduling",
+        "Estimation",
+        "Benefits and change management: users were not engaged, trained or incentivized"
+      ],
+      "answer": 3,
+      "explanation": "Low adoption after on-time delivery points to missing change management and benefits planning, not delivery mechanics.",
+      "source": "PMP ECO 2021, Business Environment: change management",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-015",
+      "q": "Which factor MOST affects which delivery approach (predictive/agile/hybrid) to choose?",
+      "choices": [
+        "Team size only",
+        "Requirements volatility, compliance needs, organizational culture and delivery cadence constraints",
+        "The PM's certification",
+        "The project manager's personal experience, certifications and preferred style of working, since consistency matters more than context"
+      ],
+      "answer": 1,
+      "explanation": "Approach selection (tailoring) weighs requirement stability, regulatory constraints, culture, team distribution and value-delivery cadence.",
+      "source": "PMBOK Guide 7th: tailoring; Agile Practice Guide",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-016",
+      "q": "A sponsor wants to start without a business case to 'save time'. Best response?",
+      "choices": [
+        "Explain that the case protects the investment - draft a lightweight version and confirm value, cost and risk before committing",
+        "Agree and start the work immediately, writing the business case retrospectively once the funding has been spent and the first deliverables exist",
+        "Refuse to work",
+        "Agree; speed matters"
+      ],
+      "answer": 0,
+      "explanation": "Even a lean business case forces the value conversation and creates the baseline for later go/no-go decisions.",
+      "source": "PMP ECO 2021, Business Environment: business case",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-017",
+      "q": "What does ESG/compliance reporting mean for project documentation?",
+      "choices": [
+        "Only marketing cares",
+        "It means extra paperwork with no decision value, so it should be delegated to the most junior analyst",
+        "Nothing changes",
+        "Required evidence (audits, approvals, data handling records) must be planned and retained"
+      ],
+      "answer": 3,
+      "explanation": "Compliance obligations translate into planned artifacts and retention duties inside the project's documentation approach.",
+      "source": "PMP ECO 2021, Business Environment: compliance",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-018",
+      "q": "A government project loses its sponsoring minister after elections. Biggest immediate risk?",
+      "choices": [
+        "The budget doubles automatically, since new ministers always fund their predecessors' projects",
+        "Loss of sponsorship and funding priority - reconfirm mandate and stakeholder map urgently",
+        "Longer holidays",
+        "Nothing changes"
+      ],
+      "answer": 1,
+      "explanation": "Political transition threatens sponsorship; the PM must reconfirm the mandate, funding and stakeholder positions quickly.",
+      "source": "PMP ECO 2021, Business Environment: external environment",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-019",
+      "q": "When should benefits measurement start?",
+      "choices": [
+        "Baseline before delivery, then measure as capabilities roll out",
+        "Never",
+        "Only at the end",
+        "Benefits measurement starts after the product has been live for a full financial year"
+      ],
+      "answer": 0,
+      "explanation": "You cannot show improvement without a baseline; measure before, during and after rollout per the benefits plan.",
+      "source": "PMI: benefits realization measurement",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-020",
+      "q": "What is a 'constraint' in the business environment context?",
+      "choices": [
+        "A team preference",
+        "A suggestion",
+        "A limiting factor (budget, deadline, regulation, contract) the project must operate within",
+        "A constraint is simply a risk that has already occurred and been logged in the issue register for tracking"
+      ],
+      "answer": 2,
+      "explanation": "Constraints bound options; assumptions are taken as true pending validation. Mixing them up breaks planning.",
+      "source": "PMBOK: constraints vs assumptions",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-021",
+      "q": "A competitor launches a similar product six months before your planned release. What should the PM do FIRST?",
+      "choices": [
+        "Cancel the project immediately",
+        "Reassess the business case and value proposition with the sponsor before changing scope or schedule",
+        "Cut testing and documentation to release before them, since market timing always outweighs quality in a competitive launch",
+        "Cut testing to launch faster"
+      ],
+      "answer": 1,
+      "explanation": "Changed market conditions call for re-validating value: does the project still meet its business case? Scope/schedule moves come after that decision.",
+      "source": "PMI ECO Business Environment domain (business case)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-022",
+      "q": "A key benefit in the business case will only materialize after project closure. Who should own tracking it?",
+      "choices": [
+        "The QA lead",
+        "The project manager should own it, since they wrote the business case and know the numbers best",
+        "The PM forever",
+        "The sponsor/business owner, with the PM handing over a benefits measurement plan"
+      ],
+      "answer": 3,
+      "explanation": "Benefits realization is a business ownership matter beyond the PM's mandate; the PM ensures a measurement plan and owner are in place at transition.",
+      "source": "PMI ECO Business domain (benefits management)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-023",
+      "q": "During execution, a regulator reclassifies your product category, adding certification steps. What is the correct first response?",
+      "choices": [
+        "Hide the classification from stakeholders",
+        "Perform an impact assessment on scope, schedule, cost and compliance, then raise a change request",
+        "Continue operating under the old category until the regulator sends a formal cease-and-desist letter forcing a change",
+        "Fire the compliance officer"
+      ],
+      "answer": 1,
+      "explanation": "New regulatory constraints go through integrated change control after assessing impacts; ignoring them risks a non-compliant deliverable.",
+      "source": "PMI ECO Business domain (compliance, change)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-024",
+      "q": "The sponsor wants the project to 'support the company strategy' but cannot say how. What should the PM do?",
+      "choices": [
+        "Guess the strategy",
+        "Refuse to start",
+        "Translate 'support the strategy' into a generic slide and proceed, since alignment cannot be measured anyway",
+        "Work with the sponsor to define measurable strategic objectives and success criteria for the charter"
+      ],
+      "answer": 3,
+      "explanation": "A charter needs measurable objectives tied to strategy; facilitating that definition is core initiation work, not an excuse to stall.",
+      "source": "PMI ECO Business domain (project charter)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-025",
+      "q": "Your project depends on another team's platform migration that keeps slipping. Escalations go nowhere. What is the best next step?",
+      "choices": [
+        "Replan the project to build its own replacement platform in parallel with delivery, eliminating the dependency on the other program entirely at any cost",
+        "Build the platform yourself",
+        "Wait silently",
+        "Quantify the impact on your milestones and bring options (re-sequence, de-scope dependency, accept risk) to the steering committee"
+      ],
+      "answer": 3,
+      "explanation": "When local escalation fails, bring decision-ready options with quantified impact to governance; silent waiting converts their slip into your failure.",
+      "source": "PMI ECO Business/Process domains (dependencies, governance)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-026",
+      "q": "A stakeholder demands a feature that conflicts with the product's accessibility compliance commitment. How should the PM respond?",
+      "choices": [
+        "Ask legal to take the blame",
+        "Deliver the feature exactly as requested and note the conflict in the issue log, since explicit stakeholder demands always override compliance concerns",
+        "Explain the compliance obligation, assess the conflict and offer compliant alternatives through change control",
+        "Implement it quietly"
+      ],
+      "answer": 2,
+      "explanation": "Compliance obligations are constraints; the PM surfaces the conflict, seeks compliant alternatives and uses change control for any real trade-off.",
+      "source": "PMI ECO Business domain (compliance, stakeholders)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-027",
+      "q": "Which artifact best communicates ongoing alignment between project outcomes and business value to executives?",
+      "choices": [
+        "The weekly status report's traffic-light summary prepared for the sponsor each Friday",
+        "A benefits realization summary tied to the business case metrics",
+        "The team's timesheets",
+        "The bug tracker"
+      ],
+      "answer": 1,
+      "explanation": "Executives need value evidence: benefits metrics traced to the business case, not operational artifacts.",
+      "source": "PMI ECO Business domain (value communication)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-028",
+      "q": "Exchange rate shifts raise the cost of imported equipment 18% mid-project. What is the correct first step?",
+      "choices": [
+        "Hide it until closing",
+        "Absorb the increase silently within the budget and recover it later by reducing testing scope in the final phase",
+        "Update the cost forecast and check contingency/management reserves and contract currency clauses",
+        "Stop all procurement forever"
+      ],
+      "answer": 2,
+      "explanation": "Assess the variance, apply reserve analysis and contract terms, then escalate options through change control if baselines break.",
+      "source": "PMI ECO Process/Business domains (cost management)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-029",
+      "q": "A vendor offers a cheaper component that would void the product's safety certification. The schedule is tight. Decision?",
+      "choices": [
+        "Reject it: compliance and safety constraints override cost savings; document the decision",
+        "Accept the component for the savings and manage the certification risk through the issue log as it develops",
+        "Accept it secretly",
+        "Accept it and hope"
+      ],
+      "answer": 0,
+      "explanation": "Safety certification is a hard constraint; cost pressure never justifies non-compliance, and the rationale is recorded.",
+      "source": "PMI ECO Business domain (compliance, procurement)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-030",
+      "q": "The CFO asks for a single number: is this project still worth funding at gate 3? What do you present?",
+      "choices": [
+        "Present the earned value CPI alone, since cost efficiency is the only number a CFO gate review ever needs to see",
+        "Lines of code written",
+        "Updated business case: forecast cost at completion vs. expected benefits with risks and assumptions",
+        "Team happiness score"
+      ],
+      "answer": 2,
+      "explanation": "Gate decisions need the refreshed value equation: EAC against benefits with explicit risks and assumptions.",
+      "source": "PMI ECO Business domain (business case, governance)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-031",
+      "q": "A new CIO questions why the project exists. What document directly answers this?",
+      "choices": [
+        "The risk register",
+        "The WBS dictionary",
+        "The risk register, because it lists every reason the project might fail",
+        "The project charter with its business justification"
+      ],
+      "answer": 3,
+      "explanation": "The charter records purpose, objectives and business justification; the other artifacts detail execution, not rationale.",
+      "source": "PMI ECO Business domain (initiation)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-032",
+      "q": "Post-launch survey shows users value a minor feature far above the flagship one. What should feed the next planning cycle?",
+      "choices": [
+        "Nothing; the plan is fixed",
+        "This validated value data, reprioritizing the product backlog/roadmap",
+        "Removal of the minor feature",
+        "Hide the survey result, since roadmap commitments cannot change after approval"
+      ],
+      "answer": 1,
+      "explanation": "Validated learning about real value should reshape priorities; plans serve value, not the reverse.",
+      "source": "PMI ECO Business domain (value delivery)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-033",
+      "q": "Your project must cut 10% of budget. What is the most professional approach?",
+      "choices": [
+        "Cut 10% from every work package evenly across the board and tell the team to absorb the reduction through efficiency and voluntary overtime",
+        "Stop paying vendors",
+        "Analyze options (de-scope low-value items, renegotiate contracts, adjust schedule) and present trade-offs for a sponsor decision",
+        "Reduce QA to zero"
+      ],
+      "answer": 2,
+      "explanation": "Across-the-board cuts ignore value; a trade-off analysis that protects high-value scope gives the sponsor a real decision.",
+      "source": "PMI ECO Business/Process domains (cost trade-offs)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-034",
+      "q": "A law firm warns that planned data collection may breach privacy rules in two markets. What should the PM do FIRST?",
+      "choices": [
+        "Delete the warning email",
+        "Proceed exactly as planned and let the legal team handle any fines or takedown orders after launch",
+        "Engage legal/privacy experts to assess and adjust requirements before that scope is built",
+        "Collect the data anyway"
+      ],
+      "answer": 2,
+      "explanation": "Privacy compliance shapes requirements; expert assessment before building avoids expensive rework and liability.",
+      "source": "PMI ECO Business domain (compliance)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-035",
+      "q": "Which statement best describes the PM's role in benefits realization?",
+      "choices": [
+        "The PM personally owns every benefit forever, including operating the product after handover",
+        "Facilitate measurement planning and handover; the business owns the benefits themselves",
+        "Benefits are irrelevant to projects",
+        "Only track costs"
+      ],
+      "answer": 1,
+      "explanation": "The PM enables benefits tracking (metrics, baselines, handover) while accountability for realizing benefits sits with the business owner/sponsor.",
+      "source": "PMI ECO Business domain (benefits)",
+      "sh": "ok"
+    },
+    {
+      "id": "pm-b-036",
+      "q": "Two candidate projects: A pays back in 2 years with NPV 300k; B pays back in 4 years with NPV 900k. What should the PM advise?",
+      "choices": [
+        "Always pick the faster payback",
+        "NPV is the stronger selection criterion; payback ignores value after the payback point",
+        "Pick neither",
+        "Flip a coin"
+      ],
+      "answer": 0,
+      "explanation": "Payback ignores the time value of money and all cash flows after payback; NPV captures total value, so B is the better economic case.",
+      "source": "PMBOK Guide, business case; project selection methods"
+    },
+    {
+      "id": "pm-b-037",
+      "q": "At a phase gate, the sponsor argues to continue 'because we already spent 2 million'. What fallacy is this?",
+      "choices": [
+        "Opportunity cost",
+        "Sunk cost fallacy - prior spend is unrecoverable and irrelevant to the forward-looking decision",
+        "Net present value",
+        "It is sound financial reasoning; past investment is the strongest argument for continuing a project"
+      ],
+      "answer": 1,
+      "explanation": "Sunk costs cannot be recovered; gate decisions should weigh remaining cost against remaining benefits only.",
+      "source": "PMBOK Guide, business documents; decision governance"
+    },
+    {
+      "id": "pm-b-038",
+      "q": "What is the purpose of a benefits register?",
+      "choices": [
+        "Tracking team bonuses",
+        "Recording each planned benefit with owner, measure, baseline and target so realization can be tracked",
+        "Logging defects",
+        "Listing stakeholders"
+      ],
+      "answer": 2,
+      "explanation": "The benefits register operationalizes the benefits management plan: each benefit gets an owner, metric, baseline and target date.",
+      "source": "PMI Benefits Realization Management practice guide"
+    },
+    {
+      "id": "pm-b-039",
+      "q": "Before closing, what confirms the project is ready to hand over to operations?",
+      "choices": [
+        "The budget is exhausted",
+        "Transition criteria met: documentation, training, support model and operational acceptance complete",
+        "The team is bored",
+        "The contract ends"
+      ],
+      "answer": 3,
+      "explanation": "A controlled transition requires operational readiness: trained support, runbooks, SLAs and formal acceptance by the receiving organization.",
+      "source": "PMBOK Guide, project closure; transition to operations"
+    },
+    {
+      "id": "pm-b-040",
+      "q": "Your public-sector project must follow formal procurement rules with mandatory open tendering. What is the main planning impact?",
+      "choices": [
+        "No impact",
+        "Longer procurement lead times and rigid evaluation steps must be built into the schedule",
+        "Lower quality",
+        "Fewer stakeholders"
+      ],
+      "answer": 0,
+      "explanation": "Regulated procurement adds fixed steps (notice periods, evaluation, standstill) that drive schedule and limit negotiation flexibility.",
+      "source": "PMBOK Guide, procurement management; public procurement practice"
+    },
+    {
+      "id": "pm-b-041",
+      "q": "A vendor's proprietary format would make switching providers nearly impossible later. What kind of business risk is this?",
+      "choices": [
+        "Vendor lock-in",
+        "Scope creep",
+        "Gold plating",
+        "Fast tracking"
+      ],
+      "answer": 1,
+      "explanation": "Lock-in concentrates long-term power and switching cost with one supplier; it should be assessed and mitigated contractually and technically.",
+      "source": "PMBOK Guide, risk and procurement management"
+    },
+    {
+      "id": "pm-b-042",
+      "q": "What is regulatory horizon scanning and why does it matter to multi-year projects?",
+      "choices": [
+        "Watching competitors' ads",
+        "Systematically tracking upcoming legislation so compliance changes enter planning early, not as crises",
+        "A testing technique",
+        "An audit of old projects"
+      ],
+      "answer": 2,
+      "explanation": "Multi-year projects face mid-flight regulatory change; scanning feeds the risk register and backlog before rules take effect.",
+      "source": "PMI risk management guidance; compliance planning"
+    },
+    {
+      "id": "pm-b-043",
+      "q": "When should success metrics (KPIs) for a project's outcomes be defined?",
+      "choices": [
+        "After go-live",
+        "Before delivery starts, so design and measurement are aligned to the business case",
+        "Only if the sponsor asks",
+        "At project close"
+      ],
+      "answer": 3,
+      "explanation": "KPIs defined up front anchor scope, design decisions and benefits measurement to the value the business case promised.",
+      "source": "PMI Benefits Realization Management practice guide"
+    },
+    {
+      "id": "pm-b-044",
+      "q": "Who owns a post-implementation review and when does it happen?",
+      "choices": [
+        "The PM, before closure",
+        "The business/benefit owner, after enough operating time to measure actual outcomes",
+        "The vendor, during build",
+        "Nobody"
+      ],
+      "answer": 0,
+      "explanation": "PIR happens months after handover, when real usage data exists; the business owner who owns benefits runs it, not the disbanded project team.",
+      "source": "PMI Benefits Realization Management practice guide"
+    },
+    {
+      "id": "pm-b-045",
+      "q": "Choosing project X means project Y cannot be funded this year. What is Y's forgone value called?",
+      "choices": [
+        "Sunk cost",
+        "Opportunity cost",
+        "Fixed cost",
+        "Management reserve"
+      ],
+      "answer": 1,
+      "explanation": "Opportunity cost is the value of the best alternative given up; portfolio selection should account for it.",
+      "source": "PMBOK Guide, business case; project selection"
+    },
+    {
+      "id": "pm-b-046",
+      "q": "A project's business case should be reviewed during execution primarily to...",
+      "choices": [
+        "Confirm the project still delivers the benefits and remains worth its cost",
+        "Update the payment schedule for the contractors working on it",
+        "Reassign the project manager if benefits fall behind plan",
+        "Update the payment schedule for the contractors and vendors working on it in the coming quarter"
+      ],
+      "answer": 0,
+      "explanation": "Benefits management keeps the business case alive: if conditions change and the justification disappears, the sponsor may need to change or terminate the project.",
+      "source": "PMBOK Guide 7th ed. - value delivery"
+    },
+    {
+      "id": "pm-b-047",
+      "q": "An organisational change from waterfall to hybrid delivery most affects which PMP domain concern?",
+      "choices": [
+        "Business environment - the project must adapt to changing organisational strategy and governance",
+        "Schedule management - only the sequencing of the project's activities changes in practice, nothing else",
+        "Procurement management - only contracts with vendors must be rewritten",
+        "Integration management - only the project charter needs updating"
+      ],
+      "answer": 0,
+      "explanation": "Delivery-model change alters governance, compliance and team environment; the business environment domain covers alignment with organisational strategy and change.",
+      "source": "PMI PMP Examination Content Outline - Business Environment domain"
+    },
+    {
+      "id": "pm-b-048",
+      "q": "A key regulatory change is announced mid-project. The project manager's FIRST step is to...",
+      "choices": [
+        "Assess the change's impact on scope, compliance requirements and baselines with the team",
+        "Issue a change request immediately to add compliance tasks to the plan",
+        "Inform the sponsor that the project will be delayed until further notice",
+        "Issue a change request immediately to add compliance tasks into the approved project plan"
+      ],
+      "answer": 0,
+      "explanation": "Impact analysis comes first; only after understanding the effect on baselines and compliance can the PM raise the right change requests and notify stakeholders.",
+      "source": "PMBOK Guide 7th ed. - tailoring and compliance"
+    },
+    {
+      "id": "pm-b-049",
+      "q": "Benefits realisation differs from delivering project outputs because benefits...",
+      "choices": [
+        "Are the measurable outcomes and value realised after outputs are adopted, often beyond project closure",
+        "Are always delivered in full the moment the final project output is formally handed over to the customer or user",
+        "Are defined and measured by the project team during closing only",
+        "Concern only financial profit, never customer or employee outcomes"
+      ],
+      "answer": 0,
+      "explanation": "Outputs enable outcomes; benefits are the measurable value (revenue, efficiency, satisfaction) that materialise through adoption, usually tracked after the project ends.",
+      "source": "PMBOK Guide 7th ed. - value and benefits"
+    },
+    {
+      "id": "pm-b-050",
+      "q": "Enterprise environmental factors (EEFs) include...",
+      "choices": [
+        "Organisational culture, market conditions, infrastructure and government or industry standards",
+        "Only the approved templates and the lessons-learned repositories owned and maintained by the organisation itself",
+        "The project charter, baselines and the project management plan",
+        "The personal skills and preferences of the project team members"
+      ],
+      "answer": 0,
+      "explanation": "EEFs are conditions not under the project's direct control that influence it: culture, market, infrastructure, standards, regulations. Templates and lessons learned are OPAs instead.",
+      "source": "PMBOK Guide 7th ed. - project environment"
+    },
+    {
+      "id": "pm-b-051",
+      "q": "Organisational process assets (OPAs) that help a project include...",
+      "choices": [
+        "Historical information, lessons learned, templates and approved procedures from past projects",
+        "Government regulations and the current foreign exchange rate environment of the market in which it operates",
+        "The motivation levels and salaries of the project team",
+        "The weather and geographic location of the main office"
+      ],
+      "answer": 0,
+      "explanation": "OPAs are internal assets the project can use: processes, templates, knowledge bases and historical data; external conditions like regulations are EEFs.",
+      "source": "PMBOK Guide 7th ed. - project environment"
+    },
+    {
+      "id": "pm-b-052",
+      "q": "A project aligned with portfolio management is selected mainly on the basis of...",
+      "choices": [
+        "Its contribution to strategic objectives and the overall value balance of the portfolio",
+        "Which sponsor requested it most recently and most loudly",
+        "Which sponsor requested the project most recently and pushed for it the most loudly in the steering committee",
+        "How quickly it can be finished regardless of its value"
+      ],
+      "answer": 0,
+      "explanation": "Portfolio management prioritises and authorises work by strategic alignment and value, balancing risk and resources across all programmes and projects.",
+      "source": "PMI Standard for Portfolio Management"
+    },
+    {
+      "id": "pm-b-053",
+      "q": "When a project's deliverables will change how employees work, the project should plan for...",
+      "choices": [
+        "Organisational change management: communication, training and readiness activities for adoption",
+        "Nothing extra, since employees adapt naturally to any new system",
+        "Nothing extra, since employees naturally adapt to any new system on their own without any support",
+        "Delivering without announcements so nobody can object in advance"
+      ],
+      "answer": 0,
+      "explanation": "Adoption drives benefits; change management (stakeholder engagement, communication, training, readiness assessment) is planned into the project, not left to chance.",
+      "source": "PMBOK Guide 7th ed. - enabling change"
+    },
+    {
+      "id": "pm-b-054",
+      "q": "Compliance requirements discovered late in a project are best prevented by...",
+      "choices": [
+        "Identifying regulatory and compliance obligations during initiation and tracking them as requirements",
+        "Adding a generic contingency reserve to the budget and hoping it covers any compliance issues that might surface later on",
+        "Delegating all legal questions to the development team leads",
+        "Reviewing regulations only at project closure, before handover"
+      ],
+      "answer": 0,
+      "explanation": "Regulations and standards are identified early (as requirements and EEFs), assigned owners and monitored; late discovery forces expensive rework and delays.",
+      "source": "PMI PMP Examination Content Outline - Business Environment"
+    },
+    {
+      "id": "pm-b-055",
+      "q": "A strong business case typically contains all of the following EXCEPT...",
+      "choices": [
+        "A detailed task-by-task schedule with resource assignments for every week",
+        "The business need and the expected benefits of meeting it",
+        "The estimated costs and the main risks of the investment",
+        "The business need, the expected benefits and the measurable value of meeting that need"
+      ],
+      "answer": 0,
+      "explanation": "The business case justifies the investment: need, options, costs, benefits and risks. Detailed weekly scheduling belongs to project planning after authorisation.",
+      "source": "PMBOK Guide 7th ed. - project business documents"
+    },
+    {
+      "id": "pm-b-056",
+      "q": "The project charter's main function is to...",
+      "choices": [
+        "Formally authorise the project and give the project manager authority to apply resources",
+        "List every requirement that the final product must satisfy in complete detail before delivery",
+        "Record the final acceptance of the deliverables by the customer",
+        "Define the payment milestones agreed with all external vendors"
+      ],
+      "answer": 0,
+      "explanation": "The charter, issued by the sponsor, authorises the project, names the PM and their authority level, and records high-level objectives and success criteria.",
+      "source": "PMBOK Guide 7th ed. - project charter"
+    },
+    {
+      "id": "pm-b-057",
+      "q": "Which statement about project governance is correct?",
+      "choices": [
+        "It is the framework of decision rights, oversight and accountability within which the project operates",
+        "It is the project manager's personal style of directing the project team day to day in their tasks and deliverables",
+        "It applies only to government-funded public sector projects",
+        "It replaces the need for a project management plan entirely"
+      ],
+      "answer": 0,
+      "explanation": "Governance defines who decides what (stage gates, escalation, tolerances); the PM operates within that framework rather than inventing authority.",
+      "source": "PMI PMP Examination Content Outline - governance"
+    },
+    {
+      "id": "pm-b-058",
+      "q": "A project in a weak matrix organisation means the project manager...",
+      "choices": [
+        "Has limited authority, with the functional managers controlling the staff and their assignments",
+        "Has full authority over the budget and all team assignments",
+        "Shares authority exactly equally with the functional managers",
+        "Has full authority over the project budget and all team member assignments from the very first day"
+      ],
+      "answer": 0,
+      "explanation": "In a weak matrix, power sits with functional managers; the PM coordinates rather than directs. Strong matrix and projectised structures shift authority to the PM.",
+      "source": "PMBOK Guide 7th ed. - organisational structures"
+    },
+    {
+      "id": "pm-b-059",
+      "q": "Sustainability considerations in a project are part of...",
+      "choices": [
+        "The business environment, where social and environmental impacts of the product and process are managed",
+        "Only the procurement knowledge area, in the process of choosing green suppliers, recycled materials and recyclable packaging for the project",
+        "The closing phase alone, when waste is finally measured",
+        "The project charter only, with no follow-up during delivery"
+      ],
+      "answer": 0,
+      "explanation": "Environmental and social impacts are evaluated and managed across the life cycle - materials, energy, community effect - as part of delivering value responsibly.",
+      "source": "PMBOK Guide 7th ed. - value delivery system"
+    },
+    {
+      "id": "pm-b-060",
+      "q": "When strategic priorities shift and the project no longer supports them, the sponsor should...",
+      "choices": [
+        "Reassess the business case and consider redirecting, pausing or terminating the project",
+        "Keep funding the project to its original plan in order to avoid any sunk cost discussions",
+        "Transfer the project to another department and forget it",
+        "Hide the change from the team so morale is not affected"
+      ],
+      "answer": 0,
+      "explanation": "Continued funding of a misaligned project wastes resources; the sponsor reviews the business case and decides to re-scope, pause or terminate transparently.",
+      "source": "PMBOK Guide 7th ed. - value delivery"
+    }
+  ]
 }
