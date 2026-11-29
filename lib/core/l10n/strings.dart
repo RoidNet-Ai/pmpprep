@@ -6,6 +6,9 @@ class Strings {
   Strings(this.code);
   final String code;
 
+  /// Exposed for tests that audit locale coverage.
+  static Map<String, Map<String, String>> get debugTable => _table;
+
   static Strings of(BuildContext context) =>
       Strings(Localizations.localeOf(context).languageCode);
 
