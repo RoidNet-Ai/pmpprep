@@ -1,47 +1,635 @@
-{"category": "process", "questions": [
-{"id": "pm-r-001", "q": "A project's CPI is 0.85 and SPI is 0.9. What does this tell you?", "choices": ["Under budget, ahead of schedule", "Over budget, behind schedule", "Over budget, ahead of schedule", "On track"], "answer": 1, "explanation": "CPI below 1 means work costs more than planned (over budget); SPI below 1 means less work done than planned (behind schedule).", "source": "PMP ECO 2021, Process: earned value management"},
-{"id": "pm-r-002", "q": "BAC = 100,000; EV = 40,000; AC = 50,000. What is the CPI and what does EAC (typical variance) become?", "choices": ["CPI 0.8, EAC 125,000", "CPI 1.25, EAC 90,000", "CPI 0.8, EAC 110,000", "CPI 0.9, EAC 111,000"], "answer": 0, "explanation": "CPI = EV/AC = 40/50 = 0.8. Typical EAC = BAC/CPI = 100,000/0.8 = 125,000.", "source": "PMBOK: EVM formulas (CPI, EAC=BAC/CPI)"},
-{"id": "pm-r-003", "q": "Which estimating technique uses three estimates (optimistic, most likely, pessimistic) as (O+4M+P)/6?", "choices": ["Analogous", "Parametric", "PERT (three-point beta)", "Bottom-up"], "answer": 2, "explanation": "PERT beta distribution weights the most likely estimate 4x: (O+4M+P)/6, giving a risk-adjusted expected duration.", "source": "PMBOK: schedule estimating techniques"},
-{"id": "pm-r-004", "q": "A critical path has 5 days of total float consumed by a delay. What happens to the project end date if nothing changes?", "choices": ["Nothing; float absorbs it", "It slips by the amount of delay beyond float", "It improves", "The critical path disappears"], "answer": 1, "explanation": "Float is the slack an activity can use without delaying the project. Once delay exceeds total float, the end date slips day-for-day.", "source": "PMBOK: critical path method"},
-{"id": "pm-r-005", "q": "During a risk workshop, a threat has high probability and high impact. First response strategy to consider?", "choices": ["Accept", "Avoid or mitigate, depending on cost/benefit", "Transfer to insurance", "Escalate automatically"], "answer": 1, "explanation": "High-probability/high-impact threats get active responses: avoid (eliminate the cause) or mitigate (reduce probability/impact). Accept is for low risks; transfer shifts financial impact, not likelihood.", "source": "PMP ECO 2021, Process: risk response strategies"},
-{"id": "pm-r-006", "q": "A seller in a fixed-price contract delivers late. Who bears the cost overrun risk?", "choices": ["Buyer", "Seller", "Shared 50/50", "The project team"], "answer": 1, "explanation": "In firm-fixed-price contracts the seller bears cost risk; the buyer's price is fixed. Cost-reimbursable contracts put cost risk on the buyer.", "source": "PMP ECO 2021, Process: procurement contract types"},
-{"id": "pm-r-007", "q": "What is the purpose of a WBS?", "choices": ["Assign blame for tasks", "Decompose total scope into manageable work packages, defining 100% of the work", "Create the schedule", "Track budgets only"], "answer": 1, "explanation": "The WBS decomposes scope hierarchically with the 100% rule; it is the basis for estimating, assigning and controlling scope - not the schedule itself.", "source": "PMBOK: scope management / WBS"},
-{"id": "pm-r-008", "q": "Gold plating refers to:", "choices": ["Adding extra unrequested features hoping to please the customer", "Using premium materials", "Polishing the presentation", "Exceeding quality standards on purpose"], "answer": 0, "explanation": "Gold plating adds unrequested scope, adding risk and cost without approval. Give customers what was agreed; route extras through change control.", "source": "PMBOK: scope control concepts"},
-{"id": "pm-r-009", "q": "Which document formally authorizes the project and gives the PM authority?", "choices": ["Project management plan", "Project charter", "Business case", "Statement of work"], "answer": 1, "explanation": "The charter, signed by the sponsor, formally authorizes the project and names the PM with authority levels.", "source": "PMP ECO 2021, Process: project charter"},
-{"id": "pm-r-010", "q": "A change request is approved. What is updated FIRST?", "choices": ["Nothing; just do the work", "The project management plan and baselines through integrated change control", "The invoice", "The org chart"], "answer": 1, "explanation": "Approved changes update the plan and affected baselines (scope/schedule/cost) before implementation, keeping documents the single source of truth.", "source": "PMBOK: perform integrated change control"},
-{"id": "pm-r-011", "q": "What does 'crashing' a schedule mean?", "choices": ["Deleting activities", "Adding resources to critical path activities to shorten duration at added cost", "Fast tracking with overtime only", "Reducing scope"], "answer": 1, "explanation": "Crashing adds resources (cost) to compress critical activities. Fast tracking overlaps sequential activities, adding risk instead of cost.", "source": "PMBOK: schedule compression"},
-{"id": "pm-r-012", "q": "A quality audit finds deliverables consistently pass inspection but the customer finds defects. What is the likely issue?", "choices": ["Inspection is useless", "Quality criteria and the definition of done are not aligned with customer expectations", "Customers are too demanding", "Need more inspectors"], "answer": 1, "explanation": "Passing internal checks while customers find defects means the standards checked differ from what the customer values; realign criteria and DoD with requirements.", "source": "PMP ECO 2021, Process: quality management"},
-{"id": "pm-r-013", "q": "What is the main output of the Identify Risks process?", "choices": ["Risk responses", "Risk register with identified risks and initial characteristics", "Contingency reserves", "Issue log"], "answer": 1, "explanation": "Identify Risks produces the risk register; responses, reserves and ownership are developed in later planning processes.", "source": "PMBOK: risk management process"},
-{"id": "pm-r-014", "q": "SPI = 1.1, CPI = 0.8. The sponsor asks for one line. Best answer?", "choices": ["All good", "Ahead of schedule but over budget - investigate cost drivers and forecast EAC", "Behind schedule", "Under budget"], "answer": 1, "explanation": "SPI>1 = ahead; CPI<1 = over budget. Report both honestly with a forecast (EAC) and corrective options.", "source": "PMBOK: EVM interpretation"},
-{"id": "pm-r-015", "q": "Which estimating method is fastest but least accurate, using a similar past project?", "choices": ["Bottom-up", "Analogous (top-down)", "Three-point", "Parametric"], "answer": 1, "explanation": "Analogous estimating scales from a comparable project - quick, low cost, low accuracy; best early when detail is scarce.", "source": "PMBOK: estimating techniques"},
-{"id": "pm-r-016", "q": "A required material's price may swing ±30% before procurement. Which risk response uses the contract to stabilize it?", "choices": ["Accept", "Transfer/share via fixed-price or price-adjustment contract terms", "Avoid by cancelling", "Exploit"], "answer": 1, "explanation": "Contract terms (fixed price, escalation clauses) transfer or share price volatility with the seller; accept keeps the exposure.", "source": "PMP ECO 2021, Process: procurement and risk transfer"},
-{"id": "pm-r-017", "q": "What triggers the closing of a project or phase?", "choices": ["Budget exhaustion", "Acceptance of deliverables and completion/termination of the work, with handover and lessons learned", "Sponsor's mood", "End of the calendar year"], "answer": 1, "explanation": "Closing formalizes acceptance, hands over the product, releases resources and captures lessons learned - even for terminated projects.", "source": "PMBOK: close project or phase"},
-{"id": "pm-r-018", "q": "An activity on the critical path slips 3 days. Total float on the path was 0. Impact?", "choices": ["None", "Project end date slips 3 days unless recovered", "Only that activity is late", "Float increases"], "answer": 1, "explanation": "Critical path activities have zero float; any slip moves the finish date unless compression or resequencing recovers it.", "source": "PMBOK: critical path method"},
-{"id": "pm-r-019", "q": "What is the difference between a risk and an issue?", "choices": ["None", "A risk is uncertain future event; an issue is happening now and needs action", "Issues are always bigger", "Risks are always negative"], "answer": 1, "explanation": "Risks are uncertain (probability < 100%) and live in the risk register; issues are current problems managed in the issue log. Risks can be positive (opportunities).", "source": "PMP ECO 2021, Process: risk vs issue management"},
-{"id": "pm-r-020", "q": "Which is the BEST reason to use rolling wave planning?", "choices": ["Avoid planning altogether", "Detail near-term work while keeping later work at a higher level until information improves", "Skip stakeholder review", "Compress the schedule"], "answer": 1, "explanation": "Rolling wave elaborates upcoming work in detail and leaves future work at milestone level - progressive elaboration without pretending false precision.", "source": "PMBOK: progressive elaboration"},
-{"id": "pm-r-021", "q": "During execution, actual costs exceed the cost baseline. Where is the overrun first visible?", "choices": ["In the charter", "In cost performance measurement against the baseline (CV/CPI)", "In the WBS dictionary", "In the stakeholder register"], "answer": 1, "explanation": "Cost variance (CV = EV - AC) and CPI against the cost baseline reveal overruns in controlling costs.", "source": "PMBOK: control costs / EVM"},
-{"id": "pm-r-022", "q": "What belongs in a milestone list?", "choices": ["Every task", "Significant points/events with zero duration marking major progress", "Only the end date", "Team birthdays"], "answer": 1, "explanation": "Milestones are zero-duration markers of significant events (approvals, phase gates, deliveries), not work packages.", "source": "PMBOK: schedule development"},
-{"id": "pm-r-023", "q": "A deliverable keeps failing verification against requirements. Which document do you check FIRST to trace the requirement to its origin?", "choices": ["Issue log", "Requirements traceability matrix", "Risk register", "Communications plan"], "answer": 1, "explanation": "The RTM links each requirement from business need through deliverable to test, showing whether the requirement was built and verified as specified.", "source": "PMBOK: requirements traceability matrix"},
-{"id": "pm-r-024", "q": "Which quality tool shows the relationship between two variables to spot correlation?", "choices": ["Histogram", "Scatter diagram", "Control chart", "Affinity diagram"], "answer": 1, "explanation": "Scatter diagrams plot paired variables to reveal correlation. Control charts track stability over time; histograms show distributions.", "source": "PMBOK: quality tools"},
-{"id": "pm-r-025", "q": "A process is within control limits but outside customer specification limits. What does that mean?", "choices": ["Process is broken", "Process is stable but not capable of meeting the requirement - change the process or the spec", "Everything is fine", "Add more inspectors"], "answer": 1, "explanation": "Control limits = process voice; specification limits = customer voice. Stable but incapable requires process improvement or requirement renegotiation.", "source": "PMBOK: control charts vs specification limits"},
-{"id": "pm-r-026", "q": "What is management reserve for?", "choices": ["Known risks", "Unknown-unknowns, controlled by management outside the cost baseline", "Team bonuses", "Scope creep"], "answer": 1, "explanation": "Contingency reserve covers identified risks (inside baseline); management reserve covers unforeseen work and sits outside the baseline under management control.", "source": "PMBOK: reserves analysis"},
-{"id": "pm-r-027", "q": "A key supplier misses a delivery, threatening the critical path. First action?", "choices": ["Terminate the contract", "Assess impact, check the contract terms, and work a recovery plan with the supplier while evaluating alternatives", "Update the schedule silently", "Blame procurement"], "answer": 1, "explanation": "Control procurements: assess, apply the contract's remedies, recover collaboratively first; termination is the last resort.", "source": "PMP ECO 2021, Process: control procurements"},
-{"id": "pm-r-028", "q": "What is 'scope creep'?", "choices": ["Approved change control", "Uncontrolled expansion of scope without adjusting time, cost or resources", "Progressive elaboration", "Decomposition"], "answer": 1, "explanation": "Scope creep is unapproved scope growth. Controlled changes via integrated change control are legitimate; creep bypasses them.", "source": "PMBOK: scope control"},
-{"id": "pm-r-029", "q": "Which network diagram relationship says activity B cannot start until activity A finishes?", "choices": ["Start-to-start", "Finish-to-start", "Finish-to-finish", "Start-to-finish"], "answer": 1, "explanation": "Finish-to-start is the most common dependency: B starts after A finishes.", "source": "PMBOK: precedence diagramming"},
-{"id": "pm-r-030", "q": "A lag in a schedule network diagram represents:", "choices": ["A mistake", "A deliberate waiting time inserted between dependent activities", "Float", "Overtime"], "answer": 1, "explanation": "A lag delays the successor deliberately (e.g., wait 2 days for concrete to cure); a lead allows overlap.", "source": "PMBOK: leads and lags"},
-{"id": "pm-r-031", "q": "What is the primary purpose of the cost baseline?", "choices": ["Track invoices", "Time-phased budget used to measure and control cost performance", "Set salaries", "Impress the sponsor"], "answer": 1, "explanation": "The approved time-phased budget (excluding management reserve) is the yardstick for CV/CPI throughout execution.", "source": "PMBOK: cost baseline"},
-{"id": "pm-r-032", "q": "A risk's probability drops after mitigation, but impact stays catastrophic. What should the PM ensure?", "choices": ["Close the risk", "A contingency plan and reserve for the residual risk, plus periodic review", "Transfer it fully", "Ignore the impact"], "answer": 1, "explanation": "Residual risk with catastrophic impact still needs contingency planning, reserves and review even when probability is low.", "source": "PMP ECO 2021, Process: residual risk management"},
-{"id": "pm-r-033", "q": "Which conflict about schedule is resolved by 'fast tracking'?", "choices": ["Budget cut", "Need to shorten duration by overlapping activities originally planned in sequence", "Resource shortage", "Scope increase"], "answer": 1, "explanation": "Fast tracking parallelizes sequential activities, shortening duration at the cost of added rework risk.", "source": "PMBOK: schedule compression"},
-{"id": "pm-r-034", "q": "What is a 'make-or-buy' analysis part of?", "choices": ["Quality planning", "Procurement planning: deciding whether to produce in-house or purchase externally", "Risk identification", "Team building"], "answer": 1, "explanation": "Plan procurement management includes make-or-buy decisions comparing cost, capability, capacity and risk.", "source": "PMBOK: procurement planning"},
-{"id": "pm-r-035", "q": "An issue log is primarily used to:", "choices": ["Record lessons for future projects", "Track current problems: owner, due date, status until resolution", "Store contracts", "List stakeholders"], "answer": 1, "explanation": "The issue log assigns each live problem an owner and deadline and tracks it to closure; lessons learned are recorded separately.", "source": "PMP ECO 2021, Process: issue management"},
-{"id": "pm-r-036", "q": "What does the 'definition of done' protect against in incremental delivery?", "choices": ["Too many features", "Undone work masquerading as complete, which corrupts velocity and quality", "Long meetings", "Happy stakeholders"], "answer": 1, "explanation": "A clear DoD (tested, documented, reviewed, deployable) prevents partial work being counted as done and hides no technical debt.", "source": "Scrum Guide 2020: Definition of Done"},
-{"id": "pm-r-037", "q": "When should the bulk of lessons learned be captured?", "choices": ["Only at project end", "Continuously throughout the project, not just at closure", "Only after failure", "Never; they are optional"], "answer": 1, "explanation": "Capturing lessons continuously keeps them fresh and lets the current project benefit; end-of-project-only capture loses most value.", "source": "PMBOK: lessons learned / knowledge management"},
-{"id": "pm-r-038", "q": "A fixed-price incentive fee contract has a target cost of 100k, target fee 10k, ceiling 120k, share ratio 80/20. Final cost is 110k. What does the seller receive?", "choices": ["120k", "118k", "110k", "108k"], "answer": 1, "explanation": "Fee = 10k + 20% x (100k - 110k) = 8k; price = 110k + 8k = 118k, under the 120k ceiling. Buyer/seller ratio 80/20 means seller absorbs 20% of overrun via fee.", "source": "PMBOK: FPIF contract math"},
-{"id": "pm-r-039", "q": "Which process confirms that deliverables are complete and correct with the CUSTOMER?", "choices": ["Control quality", "Validate scope (formal acceptance)", "Manage quality", "Close procurements"], "answer": 1, "explanation": "Validate scope is formal customer acceptance of completed deliverables; control quality checks correctness internally first.", "source": "PMBOK: validate scope vs control quality"},
-{"id": "pm-r-040", "q": "A PM discovers the schedule baseline was set without input from the team doing the work. Biggest risk?", "choices": ["None, baselines are fixed", "Unrealistic commitments, missed dates and team disengagement", "Too much float", "Early finish"], "answer": 1, "explanation": "Estimates without the doers' input lack accuracy and ownership; rebaseline with team involvement through change control.", "source": "PMP ECO 2021, Process: schedule management / People: commitment"},
-{"id": "pm-r-041", "q": "What is the '100% rule' in a WBS?", "choices": ["Every task has one owner", "The WBS captures 100% of project scope - nothing more, nothing less", "All risks are listed", "Budget equals estimates"], "answer": 1, "explanation": "The WBS must include all deliverable-oriented work in scope and nothing outside it, so scope is fully defined and bounded.", "source": "PMBOK: WBS 100% rule"},
-{"id": "pm-r-042", "q": "Variance analysis shows a work package finished 20% under budget. What should the PM check before celebrating?", "choices": ["Nothing", "Whether scope/quality was reduced or estimates padded, then release or reallocate savings per governance", "Hide the savings", "Spend it on team gifts"], "answer": 1, "explanation": "Underruns can signal missing scope or quality shortcuts. Verify completeness first, then handle savings per financial governance.", "source": "PMBOK: variance analysis"},
-{"id": "pm-r-043", "q": "What is the main advantage of a time-and-materials contract for the buyer?", "choices": ["Fixed total cost", "Flexibility when scope is unclear, with seller rates fixed but quantity open", "No need to manage the seller", "Seller bears all risk"], "answer": 1, "explanation": "T&M fits uncertain scope: rates are set but effort varies, so the buyer must actively manage hours; cost risk stays mostly with the buyer.", "source": "PMBOK: contract types"},
-{"id": "pm-r-044", "q": "During a phase gate review, the sponsor questions whether benefits still justify continuation. Which document answers this?", "choices": ["Risk register", "Business case (and benefits management plan), updated with current forecasts", "WBS dictionary", "Team charter"], "answer": 1, "explanation": "Phase gates compare the project's evolving viability against the business case and benefits plan to decide go/no-go.", "source": "PMP ECO 2021, Business Environment: business case review"},
-{"id": "pm-r-045", "q": "A project must compress by 2 weeks with no budget for crashing. What remains?", "choices": ["Nothing can be done", "Fast track where logic allows and negotiate scope/date trade-offs transparently", "Cut testing", "Demand overtime"], "answer": 1, "explanation": "Without funds for added resources, resequencing (fast tracking) and scope negotiation are the honest levers; cutting quality hides the cost.", "source": "PMBOK: schedule compression trade-offs"}
-]}
+{
+ "category": "process",
+ "questions": [
+  {
+   "id": "pm-r-001",
+   "q": "A project's CPI is 0.85 and SPI is 0.9. What does this tell you?",
+   "choices": [
+    "Over budget, behind schedule",
+    "Under budget, ahead of schedule",
+    "On track",
+    "Over budget, ahead of schedule"
+   ],
+   "answer": 0,
+   "explanation": "CPI below 1 means work costs more than planned (over budget); SPI below 1 means less work done than planned (behind schedule).",
+   "source": "PMP ECO 2021, Process: earned value management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-002",
+   "q": "BAC = 100,000; EV = 40,000; AC = 50,000. What is the CPI and what does EAC (typical variance) become?",
+   "choices": [
+    "CPI 0.8, EAC 110,000",
+    "CPI 0.8, EAC 125,000",
+    "CPI 1.25, EAC 90,000",
+    "CPI 0.9, EAC 111,000"
+   ],
+   "answer": 1,
+   "explanation": "CPI = EV/AC = 40/50 = 0.8. Typical EAC = BAC/CPI = 100,000/0.8 = 125,000.",
+   "source": "PMBOK: EVM formulas (CPI, EAC=BAC/CPI)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-003",
+   "q": "Which estimating technique uses three estimates (optimistic, most likely, pessimistic) as (O+4M+P)/6?",
+   "choices": [
+    "PERT (three-point beta)",
+    "Bottom-up",
+    "Analogous",
+    "Parametric"
+   ],
+   "answer": 0,
+   "explanation": "PERT beta distribution weights the most likely estimate 4x: (O+4M+P)/6, giving a risk-adjusted expected duration.",
+   "source": "PMBOK: schedule estimating techniques",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-004",
+   "q": "A critical path has 5 days of total float consumed by a delay. What happens to the project end date if nothing changes?",
+   "choices": [
+    "It improves",
+    "It slips by the amount of delay beyond float",
+    "The critical path disappears",
+    "Nothing; float absorbs it"
+   ],
+   "answer": 1,
+   "explanation": "Float is the slack an activity can use without delaying the project. Once delay exceeds total float, the end date slips day-for-day.",
+   "source": "PMBOK: critical path method",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-005",
+   "q": "During a risk workshop, a threat has high probability and high impact. First response strategy to consider?",
+   "choices": [
+    "Escalate automatically",
+    "Transfer to insurance",
+    "Accept",
+    "Avoid or mitigate, depending on cost/benefit"
+   ],
+   "answer": 3,
+   "explanation": "High-probability/high-impact threats get active responses: avoid (eliminate the cause) or mitigate (reduce probability/impact). Accept is for low risks; transfer shifts financial impact, not likelihood.",
+   "source": "PMP ECO 2021, Process: risk response strategies",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-006",
+   "q": "A seller in a fixed-price contract delivers late. Who bears the cost overrun risk?",
+   "choices": [
+    "The project team",
+    "Shared 50/50",
+    "Buyer",
+    "Seller"
+   ],
+   "answer": 3,
+   "explanation": "In firm-fixed-price contracts the seller bears cost risk; the buyer's price is fixed. Cost-reimbursable contracts put cost risk on the buyer.",
+   "source": "PMP ECO 2021, Process: procurement contract types",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-007",
+   "q": "What is the purpose of a WBS?",
+   "choices": [
+    "Create the schedule",
+    "Track budgets only",
+    "Decompose total scope into manageable work packages, defining 100% of the work",
+    "Assign blame for tasks"
+   ],
+   "answer": 2,
+   "explanation": "The WBS decomposes scope hierarchically with the 100% rule; it is the basis for estimating, assigning and controlling scope - not the schedule itself.",
+   "source": "PMBOK: scope management / WBS",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-008",
+   "q": "Gold plating refers to:",
+   "choices": [
+    "Adding extra unrequested features hoping to please the customer",
+    "Polishing the presentation",
+    "Exceeding quality standards on purpose",
+    "Using premium materials"
+   ],
+   "answer": 0,
+   "explanation": "Gold plating adds unrequested scope, adding risk and cost without approval. Give customers what was agreed; route extras through change control.",
+   "source": "PMBOK: scope control concepts",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-009",
+   "q": "Which document formally authorizes the project and gives the PM authority?",
+   "choices": [
+    "Project charter",
+    "Business case",
+    "Statement of work",
+    "Project management plan"
+   ],
+   "answer": 0,
+   "explanation": "The charter, signed by the sponsor, formally authorizes the project and names the PM with authority levels.",
+   "source": "PMP ECO 2021, Process: project charter",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-010",
+   "q": "A change request is approved. What is updated FIRST?",
+   "choices": [
+    "The project management plan and baselines through integrated change control",
+    "The invoice",
+    "Nothing; just do the work",
+    "The org chart"
+   ],
+   "answer": 0,
+   "explanation": "Approved changes update the plan and affected baselines (scope/schedule/cost) before implementation, keeping documents the single source of truth.",
+   "source": "PMBOK: perform integrated change control",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-011",
+   "q": "What does 'crashing' a schedule mean?",
+   "choices": [
+    "Deleting activities",
+    "Reducing scope",
+    "Fast tracking with overtime only",
+    "Adding resources to critical path activities to shorten duration at added cost"
+   ],
+   "answer": 3,
+   "explanation": "Crashing adds resources (cost) to compress critical activities. Fast tracking overlaps sequential activities, adding risk instead of cost.",
+   "source": "PMBOK: schedule compression",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-012",
+   "q": "A quality audit finds deliverables consistently pass inspection but the customer finds defects. What is the likely issue?",
+   "choices": [
+    "Inspection is useless",
+    "Need more inspectors",
+    "Quality criteria and the definition of done are not aligned with customer expectations",
+    "Customers are too demanding"
+   ],
+   "answer": 2,
+   "explanation": "Passing internal checks while customers find defects means the standards checked differ from what the customer values; realign criteria and DoD with requirements.",
+   "source": "PMP ECO 2021, Process: quality management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-013",
+   "q": "What is the main output of the Identify Risks process?",
+   "choices": [
+    "Risk responses",
+    "Risk register with identified risks and initial characteristics",
+    "Issue log",
+    "Contingency reserves"
+   ],
+   "answer": 1,
+   "explanation": "Identify Risks produces the risk register; responses, reserves and ownership are developed in later planning processes.",
+   "source": "PMBOK: risk management process",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-014",
+   "q": "SPI = 1.1, CPI = 0.8. The sponsor asks for one line. Best answer?",
+   "choices": [
+    "Behind schedule",
+    "Under budget",
+    "All good",
+    "Ahead of schedule but over budget - investigate cost drivers and forecast EAC"
+   ],
+   "answer": 3,
+   "explanation": "SPI>1 = ahead; CPI<1 = over budget. Report both honestly with a forecast (EAC) and corrective options.",
+   "source": "PMBOK: EVM interpretation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-015",
+   "q": "Which estimating method is fastest but least accurate, using a similar past project?",
+   "choices": [
+    "Bottom-up",
+    "Parametric",
+    "Analogous (top-down)",
+    "Three-point"
+   ],
+   "answer": 2,
+   "explanation": "Analogous estimating scales from a comparable project - quick, low cost, low accuracy; best early when detail is scarce.",
+   "source": "PMBOK: estimating techniques",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-016",
+   "q": "A required material's price may swing ±30% before procurement. Which risk response uses the contract to stabilize it?",
+   "choices": [
+    "Accept",
+    "Exploit",
+    "Avoid by cancelling",
+    "Transfer/share via fixed-price or price-adjustment contract terms"
+   ],
+   "answer": 3,
+   "explanation": "Contract terms (fixed price, escalation clauses) transfer or share price volatility with the seller; accept keeps the exposure.",
+   "source": "PMP ECO 2021, Process: procurement and risk transfer",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-017",
+   "q": "What triggers the closing of a project or phase?",
+   "choices": [
+    "Budget exhaustion",
+    "Acceptance of deliverables and completion/termination of the work, with handover and lessons learned",
+    "Sponsor's mood",
+    "End of the calendar year"
+   ],
+   "answer": 1,
+   "explanation": "Closing formalizes acceptance, hands over the product, releases resources and captures lessons learned - even for terminated projects.",
+   "source": "PMBOK: close project or phase",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-018",
+   "q": "An activity on the critical path slips 3 days. Total float on the path was 0. Impact?",
+   "choices": [
+    "None",
+    "Project end date slips 3 days unless recovered",
+    "Only that activity is late",
+    "Float increases"
+   ],
+   "answer": 1,
+   "explanation": "Critical path activities have zero float; any slip moves the finish date unless compression or resequencing recovers it.",
+   "source": "PMBOK: critical path method",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-019",
+   "q": "What is the difference between a risk and an issue?",
+   "choices": [
+    "None",
+    "A risk is uncertain future event; an issue is happening now and needs action",
+    "Risks are always negative",
+    "Issues are always bigger"
+   ],
+   "answer": 1,
+   "explanation": "Risks are uncertain (probability < 100%) and live in the risk register; issues are current problems managed in the issue log. Risks can be positive (opportunities).",
+   "source": "PMP ECO 2021, Process: risk vs issue management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-020",
+   "q": "Which is the BEST reason to use rolling wave planning?",
+   "choices": [
+    "Detail near-term work while keeping later work at a higher level until information improves",
+    "Avoid planning altogether",
+    "Skip stakeholder review",
+    "Compress the schedule"
+   ],
+   "answer": 0,
+   "explanation": "Rolling wave elaborates upcoming work in detail and leaves future work at milestone level - progressive elaboration without pretending false precision.",
+   "source": "PMBOK: progressive elaboration",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-021",
+   "q": "During execution, actual costs exceed the cost baseline. Where is the overrun first visible?",
+   "choices": [
+    "In the stakeholder register",
+    "In the WBS dictionary",
+    "In the charter",
+    "In cost performance measurement against the baseline (CV/CPI)"
+   ],
+   "answer": 3,
+   "explanation": "Cost variance (CV = EV - AC) and CPI against the cost baseline reveal overruns in controlling costs.",
+   "source": "PMBOK: control costs / EVM",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-022",
+   "q": "What belongs in a milestone list?",
+   "choices": [
+    "Team birthdays",
+    "Only the end date",
+    "Significant points/events with zero duration marking major progress",
+    "Every task"
+   ],
+   "answer": 2,
+   "explanation": "Milestones are zero-duration markers of significant events (approvals, phase gates, deliveries), not work packages.",
+   "source": "PMBOK: schedule development",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-023",
+   "q": "A deliverable keeps failing verification against requirements. Which document do you check FIRST to trace the requirement to its origin?",
+   "choices": [
+    "Issue log",
+    "Requirements traceability matrix",
+    "Communications plan",
+    "Risk register"
+   ],
+   "answer": 1,
+   "explanation": "The RTM links each requirement from business need through deliverable to test, showing whether the requirement was built and verified as specified.",
+   "source": "PMBOK: requirements traceability matrix",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-024",
+   "q": "Which quality tool shows the relationship between two variables to spot correlation?",
+   "choices": [
+    "Affinity diagram",
+    "Scatter diagram",
+    "Histogram",
+    "Control chart"
+   ],
+   "answer": 1,
+   "explanation": "Scatter diagrams plot paired variables to reveal correlation. Control charts track stability over time; histograms show distributions.",
+   "source": "PMBOK: quality tools",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-025",
+   "q": "A process is within control limits but outside customer specification limits. What does that mean?",
+   "choices": [
+    "Process is broken",
+    "Process is stable but not capable of meeting the requirement - change the process or the spec",
+    "Add more inspectors",
+    "Everything is fine"
+   ],
+   "answer": 1,
+   "explanation": "Control limits = process voice; specification limits = customer voice. Stable but incapable requires process improvement or requirement renegotiation.",
+   "source": "PMBOK: control charts vs specification limits",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-026",
+   "q": "What is management reserve for?",
+   "choices": [
+    "Scope creep",
+    "Team bonuses",
+    "Unknown-unknowns, controlled by management outside the cost baseline",
+    "Known risks"
+   ],
+   "answer": 2,
+   "explanation": "Contingency reserve covers identified risks (inside baseline); management reserve covers unforeseen work and sits outside the baseline under management control.",
+   "source": "PMBOK: reserves analysis",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-027",
+   "q": "A key supplier misses a delivery, threatening the critical path. First action?",
+   "choices": [
+    "Assess impact, check the contract terms, and work a recovery plan with the supplier while evaluating alternatives",
+    "Update the schedule silently",
+    "Blame procurement",
+    "Terminate the contract"
+   ],
+   "answer": 0,
+   "explanation": "Control procurements: assess, apply the contract's remedies, recover collaboratively first; termination is the last resort.",
+   "source": "PMP ECO 2021, Process: control procurements",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-028",
+   "q": "What is 'scope creep'?",
+   "choices": [
+    "Progressive elaboration",
+    "Uncontrolled expansion of scope without adjusting time, cost or resources",
+    "Decomposition",
+    "Approved change control"
+   ],
+   "answer": 1,
+   "explanation": "Scope creep is unapproved scope growth. Controlled changes via integrated change control are legitimate; creep bypasses them.",
+   "source": "PMBOK: scope control",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-029",
+   "q": "Which network diagram relationship says activity B cannot start until activity A finishes?",
+   "choices": [
+    "Start-to-start",
+    "Finish-to-start",
+    "Finish-to-finish",
+    "Start-to-finish"
+   ],
+   "answer": 1,
+   "explanation": "Finish-to-start is the most common dependency: B starts after A finishes.",
+   "source": "PMBOK: precedence diagramming",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-030",
+   "q": "A lag in a schedule network diagram represents:",
+   "choices": [
+    "A deliberate waiting time inserted between dependent activities",
+    "Overtime",
+    "A mistake",
+    "Float"
+   ],
+   "answer": 0,
+   "explanation": "A lag delays the successor deliberately (e.g., wait 2 days for concrete to cure); a lead allows overlap.",
+   "source": "PMBOK: leads and lags",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-031",
+   "q": "What is the primary purpose of the cost baseline?",
+   "choices": [
+    "Set salaries",
+    "Impress the sponsor",
+    "Track invoices",
+    "Time-phased budget used to measure and control cost performance"
+   ],
+   "answer": 3,
+   "explanation": "The approved time-phased budget (excluding management reserve) is the yardstick for CV/CPI throughout execution.",
+   "source": "PMBOK: cost baseline",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-032",
+   "q": "A risk's probability drops after mitigation, but impact stays catastrophic. What should the PM ensure?",
+   "choices": [
+    "Close the risk",
+    "A contingency plan and reserve for the residual risk, plus periodic review",
+    "Ignore the impact",
+    "Transfer it fully"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk with catastrophic impact still needs contingency planning, reserves and review even when probability is low.",
+   "source": "PMP ECO 2021, Process: residual risk management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-033",
+   "q": "Which conflict about schedule is resolved by 'fast tracking'?",
+   "choices": [
+    "Scope increase",
+    "Need to shorten duration by overlapping activities originally planned in sequence",
+    "Budget cut",
+    "Resource shortage"
+   ],
+   "answer": 1,
+   "explanation": "Fast tracking parallelizes sequential activities, shortening duration at the cost of added rework risk.",
+   "source": "PMBOK: schedule compression",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-034",
+   "q": "What is a 'make-or-buy' analysis part of?",
+   "choices": [
+    "Risk identification",
+    "Team building",
+    "Quality planning",
+    "Procurement planning: deciding whether to produce in-house or purchase externally"
+   ],
+   "answer": 3,
+   "explanation": "Plan procurement management includes make-or-buy decisions comparing cost, capability, capacity and risk.",
+   "source": "PMBOK: procurement planning",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-035",
+   "q": "An issue log is primarily used to:",
+   "choices": [
+    "Store contracts",
+    "Track current problems: owner, due date, status until resolution",
+    "List stakeholders",
+    "Record lessons for future projects"
+   ],
+   "answer": 1,
+   "explanation": "The issue log assigns each live problem an owner and deadline and tracks it to closure; lessons learned are recorded separately.",
+   "source": "PMP ECO 2021, Process: issue management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-036",
+   "q": "What does the 'definition of done' protect against in incremental delivery?",
+   "choices": [
+    "Happy stakeholders",
+    "Too many features",
+    "Long meetings",
+    "Undone work masquerading as complete, which corrupts velocity and quality"
+   ],
+   "answer": 3,
+   "explanation": "A clear DoD (tested, documented, reviewed, deployable) prevents partial work being counted as done and hides no technical debt.",
+   "source": "Scrum Guide 2020: Definition of Done",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-037",
+   "q": "When should the bulk of lessons learned be captured?",
+   "choices": [
+    "Only at project end",
+    "Continuously throughout the project, not just at closure",
+    "Never; they are optional",
+    "Only after failure"
+   ],
+   "answer": 1,
+   "explanation": "Capturing lessons continuously keeps them fresh and lets the current project benefit; end-of-project-only capture loses most value.",
+   "source": "PMBOK: lessons learned / knowledge management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-038",
+   "q": "A fixed-price incentive fee contract has a target cost of 100k, target fee 10k, ceiling 120k, share ratio 80/20. Final cost is 110k. What does the seller receive?",
+   "choices": [
+    "108k",
+    "110k",
+    "120k",
+    "118k"
+   ],
+   "answer": 3,
+   "explanation": "Fee = 10k + 20% x (100k - 110k) = 8k; price = 110k + 8k = 118k, under the 120k ceiling. Buyer/seller ratio 80/20 means seller absorbs 20% of overrun via fee.",
+   "source": "PMBOK: FPIF contract math",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-039",
+   "q": "Which process confirms that deliverables are complete and correct with the CUSTOMER?",
+   "choices": [
+    "Close procurements",
+    "Manage quality",
+    "Control quality",
+    "Validate scope (formal acceptance)"
+   ],
+   "answer": 3,
+   "explanation": "Validate scope is formal customer acceptance of completed deliverables; control quality checks correctness internally first.",
+   "source": "PMBOK: validate scope vs control quality",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-040",
+   "q": "A PM discovers the schedule baseline was set without input from the team doing the work. Biggest risk?",
+   "choices": [
+    "None, baselines are fixed",
+    "Early finish",
+    "Too much float",
+    "Unrealistic commitments, missed dates and team disengagement"
+   ],
+   "answer": 3,
+   "explanation": "Estimates without the doers' input lack accuracy and ownership; rebaseline with team involvement through change control.",
+   "source": "PMP ECO 2021, Process: schedule management / People: commitment",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-041",
+   "q": "What is the '100% rule' in a WBS?",
+   "choices": [
+    "All risks are listed",
+    "The WBS captures 100% of project scope - nothing more, nothing less",
+    "Every task has one owner",
+    "Budget equals estimates"
+   ],
+   "answer": 1,
+   "explanation": "The WBS must include all deliverable-oriented work in scope and nothing outside it, so scope is fully defined and bounded.",
+   "source": "PMBOK: WBS 100% rule",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-042",
+   "q": "Variance analysis shows a work package finished 20% under budget. What should the PM check before celebrating?",
+   "choices": [
+    "Whether scope/quality was reduced or estimates padded, then release or reallocate savings per governance",
+    "Spend it on team gifts",
+    "Hide the savings",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explanation": "Underruns can signal missing scope or quality shortcuts. Verify completeness first, then handle savings per financial governance.",
+   "source": "PMBOK: variance analysis",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-043",
+   "q": "What is the main advantage of a time-and-materials contract for the buyer?",
+   "choices": [
+    "Fixed total cost",
+    "Flexibility when scope is unclear, with seller rates fixed but quantity open",
+    "No need to manage the seller",
+    "Seller bears all risk"
+   ],
+   "answer": 1,
+   "explanation": "T&M fits uncertain scope: rates are set but effort varies, so the buyer must actively manage hours; cost risk stays mostly with the buyer.",
+   "source": "PMBOK: contract types",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-044",
+   "q": "During a phase gate review, the sponsor questions whether benefits still justify continuation. Which document answers this?",
+   "choices": [
+    "Team charter",
+    "Risk register",
+    "WBS dictionary",
+    "Business case (and benefits management plan), updated with current forecasts"
+   ],
+   "answer": 3,
+   "explanation": "Phase gates compare the project's evolving viability against the business case and benefits plan to decide go/no-go.",
+   "source": "PMP ECO 2021, Business Environment: business case review",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-045",
+   "q": "A project must compress by 2 weeks with no budget for crashing. What remains?",
+   "choices": [
+    "Nothing can be done",
+    "Cut testing",
+    "Fast track where logic allows and negotiate scope/date trade-offs transparently",
+    "Demand overtime"
+   ],
+   "answer": 2,
+   "explanation": "Without funds for added resources, resequencing (fast tracking) and scope negotiation are the honest levers; cutting quality hides the cost.",
+   "source": "PMBOK: schedule compression trade-offs",
+   "sh": "ok"
+  }
+ ]
+}
