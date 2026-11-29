@@ -51,6 +51,10 @@ ThemeData _withArabic(ThemeData t) => t.copyWith(
 String _lang = 'en';
 Brightness _bright = Brightness.light;
 
+// Seeded repository so screenshot goldens are deterministic: an unseeded
+// Random() shuffles answer choices differently every run.
+final _repo = QuestionRepository(shuffleSeed: 7);
+
 Future<void> _pumpScreen(
   WidgetTester tester,
   Widget child,
@@ -63,7 +67,10 @@ Future<void> _pumpScreen(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [prefsProvider.overrideWithValue(prefs)],
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        questionRepositoryProvider.overrideWithValue(_repo),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: _withArabic(AppTheme.build(_bright)),
@@ -88,7 +95,7 @@ void main() {
     // Seed realistic progress from real bank ids so the home screenshot
     // shows a live app, including the weakest-area card.
     final today = DateTime.now().toIso8601String().substring(0, 10);
-    final bank = QuestionRepository();
+    final bank = _repo;
     final all = await tester.runAsync(() => bank.allQuestions()) ?? [];
     final catIds = <String>[];
     for (final q in all) {
@@ -135,7 +142,7 @@ void main() {
     });
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
 
-    final repo = QuestionRepository();
+    final repo = _repo;
     final general = (await tester.runAsync(() => repo.questionsFor('people')))!;
     final hazmat = (await tester.runAsync(() => repo.questionsFor('process')))!;
 

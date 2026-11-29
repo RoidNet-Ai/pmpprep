@@ -1840,6 +1840,356 @@
    "explanation": "Tailoring selects and scales the processes, inputs and artifacts that fit the project's size, risk and complexity. Blindly applying everything to a tiny project adds cost without value.",
    "source": "PMP ECO 2021, Process domain (tailoring)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-r-136",
+   "q": "How does progressive elaboration differ from rolling wave planning?",
+   "choices": [
+    "They are opposites",
+    "Progressive elaboration is the principle of refining detail as information emerges; rolling wave is its scheduling application",
+    "Rolling wave is for budgets only",
+    "Neither is used anymore"
+   ],
+   "answer": 1,
+   "explanation": "Rolling wave planning is the technique; progressive elaboration is the broader principle behind it.",
+   "source": "PMBOK Guide 7th ed., planning",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-137",
+   "q": "What does a WBS dictionary add to the WBS?",
+   "choices": [
+    "A second WBS",
+    "Detailed descriptions of each work package: scope, owner, estimates and acceptance criteria",
+    "A glossary of acronyms",
+    "Risk scores"
+   ],
+   "answer": 1,
+   "explanation": "The dictionary defines each work package so the person executing it needs no further interpretation.",
+   "source": "PMBOK Guide 7th ed., scope",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-138",
+   "q": "How does the schedule management plan differ from the schedule baseline?",
+   "choices": [
+    "They are identical",
+    "The plan sets rules for building and controlling the schedule; the baseline is the approved schedule itself",
+    "The baseline comes first",
+    "The plan is optional"
+   ],
+   "answer": 1,
+   "explanation": "The management plan is the rulebook (units, thresholds, update rules); the baseline is the approved timeline measured against.",
+   "source": "PMBOK Guide 7th ed., schedule",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-139",
+   "q": "Using PERT, what is the standard deviation of an activity estimated at 4 optimistic, 10 most likely and 22 pessimistic days?",
+   "choices": [
+    "3 days",
+    "18 days",
+    "10 days",
+    "6 days"
+   ],
+   "answer": 0,
+   "explanation": "Sigma = (P - O) / 6 = (22 - 4) / 6 = 3 days. The PERT mean would be (4 + 40 + 22)/6 = 11.",
+   "source": "PMBOK Guide 7th ed., estimating",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-140",
+   "q": "A PERT estimate has mean 20 days and sigma 2 days. Which range covers roughly 95% of outcomes?",
+   "choices": [
+    "18-22",
+    "16-24",
+    "14-26",
+    "20-24"
+   ],
+   "answer": 1,
+   "explanation": "About 95% of a normal distribution falls within two standard deviations: 20 +/- 4 = 16 to 24 days.",
+   "source": "PMBOK Guide 7th ed., estimating statistics",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-141",
+   "q": "A project shows two paths with equal longest duration. What does this mean for risk?",
+   "choices": [
+    "Nothing",
+    "Two critical paths double the chance of delay; a slip on either delays the project",
+    "The schedule is wrong",
+    "Float doubles"
+   ],
+   "answer": 1,
+   "explanation": "Multiple critical paths increase schedule risk because more activities carry zero float.",
+   "source": "PMBOK Guide 7th ed., schedule risk",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-142",
+   "q": "A schedule shows negative total float of 5 days on the critical path. What does this mean?",
+   "choices": [
+    "Five days of slack",
+    "The imposed date is 5 days inside the computed finish; compression is mandatory",
+    "An extra holiday",
+    "A calculation error"
+   ],
+   "answer": 1,
+   "explanation": "Negative float means the current plan misses the constraint; the PM must crash, fast-track or renegotiate.",
+   "source": "PMBOK Guide 7th ed., schedule control",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-143",
+   "q": "BAC = 500k, EV = 250k, CPI = 0.8. What is the EAC assuming current cost performance continues?",
+   "choices": [
+    "625k",
+    "400k",
+    "500k",
+    "580k"
+   ],
+   "answer": 0,
+   "explanation": "EAC = BAC / CPI = 500 / 0.8 = 625k when cost variance is expected to continue at the same rate.",
+   "source": "PMBOK Guide 7th ed., earned value",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-144",
+   "q": "BAC = 300k and EAC = 360k. What is the VAC (variance at completion)?",
+   "choices": [
+    "+60k",
+    "-60k",
+    "0",
+    "+360k"
+   ],
+   "answer": 1,
+   "explanation": "VAC = BAC - EAC = 300 - 360 = -60k; the project forecasts a 60k overrun.",
+   "source": "PMBOK Guide 7th ed., earned value",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-145",
+   "q": "When is the EAC = AC + (BAC - EV) formula preferred over BAC / CPI?",
+   "choices": [
+    "Always",
+    "When the earlier cost variance was a one-off and remaining work should proceed at the planned rate",
+    "When CPI is stable",
+    "Never"
+   ],
+   "answer": 1,
+   "explanation": "The 'atypical variance' formula assumes future work meets plan; BAC/CPI assumes the variance continues.",
+   "source": "PMBOK Guide 7th ed., earned value",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-146",
+   "q": "What is design of experiments (DOE) used for in quality management?",
+   "choices": [
+    "Surveys",
+    "Systematically varying factors to find which combination optimizes the outcome",
+    "Hiring testers",
+    "Writing test cases"
+   ],
+   "answer": 1,
+   "explanation": "DOE tests multiple variables together, revealing interactions one-factor-at-a-time testing misses.",
+   "source": "PMBOK Guide 7th ed., quality tools",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-147",
+   "q": "Why might a project use statistical sampling instead of inspecting every deliverable?",
+   "choices": [
+    "Sampling is always better",
+    "Inspecting 100% of a large population costs more than the defects it prevents",
+    "Standards forbid full inspection",
+    "It hides defects"
+   ],
+   "answer": 1,
+   "explanation": "Sampling gives statistically valid quality confidence at a fraction of full-inspection cost.",
+   "source": "PMBOK Guide 7th ed., quality",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-148",
+   "q": "What does funding limit reconciliation resolve?",
+   "choices": [
+    "Team bonuses",
+    "Mismatches between the cost baseline's spending curve and when funds are actually released",
+    "Currency exchange",
+    "Vendor invoices"
+   ],
+   "answer": 1,
+   "explanation": "Spending is rescheduled to stay inside funding availability, which can force schedule adjustments.",
+   "source": "PMBOK Guide 7th ed., cost",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-149",
+   "q": "An S-curve plots which earned value data?",
+   "choices": [
+    "Defects over time",
+    "Cumulative planned value, earned value and actual cost over the project",
+    "Team size",
+    "Risk scores"
+   ],
+   "answer": 1,
+   "explanation": "The cumulative S-curve makes PV/EV/AC divergence visible at a glance for cost control.",
+   "source": "PMBOK Guide 7th ed., cost/EVM",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-150",
+   "q": "How do risk appetite, tolerance and threshold relate?",
+   "choices": [
+    "They are synonyms",
+    "Appetite is overall willingness to take risk; tolerance is the acceptable variance around objectives; threshold is the trigger point for action",
+    "Threshold is largest",
+    "Tolerance is for budgets only"
+   ],
+   "answer": 1,
+   "explanation": "Appetite sets the attitude, tolerance the acceptable range, and thresholds the specific points that demand response.",
+   "source": "PMBOK Guide 7th ed., risk definitions",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-151",
+   "q": "What is a risk breakdown structure (RBS)?",
+   "choices": [
+    "A team chart",
+    "A hierarchy of risk categories that organizes identification and analysis",
+    "A WBS of deliverables",
+    "A contract type"
+   ],
+   "answer": 1,
+   "explanation": "The RBS decomposes risk sources (technical, external, organizational...) so identification is systematic.",
+   "source": "PMBOK Guide 7th ed., risk",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-152",
+   "q": "What does a risk data quality assessment evaluate?",
+   "choices": [
+    "Risk scores only",
+    "Whether the data used to assess a risk is accurate, complete, reliable and current",
+    "Database speed",
+    "Analyst seniority"
+   ],
+   "answer": 1,
+   "explanation": "Poor-quality risk data invalidates the analysis built on it; this assessment flags which assessments to distrust.",
+   "source": "PMBOK Guide 7th ed., qualitative risk",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-153",
+   "q": "Estimates in a workshop keep landing 30% below historical actuals for similar work. What is this called?",
+   "choices": [
+    "Good luck",
+    "Optimism bias, corrected by reference-class forecasting",
+    "A rounding habit",
+    "Sandbagging"
+   ],
+   "answer": 1,
+   "explanation": "Optimism bias is systematic; reference-class forecasting anchors estimates in actual outcomes of comparable projects.",
+   "source": "PMBOK Guide 7th ed., estimating; Flyvbjerg reference-class forecasting",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-154",
+   "q": "How does a fallback plan differ from a contingency plan?",
+   "choices": [
+    "It is cheaper",
+    "It is the plan B executed when the contingency plan itself proves insufficient",
+    "It replaces the risk register",
+    "It needs no trigger"
+   ],
+   "answer": 1,
+   "explanation": "Contingency is the primary response if the risk occurs; fallback covers the case where that response fails.",
+   "source": "PMBOK Guide 7th ed., risk responses",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-155",
+   "q": "What is a risk trigger?",
+   "choices": [
+    "A risk owner",
+    "An early warning sign (like a missed vendor milestone) that a risk is about to occur",
+    "A contract clause",
+    "A meeting type"
+   ],
+   "answer": 1,
+   "explanation": "Triggers give the team advance warning to launch the planned response in time.",
+   "source": "PMBOK Guide 7th ed., risk monitoring",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-156",
+   "q": "A decision tree shows: buy component (cost 40k) vs build (60% chance of 30k success, 40% chance of 90k rework). What is the build EMV?",
+   "choices": [
+    "54k",
+    "40k",
+    "60k",
+    "30k"
+   ],
+   "answer": 0,
+   "explanation": "Build EMV = 0.6 x 30k + 0.4 x 90k = 18k + 36k = 54k; buying at 40k is cheaper in expectation.",
+   "source": "PMBOK Guide 7th ed., quantitative risk",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-157",
+   "q": "How does sole source differ from single source procurement?",
+   "choices": [
+    "They are identical",
+    "Sole source means only one seller exists; single source means the buyer chose one among several",
+    "Single source is illegal",
+    "Sole source needs bids"
+   ],
+   "answer": 1,
+   "explanation": "Sole source is a market condition; single source is a buyer preference, which carries more justification burden.",
+   "source": "PMBOK Guide 7th ed., procurement",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-158",
+   "q": "What is the purpose of a bidder conference?",
+   "choices": [
+    "Awarding the contract",
+    "Ensuring all prospective sellers get identical clarifications before proposals are due",
+    "Negotiating price",
+    "Signing the contract"
+   ],
+   "answer": 1,
+   "explanation": "Bidder conferences keep competition fair by giving every seller the same information at the same time.",
+   "source": "PMBOK Guide 7th ed., procurement",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-159",
+   "q": "Why conduct a procurement audit at contract closeout?",
+   "choices": [
+    "To blame the seller",
+    "To capture lessons on the procurement process for future contracts and settle records",
+    "To delay payment",
+    "It is optional trivia"
+   ],
+   "answer": 1,
+   "explanation": "Procurement audits document what worked in sourcing, negotiation and administration for the OPA library.",
+   "source": "PMBOK Guide 7th ed., procurement closure",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-160",
+   "q": "What does communication requirements analysis determine?",
+   "choices": [
+    "Email quotas",
+    "The information each stakeholder actually needs, its format, frequency and channel",
+    "The meeting room size",
+    "The org chart"
+   ],
+   "answer": 1,
+   "explanation": "Analysis matches communication to genuine stakeholder need, avoiding both gaps and noise.",
+   "source": "PMBOK Guide 7th ed., communications",
+   "sh": "ok"
   }
  ]
 }

@@ -8,14 +8,14 @@ import '../models/question.dart';
 
 /// Loads the offline question bank from bundled JSON assets.
 class QuestionRepository {
-  QuestionRepository();
+  QuestionRepository({int? shuffleSeed}) : _rng = Random(shuffleSeed);
 
   static const String _manifestPath = 'assets/questions/manifest.json';
   static String _categoryPath(String id) => 'assets/questions/$id.json';
 
   List<QuizCategory>? _categories;
   final Map<String, List<Question>> _cache = {};
-  final Random _rng = Random();
+  final Random _rng;
 
   /// Categories with fewer questions than this are hidden everywhere until
   /// they are filled, so users never see a nearly empty endorsement test.

@@ -1770,6 +1770,356 @@
    "explanation": "Lean's wastes in software include extra features, partially done work, relearning, handoffs, task switching, delays and defects. Features nobody uses are pure inventory: built, tested and maintained for nothing.",
    "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (lean: seven wastes)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-a-131",
+   "q": "In WSJF (weighted shortest job first), how is priority calculated?",
+   "choices": [
+    "Effort times value",
+    "Cost of delay divided by job size",
+    "Revenue minus cost",
+    "Story points times risk"
+   ],
+   "answer": 1,
+   "explanation": "WSJF sequences work by cost of delay over duration: small items with high delay cost go first.",
+   "source": "PMI PMP ECO, agile delivery; SAFe WSJF definition",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-132",
+   "q": "In BDD, a requirement is written as 'Given a logged-in user, When they add an item, Then the cart total updates'. What is this format called?",
+   "choices": [
+    "Use case",
+    "Gherkin",
+    "Pseudo-code",
+    "Wireframe"
+   ],
+   "answer": 1,
+   "explanation": "Gherkin's Given/When/Then expresses behavior examples that become executable acceptance tests.",
+   "source": "PMI PMP ECO, agile requirements; Cucumber Gherkin reference",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-133",
+   "q": "How does acceptance test-driven development (ATDD) differ from TDD?",
+   "choices": [
+    "ATDD is only for testers",
+    "The whole team defines acceptance tests from the story first, then builds to satisfy them",
+    "ATDD skips unit tests",
+    "TDD happens after release"
+   ],
+   "answer": 1,
+   "explanation": "ATDD starts each story with collaboratively written acceptance tests; TDD cycles unit-level red-green-refactor.",
+   "source": "PMI PMP ECO, agile engineering practices",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-134",
+   "q": "What distinguishes mob programming from pair programming?",
+   "choices": [
+    "It is remote only",
+    "The whole team works on one item at one workstation, rotating the driver",
+    "Two managers supervise",
+    "It bans discussion"
+   ],
+   "answer": 1,
+   "explanation": "Mob programming puts the entire team on one problem with one keyboard, rotating drivers on a timer.",
+   "source": "PMI PMP ECO, agile team practices",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-135",
+   "q": "Why would a team deliberately run chaos engineering experiments in production?",
+   "choices": [
+    "To punish weak services",
+    "To verify the system survives real failures before users discover them",
+    "To reduce cloud costs",
+    "To test the backup tapes"
+   ],
+   "answer": 1,
+   "explanation": "Controlled failure injection (killing instances, adding latency) proves resilience assumptions under real conditions.",
+   "source": "PMI PMP ECO, agile delivery; chaos engineering practice",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-136",
+   "q": "A service has a 99.9% availability SLO. What does the remaining 0.1% represent?",
+   "choices": [
+    "Planned maintenance",
+    "The error budget: acceptable unreliability that can be 'spent' on releases",
+    "A rounding error",
+    "The monitoring cost"
+   ],
+   "answer": 1,
+   "explanation": "Error budgets quantify tolerable failure; when the budget is spent, the team stops shipping and hardens instead.",
+   "source": "PMI PMP ECO, agile delivery; Google SRE error budgets",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-137",
+   "q": "In Lean terms, developers waiting three days for test-environment access is which waste?",
+   "choices": [
+    "Overproduction",
+    "Waiting (delay)",
+    "Defects",
+    "Motion"
+   ],
+   "answer": 1,
+   "explanation": "Idle time blocked on a dependency is classic waiting waste; fixing the bottleneck removes it.",
+   "source": "PMI PMP ECO, lean principles",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-138",
+   "q": "What does kaizen contribute to an agile team?",
+   "choices": [
+    "A yearly audit",
+    "Continuous small improvements owned by the team itself",
+    "A new org chart",
+    "Longer sprints"
+   ],
+   "answer": 1,
+   "explanation": "Kaizen is continuous incremental improvement, the habit behind effective retrospectives.",
+   "source": "PMI PMP ECO, lean principles",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-139",
+   "q": "What does value stream mapping reveal that a Gantt chart cannot?",
+   "choices": [
+    "Resource salaries",
+    "Where lead time is actually consumed, especially queues and handoffs between steps",
+    "The critical path",
+    "Task owners"
+   ],
+   "answer": 1,
+   "explanation": "Mapping every step with its wait times exposes delays between activities, the biggest source of lead time.",
+   "source": "PMI PMP ECO, lean techniques",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-140",
+   "q": "Which metric best predicts whether a release's quality is improving over time?",
+   "choices": [
+    "Lines of code per day",
+    "Escaped defects found by customers per release",
+    "Hours logged",
+    "Meetings attended"
+   ],
+   "answer": 1,
+   "explanation": "Escaped defects measure quality as the customer experiences it; a falling trend shows real improvement.",
+   "source": "PMI PMP ECO, agile quality metrics",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-141",
+   "q": "Why would a team use Monte Carlo simulation on its historical throughput instead of average velocity?",
+   "choices": [
+    "It is simpler",
+    "It yields a probability distribution of completion dates instead of one fragile number",
+    "It removes the need for a backlog",
+    "It works without data"
+   ],
+   "answer": 1,
+   "explanation": "Sampling past throughput thousands of times produces odds like '85% chance by June 10', far more honest than one average.",
+   "source": "PMI PMP ECO, agile forecasting",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-142",
+   "q": "What is refactoring?",
+   "choices": [
+    "Rewriting from scratch",
+    "Improving code structure without changing its external behavior, in small verified steps",
+    "Deleting unused features",
+    "Upgrading frameworks"
+   ],
+   "answer": 1,
+   "explanation": "Refactoring keeps behavior constant while cleaning design, so the system stays cheap to change.",
+   "source": "PMI PMP ECO, agile engineering practices",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-143",
+   "q": "What problem does collective code ownership solve?",
+   "choices": [
+    "Slow compilers",
+    "Knowledge silos and bottlenecks where only one person dares touch a module",
+    "Too many meetings",
+    "License costs"
+   ],
+   "answer": 1,
+   "explanation": "When anyone may improve any code, bottlenecks and 'that is not my module' stalls disappear.",
+   "source": "PMI PMP ECO, XP practices",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-144",
+   "q": "How do OKRs (objectives and key results) help an agile team?",
+   "choices": [
+    "They replace the backlog",
+    "They connect sprint work to measurable outcomes the organization cares about",
+    "They set individual bonuses",
+    "They remove the need for reviews"
+   ],
+   "answer": 1,
+   "explanation": "OKRs state the objective and measurable results; the team's backlog then serves those results.",
+   "source": "PMI PMP ECO, agile alignment",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-145",
+   "q": "In the Cynefin framework, a domain where cause and effect are only clear in hindsight calls for which approach?",
+   "choices": [
+    "Best practices",
+    "Probing with safe-to-fail experiments, then sensing and responding",
+    "A detailed upfront plan",
+    "Doing nothing"
+   ],
+   "answer": 1,
+   "explanation": "Cynefin's complex domain suits probe-sense-respond; agile iterations are exactly such probes.",
+   "source": "PMI PMP ECO, agile mindset; Cynefin framework",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-146",
+   "q": "What does the Stacey matrix use to pick a delivery approach?",
+   "choices": [
+    "Budget and team size",
+    "Degree of requirement certainty and level of technical/technology uncertainty",
+    "Vendor location",
+    "Contract type"
+   ],
+   "answer": 1,
+   "explanation": "High agreement plus high certainty fits predictive work; low on either axis pushes toward iterative/agile approaches.",
+   "source": "PMI PMP ECO, approach selection; Stacey matrix",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-147",
+   "q": "In the Shu-Ha-Ri model, how should a coach treat a 'Shu' (beginner) agile team?",
+   "choices": [
+    "Let them invent everything",
+    "Teach one proven way to follow exactly before adapting it",
+    "Skip all practices",
+    "Give them the hardest project"
+   ],
+   "answer": 1,
+   "explanation": "Beginners master the rules as taught (Shu) before they may bend them (Ha) or transcend them (Ri).",
+   "source": "PMI PMP ECO, agile coaching; Shu-Ha-Ri model",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-148",
+   "q": "A line worker pulls the 'Andon cord' in lean manufacturing. What is the software equivalent?",
+   "choices": [
+    "Ignoring failing builds",
+    "Anyone may stop the pipeline on a serious defect, and the team swarms to fix it first",
+    "Releasing at night",
+    "Deleting the defect log"
+   ],
+   "answer": 1,
+   "explanation": "Stop-the-line authority means quality problems halt delivery until fixed, preventing defect accumulation.",
+   "source": "PMI PMP ECO, lean principles",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-149",
+   "q": "In Kanban, what is an 'expedite' class of service?",
+   "choices": [
+    "A bigger team",
+    "A lane with strict limits letting true emergencies jump queues at a known cost",
+    "Overtime pay",
+    "A faster server"
+   ],
+   "answer": 1,
+   "explanation": "Classes of service give different work items different treatment rules; expedite handles emergencies transparently.",
+   "source": "PMI PMP ECO, Kanban method",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-150",
+   "q": "When is affinity estimation preferable to planning poker?",
+   "choices": [
+    "For one story",
+    "For quickly sizing a large backlog of many items by grouping similar ones",
+    "For fixed-price bids",
+    "For bug triage"
+   ],
+   "answer": 1,
+   "explanation": "Affinity grouping sizes dozens of stories fast by relative comparison; poker suits fewer, contested items.",
+   "source": "PMI PMP ECO, agile estimation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-151",
+   "q": "What does an 'ideal day' estimate measure that an elapsed-day estimate does not?",
+   "choices": [
+    "Calendar dates",
+    "Effort assuming zero interruptions, meetings or context switches",
+    "Overtime",
+    "Team happiness"
+   ],
+   "answer": 1,
+   "explanation": "Ideal days capture pure effort; elapsed time then stretches by the team's actual focus factor.",
+   "source": "PMI PMP ECO, agile estimation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-152",
+   "q": "What is dual-track agile?",
+   "choices": [
+    "Two backlogs",
+    "A discovery track validating ideas in parallel with a delivery track building validated ones",
+    "Two scrum masters",
+    "Daily releases"
+   ],
+   "answer": 1,
+   "explanation": "Discovery and delivery run concurrently so the team only builds what discovery has already validated.",
+   "source": "PMI PMP ECO, product discovery practice",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-153",
+   "q": "After an outage, a blameless postmortem focuses on what?",
+   "choices": [
+    "Who caused it",
+    "What system conditions and processes allowed the failure, and how to change them",
+    "Legal liability",
+    "Cutting the on-call rota"
+   ],
+   "answer": 1,
+   "explanation": "Blamelessness keeps people honest; fixes target conditions and process, not individuals.",
+   "source": "PMI PMP ECO, agile/DevOps culture",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-154",
+   "q": "What is the purpose of Kanban's replenishment cadence meeting?",
+   "choices": [
+    "Daily status",
+    "Selecting which ready candidates move into the board's input queue",
+    "Salary review",
+    "Tool selection"
+   ],
+   "answer": 1,
+   "explanation": "Replenishment pulls new items into the system based on capacity and priority, keeping the board fed.",
+   "source": "PMI PMP ECO, Kanban method",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-155",
+   "q": "In lean terms, building features nobody asked for 'because we have capacity' is which waste?",
+   "choices": [
+    "Waiting",
+    "Overproduction",
+    "Transportation",
+    "Talent"
+   ],
+   "answer": 1,
+   "explanation": "Unneeded output is overproduction, the worst lean waste because it creates all the others.",
+   "source": "PMI PMP ECO, lean principles",
+   "sh": "ok"
   }
  ]
 }

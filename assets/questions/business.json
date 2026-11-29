@@ -1490,6 +1490,356 @@
    "explanation": "OPAs are the organization's reusable internal assets: templates, historical information, processes and lessons learned. Updating them at closure is how the next project starts smarter than this one did.",
    "source": "PMP ECO 2021, Business Environment domain (OPA updates at closure)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-b-111",
+   "q": "What does a PESTLE analysis add to a project's business case?",
+   "choices": [
+    "Team salaries",
+    "A scan of political, economic, social, technological, legal and environmental forces",
+    "A WBS",
+    "Test coverage"
+   ],
+   "answer": 1,
+   "explanation": "PESTLE structures external-factor scanning so the case reflects the real environment the project operates in.",
+   "source": "PMBOK Guide 7th ed., business environment; PESTLE framework",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-112",
+   "q": "A business case shows benefits of $4M against costs of $2.5M. What is the benefit-cost ratio?",
+   "choices": [
+    "1.6",
+    "0.625",
+    "2.5",
+    "4.0"
+   ],
+   "answer": 0,
+   "explanation": "BCR = benefits / costs = 4 / 2.5 = 1.6; above 1.0 the project creates value.",
+   "source": "PMBOK Guide 7th ed., project finance basics",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-113",
+   "q": "A PMO that directly manages projects with its own project managers is which type?",
+   "choices": [
+    "Supportive",
+    "Controlling",
+    "Directive",
+    "Advisory"
+   ],
+   "answer": 2,
+   "explanation": "Directive PMOs run projects themselves; supportive PMOs advise, controlling PMOs enforce compliance.",
+   "source": "PMBOK Guide 7th ed., PMO types",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-114",
+   "q": "What is a minimum business increment (MBI)?",
+   "choices": [
+    "The smallest team size",
+    "The smallest releasable chunk that delivers usable value to a stakeholder",
+    "The minimum viable team",
+    "A budget floor"
+   ],
+   "answer": 1,
+   "explanation": "An MBI is the smallest release that a customer or stakeholder can actually use and value.",
+   "source": "PMI Disciplined Agile, MBI concept",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-115",
+   "q": "Before collecting large-scale personal data, the legal team requires a systematic privacy risk assessment. What is this called?",
+   "choices": [
+    "A sprint review",
+    "A data protection impact assessment (DPIA)",
+    "A code review",
+    "A phase gate"
+   ],
+   "answer": 1,
+   "explanation": "A DPIA identifies and mitigates privacy risks of processing personal data; GDPR mandates it for high-risk processing.",
+   "source": "GDPR art. 35; PMBOK Guide 7th ed., compliance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-116",
+   "q": "A project builds a public web portal. Which standard defines accessibility for disabled users?",
+   "choices": [
+    "ISO 9001",
+    "WCAG",
+    "ITIL",
+    "COBIT"
+   ],
+   "answer": 1,
+   "explanation": "WCAG (Web Content Accessibility Guidelines) defines web accessibility and is referenced by disability laws in many jurisdictions.",
+   "source": "W3C WCAG; PMBOK Guide 7th ed., compliance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-117",
+   "q": "A team member is offered an expensive gift by a vendor during procurement. Under the PMI Code of Ethics, the member should:",
+   "choices": [
+    "Accept if under $100",
+    "Decline and disclose the offer per the gifts policy",
+    "Share it with the team",
+    "Accept but not tell anyone"
+   ],
+   "answer": 1,
+   "explanation": "The PMI Code requires avoiding conflicts of interest and refusing gifts that could influence decisions, with disclosure.",
+   "source": "PMI Code of Ethics and Professional Conduct",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-118",
+   "q": "What distinguishes a business requirement from a stakeholder requirement?",
+   "choices": [
+    "Nothing",
+    "Business requirements state organizational goals; stakeholder requirements describe what specific groups need to reach them",
+    "Stakeholder requirements are always technical",
+    "Business requirements come last"
+   ],
+   "answer": 1,
+   "explanation": "Business requirements define the 'why' at the organizational level; stakeholder requirements refine the needs of affected groups.",
+   "source": "PMI BA Practice Guide, requirements levels",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-119",
+   "q": "Which requirements must be scheduled first regardless of stakeholder enthusiasm?",
+   "choices": [
+    "The most exciting",
+    "Legally mandated compliance requirements with hard deadlines",
+    "The cheapest",
+    "The sponsor's favorites"
+   ],
+   "answer": 1,
+   "explanation": "Mandatory compliance with fixed legal dates outranks discretionary scope; missing it can void the entire product.",
+   "source": "PMBOK Guide 7th ed., compliance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-120",
+   "q": "In stage-gate governance, what are 'tolerances'?",
+   "choices": [
+    "Team working hours",
+    "Pre-agreed deviation limits within which the PM may act without escalation",
+    "Budget totals",
+    "Defect counts"
+   ],
+   "answer": 1,
+   "explanation": "Tolerances define the PM's authority band for time, cost and scope; a forecast breach triggers escalation.",
+   "source": "PRINCE2, manage by exception; PMBOK Guide 7th ed., governance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-121",
+   "q": "What triggers exception reporting to a steering committee?",
+   "choices": [
+    "Every weekly meeting",
+    "A forecast breach of agreed tolerances",
+    "A completed milestone",
+    "A new team member"
+   ],
+   "answer": 1,
+   "explanation": "Manage-by-exception means the committee hears about deviations outside tolerance, not routine progress.",
+   "source": "PRINCE2, exception management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-122",
+   "q": "What does a business readiness assessment check before go-live?",
+   "choices": [
+    "Code coverage",
+    "Whether people, processes, training and support can actually adopt the deliverable",
+    "Server rack space",
+    "Logo colors"
+   ],
+   "answer": 1,
+   "explanation": "Readiness assessments confirm the organization can absorb the change, the top cause of failed adoption.",
+   "source": "PMBOK Guide 7th ed., organizational change",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-123",
+   "q": "Which metric measures customer loyalty as a project benefit?",
+   "choices": [
+    "Velocity",
+    "Net Promoter Score (likelihood to recommend)",
+    "Story points",
+    "Uptime"
+   ],
+   "answer": 1,
+   "explanation": "NPS asks how likely customers are to recommend, a standard outcome metric for customer-facing benefits.",
+   "source": "PMI benefits realization; Reichheld NPS",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-124",
+   "q": "What is a 'fast follower' strategy's project implication?",
+   "choices": [
+    "Build everything first",
+    "Let others prove the market, then deliver quickly with lessons from their mistakes",
+    "Avoid competition",
+    "Skip testing"
+   ],
+   "answer": 1,
+   "explanation": "Fast followers trade first-mover risk for speed once the market is proven; projects emphasize rapid delivery.",
+   "source": "PMBOK Guide 7th ed., strategic alignment",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-125",
+   "q": "What is a regulatory sandbox?",
+   "choices": [
+    "A fine",
+    "A supervised space to trial innovations under relaxed rules before full compliance applies",
+    "A legal document",
+    "A test server"
+   ],
+   "answer": 1,
+   "explanation": "Sandboxes let firms pilot products with regulator oversight, reducing compliance risk for novel offerings.",
+   "source": "PMBOK Guide 7th ed., business environment; FCA sandbox",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-126",
+   "q": "What obligations typically begin when a warranty period starts after handover?",
+   "choices": [
+    "None",
+    "The delivering organization fixes covered defects for the agreed warranty window",
+    "The team disbands liability-free",
+    "The customer pays extra"
+   ],
+   "answer": 1,
+   "explanation": "Warranty terms define post-handover defect responsibilities; projects must plan for this support window.",
+   "source": "PMBOK Guide 7th ed., transition/closure",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-127",
+   "q": "Why must a project inventory its open-source components?",
+   "choices": [
+    "For marketing",
+    "License obligations (copyleft, attribution) and security advisories apply to every included component",
+    "For color schemes",
+    "Open source has no rules"
+   ],
+   "answer": 1,
+   "explanation": "A software bill of materials enables license compliance and fast response to vulnerabilities like Log4Shell.",
+   "source": "PMBOK Guide 7th ed., compliance; SBOM practice",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-128",
+   "q": "Unofficial 'shadow IT' systems built by business units threaten which project outcome most directly?",
+   "choices": [
+    "Parking space",
+    "Benefits realization, when users bypass the delivered solution",
+    "Cable management",
+    "Office layout"
+   ],
+   "answer": 1,
+   "explanation": "Shadow IT signals unmet needs and fragments data; adoption of the official solution and its benefits suffer.",
+   "source": "PMBOK Guide 7th ed., benefits/adoption",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-129",
+   "q": "What does delegation of authority define in project governance?",
+   "choices": [
+    "Holiday schedules",
+    "Who may approve which decisions, changes and spend levels",
+    "Email etiquette",
+    "Desk assignments"
+   ],
+   "answer": 1,
+   "explanation": "A delegation matrix makes decision rights explicit, preventing both bottlenecks and unauthorized commitments.",
+   "source": "PMBOK Guide 7th ed., governance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-130",
+   "q": "What are 'kill criteria' for a project?",
+   "choices": [
+    "Staffing cuts",
+    "Pre-agreed conditions under which the project will be stopped",
+    "Defect thresholds",
+    "Test cases"
+   ],
+   "answer": 1,
+   "explanation": "Defining stop conditions up front defeats sunk-cost escalation and frees resources early when a project stops making sense.",
+   "source": "PMBOK Guide 7th ed., governance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-131",
+   "q": "A project's assumptions collapse after a market shift, but the technology is sound. What option sits between continue and cancel?",
+   "choices": [
+    "Nothing",
+    "Pivot: redirect the work toward a revised business case",
+    "Hide the change",
+    "Fire the sponsor"
+   ],
+   "answer": 1,
+   "explanation": "A pivot keeps validated work and re-aims it at the new opportunity, with a revised business case and approval.",
+   "source": "PMBOK Guide 7th ed., business case review",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-132",
+   "q": "Why does a project align its architecture decisions with enterprise architecture?",
+   "choices": [
+    "It is fashionable",
+    "So the solution integrates, stays supportable and avoids duplicating organization-wide platforms",
+    "To please vendors",
+    "To slow delivery"
+   ],
+   "answer": 1,
+   "explanation": "EA alignment prevents incompatible one-off systems that inflate long-term operating cost.",
+   "source": "PMBOK Guide 7th ed., EEF; TOGAF alignment",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-133",
+   "q": "What does a capability maturity assessment tell a sponsor about a planned transformation?",
+   "choices": [
+    "Nothing useful",
+    "Whether the organization can absorb the change, and what maturity gaps the project must close first",
+    "Only the budget",
+    "Team birthdays"
+   ],
+   "answer": 1,
+   "explanation": "Maturity gaps predict adoption failure; the assessment shapes scope, sequencing and change effort.",
+   "source": "PMBOK Guide 7th ed., organizational change; CMMI",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-134",
+   "q": "Which factor most reliably predicts digital transformation success?",
+   "choices": [
+    "The newest tools",
+    "Leadership sponsorship and workforce adoption, not the technology itself",
+    "Budget size alone",
+    "Vendor brand"
+   ],
+   "answer": 1,
+   "explanation": "Studies repeatedly tie transformation success to sponsorship, communication and adoption, not tooling.",
+   "source": "PMBOK Guide 7th ed., change; PMI Pulse findings",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-135",
+   "q": "Why separate 'project success' metrics from 'product success' metrics in the charter?",
+   "choices": [
+    "It doubles paperwork",
+    "On-time/on-budget delivery can still fail the business; outcome metrics keep both visible",
+    "It is required by Git",
+    "Charters have no metrics"
+   ],
+   "answer": 1,
+   "explanation": "Delivery measures (time, cost) and outcome measures (adoption, benefit) answer different questions; both belong in the charter.",
+   "source": "PMBOK Guide 7th ed., value delivery",
+   "sh": "ok"
   }
  ]
 }

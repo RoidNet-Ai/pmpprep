@@ -1700,6 +1700,356 @@
    "explanation": "Tacit knowledge is experience-based, hard to write down and transferred best through shadowing, pairing and storytelling. Explicit knowledge already lives in documents and is cheap to hand over.",
    "source": "PMP ECO 2021, People domain (knowledge management: tacit vs explicit)",
    "sh": "ok"
+  },
+  {
+   "id": "pm-p-126",
+   "q": "A PM tells the team 'here is the outcome I need, you decide how'. Which delegation approach is this?",
+   "choices": [
+    "Micromanagement",
+    "Delegating outcomes rather than tasks",
+    "Abdication",
+    "Shadowing"
+   ],
+   "answer": 1,
+   "explanation": "Delegating the outcome keeps accountability clear while giving the team autonomy over method.",
+   "source": "PMI PMP ECO, People: delegation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-127",
+   "q": "According to Daniel Pink's Drive, knowledge workers are best motivated by which three factors?",
+   "choices": [
+    "Salary, office, title",
+    "Autonomy, mastery and purpose",
+    "Deadlines, rules, reviews",
+    "Perks, food, games"
+   ],
+   "answer": 1,
+   "explanation": "Pink's research-based model holds that intrinsic motivation comes from autonomy, mastery and purpose.",
+   "source": "Pink, Drive; PMI PMP ECO, People: motivation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-128",
+   "q": "A capable new hire confesses they feel like a fraud who will be 'found out'. How should the PM respond?",
+   "choices": [
+    "Ignore it",
+    "Normalize it, cite their real achievements and pair them with a supportive mentor",
+    "Report it to HR as dishonesty",
+    "Reduce their responsibilities"
+   ],
+   "answer": 1,
+   "explanation": "Impostor feelings are common in high performers; evidence-based reassurance and mentoring restore confidence.",
+   "source": "PMI PMP ECO, People: team development",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-129",
+   "q": "What is the main purpose of regular one-on-one meetings between the PM and team members?",
+   "choices": [
+    "Status for the sponsor",
+    "Private space for concerns, growth and feedback that never surfaces in groups",
+    "Extra reporting",
+    "Task assignment only"
+   ],
+   "answer": 1,
+   "explanation": "One-on-ones build trust and surface impediments, health issues and career topics early.",
+   "source": "PMI PMP ECO, People: leadership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-130",
+   "q": "Why is measuring individual velocity across team members harmful?",
+   "choices": [
+    "It is too easy",
+    "It incentivizes inflating estimates and destroys the collaboration agile depends on",
+    "It costs too much",
+    "Velocity is secret"
+   ],
+   "answer": 1,
+   "explanation": "Velocity is a team forecasting tool; ranking individuals on it corrupts estimates and punishes helping others.",
+   "source": "PMI PMP ECO, People: metrics",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-131",
+   "q": "Research on context switching says a developer juggling five tasks at once will most likely:",
+   "choices": [
+    "Finish all five faster",
+    "Lose significant effective time to reloading mental context with every switch",
+    "Improve quality",
+    "Multitask perfectly"
+   ],
+   "answer": 1,
+   "explanation": "Task switching carries heavy cognitive cost; limiting WIP per person restores throughput.",
+   "source": "PMI PMP ECO, People: performance; Weinberg quality software management",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-132",
+   "q": "How should a PM protect 'deep work' time for a team drowning in meetings?",
+   "choices": [
+    "More status meetings",
+    "Block shared focus hours with a no-meeting rule the PM enforces",
+    "Cancel all meetings forever",
+    "Longer days"
+   ],
+   "answer": 1,
+   "explanation": "Agreed focus blocks with enforced no-meeting windows restore the uninterrupted time complex work needs.",
+   "source": "PMI PMP ECO, People: team performance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-133",
+   "q": "Which type of conflict is actually healthy on a project team?",
+   "choices": [
+    "Personal attacks",
+    "Task conflict: debate about ideas and approaches",
+    "Status rivalry",
+    "Relationship conflict"
+   ],
+   "answer": 1,
+   "explanation": "Task conflict surfaces better solutions; relationship (personal) conflict only damages trust.",
+   "source": "PMI PMP ECO, People: conflict; Jehn conflict research",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-134",
+   "q": "In a mediation between two team members, the PM should first:",
+   "choices": [
+    "Declare a winner",
+    "Get both sides to state the other's position to their satisfaction",
+    "Separate them permanently",
+    "Escalate to HR immediately"
+   ],
+   "answer": 1,
+   "explanation": "Hearing each party restate the other's view defuses misperception before solutions are explored.",
+   "source": "PMI PMP ECO, People: conflict resolution",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-135",
+   "q": "When is the right time to raise a sensitive performance concern with a team member?",
+   "choices": [
+    "At the annual review",
+    "Promptly, privately and specifically, while the behavior is recent",
+    "In the team standup",
+    "Never"
+   ],
+   "answer": 1,
+   "explanation": "Feedback loses force with delay; prompt private delivery tied to specific behavior gives the best chance of change.",
+   "source": "PMI PMP ECO, People: feedback",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-136",
+   "q": "What is a team health check?",
+   "choices": [
+    "A medical exam",
+    "A periodic self-assessment where the team rates dimensions like delivery, fun and learning",
+    "A code scan",
+    "A budget review"
+   ],
+   "answer": 1,
+   "explanation": "Health checks let teams track their own working climate over time and choose improvements.",
+   "source": "PMI PMP ECO, People: team development; Spotify health-check model",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-137",
+   "q": "What does a Niko-Niko (mood) calendar track?",
+   "choices": [
+    "Vacation days",
+    "Each member's daily mood, revealing team morale trends early",
+    "Billable hours",
+    "Defect counts"
+   ],
+   "answer": 1,
+   "explanation": "Daily mood marks make morale visible so the PM can act before burnout or conflict escalates.",
+   "source": "PMI PMP ECO, People: team health",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-138",
+   "q": "In the GRPI model, team problems are investigated in which order?",
+   "choices": [
+    "Interpersonal first",
+    "Goals, then roles, then processes, then interpersonal",
+    "Randomly",
+    "Processes last"
+   ],
+   "answer": 1,
+   "explanation": "GRPI checks goals, roles, processes and only then interpersonal issues, since most 'personality clashes' trace to unclear goals or roles.",
+   "source": "PMI PMP ECO, People: teams; Beckhard GRPI model",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-139",
+   "q": "The SCARF model says threats to status, certainty, autonomy, relatedness and fairness trigger what?",
+   "choices": [
+    "Better focus",
+    "The same defensive brain response as physical threats, shutting down collaboration",
+    "Higher pay demands",
+    "Faster typing"
+   ],
+   "answer": 1,
+   "explanation": "SCARF explains why feedback that threatens status or fairness provokes defensiveness instead of learning.",
+   "source": "Rock, SCARF model; PMI PMP ECO, People: EI",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-140",
+   "q": "In Bridges' transition model, change ends but transition begins with what stage?",
+   "choices": [
+    "Celebration",
+    "Endings: letting go of the old way, before the neutral zone and new beginnings",
+    "Planning",
+    "Training"
+   ],
+   "answer": 1,
+   "explanation": "Bridges separates external change from internal transition, which starts with loss of the old identity.",
+   "source": "Bridges, Managing Transitions; PMI PMP ECO, People: change",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-141",
+   "q": "In the ADKAR model, an employee who understands why change is needed but resents it is stuck on which element?",
+   "choices": [
+    "Knowledge",
+    "Desire",
+    "Ability",
+    "Reinforcement"
+   ],
+   "answer": 1,
+   "explanation": "ADKAR runs Awareness, Desire, Knowledge, Ability, Reinforcement; resistance after awareness signals a desire gap to address.",
+   "source": "Prosci ADKAR; PMI PMP ECO, People: change",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-142",
+   "q": "During a layoff announcement, a team shows denial, then anger, then bargaining. Which model describes this?",
+   "choices": [
+    "Tuckman",
+    "The Kubler-Ross change curve",
+    "Maslow",
+    "Cynefin"
+   ],
+   "answer": 1,
+   "explanation": "The change curve maps emotional responses to disruptive change; the PM should support, not rush, each stage.",
+   "source": "Kubler-Ross change curve; PMI PMP ECO, People: change",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-143",
+   "q": "Why does a leader's visible mood matter so much on a project team?",
+   "choices": [
+    "It does not",
+    "Emotions spread through teams (emotional contagion) and set the climate for performance",
+    "Only HR cares",
+    "Moods are private"
+   ],
+   "answer": 1,
+   "explanation": "Leader mood is contagious; sustained negativity depresses team openness and risk-taking.",
+   "source": "Goleman, Primal Leadership; PMI PMP ECO, People: leadership",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-144",
+   "q": "What does 'accountability without blame' look like after a failed deployment?",
+   "choices": [
+    "Nobody is responsible",
+    "The owner explains what happened and the fix, without personal punishment for honest error",
+    "Someone is fired",
+    "The incident is hidden"
+   ],
+   "answer": 1,
+   "explanation": "Holding people accountable for learning and fixes, not punishing mistakes, preserves reporting honesty.",
+   "source": "PMI PMP ECO, People: psychological safety",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-145",
+   "q": "What makes 'fist of five' voting preferable to a show of hands for contentious decisions?",
+   "choices": [
+    "It is faster",
+    "Simultaneous display prevents anchoring on the loudest voice and shows the degree of support",
+    "It is secret",
+    "It needs no discussion"
+   ],
+   "answer": 1,
+   "explanation": "Simultaneous 0-5 signals reveal both consensus level and outliers for discussion, avoiding cascade bias.",
+   "source": "PMI PMP ECO, People: decision making",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-146",
+   "q": "Why is 'consensus' often misdefined as unanimous enthusiasm?",
+   "choices": [
+    "It never is",
+    "Consensus only requires that every member can live with and support the decision",
+    "It means the PM decides",
+    "It means voting ends"
+   ],
+   "answer": 1,
+   "explanation": "True consensus means no one will block the decision and all will support it, not that everyone loves it.",
+   "source": "PMI PMP ECO, People: decision making",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-147",
+   "q": "A stakeholder with low power today could gain influence after a reorganization. What does the salience model add beyond power/interest?",
+   "choices": [
+    "Nothing",
+    "Legitimacy and urgency, so latent stakeholders are watched as salience shifts",
+    "Salary bands",
+    "Office location"
+   ],
+   "answer": 1,
+   "explanation": "Salience classifies stakeholders by power, legitimacy and urgency, catching stakeholders the simple grid misses.",
+   "source": "Mitchell et al., salience model; PMI PMP ECO, People: stakeholders",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-148",
+   "q": "What is the PM's best move when two executives give the team contradictory priorities?",
+   "choices": [
+    "Pick the louder one",
+    "Facilitate a direct conversation between them to align on one priority",
+    "Do both fully",
+    "Quit"
+   ],
+   "answer": 1,
+   "explanation": "The PM cannot resolve an authority conflict at their own level; getting the principals to agree protects the team.",
+   "source": "PMI PMP ECO, People: managing stakeholders",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-149",
+   "q": "Why rotate the facilitator role in team retrospectives?",
+   "choices": [
+    "It saves money",
+    "Rotation builds facilitation skill and prevents the PM's presence from censoring the discussion",
+    "It is required by Scrum",
+    "Facilitators burn out"
+   ],
+   "answer": 1,
+   "explanation": "Rotating facilitators spreads the skill and lets the PM participate as a peer, increasing candor.",
+   "source": "PMI PMP ECO, People: facilitation",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-150",
+   "q": "A team member requests a development goal that benefits them but not the current sprint. Best PM response?",
+   "choices": [
+    "Deny it",
+    "Support it: visible investment in growth improves retention and long-term team capability",
+    "Defer forever",
+    "Make them pay"
+   ],
+   "answer": 1,
+   "explanation": "Development investment signals commitment to people; retention and capability gains outweigh small short-term capacity costs.",
+   "source": "PMI PMP ECO, People: team development",
+   "sh": "ok"
   }
  ]
 }
