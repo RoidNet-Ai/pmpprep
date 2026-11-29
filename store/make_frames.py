@@ -98,7 +98,11 @@ def feature(lang, path):
     m = Image.new("L", (110, 110), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 110, 110], 24, fill=255)
     rtl = lang == "ar"
     tx = W - 60 if rtl else 60
-    f1 = ImageFont.truetype(FONT[lang], 64 if lang != "es" else 58)
+    size1 = 64 if lang != "es" else 58
+    f1 = ImageFont.truetype(FONT[lang], size1)
+    while size1 > 34 and text_w(d, FG_TEXT[lang][0], f1, lang)[0] > 560:
+        size1 -= 2
+        f1 = ImageFont.truetype(FONT[lang], size1)
     f2 = ImageFont.truetype(FONT[lang], 34)
     for txt, f, y, col in ((FG_TEXT[lang][0], f1, 220, WHITE), (FG_TEXT[lang][1], f2, 320, AMBER)):
         w, b = text_w(d, txt, f, lang)
