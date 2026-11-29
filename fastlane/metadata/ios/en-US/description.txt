@@ -1,0 +1,9 @@
+US Commercial Driver's License knowledge-test prep, offline-first.
+
+- Practice by category: general knowledge, air brakes, combination vehicles and endorsements
+- Timed exam simulator at the real 80% pass mark
+- Missed-question review queue, bookmarks, search and per-category stats
+- Original questions, each with an explanation and a public federal source (49 CFR / FMCSA guidance)
+- English, works fully offline.
+
+Prep material only; your state DMV administers the actual test.

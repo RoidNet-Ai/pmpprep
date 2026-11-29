@@ -1,0 +1,5 @@
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.**
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-dontwarn com.google.android.play.core.**
+-keepclassmembers enum * { *; }

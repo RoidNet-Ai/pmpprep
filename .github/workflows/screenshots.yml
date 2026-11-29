@@ -1,0 +1,44 @@
+name: Screenshots (render + optional Telegram send)
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_telegram:
+        description: 'Send screenshots to Telegram'
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Get Roboto for realistic text rendering
+        run: |
+          mkdir -p test/fonts
+          curl -sL -o test/fonts/Roboto-Regular.ttf \
+            https://github.com/googlefonts/roboto/raw/main/src/hinted/Roboto-Regular.ttf || true
+      - name: Render screenshots
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdlprep-screenshots
+          path: test/screenshots/
+      - name: Send screenshots to Telegram
+        if: ${{ inputs.send_telegram }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install telethon >/dev/null 2>&1
+          for f in test/screenshots/*.png; do
+            python3 .github/scripts/send_to_telegram.py "$f" "CDL Prep screenshot: $(basename "$f")" || true
+          done
