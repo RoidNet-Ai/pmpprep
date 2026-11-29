@@ -560,6 +560,146 @@
    "explanation": "Forming teams need clarity and direction; as they mature the style shifts to coaching, supporting, then delegating.",
    "source": "PMP ECO 2021, People: situational leadership",
    "sh": "ok"
+  },
+  {
+   "id": "pm-p-041",
+   "q": "A high performer suddenly misses deadlines after a personal loss. As PM, what is the best first action?",
+   "choices": [
+    "Speak privately with empathy, adjust workload temporarily and agree on a realistic plan",
+    "Issue a written warning",
+    "Reassign all their work permanently",
+    "Announce it in standup"
+   ],
+   "answer": 0,
+   "explanation": "Compassionate private conversation plus temporary adjustment retains a valuable team member and addresses the real cause.",
+   "source": "PMI ECO People domain (team leadership, emotional intelligence)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-042",
+   "q": "A stakeholder bypasses the PM and gives developers tasks directly. Priorities are now chaotic. Best response?",
+   "choices": [
+    "Publicly call them out",
+    "Tell developers to ignore the stakeholder",
+    "Meet the stakeholder, explain the impact on priorities and agree on routing requests through the backlog/PO",
+    "Escalate to the CEO immediately"
+   ],
+   "answer": 2,
+   "explanation": "Direct conversation about impact plus an agreed intake path fixes the system, not the person; chaos came from bypassing prioritization.",
+   "source": "PMI ECO People domain (stakeholder engagement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-043",
+   "q": "Two team members have a long-standing personal conflict that now delays handoffs. What conflict approach fits when the deadline is critical?",
+   "choices": [
+    "Remove both from the project",
+    "Avoid the conflict forever",
+    "First facilitate a direct conversation; if unresolved and the deadline is at risk, use a forcing decision with clear rationale",
+    "Let them escalate to HR as a first step"
+   ],
+   "answer": 2,
+   "explanation": "Collaborating/problem-solving first; when time-critical and unresolved, forcing with transparency is the appropriate fallback per conflict-mode guidance.",
+   "source": "PMI ECO People domain (conflict management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-044",
+   "q": "A junior member never speaks in meetings but produces excellent analysis. How do you get their input on a key decision?",
+   "choices": [
+    "Ask the loudest member instead",
+    "Decide without them",
+    "Ask for their written input beforehand and invite them specifically on their topic",
+    "Force them to present every week"
+   ],
+   "answer": 2,
+   "explanation": "Different participation styles: asynchronous input plus a targeted invitation uses their strength without forcing an uncomfortable format.",
+   "source": "PMI ECO People domain (inclusive leadership)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-045",
+   "q": "A remote team shows signs of burnout after months of crunch. What is the PM's most responsible move?",
+   "choices": [
+    "Offer meaningless praise",
+    "Raise the sustainability issue with data, negotiate scope/schedule relief and protect recovery time",
+    "Ignore it; crunch is normal",
+    "Order pizza and continue"
+   ],
+   "answer": 1,
+   "explanation": "Sustainable pace is a delivery issue: present the data, adjust scope/schedule with the sponsor, and protect recovery to protect quality.",
+   "source": "PMI ECO People domain (team health, sustainable pace)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-046",
+   "q": "A new team member breaks the build repeatedly in their first week. What is the best response?",
+   "choices": [
+    "Publicly list broken builds",
+    "Pair them with a buddy on the pipeline and treat it as a system/onboarding gap, not a personal failure",
+    "Remove their commit rights permanently",
+    "Wait for them to quit"
+   ],
+   "answer": 1,
+   "explanation": "Blameless culture: repeated early failures indicate missing onboarding/guardrails; fix the system and mentor the person.",
+   "source": "PMI ECO People domain (psychological safety)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-047",
+   "q": "A functional manager keeps pulling your key engineer for 'urgent' operational work. What is the best approach?",
+   "choices": [
+    "Hire a replacement secretly",
+    "Accept it silently",
+    "Negotiate explicit capacity allocation with the manager, backed by the impact on committed milestones",
+    "Complain to the engineer"
+   ],
+   "answer": 2,
+   "explanation": "Matrix reality: negotiate allocation at the manager level with milestone impact as the shared language; silent acceptance erodes the plan.",
+   "source": "PMI ECO People domain (matrix negotiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-048",
+   "q": "During planning poker, one dominant voice anchors every estimate. Facilitation fix?",
+   "choices": [
+    "Stop estimating",
+    "Collect estimates simultaneously (cards down, reveal together) and invite quieter members first in discussion",
+    "Estimate by email to the PM only",
+    "Let the expert estimate everything"
+   ],
+   "answer": 1,
+   "explanation": "Simultaneous reveal prevents anchoring; structured turns give quieter expertise space before the dominant view lands.",
+   "source": "PMI ECO People/Process domains (facilitation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-049",
+   "q": "A team member shares that a teammate privately disclosed a serious health condition affecting availability. What should you do with that information?",
+   "choices": [
+    "Tell the team to explain absences",
+    "Post it in the risk register with their name",
+    "Keep it confidential; adjust plans generically and encourage the member to share only what they choose with HR/PM",
+    "Ask for medical proof"
+   ],
+   "answer": 2,
+   "explanation": "Health information is private: protect confidentiality, plan around capacity neutrally, and let the individual choose disclosure.",
+   "source": "PMI ECO People domain (ethics, confidentiality)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-050",
+   "q": "A decision needs sign-off from a notoriously slow approver and blocks the critical path. Best handling?",
+   "choices": [
+    "Send daily angry emails",
+    "Agree upfront on response SLAs, escalate early at the agreed threshold and pre-brief the approver on the decision",
+    "Wait indefinitely",
+    "Decide and inform nobody"
+   ],
+   "answer": 1,
+   "explanation": "Proactive stakeholder management: agreed turnaround times, pre-briefing and a defined escalation path prevent critical-path stalls.",
+   "source": "PMI ECO People/Process domains (stakeholder engagement)",
+   "sh": "ok"
   }
  ]
 }

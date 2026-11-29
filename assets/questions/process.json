@@ -630,6 +630,216 @@
    "explanation": "Without funds for added resources, resequencing (fast tracking) and scope negotiation are the honest levers; cutting quality hides the cost.",
    "source": "PMBOK: schedule compression trade-offs",
    "sh": "ok"
+  },
+  {
+   "id": "pm-r-046",
+   "q": "EV = 400k, PV = 500k, AC = 450k. What are CPI and SPI?",
+   "choices": [
+    "CPI 0.89, SPI 1.25",
+    "CPI 0.80, SPI 0.89",
+    "CPI 0.89, SPI 0.80",
+    "CPI 1.13, SPI 1.25"
+   ],
+   "answer": 2,
+   "explanation": "CPI = EV/AC = 400/450 = 0.89 (over budget); SPI = EV/PV = 400/500 = 0.80 (behind schedule).",
+   "source": "PMI ECO Process domain (EVM); PMBOK EVM formulas",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-047",
+   "q": "A risk with high probability and high impact cannot be avoided. Budget exists for a workaround. Which response fits?",
+   "choices": [
+    "Accept passively with no plan",
+    "Mitigate: reduce probability/impact and prepare the contingency plan",
+    "Ignore until it happens",
+    "Transfer to the team"
+   ],
+   "answer": 1,
+   "explanation": "When avoidance is impossible, mitigation plus a funded contingency is the standard response for high-priority threats.",
+   "source": "PMI ECO Process domain (risk responses)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-048",
+   "q": "During planning, the team discovers the charter's deadline is impossible given scope. What should the PM do?",
+   "choices": [
+    "Commit anyway and hope",
+    "Present data-driven options (phase scope, extend date, add resources) to the sponsor for a decision",
+    "Cut quality silently",
+    "Quit the project"
+   ],
+   "answer": 1,
+   "explanation": "Surface the constraint conflict early with options; unrealistic baselining guarantees failure and erodes trust.",
+   "source": "PMI ECO Process domain (planning, negotiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-049",
+   "q": "Which tool best identifies the few defect causes responsible for most defects?",
+   "choices": [
+    "Gantt chart",
+    "Network diagram",
+    "Pareto chart",
+    "RACI matrix"
+   ],
+   "answer": 2,
+   "explanation": "A Pareto chart ranks causes by frequency, exposing the vital few (~80/20) to attack first.",
+   "source": "PMI ECO Process domain (quality tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-050",
+   "q": "A critical supplier signals they may miss delivery by three weeks. First PM action?",
+   "choices": [
+    "Validate the claim, assess schedule impact on the critical path and activate contingency options (alternate supplier, re-sequence)",
+    "Say nothing to stakeholders",
+    "Add three weeks of padding everywhere",
+    "Cancel the contract instantly"
+   ],
+   "answer": 0,
+   "explanation": "Verify, quantify impact, then work the planned responses; knee-jerk cancellation may worsen the delay.",
+   "source": "PMI ECO Process domain (procurement, schedule)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-051",
+   "q": "What is the primary purpose of a kickoff meeting?",
+   "choices": [
+    "Align stakeholders on objectives, roles, approach and communication before major execution starts",
+    "Celebrate project closure",
+    "Assign blame for past projects",
+    "Sign the contract"
+   ],
+   "answer": 0,
+   "explanation": "Kickoff sets shared understanding of goals, roles and ways of working at the start of execution (or a phase).",
+   "source": "PMI ECO Process domain (meetings, initiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-052",
+   "q": "A change request is approved. What must happen next?",
+   "choices": [
+    "Reopen the charter vote",
+    "Start work and document later",
+    "Update baselines and project documents, then communicate the change to affected stakeholders",
+    "Nothing; approval is enough"
+   ],
+   "answer": 2,
+   "explanation": "Approved changes flow into baselines/plans through integrated change control and are communicated; undocumented changes create chaos.",
+   "source": "PMI ECO Process domain (change control)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-053",
+   "q": "A project uses a firm-fixed-price contract. Who bears most cost overrun risk?",
+   "choices": [
+    "The project team personally",
+    "Both equally",
+    "The seller",
+    "The buyer"
+   ],
+   "answer": 2,
+   "explanation": "FFP puts overrun risk on the seller; the buyer pays the agreed price for the defined scope.",
+   "source": "PMI ECO Process domain (contract types)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-054",
+   "q": "Float on activity D is zero. What does a two-day slip on D do to the project?",
+   "choices": [
+    "Nothing; float is irrelevant",
+    "Delays the project end date by two days",
+    "Only affects activity D",
+    "Speeds up other tasks"
+   ],
+   "answer": 1,
+   "explanation": "Zero float means D is on the critical path; any slip moves the finish date day-for-day.",
+   "source": "PMI ECO Process domain (schedule, critical path)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-055",
+   "q": "A deliverable fails quality inspection twice. Root cause analysis finds ambiguous requirements. Best corrective action?",
+   "choices": [
+    "Fix the requirement definition process (clearer acceptance criteria, reviews) rather than just reworking the deliverable",
+    "Hire more inspectors",
+    "Skip future inspections",
+    "Lower the quality standard"
+   ],
+   "answer": 0,
+   "explanation": "RCA targets the process that produced the defect; rework alone recreates the problem.",
+   "source": "PMI ECO Process domain (quality, RCA)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-056",
+   "q": "Stakeholder engagement assessment shows a key decision-maker moving from supportive to resistant. First step?",
+   "choices": [
+    "Send more status reports",
+    "Meet them to understand the concern and update the engagement plan",
+    "Wait until closing",
+    "Remove them from the project"
+   ],
+   "answer": 1,
+   "explanation": "Engagement shifts need direct understanding of the concern and a tailored response, not more one-way communication.",
+   "source": "PMI ECO People/Process domains (stakeholder engagement matrix)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-057",
+   "q": "Which estimate technique uses three points (optimistic, most likely, pessimistic) to account for uncertainty?",
+   "choices": [
+    "Analogous estimating",
+    "Bottom-up estimating",
+    "Parametric estimating",
+    "PERT / three-point estimating"
+   ],
+   "answer": 3,
+   "explanation": "Three-point (PERT: (O+4M+P)/6) models uncertainty explicitly; the others use history, rates or decomposition.",
+   "source": "PMI ECO Process domain (estimation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-058",
+   "q": "Halfway through, earned value analysis shows a negative CV and negative SV. What does this mean?",
+   "choices": [
+    "Under budget and behind",
+    "Over budget and ahead",
+    "Under budget and ahead",
+    "Over budget and behind schedule"
+   ],
+   "answer": 3,
+   "explanation": "CV = EV - AC < 0 means over budget; SV = EV - PV < 0 means behind schedule.",
+   "source": "PMI ECO Process domain (EVM)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-059",
+   "q": "A team proposes skipping documentation to go faster. When is this acceptable?",
+   "choices": [
+    "Always; docs are waste",
+    "Only if the PM dislikes writing",
+    "Never; more docs are always better",
+    "When documentation needs are consciously tailored to value/compliance and the decision is recorded"
+   ],
+   "answer": 3,
+   "explanation": "Tailoring balances value and obligations; undocumented conscious decisions are fine, silent omission is not.",
+   "source": "PMI ECO Process domain (tailoring)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-060",
+   "q": "What does a RACI chart primarily prevent?",
+   "choices": [
+    "Confusion about who does, decides, is consulted and is informed on work",
+    "Vendor disputes",
+    "Budget overruns",
+    "Scope creep"
+   ],
+   "answer": 0,
+   "explanation": "RACI assigns Responsible, Accountable, Consulted, Informed per activity, eliminating role ambiguity.",
+   "source": "PMI ECO People/Process domains (roles)",
+   "sh": "ok"
   }
  ]
 }

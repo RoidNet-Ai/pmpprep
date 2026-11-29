@@ -490,6 +490,286 @@
    "explanation": "Cycle time from start to finish, with its distribution, is the core flow metric; aging WIP and throughput complement it.",
    "source": "Agile Practice Guide: Kanban metrics",
    "sh": "ok"
+  },
+  {
+   "id": "pm-a-036",
+   "q": "Mid-sprint, the product owner asks the team to add a 'small urgent feature'. What is the best response?",
+   "choices": [
+    "Ask the PO to prioritize it against the sprint backlog; only pull it in if the team swaps out equal work or the sprint goal changes via renegotiation",
+    "Add it on top of the sprint so the customer is happy",
+    "Refuse; scope can never change during a sprint",
+    "Start it silently after hours"
+   ],
+   "answer": 0,
+   "explanation": "Agile welcomes change but protects focus: the PO re-prioritizes and the team trades scope, keeping capacity honest. Silent overload kills predictability.",
+   "source": "PMI ECO Process domain; Scrum Guide (sprint backlog negotiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-037",
+   "q": "Velocity over the last four sprints was 28, 31, 27, 34 points. How should the team plan the next sprint most responsibly?",
+   "choices": [
+    "Use the recent average (~30) as a guide and commit to what fits the sprint goal",
+    "Commit to 20 to be safe",
+    "Commit to 40 to stretch the team",
+    "Stop planning; velocity is useless"
+   ],
+   "answer": 0,
+   "explanation": "Velocity is a forecasting tool, not a target; planning near the observed average with the sprint goal in mind is empirical planning.",
+   "source": "PMI ECO Process domain; agile estimation guidance",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-038",
+   "q": "A distributed agile team in four time zones struggles to hold a live daily standup. What is the best adaptation?",
+   "choices": [
+    "Run an asynchronous written standup plus a short overlap-hour sync for blockers",
+    "Require everyone to join at 6 AM HQ time",
+    "Let the PM write status for everyone",
+    "Cancel standups entirely"
+   ],
+   "answer": 0,
+   "explanation": "Agile values individuals and interactions: keep the standup's purpose (sync, surface blockers) but adapt the format to time zones with async updates plus a small overlap.",
+   "source": "PMI ECO People domain (team practices)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-039",
+   "q": "The team finished all committed stories but two days remain in the sprint. What should they do next?",
+   "choices": [
+    "Start gold-plating finished features",
+    "Declare the sprint over early and idle",
+    "Pull the next highest-priority ready item or pay down technical debt with the PO's awareness",
+    "Reopen closed stories to look busy"
+   ],
+   "answer": 2,
+   "explanation": "Remaining capacity goes to the top of the ordered backlog or visible debt work; gold-plating adds unrequested scope.",
+   "source": "PMI ECO Process domain; Scrum Guide",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-040",
+   "q": "A retrospective keeps producing the same improvement item that never gets done. What is the best fix?",
+   "choices": [
+    "Stop holding retrospectives",
+    "Escalate the team to management",
+    "Pick one item, assign an owner, add it to the backlog as a trackable task and review it next retro",
+    "Vote on more items each retro"
+   ],
+   "answer": 2,
+   "explanation": "Continuous improvement needs actionability: one owned, tracked item beats a growing wish list. Reviewing it next retro closes the loop.",
+   "source": "PMI ECO People/Process domains (continuous improvement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-041",
+   "q": "A story is marked done but the acceptance criteria were not verified. What is the correct view?",
+   "choices": [
+    "Done is whatever the PM says",
+    "It is done because code was merged",
+    "It is not done; the definition of done and acceptance criteria must be met before closing",
+    "It is done if the demo looked fine"
+   ],
+   "answer": 2,
+   "explanation": "Done is defined by the DoD and acceptance criteria, not by merges or demos alone. Closing it anyway hides risk and inflates velocity.",
+   "source": "PMI ECO Process domain (quality in agile)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-042",
+   "q": "The PO is unavailable for two weeks and stories keep getting blocked on clarifications. What is the best mitigation?",
+   "choices": [
+    "Freeze all work until the PO returns",
+    "Agree on a proxy empowered by the PO for the period and refine stories earlier",
+    "Let developers guess requirements",
+    "Promote the loudest stakeholder to PO permanently"
+   ],
+   "answer": 1,
+   "explanation": "A delegated proxy with explicit authority keeps flow; refinement ahead of sprints reduces dependence on ad-hoc answers.",
+   "source": "PMI ECO People domain (stakeholder engagement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-043",
+   "q": "Kanban board shows the 'In Review' column permanently full while 'In Development' is empty. What does this signal and what helps first?",
+   "choices": [
+    "Remove the review step",
+    "A review bottleneck; apply WIP limits and swarm on reviews before starting new dev",
+    "Make the columns wider",
+    "Hire only more developers"
+   ],
+   "answer": 1,
+   "explanation": "A full downstream column with an empty upstream one is a classic flow bottleneck; WIP limits plus swarming on the constraint restore flow.",
+   "source": "Kanban method; PMI ECO Process domain",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-044",
+   "q": "Stakeholders complain they never know release dates. The team works in two-week sprints with changing scope. What improves predictability honestly?",
+   "choices": [
+    "Hide the backlog",
+    "Promise fixed dates for everything",
+    "Publish a release forecast based on remaining backlog and measured velocity, updated each sprint",
+    "Switch to daily releases without notice"
+   ],
+   "answer": 2,
+   "explanation": "Empirical forecasting from velocity gives a transparent, revisable date range rather than a false fixed promise.",
+   "source": "PMI ECO Process domain (agile planning)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-045",
+   "q": "A team member says pair programming halves productivity and wants it banned. As agile leader, what is the best step?",
+   "choices": [
+    "Ignore the complaint",
+    "Mandate pairing 100% of the time",
+    "Review quality/defect data and team feedback together, then agree as a team when pairing is used",
+    "Ban pairing immediately"
+   ],
+   "answer": 2,
+   "explanation": "Practices serve outcomes: check whether pairing reduced defects and where it helps (complex work, onboarding), then set a team working agreement.",
+   "source": "PMI ECO People domain (team norms)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-046",
+   "q": "During sprint review, a stakeholder demands the team switch to a new framework next sprint. What is the best handling?",
+   "choices": [
+    "Let the loudest stakeholder decide",
+    "Reject it because change is not allowed mid-product",
+    "Capture it as backlog input, have the PO assess value/cost and prioritize it transparently",
+    "Start the migration tomorrow"
+   ],
+   "answer": 2,
+   "explanation": "Big technical changes are backlog items like any other: evaluated for value and cost by the PO and scheduled visibly.",
+   "source": "PMI ECO Process/Business domains",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-047",
+   "q": "The team's burn-up chart shows scope growing faster than completion every sprint. What is the most likely root cause to inspect first?",
+   "choices": [
+    "The team is lazy",
+    "Backlog items are being added mid-sprint without trade-offs or stories are poorly sliced",
+    "Velocity is too high",
+    "The chart is broken"
+   ],
+   "answer": 1,
+   "explanation": "Persistent scope growth outpacing completion signals uncontrolled intake or oversized stories; inspect intake discipline and slicing before blaming people.",
+   "source": "PMI ECO Process domain (metrics)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-048",
+   "q": "A new regulation requires evidence of security testing per release. The team works agile. How should compliance be built in?",
+   "choices": [
+    "Skip it; agile teams are exempt",
+    "Add security testing to the definition of done and automate it in the pipeline",
+    "Do a big security test once a year",
+    "Outsource all compliance to legal"
+   ],
+   "answer": 1,
+   "explanation": "Compliance becomes part of Done and is automated every increment, so evidence exists per release without a waterfall phase.",
+   "source": "PMI ECO Process/Business domains (compliance in agile)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-049",
+   "q": "Two teams share one product backlog but plan independently, causing duplicate work. What is the lightest fix?",
+   "choices": [
+    "Hire a coordination manager",
+    "Merge into one 40-person standup",
+    "Joint refinement and a shared dependency/sync moment each sprint",
+    "Separate the backlogs completely"
+   ],
+   "answer": 2,
+   "explanation": "Shared refinement plus a regular cross-team sync (scrum-of-scrums style) surfaces duplication and dependencies without heavy structure.",
+   "source": "PMI ECO People/Process domains (scaling)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-050",
+   "q": "The PM assigns tasks to individuals each morning to 'save time'. The team has become passive. What should change?",
+   "choices": [
+    "Rotate the PM role daily",
+    "Assign tasks twice a day instead",
+    "Move to team self-organization: members pull work in the daily, PM facilitates blockers",
+    "Stop the daily meeting"
+   ],
+   "answer": 2,
+   "explanation": "Self-organizing teams pull work; top-down assignment destroys ownership and is the root of the passivity observed.",
+   "source": "PMI ECO People domain (servant leadership)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-051",
+   "q": "A spike story was timeboxed to three days to compare two database options. Day three arrives with no clear winner. What now?",
+   "choices": [
+    "Share findings with the PO, decide with available data or timebox one focused follow-up spike",
+    "Pick the trendier technology",
+    "Extend the spike indefinitely",
+    "Abandon the feature"
+   ],
+   "answer": 0,
+   "explanation": "Spikes are timeboxed learning: end with a decision on evidence or a narrowly scoped follow-up, never open-ended research.",
+   "source": "PMI ECO Process domain (agile techniques)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-052",
+   "q": "Demo feedback contradicts the roadmap the sponsor approved last quarter. What should the PO do?",
+   "choices": [
+    "Build both versions of everything",
+    "Re-prioritize the roadmap based on validated feedback and communicate the change with reasoning",
+    "Cancel future demos",
+    "Ignore the demo; the roadmap is approved"
+   ],
+   "answer": 1,
+   "explanation": "Agile planning re-plans on feedback; the PO owns value decisions and must communicate roadmap changes transparently.",
+   "source": "PMI ECO Business domain (value delivery)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-053",
+   "q": "The team estimates a story at 3 points while a senior member insists it is 13. Best facilitation move?",
+   "choices": [
+    "Take the senior's number",
+    "Average the two numbers",
+    "Drop the story",
+    "Ask both to explain assumptions; the discussion surfaces hidden complexity before re-voting"
+   ],
+   "answer": 3,
+   "explanation": "Planning poker's value is the conversation about differing assumptions, not the average; re-vote after both explain.",
+   "source": "PMI ECO Process domain (estimation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-054",
+   "q": "A critical production bug arrives mid-sprint. How should an agile team handle it?",
+   "choices": [
+    "Finish the sprint untouched; bugs wait",
+    "The PO re-prioritizes; the team swarms the bug, and sprint scope is visibly adjusted",
+    "Give it to one junior member alone",
+    "Stop the sprint and cancel it"
+   ],
+   "answer": 1,
+   "explanation": "Urgent production issues outrank sprint scope; the change is made visible through re-prioritization, not hidden multitasking.",
+   "source": "PMI ECO Process domain",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-055",
+   "q": "Retrospective data shows most defects escape from unclear acceptance criteria. Which improvement fits best?",
+   "choices": [
+    "Add a separate QA sprint after every dev sprint",
+    "Adopt example-based refinement (e.g. acceptance criteria written as concrete scenarios) before stories enter sprints",
+    "Test harder at sprint end",
+    "Blame the testers"
+   ],
+   "answer": 1,
+   "explanation": "Fixing criteria at refinement attacks the root cause; later or siloed testing just catches the same ambiguity downstream.",
+   "source": "PMI ECO Process domain (quality, refinement)",
+   "sh": "ok"
   }
  ]
 }

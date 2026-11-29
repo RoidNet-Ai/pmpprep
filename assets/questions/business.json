@@ -280,6 +280,216 @@
    "explanation": "Constraints bound options; assumptions are taken as true pending validation. Mixing them up breaks planning.",
    "source": "PMBOK: constraints vs assumptions",
    "sh": "ok"
+  },
+  {
+   "id": "pm-b-021",
+   "q": "A competitor launches a similar product six months before your planned release. What should the PM do FIRST?",
+   "choices": [
+    "Cancel the project immediately",
+    "Reassess the business case and value proposition with the sponsor before changing scope or schedule",
+    "Add every feature the competitor has",
+    "Cut testing to launch faster"
+   ],
+   "answer": 1,
+   "explanation": "Changed market conditions call for re-validating value: does the project still meet its business case? Scope/schedule moves come after that decision.",
+   "source": "PMI ECO Business Environment domain (business case)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-022",
+   "q": "A key benefit in the business case will only materialize after project closure. Who should own tracking it?",
+   "choices": [
+    "The QA lead",
+    "Nobody; projects end at delivery",
+    "The PM forever",
+    "The sponsor/business owner, with the PM handing over a benefits measurement plan"
+   ],
+   "answer": 3,
+   "explanation": "Benefits realization is a business ownership matter beyond the PM's mandate; the PM ensures a measurement plan and owner are in place at transition.",
+   "source": "PMI ECO Business domain (benefits management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-023",
+   "q": "During execution, a regulator reclassifies your product category, adding certification steps. What is the correct first response?",
+   "choices": [
+    "Hide the classification from stakeholders",
+    "Perform an impact assessment on scope, schedule, cost and compliance, then raise a change request",
+    "Continue as planned; certification is overhead",
+    "Fire the compliance officer"
+   ],
+   "answer": 1,
+   "explanation": "New regulatory constraints go through integrated change control after assessing impacts; ignoring them risks a non-compliant deliverable.",
+   "source": "PMI ECO Business domain (compliance, change)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-024",
+   "q": "The sponsor wants the project to 'support the company strategy' but cannot say how. What should the PM do?",
+   "choices": [
+    "Guess the strategy",
+    "Refuse to start",
+    "Copy last year's project",
+    "Work with the sponsor to define measurable strategic objectives and success criteria for the charter"
+   ],
+   "answer": 3,
+   "explanation": "A charter needs measurable objectives tied to strategy; facilitating that definition is core initiation work, not an excuse to stall.",
+   "source": "PMI ECO Business domain (project charter)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-025",
+   "q": "Your project depends on another team's platform migration that keeps slipping. Escalations go nowhere. What is the best next step?",
+   "choices": [
+    "Publicly blame the other team",
+    "Build the platform yourself",
+    "Wait silently",
+    "Quantify the impact on your milestones and bring options (re-sequence, de-scope dependency, accept risk) to the steering committee"
+   ],
+   "answer": 3,
+   "explanation": "When local escalation fails, bring decision-ready options with quantified impact to governance; silent waiting converts their slip into your failure.",
+   "source": "PMI ECO Business/Process domains (dependencies, governance)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-026",
+   "q": "A stakeholder demands a feature that conflicts with the product's accessibility compliance commitment. How should the PM respond?",
+   "choices": [
+    "Ask legal to take the blame",
+    "Reject all stakeholder ideas",
+    "Explain the compliance obligation, assess the conflict and offer compliant alternatives through change control",
+    "Implement it quietly"
+   ],
+   "answer": 2,
+   "explanation": "Compliance obligations are constraints; the PM surfaces the conflict, seeks compliant alternatives and uses change control for any real trade-off.",
+   "source": "PMI ECO Business domain (compliance, stakeholders)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-027",
+   "q": "Which artifact best communicates ongoing alignment between project outcomes and business value to executives?",
+   "choices": [
+    "The source code repository",
+    "A benefits realization summary tied to the business case metrics",
+    "The team's timesheets",
+    "The bug tracker"
+   ],
+   "answer": 1,
+   "explanation": "Executives need value evidence: benefits metrics traced to the business case, not operational artifacts.",
+   "source": "PMI ECO Business domain (value communication)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-028",
+   "q": "Exchange rate shifts raise the cost of imported equipment 18% mid-project. What is the correct first step?",
+   "choices": [
+    "Hide it until closing",
+    "Convert the budget to crypto",
+    "Update the cost forecast and check contingency/management reserves and contract currency clauses",
+    "Stop all procurement forever"
+   ],
+   "answer": 2,
+   "explanation": "Assess the variance, apply reserve analysis and contract terms, then escalate options through change control if baselines break.",
+   "source": "PMI ECO Process/Business domains (cost management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-029",
+   "q": "A vendor offers a cheaper component that would void the product's safety certification. The schedule is tight. Decision?",
+   "choices": [
+    "Reject it: compliance and safety constraints override cost savings; document the decision",
+    "Delay the decision past launch",
+    "Accept it secretly",
+    "Accept it and hope"
+   ],
+   "answer": 0,
+   "explanation": "Safety certification is a hard constraint; cost pressure never justifies non-compliance, and the rationale is recorded.",
+   "source": "PMI ECO Business domain (compliance, procurement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-030",
+   "q": "The CFO asks for a single number: is this project still worth funding at gate 3? What do you present?",
+   "choices": [
+    "Number of meetings held",
+    "Lines of code written",
+    "Updated business case: forecast cost at completion vs. expected benefits with risks and assumptions",
+    "Team happiness score"
+   ],
+   "answer": 2,
+   "explanation": "Gate decisions need the refreshed value equation: EAC against benefits with explicit risks and assumptions.",
+   "source": "PMI ECO Business domain (business case, governance)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-031",
+   "q": "A new CIO questions why the project exists. What document directly answers this?",
+   "choices": [
+    "The risk register",
+    "The WBS dictionary",
+    "The communications plan",
+    "The project charter with its business justification"
+   ],
+   "answer": 3,
+   "explanation": "The charter records purpose, objectives and business justification; the other artifacts detail execution, not rationale.",
+   "source": "PMI ECO Business domain (initiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-032",
+   "q": "Post-launch survey shows users value a minor feature far above the flagship one. What should feed the next planning cycle?",
+   "choices": [
+    "Nothing; the plan is fixed",
+    "This validated value data, reprioritizing the product backlog/roadmap",
+    "Removal of the minor feature",
+    "A marketing campaign to change user taste"
+   ],
+   "answer": 1,
+   "explanation": "Validated learning about real value should reshape priorities; plans serve value, not the reverse.",
+   "source": "PMI ECO Business domain (value delivery)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-033",
+   "q": "Your project must cut 10% of budget. What is the most professional approach?",
+   "choices": [
+    "Cut 10% of every line item evenly",
+    "Stop paying vendors",
+    "Analyze options (de-scope low-value items, renegotiate contracts, adjust schedule) and present trade-offs for a sponsor decision",
+    "Reduce QA to zero"
+   ],
+   "answer": 2,
+   "explanation": "Across-the-board cuts ignore value; a trade-off analysis that protects high-value scope gives the sponsor a real decision.",
+   "source": "PMI ECO Business/Process domains (cost trade-offs)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-034",
+   "q": "A law firm warns that planned data collection may breach privacy rules in two markets. What should the PM do FIRST?",
+   "choices": [
+    "Delete the warning email",
+    "Move the data offshore secretly",
+    "Engage legal/privacy experts to assess and adjust requirements before that scope is built",
+    "Collect the data anyway"
+   ],
+   "answer": 2,
+   "explanation": "Privacy compliance shapes requirements; expert assessment before building avoids expensive rework and liability.",
+   "source": "PMI ECO Business domain (compliance)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-035",
+   "q": "Which statement best describes the PM's role in benefits realization?",
+   "choices": [
+    "Own all benefits personally forever",
+    "Facilitate measurement planning and handover; the business owns the benefits themselves",
+    "Benefits are irrelevant to projects",
+    "Only track costs"
+   ],
+   "answer": 1,
+   "explanation": "The PM enables benefits tracking (metrics, baselines, handover) while accountability for realizing benefits sits with the business owner/sponsor.",
+   "source": "PMI ECO Business domain (benefits)",
+   "sh": "ok"
   }
  ]
 }
