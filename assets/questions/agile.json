@@ -1420,6 +1420,356 @@
    "answer": 0,
    "explanation": "Slices through all layers produce demonstrable value and flush integration problems early.",
    "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-a-106",
+   "q": "What does the 'N' in the INVEST criteria for a good user story stand for?",
+   "choices": [
+    "Normalized across sprints",
+    "Negotiable",
+    "Named by the customer",
+    "Non-blocking"
+   ],
+   "answer": 1,
+   "explanation": "INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable. Negotiable means the story is a conversation placeholder, not a fixed contract written in stone.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (user stories: INVEST)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-107",
+   "q": "Why does planning poker hide each estimator's card until everyone has chosen?",
+   "choices": [
+    "To save time in the meeting",
+    "To keep the product owner from voting",
+    "To prevent anchoring, so early or senior voices do not bias other estimates",
+    "To make the highest estimate always win"
+   ],
+   "answer": 2,
+   "explanation": "Simultaneous reveal removes anchoring bias; the spread of independent estimates then drives a useful discussion about what different members assumed about the work.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (estimation: planning poker)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-108",
+   "q": "What is the correct order of the test-driven development cycle?",
+   "choices": [
+    "Write code, write test, refactor",
+    "Write a failing test, make it pass, refactor",
+    "Refactor, write a failing test, deploy",
+    "Write all tests, then all code"
+   ],
+   "answer": 1,
+   "explanation": "TDD is red-green-refactor: a failing test defines the next behavior, the simplest code turns it green, then refactoring improves structure while tests stay green.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (XP practices: TDD)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-109",
+   "q": "A team ships code weekly but wants unfinished features invisible to users without maintaining long-lived branches. Which technique enables this?",
+   "choices": [
+    "Feature toggles (flags)",
+    "A separate QA fork",
+    "Manual code freeze periods",
+    "A nightly revert script"
+   ],
+   "answer": 0,
+   "explanation": "Feature flags wrap unfinished code so it merges and deploys dark, decoupling deployment from release. This kills long-lived branches and supports progressive rollouts.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (DevOps: feature flags)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-110",
+   "q": "A release goes first to 2% of users while error rates and conversion are watched before full rollout. What is this deployment pattern?",
+   "choices": [
+    "Big-bang release",
+    "Canary release",
+    "Waterfall handoff",
+    "A/B usability study"
+   ],
+   "answer": 1,
+   "explanation": "A canary release exposes a small user slice to the new version and watches health metrics before widening. It limits blast radius and enables fast rollback on regression.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (DevOps: progressive delivery)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-111",
+   "q": "Two identical production environments exist; traffic flips from blue to green only after green passes checks. What does this pattern mainly buy?",
+   "choices": [
+    "Lower infrastructure cost",
+    "Automatic load balancing",
+    "Near-zero-downtime deployment with instant rollback",
+    "Smaller build artifacts"
+   ],
+   "answer": 2,
+   "explanation": "Blue-green keeps the old environment running until the new one proves healthy, and rollback is a traffic switch back. The cost is duplicated infrastructure, not less of it.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (DevOps: blue-green deployment)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-112",
+   "q": "What distinguishes continuous deployment from continuous delivery?",
+   "choices": [
+    "Delivery uses containers; deployment uses virtual machines",
+    "Deployment pushes every green build to production automatically; delivery keeps the release decision manual",
+    "They are synonyms in agile guidance",
+    "Deployment requires a release train; delivery does not"
+   ],
+   "answer": 1,
+   "explanation": "Both automate the pipeline up to production readiness; continuous deployment removes the human gate so every passing build ships, while continuous delivery stops just short with a business-triggered release.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (DevOps: delivery vs deployment)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-113",
+   "q": "A team builds the full login feature in v1, then iterates to improve it in v2 and v3. A colleague built the database layer first, then the API, then the UI. Who worked incrementally?",
+   "choices": [
+    "Neither; both worked iteratively",
+    "The first team; the second worked iteratively",
+    "The second team; the first worked iteratively",
+    "Both worked incrementally"
+   ],
+   "answer": 1,
+   "explanation": "Incremental delivery ships finished slices of usable functionality; iterative development refines the whole through repeated passes. The layer-by-layer approach delivered nothing usable until the end.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (iterative vs incremental)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-114",
+   "q": "Which set lists the five Scrum values?",
+   "choices": [
+    "Trust, speed, quality, value, flow",
+    "Commitment, focus, openness, respect, courage",
+    "Plan, do, check, act, improve",
+    "Transparency, inspection, adaptation, value, respect"
+   ],
+   "answer": 1,
+   "explanation": "The Scrum Guide names commitment, focus, openness, respect and courage. Transparency/inspection/adaptation are the pillars of empiricism, a related but distinct concept.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (Scrum values)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-115",
+   "q": "Scrum's empirical process control rests on which three pillars?",
+   "choices": [
+    "Planning, execution, closure",
+    "Transparency, inspection, adaptation",
+    "Value, flow, quality",
+    "Vision, roadmap, backlog"
+   ],
+   "answer": 1,
+   "explanation": "Empiricism means knowledge comes from experience: make work transparent, inspect it frequently, and adapt based on what is observed. Every Scrum event exists to serve these pillars.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (empiricism)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-116",
+   "q": "A Kanban team has WIP of 12 items and average cycle time of 4 days. What does Little's Law predict as weekly throughput?",
+   "choices": [
+    "3 items",
+    "12 items",
+    "21 items",
+    "48 items"
+   ],
+   "answer": 2,
+   "explanation": "Little's Law: throughput = WIP / cycle time = 12/4 = 3 items per day, about 21 per 7-day week. It explains why cutting WIP shortens delivery rather than reducing output.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (flow metrics: Little's Law)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-117",
+   "q": "Two features are equal effort; feature X loses $40k/month if delayed, feature Y loses $5k/month. Which prioritization logic picks X first?",
+   "choices": [
+    "MoSCoW analysis",
+    "Kano classification",
+    "Weighted shortest job first / cost of delay",
+    "First-in, first-out fairness"
+   ],
+   "answer": 2,
+   "explanation": "WSJF sequences work by cost of delay divided by job size, maximizing economic value per unit time. High cost of delay with equal effort puts X first regardless of arrival order.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (prioritization: WSJF, cost of delay)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-118",
+   "q": "In MoSCoW prioritization, what defines a 'Should have' requirement?",
+   "choices": [
+    "Illegal to ship without it",
+    "Important but not vital; a workaround exists for now",
+    "Out of scope for this release entirely",
+    "A technical task the team wants to do"
+   ],
+   "answer": 1,
+   "explanation": "Should-haves are important and add real value but the release remains viable without them temporarily. Must-haves are non-negotiable; Won't-haves are explicitly excluded this time.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (prioritization: MoSCoW)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-119",
+   "q": "Users yawn at a new dashboard the sponsor was excited about, but cheer a tiny export button. Which model explains such asymmetric reactions to features?",
+   "choices": [
+    "The Kano model",
+    "Maslow's hierarchy",
+    "The Pareto principle",
+    "The iron triangle"
+   ],
+   "answer": 0,
+   "explanation": "Kano separates delighters (cheered but unexpected) from basic expectations (invisible unless missing) and performance features. Reactions are asymmetric: basics never delight, delighters never dissatisfy by absence.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (prioritization: Kano model)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-120",
+   "q": "Six Scrum teams on one product need to surface cross-team impediments daily without merging their stand-ups. Which mechanism fits?",
+   "choices": [
+    "A weekly steering committee",
+    "A program manager attending all six stand-ups",
+    "A single shared Kanban board for all code",
+    "A scrum of scrums with representatives from each team"
+   ],
+   "answer": 3,
+   "explanation": "A scrum of scrums sends one delegate per team to coordinate dependencies and impediments while each team's own daily Scrum stays intact. Steering committees are too slow for daily integration issues.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (scaling: scrum of scrums)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-121",
+   "q": "Why do agile teams value 'T-shaped' members over narrow specialists?",
+   "choices": [
+    "They bill at a lower rate than specialists",
+    "Deep skill in one area plus the ability to help in others smooths flow when bottlenecks appear",
+    "They need no onboarding to any new codebase",
+    "They can each cover the product owner role"
+   ],
+   "answer": 1,
+   "explanation": "T-shaped people combine depth in one discipline with working breadth elsewhere, so the team can swarm a bottleneck instead of queuing work behind the single specialist.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (team composition: generalizing specialists)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-122",
+   "q": "A priority story stalls because the assigned developer is stuck while others finish their tasks. What does 'swarming' prescribe?",
+   "choices": [
+    "Escalate the developer to the functional manager",
+    "Add the story to next sprint's backlog",
+    "Have available team members converge on the stuck item until it moves",
+    "Split the story regardless of value"
+   ],
+   "answer": 2,
+   "explanation": "Swarming puts multiple team members on the highest-priority unfinished item, honoring the stop-starting-start-finishing principle and the WIP limit's purpose: finish work before pulling more.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (flow: swarming)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-123",
+   "q": "A new agile team agrees on core hours, a no-interrupt rule during focus time, and how to handle urgent requests. What artifact captures this?",
+   "choices": [
+    "The project charter",
+    "The team working agreement",
+    "The definition of done",
+    "The sprint contract"
+   ],
+   "answer": 1,
+   "explanation": "A working agreement records the norms the team commits to: hours, communication norms, meeting behavior. The team owns and revises it, which is what makes it enforceable.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (team norms: working agreements)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-124",
+   "q": "Management pushes a team to sustain 60-hour weeks to hit a date. Which agile principle is violated?",
+   "choices": [
+    "Welcome changing requirements",
+    "Sustainable pace: constant rhythm indefinitely",
+    "Face-to-face conversation",
+    "Simplicity: maximize work not done"
+   ],
+   "answer": 1,
+   "explanation": "The manifesto principle calls for a pace the sponsors, developers and users can hold indefinitely. Chronic overtime burns people out, degrades quality and makes velocity data meaningless.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (manifesto principles: sustainable pace)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-125",
+   "q": "Which statement correctly reflects an Agile Manifesto VALUE?",
+   "choices": [
+    "Documentation is prohibited on agile projects",
+    "Contracts should be replaced by trust alone",
+    "Working software is valued over comprehensive documentation",
+    "Processes and tools must always be eliminated"
+   ],
+   "answer": 2,
+   "explanation": "The manifesto values items on the left MORE, not the right items not at all. Working software over comprehensive documentation means enough documentation, delivered with working increments.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (manifesto values)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-126",
+   "q": "What is the key difference between the sprint review and the sprint retrospective?",
+   "choices": [
+    "Review inspects the product with stakeholders; retrospective inspects the process with the team",
+    "Review is optional; the retrospective is mandatory",
+    "Review covers people issues; retro covers the product demo",
+    "Review is for the Scrum master; retro is for the PO"
+   ],
+   "answer": 0,
+   "explanation": "The review demos the increment and adapts the backlog with stakeholders; the retrospective looks inward at collaboration, tools and process to plan improvements. Mixing them shortchanges both.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (Scrum events: review vs retrospective)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-127",
+   "q": "In a retrospective, the team asks 'why' repeatedly about a defect-escape problem until they reach a fixable cause. Which technique is this?",
+   "choices": [
+    "Fault tree synthesis",
+    "The five whys",
+    "Appreciative inquiry",
+    "Silent brainstorming"
+   ],
+   "answer": 1,
+   "explanation": "Five whys drills past symptoms by repeatedly asking why, typically reaching a process root cause in about five iterations. It is the lean root-cause staple behind many retro action items.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (retrospectives: root cause)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-128",
+   "q": "What should drive a team's choice of sprint length?",
+   "choices": [
+    "Whatever the PMO mandates for all projects",
+    "The longest length that still gives useful feedback, matched to how often priorities realistically change",
+    "One week, always, because Scrum requires it",
+    "Length equal to the release cycle"
+   ],
+   "answer": 1,
+   "explanation": "Sprint length trades feedback frequency against ceremony overhead and planning stability. Short sprints give faster feedback but more overhead; the team picks the longest window in which its plan can stay stable.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (Scrum: sprint length)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-129",
+   "q": "Using the average of the last few iterations' completed work to forecast the next one, without adjustment, is known as what?",
+   "choices": [
+    "Yesterday's weather",
+    "Monte Carlo forecasting",
+    "Affinity estimating",
+    "Ideal-day planning"
+   ],
+   "answer": 0,
+   "explanation": "Yesterday's weather assumes the near future looks like the recent past: last sprint's velocity is the simplest unbiased forecast. It counters both optimism and management pressure to inflate commitments.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (forecasting: yesterday's weather)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-a-130",
+   "q": "In lean software development, which of these is classed as a form of waste?",
+   "choices": [
+    "Automated regression tests",
+    "Extra features the customer did not ask for",
+    "Continuous integration builds",
+    "A co-located team room"
+   ],
+   "answer": 1,
+   "explanation": "Lean's wastes in software include extra features, partially done work, relearning, handoffs, task switching, delays and defects. Features nobody uses are pure inventory: built, tested and maintained for nothing.",
+   "source": "PMP ECO 2021, Process/People domain (agile & hybrid) (lean: seven wastes)",
+   "sh": "ok"
   }
  ]
 }

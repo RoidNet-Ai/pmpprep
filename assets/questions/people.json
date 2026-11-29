@@ -1350,6 +1350,356 @@
    "answer": 0,
    "explanation": "Supporting development while planning the transition serves both the person and the project's needs.",
    "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-p-101",
+   "q": "A manager assumes engineers avoid work and must be micromanaged with threats of missed bonuses. Which McGregor theory describes this assumption set?",
+   "choices": [
+    "Theory Y",
+    "Theory X",
+    "Theory Z",
+    "The contingency theory"
+   ],
+   "answer": 1,
+   "explanation": "Theory X assumes people dislike work and need coercion and control; Theory Y assumes people seek responsibility and self-direction under the right conditions. Agile leadership leans heavily on Theory Y.",
+   "source": "PMP ECO 2021, People domain (motivation: McGregor Theory X/Y)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-102",
+   "q": "According to Maslow's hierarchy, why might a team member facing layoff rumors disengage from a prestigious innovation award?",
+   "choices": [
+    "Esteem needs dominate all other needs",
+    "Lower safety needs are unmet, so higher esteem needs lose motivational force",
+    "The award is an extrinsic reward, which never motivates",
+    "Maslow's model applies only to physical work"
+   ],
+   "answer": 1,
+   "explanation": "Maslow's pyramid puts physiological and safety needs below esteem and self-actualization; while job security feels threatened, recognition programs aimed at esteem land flat.",
+   "source": "PMP ECO 2021, People domain (motivation: Maslow)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-103",
+   "q": "A star analyst lights up when given visible ownership of hard problems but is indifferent to team socials. Under McClelland's theory, which need dominates?",
+   "choices": [
+    "Affiliation",
+    "Security",
+    "Achievement",
+    "Relatedness"
+   ],
+   "answer": 2,
+   "explanation": "McClelland's three needs are achievement, affiliation and power. A person energized by challenging, measurable goals and personal responsibility for outcomes is achievement-driven.",
+   "source": "PMP ECO 2021, People domain (motivation: McClelland's needs)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-104",
+   "q": "In a retrospective, a junior developer finally admits a deploy broke because nobody felt safe asking 'basic' questions. What was the team lacking?",
+   "choices": [
+    "A documented escalation path",
+    "Psychological safety",
+    "A Definition of Done",
+    "A skills matrix"
+   ],
+   "answer": 1,
+   "explanation": "Psychological safety is the shared belief that the team is safe for interpersonal risk-taking: asking questions, admitting mistakes and disagreeing. Without it, hidden errors surface late and learning stalls.",
+   "source": "PMP ECO 2021, People domain (team environment: psychological safety)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-105",
+   "q": "A project manager with no direct authority over a matrixed team still gets strong commitment because people admire and trust her. Which power base is this?",
+   "choices": [
+    "Legitimate power",
+    "Referent power",
+    "Coercive power",
+    "Positional power"
+   ],
+   "answer": 1,
+   "explanation": "Referent power comes from personal charisma and the respect others have for the individual. It travels across org charts, which makes it the most reliable base for matrixed project work.",
+   "source": "PMP ECO 2021, People domain (influence: types of power)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-106",
+   "q": "A functional manager motivates the team chiefly by promising each member a year-end bonus tied to project delivery. Which power type is in play?",
+   "choices": [
+    "Reward power",
+    "Expert power",
+    "Referent power",
+    "Informational power"
+   ],
+   "answer": 0,
+   "explanation": "Reward power is the ability to grant tangible benefits. It works but is fragile: commitment lasts only as long as the reward lever, unlike expert or referent power which are intrinsic to the person.",
+   "source": "PMP ECO 2021, People domain (influence: types of power)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-107",
+   "q": "Fisher and Ury's principled negotiation teaches negotiators to do what first when talks get heated?",
+   "choices": [
+    "Split every difference down the middle",
+    "Separate the people from the problem and attack interests, not positions",
+    "Make the first concession to build goodwill",
+    "Escalate to the sponsor immediately"
+   ],
+   "answer": 1,
+   "explanation": "Principled negotiation separates relationship issues from substance, focuses on underlying interests rather than fixed positions, and seeks objective criteria, producing durable win-win agreements.",
+   "source": "PMP ECO 2021, People domain (negotiation: principled negotiation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-108",
+   "q": "When can withdrawing/avoiding be a legitimate conflict-resolution choice rather than a failure to lead?",
+   "choices": [
+    "When the issue decides the project's critical path",
+    "When the issue is trivial, tempers need cooling, or others can resolve it better",
+    "Only when the sponsor orders it",
+    "Never; PMs must always confront"
+   ],
+   "answer": 1,
+   "explanation": "Avoidance is valid for low-stakes issues, as a cooling-off step, or when someone closer to the problem owns it. It fails when applied to significant, growing conflicts that then fester.",
+   "source": "PMP ECO 2021, People domain (conflict resolution: withdrawal)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-109",
+   "q": "After discussion, the facilitator asks for a 'fist of five' vote and two members show two fingers. What happens next?",
+   "choices": [
+    "The majority wins and the meeting ends",
+    "The two are asked to leave the decision to the others",
+    "The dissenters explain concerns and the group adjusts until all can support the decision",
+    "The PM makes the call unilaterally"
+   ],
+   "answer": 2,
+   "explanation": "Fist of five surfaces blocking reservations (three fingers or fewer typically means concerns). The group discusses and amends until everyone can live with and support the outcome, which is what consensus means.",
+   "source": "PMP ECO 2021, People domain (decision making: consensus)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-110",
+   "q": "What does 'consensus' actually require of every team member in a decision?",
+   "choices": [
+    "Enthusiastic personal agreement with the chosen option",
+    "Written sign-off on the decision log",
+    "Equal speaking time during the meeting",
+    "Willingness to support the decision even if it was not their first choice"
+   ],
+   "answer": 3,
+   "explanation": "Consensus is not unanimity of preference; it is everyone's commitment to support the outcome. 'Disagree and commit' captures the same idea for execution after the debate closes.",
+   "source": "PMP ECO 2021, People domain (decision making: consensus)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-111",
+   "q": "Why do effective PMs circulate an agenda before meetings and minutes with owners afterward?",
+   "choices": [
+    "To satisfy the records-retention policy only",
+    "Agendas let people prepare and minutes convert discussion into accountable action items",
+    "It proves the meeting happened for billing",
+    "It replaces the need for a communication plan"
+   ],
+   "answer": 1,
+   "explanation": "An agenda sets expectations and lets attendees prepare; minutes with named owners and due dates make decisions and actions traceable. Meetings without them decay into recurring status theater.",
+   "source": "PMP ECO 2021, People domain (meetings management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-112",
+   "q": "A Japanese partner's polite 'that may be difficult' meant 'no', which the low-context German PM read as a minor concern. What does this illustrate?",
+   "choices": [
+    "Language translation always fails in projects",
+    "High-context cultures convey meaning through situation and tone, not explicit words",
+    "Written contracts override all cultural differences",
+    "Video calls remove communication context"
+   ],
+   "answer": 1,
+   "explanation": "High-context cultures embed meaning in context, relationship and indirect phrasing; low-context cultures expect explicit statements. PMs working across both must confirm understanding explicitly and respectfully.",
+   "source": "PMP ECO 2021, People domain (cultural intelligence: high/low context)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-113",
+   "q": "A PM gathers performance input about a lead developer from her peers, reports, customer and functional manager. What is this method?",
+   "choices": [
+    "A forced ranking review",
+    "A management by objectives review",
+    "A 360-degree assessment",
+    "A critical incident appraisal"
+   ],
+   "answer": 2,
+   "explanation": "360-degree feedback collects input from all directions around the person, balancing single-rater bias. It is a development tool; using it punitively destroys the honesty that makes it useful.",
+   "source": "PMP ECO 2021, People domain (performance assessment: 360 feedback)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-114",
+   "q": "The charter names a specific architect for the design phase before any planning starts. What is this practice called?",
+   "choices": [
+    "Pre-assignment",
+    "Resource leveling",
+    "Fast tracking",
+    "A make-or-buy decision"
+   ],
+   "answer": 0,
+   "explanation": "Pre-assignment commits specific people in the charter or agreement before the project is planned, common when a scarce expert was part of winning the work or the sale promised them.",
+   "source": "PMP ECO 2021, People domain (resource acquisition: pre-assignment)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-115",
+   "q": "A PM delegates the risk workshop to a senior analyst. What can the PM NOT delegate along with the task?",
+   "choices": [
+    "Scheduling the workshop room",
+    "Preparing the risk prompt list",
+    "Facilitating the session itself",
+    "Ultimate accountability for the outcome"
+   ],
+   "answer": 3,
+   "explanation": "Authority and tasks can be delegated; accountability for the result stays with the project manager. Delegation without clarity on expected results and authority level is abdication, not delegation.",
+   "source": "PMP ECO 2021, People domain (delegation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-116",
+   "q": "A controversial architecture choice needs one clearly accountable decider with input from many. Which decision framework assigns a single 'Decide' role?",
+   "choices": [
+    "RACI",
+    "DACI",
+    "RAM",
+    "An affinity map"
+   ],
+   "answer": 1,
+   "explanation": "DACI (Driver, Approver, Contributors, Informed) designates one Approver who owns the decision. RACI tracks work responsibilities; its single 'Accountable' is for deliverables, and muddling the two stalls decisions.",
+   "source": "PMP ECO 2021, People domain (decision frameworks: DACI)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-117",
+   "q": "Why should a facilitator stay neutral on content during a requirements workshop?",
+   "choices": [
+    "Neutrality keeps the facilitator's workload low",
+    "The PMO requires neutrality in all meetings",
+    "Content ownership by participants builds their commitment and surfaces better information",
+    "Neutral meetings always finish faster"
+   ],
+   "answer": 2,
+   "explanation": "A facilitator manages process; participants own content. Stepping into content robs the group of ownership, biases the outcome toward the facilitator's view, and discourages quieter voices.",
+   "source": "PMP ECO 2021, People domain (facilitation)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-118",
+   "q": "In a review, a manager rates a developer excellent on all criteria because of one brilliant demo months ago. Which bias is this?",
+   "choices": [
+    "The recency effect",
+    "The horn effect",
+    "The halo effect",
+    "Confirmation bias"
+   ],
+   "answer": 2,
+   "explanation": "The halo effect lets one strong positive trait color all other ratings (its negative twin is the horn effect). Structured criteria and evidence per criterion counter it in performance assessments.",
+   "source": "PMP ECO 2021, People domain (performance assessment biases)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-119",
+   "q": "In a strong matrix organization, who holds the balance of power over project priorities and resources?",
+   "choices": [
+    "The functional managers",
+    "The project manager",
+    "The PMO director exclusively",
+    "The steering committee chair"
+   ],
+   "answer": 1,
+   "explanation": "A strong matrix shifts authority toward the PM, who controls the project budget and priorities while functional managers supply people. A weak matrix leaves the PM as a coordinator.",
+   "source": "PMP ECO 2021, People domain (organizational structures: strong matrix)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-120",
+   "q": "How does a project coordinator differ from a project expeditor?",
+   "choices": [
+    "A coordinator has some authority to make decisions; an expeditor only communicates status",
+    "A coordinator manages budgets; an expeditor manages schedules",
+    "They are identical roles in weak matrices",
+    "An expeditor outranks the sponsor"
+   ],
+   "answer": 0,
+   "explanation": "Both are low-authority roles in weak/functional organizations, but a coordinator reports to a higher-level manager and can make limited decisions, while an expeditor is purely a staff assistant and communicator.",
+   "source": "PMP ECO 2021, People domain (organizational structures: coordinator vs expeditor)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-121",
+   "q": "A developer needs a niche skill for work starting in nine months, and the budget is tight. Which development approach fits best?",
+   "choices": [
+    "A five-day external bootcamp next week",
+    "Coaching and on-the-job practice timed before the work starts",
+    "Hiring a permanent replacement for the role",
+    "Waiting for the annual training cycle"
+   ],
+   "answer": 1,
+   "explanation": "Training decays if delivered far before use. Scheduled on-the-job development with a mentor builds the skill just in time at low cost and grows internal capability, which also feeds retention.",
+   "source": "PMP ECO 2021, People domain (team development: training timing)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-122",
+   "q": "The team debates two designs for an hour, the decider picks option A, and a member who argued for B says 'I disagree, and I will commit.' What is happening?",
+   "choices": [
+    "Groupthink",
+    "Destructive compliance",
+    "Healthy disagree-and-commit execution",
+    "Escalation avoidance"
+   ],
+   "answer": 2,
+   "explanation": "Vigorous open debate followed by unified execution is the hallmark of a healthy team. Silencing dissent to keep peace is groupthink; the opposite failure is reopening settled decisions endlessly.",
+   "source": "PMP ECO 2021, People domain (decision culture: disagree and commit)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-123",
+   "q": "Why does classic brainstorming forbid criticism while ideas are being collected?",
+   "choices": [
+    "It keeps the meeting under thirty minutes",
+    "Critique during generation shuts down participation and cuts the flow of ideas",
+    "The scribe cannot record objections fast enough",
+    "Criticism is only legal in retrospectives"
+   ],
+   "answer": 1,
+   "explanation": "Separating generation from judgment protects volume and psychological safety; wild ideas get captured and only then evaluated. Premature criticism trains people to stay silent next time.",
+   "source": "PMP ECO 2021, People domain (creativity techniques: brainstorming)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-124",
+   "q": "According to Lencioni's model, what is the foundation layer that every other team behavior builds on?",
+   "choices": [
+    "Commitment to decisions",
+    "Trust",
+    "Accountability",
+    "Attention to results"
+   ],
+   "answer": 1,
+   "explanation": "In the five dysfunctions model, absence of (vulnerability-based) trust undermines conflict, commitment, accountability and results in sequence. Trust is built when members can admit weaknesses safely.",
+   "source": "PMP ECO 2021, People domain (team development: trust)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-p-125",
+   "q": "A retiring expert's know-how about why the system was built a certain way never made it into any document. Which knowledge type is hardest to transfer here?",
+   "choices": [
+    "Explicit knowledge",
+    "Tacit knowledge",
+    "Configuration knowledge",
+    "Metadata"
+   ],
+   "answer": 1,
+   "explanation": "Tacit knowledge is experience-based, hard to write down and transferred best through shadowing, pairing and storytelling. Explicit knowledge already lives in documents and is cheap to hand over.",
+   "source": "PMP ECO 2021, People domain (knowledge management: tacit vs explicit)",
+   "sh": "ok"
   }
  ]
 }

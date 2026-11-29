@@ -1490,6 +1490,356 @@
    "answer": 0,
    "explanation": "Closing requires acceptance, procurement closure, and knowledge capture; payment timing and reassignment are separate.",
    "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-r-111",
+   "q": "A roofing project estimates $120 per square meter based on a cost database from 40 similar jobs. Which estimating technique is this?",
+   "choices": [
+    "Analogous estimating",
+    "Parametric estimating",
+    "Bottom-up estimating",
+    "Three-point estimating"
+   ],
+   "answer": 1,
+   "explanation": "Parametric estimating multiplies a unit rate (cost per square meter) by measured quantities. Analogous uses a whole past project as a rough comparator; bottom-up sums detailed work-package estimates.",
+   "source": "PMP ECO 2021, Process domain (parametric estimating)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-112",
+   "q": "Accuracy matters more than speed, and the WBS is fully decomposed. Which estimating approach gives the most reliable total?",
+   "choices": [
+    "Top-down analogous",
+    "A single-point expert guess",
+    "Bottom-up estimating rolled up from work packages",
+    "A reserve analysis applied to the charter estimate"
+   ],
+   "answer": 2,
+   "explanation": "Bottom-up estimating costs each work package individually and aggregates; it is the slowest but most accurate method because estimation happens at the level where work is best understood.",
+   "source": "PMP ECO 2021, Process domain (bottom-up estimating)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-113",
+   "q": "A sponsor wants the probability of finishing by June 1, given uncertainty in dozens of activities. Which technique produces that probability curve?",
+   "choices": [
+    "Critical path method",
+    "Resource leveling",
+    "Fast tracking",
+    "Monte Carlo simulation"
+   ],
+   "answer": 3,
+   "explanation": "Monte Carlo simulation runs the schedule model thousands of times with sampled durations, yielding the likelihood of each finish date. CPM alone gives a single deterministic date.",
+   "source": "PMP ECO 2021, Process domain (schedule analysis: Monte Carlo)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-114",
+   "q": "The plan lets testing start 2 days before the current build phase finishes. What schedule element does this describe?",
+   "choices": [
+    "A lag",
+    "A lead",
+    "Total float",
+    "A hammock activity"
+   ],
+   "answer": 1,
+   "explanation": "A lead accelerates a successor by letting it start before its predecessor finishes; a lag does the opposite, forcing a wait. Leads overlap work and add the risk of rework.",
+   "source": "PMP ECO 2021, Process domain (leads and lags)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-115",
+   "q": "The team prefers to run user training right after the pilot because past pilots showed knowledge decays fast. What type of dependency is this?",
+   "choices": [
+    "Mandatory",
+    "External",
+    "Discretionary",
+    "Internal hard logic"
+   ],
+   "answer": 2,
+   "explanation": "Discretionary (soft-logic) dependencies come from best practice or preference and can be changed if the schedule needs compression; mandatory dependencies are physically unavoidable.",
+   "source": "PMP ECO 2021, Process domain (dependency types)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-116",
+   "q": "Documentation cannot finish until the user guide writing finishes. Which precedence relationship is this?",
+   "choices": [
+    "Finish-to-start",
+    "Start-to-start",
+    "Finish-to-finish",
+    "Start-to-finish"
+   ],
+   "answer": 2,
+   "explanation": "Finish-to-finish ties the finish of one activity to the finish of another: writing must be complete before documentation editing can complete. FS is the common default; SF is rare in practice.",
+   "source": "PMP ECO 2021, Process domain (precedence diagramming relationships)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-117",
+   "q": "A team grows from 6 to 10 members. How many NEW potential communication channels appear?",
+   "choices": [
+    "15",
+    "16",
+    "30",
+    "45"
+   ],
+   "answer": 2,
+   "explanation": "Channels = n(n-1)/2: 6 members give 15, 10 members give 45, so 30 new channels appear. The formula explains why meetings get harder to run as teams grow.",
+   "source": "PMP ECO 2021, Process domain (communication channels)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-118",
+   "q": "Posting the project dashboard on the intranet for stakeholders to visit when they wish is which communication method?",
+   "choices": [
+    "Push communication",
+    "Pull communication",
+    "Interactive communication",
+    "Formal verbal communication"
+   ],
+   "answer": 1,
+   "explanation": "Pull communication lets recipients access information at their own discretion, suiting large audiences and large volumes. Push sends to specific recipients; interactive exchanges in real time.",
+   "source": "PMP ECO 2021, Process domain (communication methods)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-119",
+   "q": "On a power/interest grid, a regulator has high power but low interest in your project. What engagement strategy fits?",
+   "choices": [
+    "Manage closely",
+    "Keep satisfied",
+    "Keep informed",
+    "Monitor only"
+   ],
+   "answer": 1,
+   "explanation": "High power/low interest stakeholders are kept satisfied so they do not turn against the project; high power/high interest are managed closely, and low/low stakeholders are only monitored.",
+   "source": "PMP ECO 2021, Process domain (stakeholder analysis: power/interest grid)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-120",
+   "q": "Who is responsible for reviewing, approving or rejecting change requests that affect baselines?",
+   "choices": [
+    "The project manager alone",
+    "The change control board",
+    "The most senior team lead",
+    "The project sponsor's assistant"
+   ],
+   "answer": 1,
+   "explanation": "The CCB is the formally chartered group that evaluates and dispositions change requests on baselines. The PM may be a member but does not unilaterally approve baseline changes.",
+   "source": "PMP ECO 2021, Process domain (integrated change control: CCB)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-121",
+   "q": "A deliverable defect is found in testing. Fixing the defect itself is which type of change request?",
+   "choices": [
+    "Corrective action",
+    "Preventive action",
+    "Defect repair",
+    "A scope update"
+   ],
+   "answer": 2,
+   "explanation": "Defect repair fixes a nonconforming component; corrective action realigns future performance with the plan; preventive action stops a potential future variance. All three flow through change control.",
+   "source": "PMP ECO 2021, Process domain (change request types)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-122",
+   "q": "A risk materializes that was never identified, so the team invents an unplanned response on the spot. What is that response called?",
+   "choices": [
+    "A fallback plan",
+    "A workaround",
+    "A contingency plan",
+    "A risk trigger"
+   ],
+   "answer": 1,
+   "explanation": "A workaround is an improvised response to an unplanned risk event. Contingency and fallback plans are prepared in advance for identified risks with defined triggers.",
+   "source": "PMP ECO 2021, Process domain (risk responses: workaround)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-123",
+   "q": "Under a cost-plus-fixed-fee contract, who bears most of the cost overrun risk?",
+   "choices": [
+    "The seller",
+    "The buyer",
+    "The subcontractor",
+    "The project management office"
+   ],
+   "answer": 1,
+   "explanation": "In CPFF the buyer reimburses all legitimate costs plus a fixed fee, so overruns land on the buyer. Fixed-price variants push overrun risk onto the seller instead.",
+   "source": "PMP ECO 2021, Process domain (contract types: CPFF)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-124",
+   "q": "In a fixed-price incentive fee contract, the point at which the seller absorbs every additional dollar of cost is called what?",
+   "choices": [
+    "The break-even point",
+    "The ceiling price",
+    "The point of total assumption",
+    "The target cost"
+   ],
+   "answer": 2,
+   "explanation": "Beyond the point of total assumption the sharing ratio no longer matters and the seller pays 100% of any further overrun, which is why sellers watch it closely. PTA sits at or below the ceiling price.",
+   "source": "PMP ECO 2021, Process domain (FPIF: point of total assumption)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-125",
+   "q": "Procurement needs sellers to propose HOW they would solve a business problem, not just quote a price. Which document should go out?",
+   "choices": [
+    "A request for information",
+    "A request for quotation",
+    "An invitation for bid",
+    "A request for proposal"
+   ],
+   "answer": 3,
+   "explanation": "An RFP invites solution proposals evaluated on approach and capability. An RFQ or IFB is appropriate when the need is fully specified and price is the deciding factor.",
+   "source": "PMP ECO 2021, Process domain (procurement documents: RFP/RFQ/IFB)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-126",
+   "q": "A control chart shows seven consecutive points on one side of the mean, all within control limits. What does the rule of seven say?",
+   "choices": [
+    "The process is stable and needs no attention",
+    "A non-random pattern exists and the process should be investigated",
+    "The specification limits were drawn too tight",
+    "The last seven measurements must be discarded"
+   ],
+   "answer": 1,
+   "explanation": "Seven consecutive points on one side of the mean is statistically abnormal even inside the limits; it signals an assignable cause worth investigating before the process drifts out of control.",
+   "source": "PMP ECO 2021, Process domain (control charts: rule of seven)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-127",
+   "q": "A defective product reaches the customer, who demands rework, a recall and compensation. These are which cost of quality category?",
+   "choices": [
+    "Prevention costs",
+    "Appraisal costs",
+    "Internal failure costs",
+    "External failure costs"
+   ],
+   "answer": 3,
+   "explanation": "External failure costs arise after delivery to the customer: warranty, returns, recalls, lost reputation. Prevention and appraisal are conformance costs paid to avoid exactly this outcome.",
+   "source": "PMP ECO 2021, Process domain (cost of quality: failure costs)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-128",
+   "q": "The team compares its defect rate and cycle times against the best-performing division and a competitor's published figures. Which technique is this?",
+   "choices": [
+    "Statistical sampling",
+    "Benchmarking",
+    "Force field analysis",
+    "Affinity diagramming"
+   ],
+   "answer": 1,
+   "explanation": "Benchmarking compares actual or planned practices against comparable operations, inside or outside the organization, to set improvement targets and identify best practices.",
+   "source": "PMP ECO 2021, Process domain (quality: benchmarking)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-129",
+   "q": "A tornado diagram in quantitative risk analysis is used to show what?",
+   "choices": [
+    "The sequence of risk events over the project timeline",
+    "Which uncertain variables swing the project outcome the most",
+    "The correlation between two risk categories",
+    "The escalation path for high-impact risks"
+   ],
+   "answer": 1,
+   "explanation": "A tornado diagram ranks variables by how much each one moves the outcome (cost or duration), longest bar at the top, so the team focuses analysis effort on the most sensitive uncertainties.",
+   "source": "PMP ECO 2021, Process domain (quantitative risk: sensitivity analysis)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-130",
+   "q": "A risk is real but sits outside the project's authority and objectives. What is the appropriate risk response?",
+   "choices": [
+    "Mitigate",
+    "Transfer",
+    "Escalate",
+    "Accept passively"
+   ],
+   "answer": 2,
+   "explanation": "Escalation hands a risk to the level of the organization that owns it (program, portfolio or sponsor). The project no longer monitors it as its own, though it stays visible at the higher level.",
+   "source": "PMP ECO 2021, Process domain (risk responses: escalate)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-131",
+   "q": "A talented specialist becomes available, which would guarantee beating the schedule baseline if assigned. Which opportunity response applies?",
+   "choices": [
+    "Enhance",
+    "Share",
+    "Exploit",
+    "Accept"
+   ],
+   "answer": 2,
+   "explanation": "Exploit eliminates uncertainty to make the opportunity definitely happen, here by securing the specialist. Enhance only raises probability or impact; accept takes no active step.",
+   "source": "PMP ECO 2021, Process domain (opportunity responses: exploit)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-132",
+   "q": "Low-priority risks that are documented but not actively analyzed or planned for are kept where?",
+   "choices": [
+    "On the watch list",
+    "In the issue log",
+    "In the contingency reserve ledger",
+    "In the lessons-learned register"
+   ],
+   "answer": 0,
+   "explanation": "The watch list holds low-priority risks for periodic monitoring; they stay in the risk register but get no dedicated response unless their assessment changes.",
+   "source": "PMP ECO 2021, Process domain (risk register: watch list)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-133",
+   "q": "Expert estimates are gathered anonymously over several rounds until opinions converge, with no expert knowing the others' identities. Which technique is this?",
+   "choices": [
+    "Nominal group technique",
+    "Brainstorming",
+    "Delphi technique",
+    "Multi-voting"
+   ],
+   "answer": 2,
+   "explanation": "Delphi uses anonymous, iterated questionnaires with a facilitator to prevent any dominant expert from anchoring the group, converging toward a consensus estimate over rounds.",
+   "source": "PMP ECO 2021, Process domain (estimating: Delphi technique)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-134",
+   "q": "Templates from a finished project and the organization's risk tolerance thresholds belong respectively to which inputs?",
+   "choices": [
+    "OPA then EEF",
+    "EEF then OPA",
+    "Both are OPA",
+    "Both are EEF"
+   ],
+   "answer": 0,
+   "explanation": "Templates, processes and historical files are organizational process assets; risk tolerance, market conditions and culture are enterprise environmental factors. Assets you can update, environment you cannot.",
+   "source": "PMP ECO 2021, Process domain (EEF vs OPA)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-r-135",
+   "q": "A five-person team building a simple website is told to follow the full 49-process predictive methodology. What principle argues against that?",
+   "choices": [
+    "Progressive elaboration",
+    "Tailoring",
+    "Rolling wave planning",
+    "The 100% rule"
+   ],
+   "answer": 1,
+   "explanation": "Tailoring selects and scales the processes, inputs and artifacts that fit the project's size, risk and complexity. Blindly applying everything to a tiny project adds cost without value.",
+   "source": "PMP ECO 2021, Process domain (tailoring)",
+   "sh": "ok"
   }
  ]
 }

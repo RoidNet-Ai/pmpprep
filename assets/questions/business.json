@@ -1140,6 +1140,356 @@
    "answer": 0,
    "explanation": "Risk appetite calibrates responses and reserves to what the organization will actually tolerate and fund.",
    "source": "PMI PMP Exam Content Outline 2021; PMBOK Guide 7th ed.; Agile Practice Guide"
+  },
+  {
+   "id": "pm-b-086",
+   "q": "What does a project's internal rate of return (IRR) represent?",
+   "choices": [
+    "The discount rate at which the project's NPV equals zero",
+    "The ratio of discounted benefits to costs",
+    "The months needed to recover the investment",
+    "The sponsor's expected margin on the budget"
+   ],
+   "answer": 0,
+   "explanation": "IRR is the discount rate that makes net present value zero; projects whose IRR exceeds the organization's hurdle rate clear the financial bar. It complements, not replaces, NPV in selection.",
+   "source": "PMP ECO 2021, Business Environment domain (project selection: IRR)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-087",
+   "q": "A proposal shows $1.8M in discounted benefits against $1.2M in discounted costs. What is its benefit-cost ratio, and is it acceptable?",
+   "choices": [
+    "0.67, reject",
+    "1.5, accept",
+    "2.4, accept",
+    "1.2, marginal"
+   ],
+   "answer": 1,
+   "explanation": "BCR = 1.8/1.2 = 1.5. A ratio above 1.0 means discounted benefits exceed costs, so the project is financially acceptable; the higher above 1, the better the cushion.",
+   "source": "PMP ECO 2021, Business Environment domain (project selection: benefit-cost ratio)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-088",
+   "q": "The website rebuild, the mobile app and the CRM integration are coordinated together because they share a customer-data platform. What is this grouping called?",
+   "choices": [
+    "A portfolio",
+    "A program",
+    "A project phase",
+    "A product line"
+   ],
+   "answer": 1,
+   "explanation": "A program manages related projects together to realize benefits unavailable from managing them separately. A portfolio groups work by strategic priority and may contain unrelated projects and programs.",
+   "source": "PMP ECO 2021, Business Environment domain (project, program, portfolio)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-089",
+   "q": "An organization's PMO supplies templates, training and access to lessons learned but leaves control with each PM. Which PMO type is this?",
+   "choices": [
+    "Controlling",
+    "Directive",
+    "Supportive",
+    "Executive"
+   ],
+   "answer": 2,
+   "explanation": "A supportive PMO is consultative: templates, best practices, training, low control. Controlling PMOs enforce compliance with methods; directive PMOs assign and run project managers directly.",
+   "source": "PMP ECO 2021, Business Environment domain (PMO types)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-090",
+   "q": "Which responsibility belongs to the project sponsor rather than the PM?",
+   "choices": [
+    "Updating the risk register",
+    "Championing the project, securing funding and clearing escalated roadblocks",
+    "Approving the detailed schedule baseline's activity list",
+    "Writing the WBS dictionary"
+   ],
+   "answer": 1,
+   "explanation": "The sponsor owns the business case at the executive level: funding, organizational advocacy, and decisions beyond the PM's authority. The PM owns day-to-day delivery within the authority the sponsor grants.",
+   "source": "PMP ECO 2021, Business Environment domain (roles: sponsor)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-091",
+   "q": "A steering committee exists primarily to do what?",
+   "choices": [
+    "Run the weekly status meeting",
+    "Provide senior oversight, resolve escalated trade-offs and confirm continued alignment",
+    "Write the product requirements",
+    "Audit the PM's expense reports"
+   ],
+   "answer": 1,
+   "explanation": "The steering committee is the governance tier above the PM: it resolves cross-organizational conflicts, decides escalated changes and re-confirms the business case at gates. Day-to-day management stays with the PM.",
+   "source": "PMP ECO 2021, Business Environment domain (governance: steering committee)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-092",
+   "q": "Before a three-year healthcare platform project, the PM maps political, economic, social, technological, legal and environmental trends. Which analysis tool is this?",
+   "choices": [
+    "SWOT",
+    "PESTLE",
+    "Porter's five forces",
+    "A balanced scorecard"
+   ],
+   "answer": 1,
+   "explanation": "PESTLE scans the macro-environment across six lenses, surfacing constraints and opportunities like upcoming regulation or currency risk that the business case must absorb. SWOT mixes internal factors into one frame.",
+   "source": "PMP ECO 2021, Business Environment domain (environmental analysis: PESTLE)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-093",
+   "q": "What does the SWOT framework add to a project business case that PESTLE alone does not?",
+   "choices": [
+    "A schedule risk breakdown",
+    "Internal strengths and weaknesses alongside external opportunities and threats",
+    "A discounted cash-flow model",
+    "A stakeholder register"
+   ],
+   "answer": 1,
+   "explanation": "SWOT pairs the organization's internal capabilities (strengths, weaknesses) with the external field (opportunities, threats), making it a fit check between what the environment offers and what the organization can exploit.",
+   "source": "PMP ECO 2021, Business Environment domain (environmental analysis: SWOT)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-094",
+   "q": "Before authorizing full funding, the sponsor commissions a study of technical feasibility, market demand and financial return. What is this deliverable?",
+   "choices": [
+    "The project charter",
+    "A feasibility study",
+    "The benefits register",
+    "An assumption log"
+   ],
+   "answer": 1,
+   "explanation": "A feasibility study precedes the charter and tests whether the idea is viable technically, commercially and financially. Its output feeds the business case, which in turn justifies the charter.",
+   "source": "PMP ECO 2021, Business Environment domain (pre-project work: feasibility)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-095",
+   "q": "A vendor claims your product's logo infringes its mark, while your unique algorithm method is your crown jewel. Which IP instruments apply to each?",
+   "choices": [
+    "Copyright for the logo; patent for the method",
+    "Trademark for the logo; patent for the method",
+    "Patent for the logo; trade secret for the method",
+    "Trademark for both"
+   ],
+   "answer": 1,
+   "explanation": "Trademarks protect brand identifiers like logos and names; patents protect novel methods and inventions. Copyright covers creative expression such as code text, and trade secrets cover know-how kept confidential.",
+   "source": "PMP ECO 2021, Business Environment domain (compliance: intellectual property)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-096",
+   "q": "A supplier invokes a contract clause after an earthquake destroys its only factory, releasing it from delivery obligations. Which clause is this?",
+   "choices": [
+    "A limitation of liability clause",
+    "A force majeure clause",
+    "An indemnification clause",
+    "A termination for convenience clause"
+   ],
+   "answer": 1,
+   "explanation": "Force majeure excuses performance when extraordinary events beyond a party's control make delivery impossible. It does not erase payment obligations for work already accepted.",
+   "source": "PMP ECO 2021, Business Environment domain (contracts: force majeure)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-097",
+   "q": "Rolling out a new expense system to 900 staff, the change lead structures work around Awareness, Desire, Knowledge, Ability and Reinforcement. Which model is this?",
+   "choices": [
+    "Kotter's eight steps",
+    "The ADKAR model",
+    "The Tuckman ladder",
+    "The Kübler-Ross curve"
+   ],
+   "answer": 1,
+   "explanation": "ADKAR sequences individual change: people must be aware of the need, want to participate, know how, be able, and be reinforced. It diagnoses exactly where a stalled adoption is stuck.",
+   "source": "PMP ECO 2021, Business Environment domain (organizational change: ADKAR)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-098",
+   "q": "In Kotter's change model, what is the FIRST step a transformation effort must achieve?",
+   "choices": [
+    "Anchor changes in the culture",
+    "Generate short-term wins",
+    "Establish a sense of urgency",
+    "Form a strategic vision"
+   ],
+   "answer": 2,
+   "explanation": "Kotter's sequence starts with urgency: without a felt reason to change, the guiding coalition and vision that follow get no traction. Anchoring in culture is the final, not first, step.",
+   "source": "PMP ECO 2021, Business Environment domain (organizational change: Kotter)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-099",
+   "q": "A division is running its fifth major transformation in two years and engagement scores on every new initiative keep falling. What phenomenon should leadership address?",
+   "choices": [
+    "Change fatigue from overlapping, insufficiently spaced initiatives",
+    "Scope creep across the portfolio",
+    "A weak matrix structure",
+    "Normal storming behavior"
+   ],
+   "answer": 0,
+   "explanation": "Change saturation exhausts people's capacity to absorb new ways of working. Remedies include sequencing initiatives, consolidating them and investing in adoption support rather than launching more projects.",
+   "source": "PMP ECO 2021, Business Environment domain (organizational change: change fatigue)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-100",
+   "q": "Before full rollout, the new payroll feature runs with just the finance department for a month. What is this rollout strategy called, and why use it?",
+   "choices": [
+    "A big-bang rollout, to maximize speed",
+    "A pilot, to validate with limited blast radius and gather real feedback",
+    "A phased cutover, to run systems in parallel",
+    "A dark launch, to hide features from users"
+   ],
+   "answer": 1,
+   "explanation": "A pilot exposes the change to one real but contained group, catching adoption and defect issues before enterprise-wide rollout. Parallel running is a cutover technique; dark launching deploys code without exposing it.",
+   "source": "PMP ECO 2021, Business Environment domain (adoption strategy: pilot)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-101",
+   "q": "For two weeks after go-live, the project team stays fully engaged with elevated support hours and daily triage before handing over. What is this period called?",
+   "choices": [
+    "Hypercare",
+    "Warranty",
+    "The closing phase",
+    "Decommissioning"
+   ],
+   "answer": 0,
+   "explanation": "Hypercare is the intensive support window right after go-live: rapid triage, quick fixes and user hand-holding before normal operational support takes over. It protects adoption at its most fragile moment.",
+   "source": "PMP ECO 2021, Business Environment domain (transition: hypercare)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-102",
+   "q": "What does a value proposition statement contribute to a project's business case?",
+   "choices": [
+    "The detailed cost baseline",
+    "A crisp statement of who benefits, how, and why this beats alternatives",
+    "The procurement strategy",
+    "The project's escalation matrix"
+   ],
+   "answer": 1,
+   "explanation": "The value proposition names the target customer, the problem solved, the benefit delivered and the differentiator. Everything downstream, from scope to KPIs, traces back to it.",
+   "source": "PMP ECO 2021, Business Environment domain (value proposition)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-103",
+   "q": "The team must follow GDPR (legally binding), uses ISO 27001 (certified) and reads NIST guides (voluntary). What distinguishes these three?",
+   "choices": [
+    "Regulation, standard, guideline",
+    "Standard, regulation, framework",
+    "Directive, charter, policy",
+    "Law, contract, procedure"
+   ],
+   "answer": 0,
+   "explanation": "Regulations are law with penalties; standards are formal benchmarks an organization may certify against, sometimes contractually required; guidelines are recommended practice. Compliance effort and evidence differ by type.",
+   "source": "PMP ECO 2021, Business Environment domain (compliance: regulation vs standard vs guideline)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-104",
+   "q": "Why does NPV beat payback period for comparing two multi-year projects?",
+   "choices": [
+    "NPV is simpler to explain to sponsors",
+    "NPV accounts for the time value of money; payback ignores cash flows after the break-even point",
+    "Payback requires a discount rate the PM cannot know",
+    "NPV always favors shorter projects"
+   ],
+   "answer": 1,
+   "explanation": "Payback asks only when money comes back, ignoring timing risk and everything after break-even. NPV discounts every cash flow over the whole life, so late big benefits and early small ones are valued correctly.",
+   "source": "PMP ECO 2021, Business Environment domain (project selection: NPV vs payback)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-105",
+   "q": "A portfolio board balances several safe low-return projects with two risky high-return bets. What is it managing?",
+   "choices": [
+    "The critical path across projects",
+    "Portfolio risk balance aligned to the organization's risk appetite",
+    "The resource histogram",
+    "Earned value across the portfolio"
+   ],
+   "answer": 1,
+   "explanation": "Portfolio management balances risk against expected return to fit the organization's risk appetite and strategy, not to maximize each project's standalone NPV. That is what distinguishes portfolio from project decisions.",
+   "source": "PMP ECO 2021, Business Environment domain (portfolio management: balancing)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-106",
+   "q": "What set of conditions must be true before a project hands its product to operations and closes?",
+   "choices": [
+    "The budget is fully spent and the team reassigned",
+    "Transition criteria are met: training done, support model live, documentation accepted, open items assigned",
+    "All change requests are rejected and archived",
+    "The sponsor sends a thank-you note"
+   ],
+   "answer": 1,
+   "explanation": "A clean transition needs explicit readiness criteria: operators trained, support and maintenance processes running, documentation and knowledge transferred, and residual work owned. Closing without them leaves the product orphaned.",
+   "source": "PMP ECO 2021, Business Environment domain (transition to operations)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-107",
+   "q": "A project delivers the system a business continuity plan depends on, but its own recovery requirements were never documented. Where should that gap have been caught?",
+   "choices": [
+    "In the project's compliance and continuity requirements gathered up front",
+    "In the post-implementation review only",
+    "In the lessons-learned session",
+    "It is an operations problem, not the project's"
+   ],
+   "answer": 0,
+   "explanation": "Products that support critical processes inherit availability and recovery obligations; they belong in requirements and acceptance criteria from the start. Discovering them at handover forces expensive rework.",
+   "source": "PMP ECO 2021, Business Environment domain (business continuity linkage)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-108",
+   "q": "Two of a program's component projects each report modest benefits, yet together they unlock a market neither could enter alone. What does the program layer capture here?",
+   "choices": [
+    "Synergy benefits from managing components together",
+    "Scope economies from shared licenses",
+    "A larger contingency reserve",
+    "Stronger contracts with vendors"
+   ],
+   "answer": 0,
+   "explanation": "Programs exist for benefits unavailable when components are managed separately: the combination, sequencing and shared capabilities create the synergy. If no synergy exists, separate projects are cheaper to run.",
+   "source": "PMP ECO 2021, Business Environment domain (program management: synergy)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-109",
+   "q": "The business case lists 'improved customer satisfaction' and 'stronger brand' alongside cost savings. How should these intangibles be handled?",
+   "choices": [
+    "Excluded; only hard numbers belong in a business case",
+    "Included with stated measurement proxies, keeping their uncertainty explicit",
+    "Converted to dollar values using any formula",
+    "Deferred to the marketing budget"
+   ],
+   "answer": 1,
+   "explanation": "Intangible benefits count, but honestly: state them with proxies (NPS, churn, brand tracking) and flag the estimation uncertainty. Pretending they are precise dollars corrupts the NPV; ignoring them undercounts real value.",
+   "source": "PMP ECO 2021, Business Environment domain (business case: intangible benefits)",
+   "sh": "ok"
+  },
+  {
+   "id": "pm-b-110",
+   "q": "At closure, the team updates templates and archives its estimation models and risk checklists. Which asset class is being enriched?",
+   "choices": [
+    "Enterprise environmental factors",
+    "Organizational process assets",
+    "The benefits register",
+    "The configuration management system"
+   ],
+   "answer": 1,
+   "explanation": "OPAs are the organization's reusable internal assets: templates, historical information, processes and lessons learned. Updating them at closure is how the next project starts smarter than this one did.",
+   "source": "PMP ECO 2021, Business Environment domain (OPA updates at closure)",
+   "sh": "ok"
   }
  ]
 }
