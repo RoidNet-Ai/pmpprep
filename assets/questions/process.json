@@ -36,7 +36,7 @@
     "PERT (three-point beta)",
     "Bottom-up",
     "Analogous",
-    "Parametric"
+    "Parametric estimating with regression"
    ],
    "answer": 0,
    "explanation": "PERT beta distribution weights the most likely estimate 4x: (O+4M+P)/6, giving a risk-adjusted expected duration.",
@@ -49,7 +49,7 @@
    "choices": [
     "It improves",
     "It slips by the amount of delay beyond float",
-    "The critical path disappears",
+    "The whole delay is absorbed silently by the float, and the project end date stays unchanged no matter how long the delay runs",
     "Nothing; float absorbs it"
    ],
    "answer": 1,
@@ -61,7 +61,7 @@
    "id": "pm-r-005",
    "q": "During a risk workshop, a threat has high probability and high impact. First response strategy to consider?",
    "choices": [
-    "Escalate automatically",
+    "Accept the threat without any reserve, since high-impact risks cannot be influenced by planning anyway",
     "Transfer to insurance",
     "Accept",
     "Avoid or mitigate, depending on cost/benefit"
@@ -92,7 +92,7 @@
     "Create the schedule",
     "Track budgets only",
     "Decompose total scope into manageable work packages, defining 100% of the work",
-    "Assign blame for tasks"
+    "List every project risk in priority order so the team knows which work packages are most dangerous to start first"
    ],
    "answer": 2,
    "explanation": "The WBS decomposes scope hierarchically with the 100% rule; it is the basis for estimating, assigning and controlling scope - not the schedule itself.",
@@ -105,7 +105,7 @@
    "choices": [
     "Adding extra unrequested features hoping to please the customer",
     "Polishing the presentation",
-    "Exceeding quality standards on purpose",
+    "Removing planned features quietly to protect the schedule when estimates turn out to be wrong",
     "Using premium materials"
    ],
    "answer": 0,
@@ -133,7 +133,7 @@
    "choices": [
     "The project management plan and baselines through integrated change control",
     "The invoice",
-    "Nothing; just do the work",
+    "The lessons learned register, so future projects know the change happened before any plan documents change",
     "The org chart"
    ],
    "answer": 0,
@@ -147,7 +147,7 @@
    "choices": [
     "Deleting activities",
     "Reducing scope",
-    "Fast tracking with overtime only",
+    "Removing resources from non-critical activities so the critical path can borrow their budget for overtime",
     "Adding resources to critical path activities to shorten duration at added cost"
    ],
    "answer": 3,
@@ -162,7 +162,7 @@
     "Inspection is useless",
     "Need more inspectors",
     "Quality criteria and the definition of done are not aligned with customer expectations",
-    "Customers are too demanding"
+    "The inspection process is too strict and should be relaxed so the customer receives deliverables sooner"
    ],
    "answer": 2,
    "explanation": "Passing internal checks while customers find defects means the standards checked differ from what the customer values; realign criteria and DoD with requirements.",
@@ -176,7 +176,7 @@
     "Risk responses",
     "Risk register with identified risks and initial characteristics",
     "Issue log",
-    "Contingency reserves"
+    "A signed-off list of risk owners with their bonus incentives for avoiding each identified threat"
    ],
    "answer": 1,
    "explanation": "Identify Risks produces the risk register; responses, reserves and ownership are developed in later planning processes.",
@@ -187,7 +187,7 @@
    "id": "pm-r-014",
    "q": "SPI = 1.1, CPI = 0.8. The sponsor asks for one line. Best answer?",
    "choices": [
-    "Behind schedule",
+    "On track overall, since the schedule gain and the cost overrun roughly cancel each other out",
     "Under budget",
     "All good",
     "Ahead of schedule but over budget - investigate cost drivers and forecast EAC"
@@ -204,7 +204,7 @@
     "Bottom-up",
     "Parametric",
     "Analogous (top-down)",
-    "Three-point"
+    "Bottom-up aggregation"
    ],
    "answer": 2,
    "explanation": "Analogous estimating scales from a comparable project - quick, low cost, low accuracy; best early when detail is scarce.",
@@ -217,7 +217,7 @@
    "choices": [
     "Accept",
     "Exploit",
-    "Avoid by cancelling",
+    "Accept the exposure silently and absorb any price swing from the team's overtime budget when it occurs",
     "Transfer/share via fixed-price or price-adjustment contract terms"
    ],
    "answer": 3,
@@ -232,7 +232,7 @@
     "Budget exhaustion",
     "Acceptance of deliverables and completion/termination of the work, with handover and lessons learned",
     "Sponsor's mood",
-    "End of the calendar year"
+    "The scheduled end date arriving on the calendar, regardless of whether the deliverables were accepted or handed over"
    ],
    "answer": 1,
    "explanation": "Closing formalizes acceptance, hands over the product, releases resources and captures lessons learned - even for terminated projects.",
@@ -245,7 +245,7 @@
    "choices": [
     "None",
     "Project end date slips 3 days unless recovered",
-    "Only that activity is late",
+    "Only that activity's successors shift; the project end date is protected by schedule reserve automatically",
     "Float increases"
    ],
    "answer": 1,
@@ -259,7 +259,7 @@
    "choices": [
     "None",
     "A risk is uncertain future event; an issue is happening now and needs action",
-    "Risks are always negative",
+    "A risk has a documented owner and response plan; an issue is any risk that nobody has volunteered to own yet",
     "Issues are always bigger"
    ],
    "answer": 1,
@@ -272,7 +272,7 @@
    "q": "Which is the BEST reason to use rolling wave planning?",
    "choices": [
     "Detail near-term work while keeping later work at a higher level until information improves",
-    "Avoid planning altogether",
+    "It lets the team skip detailed planning entirely until the final month, saving planning effort across the project",
     "Skip stakeholder review",
     "Compress the schedule"
    ],
@@ -285,7 +285,7 @@
    "id": "pm-r-021",
    "q": "During execution, actual costs exceed the cost baseline. Where is the overrun first visible?",
    "choices": [
-    "In the stakeholder register",
+    "In the milestone trend report, since milestone dates move whenever spending drifts from the plan",
     "In the WBS dictionary",
     "In the charter",
     "In cost performance measurement against the baseline (CV/CPI)"
@@ -300,7 +300,7 @@
    "q": "What belongs in a milestone list?",
    "choices": [
     "Team birthdays",
-    "Only the end date",
+    "Every scheduled activity with its duration, so reviewers can see the full timeline in one list",
     "Significant points/events with zero duration marking major progress",
     "Every task"
    ],
@@ -315,7 +315,7 @@
    "choices": [
     "Issue log",
     "Requirements traceability matrix",
-    "Communications plan",
+    "Requirements responsibility matrix (RAM)",
     "Risk register"
    ],
    "answer": 1,
@@ -343,7 +343,7 @@
    "choices": [
     "Process is broken",
     "Process is stable but not capable of meeting the requirement - change the process or the spec",
-    "Add more inspectors",
+    "The customer specification is wrong and should be widened quietly so the stable process passes every inspection",
     "Everything is fine"
    ],
    "answer": 1,
@@ -356,7 +356,7 @@
    "q": "What is management reserve for?",
    "choices": [
     "Scope creep",
-    "Team bonuses",
+    "Known risks with identified triggers, released by the project manager whenever the contingency reserve runs low",
     "Unknown-unknowns, controlled by management outside the cost baseline",
     "Known risks"
    ],
@@ -370,7 +370,7 @@
    "q": "A key supplier misses a delivery, threatening the critical path. First action?",
    "choices": [
     "Assess impact, check the contract terms, and work a recovery plan with the supplier while evaluating alternatives",
-    "Update the schedule silently",
+    "Terminate the contract immediately for breach and start legal action, since a missed delivery always voids the supplier relationship",
     "Blame procurement",
     "Terminate the contract"
    ],
@@ -383,7 +383,7 @@
    "id": "pm-r-028",
    "q": "What is 'scope creep'?",
    "choices": [
-    "Progressive elaboration",
+    "Any scope change requested by the customer, even when it goes through formal change control with full impact analysis",
     "Uncontrolled expansion of scope without adjusting time, cost or resources",
     "Decomposition",
     "Approved change control"
@@ -413,7 +413,7 @@
    "choices": [
     "A deliberate waiting time inserted between dependent activities",
     "Overtime",
-    "A mistake",
+    "A scheduling error where two activities were accidentally linked and the software inserts a default gap",
     "Float"
    ],
    "answer": 0,
@@ -426,7 +426,7 @@
    "q": "What is the primary purpose of the cost baseline?",
    "choices": [
     "Set salaries",
-    "Impress the sponsor",
+    "The total contract value agreed with the customer, which the project must never under-run or over-run",
     "Track invoices",
     "Time-phased budget used to measure and control cost performance"
    ],
@@ -441,7 +441,7 @@
    "choices": [
     "Close the risk",
     "A contingency plan and reserve for the residual risk, plus periodic review",
-    "Ignore the impact",
+    "Close the risk, since reduced probability means it no longer needs any active management attention",
     "Transfer it fully"
    ],
    "answer": 1,
@@ -456,7 +456,7 @@
     "Scope increase",
     "Need to shorten duration by overlapping activities originally planned in sequence",
     "Budget cut",
-    "Resource shortage"
+    "A resource conflict where two teams demand the same specialist, resolved by adding a third team in parallel"
    ],
    "answer": 1,
    "explanation": "Fast tracking parallelizes sequential activities, shortening duration at the cost of added rework risk.",
@@ -467,7 +467,7 @@
    "id": "pm-r-034",
    "q": "What is a 'make-or-buy' analysis part of?",
    "choices": [
-    "Risk identification",
+    "Scope verification: confirming whether each deliverable was made by the team or bought from a seller",
     "Team building",
     "Quality planning",
     "Procurement planning: deciding whether to produce in-house or purchase externally"
@@ -484,7 +484,7 @@
     "Store contracts",
     "Track current problems: owner, due date, status until resolution",
     "List stakeholders",
-    "Record lessons for future projects"
+    "Record risks that might occur in the future, ranked by probability and impact for the steering committee"
    ],
    "answer": 1,
    "explanation": "The issue log assigns each live problem an owner and deadline and tracks it to closure; lessons learned are recorded separately.",
@@ -495,7 +495,7 @@
    "id": "pm-r-036",
    "q": "What does the 'definition of done' protect against in incremental delivery?",
    "choices": [
-    "Happy stakeholders",
+    "Scope creep, since a strict definition of done stops the customer from ever requesting additional features",
     "Too many features",
     "Long meetings",
     "Undone work masquerading as complete, which corrupts velocity and quality"
@@ -511,7 +511,7 @@
    "choices": [
     "Only at project end",
     "Continuously throughout the project, not just at closure",
-    "Never; they are optional",
+    "In the final week before closure, when the team has the most complete picture of what happened",
     "Only after failure"
    ],
    "answer": 1,
@@ -537,7 +537,7 @@
    "id": "pm-r-039",
    "q": "Which process confirms that deliverables are complete and correct with the CUSTOMER?",
    "choices": [
-    "Close procurements",
+    "Control quality (statistical inspection)",
     "Manage quality",
     "Control quality",
     "Validate scope (formal acceptance)"
@@ -551,7 +551,7 @@
    "id": "pm-r-040",
    "q": "A PM discovers the schedule baseline was set without input from the team doing the work. Biggest risk?",
    "choices": [
-    "None, baselines are fixed",
+    "The schedule becomes more accurate, since estimates made under pressure tend to include healthy buffers",
     "Early finish",
     "Too much float",
     "Unrealistic commitments, missed dates and team disengagement"
@@ -567,7 +567,7 @@
    "choices": [
     "All risks are listed",
     "The WBS captures 100% of project scope - nothing more, nothing less",
-    "Every task has one owner",
+    "Every work package must be decomposed until it takes exactly 100% of one person's available capacity",
     "Budget equals estimates"
    ],
    "answer": 1,
@@ -580,7 +580,7 @@
    "q": "Variance analysis shows a work package finished 20% under budget. What should the PM check before celebrating?",
    "choices": [
     "Whether scope/quality was reduced or estimates padded, then release or reallocate savings per governance",
-    "Spend it on team gifts",
+    "Nothing needs checking; finishing under budget is always good news and the savings should be celebrated as efficiency",
     "Hide the savings",
     "Nothing"
    ],
@@ -595,7 +595,7 @@
    "choices": [
     "Fixed total cost",
     "Flexibility when scope is unclear, with seller rates fixed but quantity open",
-    "No need to manage the seller",
+    "A guaranteed fixed total price, since time-and-materials contracts cap the seller's billing at the agreed estimate",
     "Seller bears all risk"
    ],
    "answer": 1,
@@ -609,7 +609,7 @@
    "choices": [
     "Team charter",
     "Risk register",
-    "WBS dictionary",
+    "The stakeholder register, since the sponsor's current engagement level determines whether benefits still count",
     "Business case (and benefits management plan), updated with current forecasts"
    ],
    "answer": 3,
@@ -621,7 +621,7 @@
    "id": "pm-r-045",
    "q": "A project must compress by 2 weeks with no budget for crashing. What remains?",
    "choices": [
-    "Nothing can be done",
+    "Add weekend overtime for the whole team, since unpaid overtime compresses the schedule without touching the budget",
     "Cut testing",
     "Fast track where logic allows and negotiate scope/date trade-offs transparently",
     "Demand overtime"
@@ -649,7 +649,7 @@
    "id": "pm-r-047",
    "q": "A risk with high probability and high impact cannot be avoided. Budget exists for a workaround. Which response fits?",
    "choices": [
-    "Accept passively with no plan",
+    "Transfer the risk to the customer by adding a contract clause making them liable if it occurs",
     "Mitigate: reduce probability/impact and prepare the contingency plan",
     "Ignore until it happens",
     "Transfer to the team"
@@ -663,7 +663,7 @@
    "id": "pm-r-048",
    "q": "During planning, the team discovers the charter's deadline is impossible given scope. What should the PM do?",
    "choices": [
-    "Commit anyway and hope",
+    "Accept the deadline as given and plan aggressively around it, since challenging the charter undermines sponsor confidence",
     "Present data-driven options (phase scope, extend date, add resources) to the sponsor for a decision",
     "Cut quality silently",
     "Quit the project"
@@ -693,7 +693,7 @@
    "choices": [
     "Validate the claim, assess schedule impact on the critical path and activate contingency options (alternate supplier, re-sequence)",
     "Say nothing to stakeholders",
-    "Add three weeks of padding everywhere",
+    "Send a formal breach notice reserving all legal rights, so the supplier fully understands the seriousness of the situation before any discussion happens",
     "Cancel the contract instantly"
    ],
    "answer": 0,
@@ -707,7 +707,7 @@
    "choices": [
     "Align stakeholders on objectives, roles, approach and communication before major execution starts",
     "Celebrate project closure",
-    "Assign blame for past projects",
+    "Present the detailed Gantt chart task by task, so every stakeholder memorizes their dates before execution starts",
     "Sign the contract"
    ],
    "answer": 0,
@@ -720,7 +720,7 @@
    "q": "A change request is approved. What must happen next?",
    "choices": [
     "Reopen the charter vote",
-    "Start work and document later",
+    "Begin implementing the change immediately in the current sprint, updating the paperwork once the work is done",
     "Update baselines and project documents, then communicate the change to affected stakeholders",
     "Nothing; approval is enough"
    ],
@@ -747,7 +747,7 @@
    "id": "pm-r-054",
    "q": "Float on activity D is zero. What does a two-day slip on D do to the project?",
    "choices": [
-    "Nothing; float is irrelevant",
+    "Nothing; zero float means the activity already has its buffer fully protected",
     "Delays the project end date by two days",
     "Only affects activity D",
     "Speeds up other tasks"
@@ -764,7 +764,7 @@
     "Fix the requirement definition process (clearer acceptance criteria, reviews) rather than just reworking the deliverable",
     "Hire more inspectors",
     "Skip future inspections",
-    "Lower the quality standard"
+    "Rework the deliverable a third time under senior review, since repeated inspection and careful rework eventually force the work to pass"
    ],
    "answer": 0,
    "explanation": "RCA targets the process that produced the defect; rework alone recreates the problem.",
@@ -778,7 +778,7 @@
     "Send more status reports",
     "Meet them to understand the concern and update the engagement plan",
     "Wait until closing",
-    "Remove them from the project"
+    "Escalate to the sponsor immediately, since a stakeholder moving toward resistance must be contained before they influence others"
    ],
    "answer": 1,
    "explanation": "Engagement shifts need direct understanding of the concern and a tailored response, not more one-way communication.",
@@ -791,7 +791,7 @@
    "choices": [
     "Analogous estimating",
     "Bottom-up estimating",
-    "Parametric estimating",
+    "Bottom-up estimating by work package",
     "PERT / three-point estimating"
    ],
    "answer": 3,
@@ -803,7 +803,7 @@
    "id": "pm-r-058",
    "q": "Halfway through, earned value analysis shows a negative CV and negative SV. What does this mean?",
    "choices": [
-    "Under budget and behind",
+    "Under budget but behind schedule",
     "Over budget and ahead",
     "Under budget and ahead",
     "Over budget and behind schedule"
@@ -819,7 +819,7 @@
    "choices": [
     "Always; docs are waste",
     "Only if the PM dislikes writing",
-    "Never; more docs are always better",
+    "Whenever the team unanimously agrees documentation slows them down, since team consensus overrides compliance needs",
     "When documentation needs are consciously tailored to value/compliance and the decision is recorded"
    ],
    "answer": 3,
@@ -832,7 +832,7 @@
    "q": "What does a RACI chart primarily prevent?",
    "choices": [
     "Confusion about who does, decides, is consulted and is informed on work",
-    "Vendor disputes",
+    "Late delivery, since clear accountability guarantees every task finishes on its scheduled date",
     "Budget overruns",
     "Scope creep"
    ],
@@ -858,7 +858,7 @@
    "id": "pm-r-062",
    "q": "Which quality tool organizes potential causes into categories to brainstorm a defect's root cause?",
    "choices": [
-    "Control chart",
+    "Pareto chart of defect frequencies by cause category",
     "Cause-and-effect (Ishikawa/fishbone) diagram",
     "Pareto chart",
     "Run chart"
@@ -962,7 +962,7 @@
    "id": "pm-r-070",
    "q": "What is the main output of Perform Qualitative Risk Analysis?",
    "choices": [
-    "A Monte Carlo distribution",
+    "A quantified probability distribution of total project cost and schedule outcomes across all identified risks",
     "Prioritized risks ranked by probability and impact for further action",
     "A contract clause list",
     "A detailed cost model"
@@ -1017,7 +1017,7 @@
     "Advertising the tender",
     "Defining how seller proposals will be evaluated before proposals arrive",
     "Writing the seller's contract",
-    "Choosing the cheapest bid automatically"
+    "Listing the sellers the organization has used before, so only familiar vendors are invited to submit proposals"
    ],
    "answer": 1,
    "explanation": "Predefined criteria (capability, price, approach, references) keep seller evaluation objective and defensible.",

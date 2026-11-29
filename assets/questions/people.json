@@ -6,7 +6,7 @@
    "q": "Two senior developers argue loudly in standup about the API design, and it is blocking the team. As project manager, what should you do FIRST?",
    "choices": [
     "Escalate to their functional managers",
-    "Decide the design yourself to save time",
+    "Let the argument run its course in the standup, since heated debate proves the team is passionate and engaged",
     "Remove one developer from the team",
     "Meet with both privately to understand each view, then facilitate a working agreement"
    ],
@@ -20,7 +20,7 @@
    "q": "A new team member is quiet in meetings but delivers excellent work. What is the best way to engage them?",
    "choices": [
     "Assign a mentor to watch them",
-    "Ask them to present at every standup",
+    "Call on them publicly in every meeting until they speak, since visibility equals engagement",
     "Offer multiple ways to contribute, such as written updates and smaller discussions",
     "Note it as a performance issue"
    ],
@@ -34,7 +34,7 @@
    "q": "Mid-project, a key stakeholder who was supportive becomes resistant after a reorganization. What should the project manager do first?",
    "choices": [
     "Re-analyze the stakeholder's new position, interests and influence, and update the engagement plan",
-    "Ask the sponsor to order cooperation",
+    "Escalate to their line manager immediately and route all future communication with them through the sponsor's office",
     "Log the issue and continue",
     "Send them the weekly status report"
    ],
@@ -47,7 +47,7 @@
    "id": "pm-p-004",
    "q": "A team member's poor performance is hurting sprint outcomes. Others start covering for them. What is the best action?",
    "choices": [
-    "Report them to HR immediately",
+    "Let the covering continue, since team solidarity matters more than individual accountability",
     "Reassign all their work",
     "Wait for the retrospective",
     "Coach the team member privately, agree on improvement steps and follow up"
@@ -63,7 +63,7 @@
    "choices": [
     "Facilitate norms, clarify roles, and model constructive conflict resolution",
     "Tighten control and assign every task",
-    "Hands-off, let them fight it out completely",
+    "Step back entirely and let the team fight it out, since intervention always delays norming",
     "Cancel team meetings"
    ],
    "answer": 0,
@@ -76,7 +76,7 @@
    "q": "A functional manager keeps pulling your best engineer onto urgent operational work. What should you do?",
    "choices": [
     "Meet the manager, explain the project impact, and negotiate a solution honoring both commitments",
-    "Escalate to the sponsor immediately",
+    "Accept the reassignment silently and re-plan around it, since functional managers always outrank project needs in a matrix organization",
     "Accept it; operations always wins",
     "Hire a contractor without asking"
    ],
@@ -90,7 +90,7 @@
    "q": "What is the PRIMARY value of a daily standup?",
    "choices": [
     "Reviewing the full backlog",
-    "Demonstrating completed work to stakeholders",
+    "The standup's primary value is letting the PM collect individual status for the sponsor report",
     "Status reporting to the project manager",
     "Team synchronization, surfacing impediments, and replanning the day's work"
    ],
@@ -103,7 +103,7 @@
    "id": "pm-p-008",
    "q": "A stakeholder with high power and low interest should be:",
    "choices": [
-    "Managed closely with frequent engagement",
+    "Managed closely with daily meetings, since power requires constant attention regardless of interest",
     "Given every raw project metric weekly",
     "Kept satisfied with appropriate, not excessive, communication",
     "Only monitored"
@@ -120,7 +120,7 @@
     "Remove all conflict from the team",
     "Recognize and manage their own and others' emotions to communicate and lead effectively",
     "Predict the schedule more accurately",
-    "Manipulate stakeholders into agreement"
+    "It mainly helps a project manager negotiate harder contract terms with difficult vendors"
    ],
    "answer": 1,
    "explanation": "EQ is self-awareness, self-management, social awareness and relationship management - the foundation of stakeholder and team leadership, not manipulation.",
@@ -131,7 +131,7 @@
    "id": "pm-p-010",
    "q": "A team celebrates individual heroics that break shared code ownership. As an agile leader, what should you encourage instead?",
    "choices": [
-    "Strict task ownership boundaries",
+    "Celebrate the heroics louder, since visible individual wins motivate the rest of the team",
     "Swarming, pairing, and shared accountability for the sprint goal",
     "Individual velocity tracking",
     "More individual stretch goals"
@@ -145,7 +145,7 @@
    "id": "pm-p-011",
    "q": "Which conflict resolution technique produces a lasting, win-win result?",
    "choices": [
-    "Withdrawing",
+    "Compromise, since both sides giving up equal ground always produces the most durable agreement",
     "Smoothing",
     "Forcing",
     "Collaborating/problem-solving"
@@ -162,7 +162,7 @@
     "Co-locate the team",
     "Establish communication norms: overlap hours, async tools, response expectations",
     "Add more status meetings",
-    "Escalate to functional managers"
+    "Add more written status reports, since documentation always substitutes for overlap time"
    ],
    "answer": 1,
    "explanation": "Distributed teams need explicit working agreements on communication windows and channels before adding meetings or escalating.",
@@ -175,7 +175,7 @@
    "choices": [
     "Timely, specific recognition tied to team outcomes",
     "Extra work as a reward",
-    "Year-end individual bonuses only",
+    "Give a cash bonus to the single best performer, since individual rewards drive team behavior",
     "Public ranking of members"
    ],
    "answer": 0,
@@ -189,7 +189,7 @@
    "choices": [
     "Cut testing as asked",
     "Present quality/risk impact and options (scope, date, resources) for a decision",
-    "Quietly keep testing and report the date as met",
+    "Cut the testing week as asked, since the sponsor owns the date and the team can test in production",
     "Refuse and escalate"
    ],
    "answer": 1,
@@ -201,7 +201,7 @@
    "id": "pm-p-015",
    "q": "What is a servant leader's primary focus?",
    "choices": [
-    "Approving every technical decision",
+    "A servant leader's primary focus is removing the team's accountability so nobody feels pressured",
     "Directing daily tasks",
     "Owning the product backlog",
     "Removing impediments and enabling the team to self-organize and grow"
@@ -217,7 +217,7 @@
    "choices": [
     "PM assigns estimates",
     "Planning poker to surface assumptions and converge",
-    "Use last project's numbers",
+    "Averaging everyone's estimates, since the arithmetic mean is the fastest path to consensus",
     "Average the loudest voices"
    ],
    "answer": 1,
@@ -232,7 +232,7 @@
     "Refuse all changes forever",
     "Start it if someone is free",
     "Record it in the backlog for the product owner to prioritize; protect the current sprint goal",
-    "Add it to the sprint immediately"
+    "Add the feature to the sprint quietly, since refusing a stakeholder's request in the product owner's absence looks obstructive"
    ],
    "answer": 2,
    "explanation": "The product owner owns ordering. New work goes to the backlog; the sprint goal stays protected unless the PO renegotiates it.",
@@ -246,7 +246,7 @@
     "Premature consensus that suppresses dissent and hides risks",
     "Meetings run long",
     "Too many ideas",
-    "Decisions take too long"
+    "Groupthink mainly risks meetings running over time, since agreement takes longer than debate"
    ],
    "answer": 0,
    "explanation": "Groupthink silences minority views, so risks and better options stay unspoken. Leaders counter it by inviting dissent and anonymous input.",
@@ -259,7 +259,7 @@
    "choices": [
     "Cancel retrospectives",
     "Ensure each retro produces 1-2 owned, tracked improvement actions and review them next retro",
-    "Make attendance optional",
+    "Cancel the retrospective permanently, since the team member has demonstrated convincingly that it produces no value",
     "Shorten it to 5 minutes"
    ],
    "answer": 1,
@@ -271,7 +271,7 @@
    "id": "pm-p-020",
    "q": "Which is the best example of active listening with a frustrated stakeholder?",
    "choices": [
-    "Explaining why the concern is wrong",
+    "Repeating their point back accurately before responding, showing the concern was actually heard",
     "Sending a follow-up email instead",
     "Paraphrasing their concern back and asking clarifying questions before responding",
     "Interrupting with solutions"
@@ -285,7 +285,7 @@
    "id": "pm-p-021",
    "q": "A matrixed team member's line manager gives them conflicting priorities weekly. What tool/agreement clarifies this best?",
    "choices": [
-    "Removing the member from the project",
+    "Let the two managers resolve it between themselves, since the PM should never interfere in line management",
     "Asking the member to choose daily",
     "Ignoring it as normal matrix life",
     "A responsibility assignment agreed by both managers and communicated, with escalation path"
@@ -300,7 +300,7 @@
    "q": "What does 'Tuckman's norming stage' look like?",
    "choices": [
     "Team disbands",
-    "Peak performance and autonomy",
+    "Norming looks like open conflict over roles and leadership, as the team keeps testing its boundaries daily",
     "Team resolves differences, agrees on norms, starts trusting and collaborating",
     "Chaos and politeness"
    ],
@@ -313,7 +313,7 @@
    "id": "pm-p-023",
    "q": "The sponsor keeps changing priorities weekly, whipsawing the team. What should the agile PM do?",
    "choices": [
-    "Let the team ignore the sponsor",
+    "Re-plan the backlog fully each week as asked, since responding immediately to every sponsor change is the true definition of agility",
     "Lock the backlog for the year",
     "Comply each week silently",
     "Show the cost of churn (wip, lost focus), agree on a stable cadence for reprioritization at backlog level"
@@ -330,7 +330,7 @@
     "Signing the contract",
     "Demoing the product",
     "Align stakeholders on objectives, roles, approach and communication expectations",
-    "Detailed task-level scheduling"
+    "The kickoff's primary purpose is signing the project charter in front of the whole team"
    ],
    "answer": 2,
    "explanation": "Kickoff aligns everyone on why, what, who and how the project runs; detailed scheduling happens in planning work, not the kickoff.",
@@ -343,7 +343,7 @@
    "choices": [
     "Documenting a warning",
     "Public correction so others learn",
-    "Removal from critical work permanently",
+    "Review the mistake in front of the team so everyone learns what not to do",
     "Blameless review focused on the process gap, plus coaching"
    ],
    "answer": 3,
@@ -355,7 +355,7 @@
    "id": "pm-p-026",
    "q": "Which leadership style fits a mature, self-organizing team?",
    "choices": [
-    "Transactional",
+    "Directive leadership, since even mature teams need daily task assignments to stay productive",
     "Micromanaging",
     "Delegating/laissez-faire with support on request",
     "Directing"
@@ -369,7 +369,7 @@
    "id": "pm-p-027",
    "q": "A stakeholder speaks a different native language and often misreads status emails. Best adaptation?",
    "choices": [
-    "Ask them to improve their language skills",
+    "Keep the same format but send them more often, since repetition fixes comprehension problems",
     "Use simpler language, visuals, confirm understanding, and prefer calls for complex topics",
     "Stop sending updates",
     "Send longer emails"
@@ -385,7 +385,7 @@
    "choices": [
     "Coaching unlocks performance on current tasks; mentoring is longer-term career guidance",
     "They are identical",
-    "Coaching is only for executives",
+    "Coaching transfers deep career wisdom over years; mentoring gives short task-level feedback",
     "Mentoring is disciplinary"
    ],
    "answer": 0,
@@ -399,7 +399,7 @@
    "choices": [
     "Mandatory cameras always",
     "Tracking keyboard activity",
-    "Longer meetings to cover more",
+    "Mandate cameras-on for all meetings, since visibility is the only reliable engagement signal",
     "Shorter purposeful meetings, rotating facilitation, and direct check-ins"
    ],
    "answer": 3,
@@ -413,7 +413,7 @@
    "choices": [
     "Commit only to the team's capacity; show the forecast and negotiate scope",
     "Pad all estimates next time",
-    "Commit to 50 to please the sponsor",
+    "Split the difference at 40 points, since negotiation between team and sponsor is how velocity is set",
     "Work unpaid overtime"
    ],
    "answer": 0,
@@ -425,7 +425,7 @@
    "id": "pm-p-031",
    "q": "Which is a hygienic (hygiene) factor in Herzberg's theory that the PM should fix before expecting motivation?",
    "choices": [
-    "Achievement",
+    "Recognition and achievement, since praise fixes morale even when basics are broken",
     "Fair pay and working conditions",
     "Recognition",
     "Growth"
@@ -439,7 +439,7 @@
    "id": "pm-p-032",
    "q": "A decision is stuck between two executives. What should the PM do to unblock it?",
    "choices": [
-    "Let the team vote and bypass the executives",
+    "Pick the option you prefer yourself and inform both executives, since any fast decision beats a slow shared one",
     "Frame the decision with options, impacts and a deadline, and escalate through the governance path",
     "Wait indefinitely",
     "Pick an option quietly"
@@ -455,7 +455,7 @@
    "choices": [
     "Shared norms, faster trust-building and fewer misunderstandings",
     "Lower salaries",
-    "Less documentation",
+    "It mainly reduces the office rental cost by packing the team into one room",
     "Faster computers"
    ],
    "answer": 0,
@@ -467,7 +467,7 @@
    "id": "pm-p-034",
    "q": "During execution, you discover a team member lacks a skill critical to upcoming work. First step?",
    "choices": [
-    "Ignore until it blocks",
+    "Reassign the upcoming work quietly to a more experienced colleague, avoiding an awkward conversation about the gap",
     "Replace them",
     "Outsource their role",
     "Assess the gap and arrange training, pairing or mentoring as part of the resource plan"
@@ -483,7 +483,7 @@
    "choices": [
     "Report them to the sponsor",
     "Discuss the impact privately and agree how requests will flow (e.g., through the PO/backlog)",
-    "Tell developers to refuse all contact",
+    "Send the stakeholder a formal written warning about process violations and copy their line manager",
     "Accept it to keep the peace"
    ],
    "answer": 1,
@@ -497,7 +497,7 @@
    "choices": [
     "Pick the senior user's view",
     "Build both versions",
-    "Defer to next release automatically",
+    "Facilitate a session where both users test their assumptions against the same scenarios and agree observable criteria",
     "Facilitate a session to agree on the business outcome and criteria, then decide against them"
    ],
    "answer": 3,
@@ -512,7 +512,7 @@
     "Flattering the sponsor",
     "Avoiding bad news",
     "Proactively informing and involving sponsors so they can support and decide effectively",
-    "Delegating your work upward"
+    "Managing up means reporting only good news upward so executives stay confident in the project and its leadership"
    ],
    "answer": 2,
    "explanation": "Managing up = keeping sponsors informed with honest, timely information and clear asks so governance works.",
@@ -525,7 +525,7 @@
    "choices": [
     "Wait for them to ask for help",
     "Praise and continue",
-    "Reduce their responsibilities permanently",
+    "Praise the dedication publicly and add backup resources only if deadlines actually start slipping",
     "Rebalance workload, enforce sustainable pace, and discuss recovery with them"
    ],
    "answer": 3,
@@ -539,7 +539,7 @@
    "choices": [
     "Win at any cost",
     "Integrative (win-win): trade priorities so both sides gain on what they value most",
-    "Threaten contract termination first",
+    "Aim to win the dispute outright, since vendor relationships recover from firm negotiation",
     "Split everything 50/50"
    ],
    "answer": 1,
@@ -553,7 +553,7 @@
    "choices": [
     "Directing: clear structure, roles and goals",
     "Delegating",
-    "Pure consensus on everything",
+    "Laissez-faire, since a new team figures out norms fastest when left completely alone",
     "Laissez-faire"
    ],
    "answer": 0,
@@ -567,7 +567,7 @@
    "choices": [
     "Speak privately with empathy, adjust workload temporarily and agree on a realistic plan",
     "Issue a written warning",
-    "Reassign all their work permanently",
+    "Ask about the missed deadlines in the next one-on-one and set tighter daily monitoring to prevent a recurrence",
     "Announce it in standup"
    ],
    "answer": 0,
@@ -580,7 +580,7 @@
    "q": "A stakeholder bypasses the PM and gives developers tasks directly. Priorities are now chaotic. Best response?",
    "choices": [
     "Publicly call them out",
-    "Tell developers to ignore the stakeholder",
+    "Report the bypass to the stakeholder's manager, since escalation is the fastest way to restore process discipline",
     "Meet the stakeholder, explain the impact on priorities and agree on routing requests through the backlog/PO",
     "Escalate to the CEO immediately"
    ],
@@ -596,7 +596,7 @@
     "Remove both from the project",
     "Avoid the conflict forever",
     "First facilitate a direct conversation; if unresolved and the deadline is at risk, use a forcing decision with clear rationale",
-    "Let them escalate to HR as a first step"
+    "Separate them onto different shifts permanently, since long-standing conflicts can never be resolved and only containment works"
    ],
    "answer": 2,
    "explanation": "Collaborating/problem-solving first; when time-critical and unresolved, forcing with transparency is the appropriate fallback per conflict-mode guidance.",
@@ -610,7 +610,7 @@
     "Ask the loudest member instead",
     "Decide without them",
     "Ask for their written input beforehand and invite them specifically on their topic",
-    "Force them to present every week"
+    "Ask them to present their analysis at the next all-hands, since public exposure builds confidence fastest"
    ],
    "answer": 2,
    "explanation": "Different participation styles: asynchronous input plus a targeted invitation uses their strength without forcing an uncomfortable format.",
@@ -623,7 +623,7 @@
    "choices": [
     "Offer meaningless praise",
     "Raise the sustainability issue with data, negotiate scope/schedule relief and protect recovery time",
-    "Ignore it; crunch is normal",
+    "Push through the crunch with completion bonuses for the team, since the committed deadline justifies a period of temporary exhaustion",
     "Order pizza and continue"
    ],
    "answer": 1,
@@ -637,7 +637,7 @@
    "choices": [
     "Publicly list broken builds",
     "Pair them with a buddy on the pipeline and treat it as a system/onboarding gap, not a personal failure",
-    "Remove their commit rights permanently",
+    "Restrict their commit rights immediately for a probation period, since protecting the build always outweighs one person's confidence",
     "Wait for them to quit"
    ],
    "answer": 1,
@@ -649,7 +649,7 @@
    "id": "pm-p-047",
    "q": "A functional manager keeps pulling your key engineer for 'urgent' operational work. What is the best approach?",
    "choices": [
-    "Hire a replacement secretly",
+    "Pull the engineer back without discussion, since the project's needs always outrank operational work in every organization",
     "Accept it silently",
     "Negotiate explicit capacity allocation with the manager, backed by the impact on committed milestones",
     "Complain to the engineer"
@@ -666,7 +666,7 @@
     "Stop estimating",
     "Collect estimates simultaneously (cards down, reveal together) and invite quieter members first in discussion",
     "Estimate by email to the PM only",
-    "Let the expert estimate everything"
+    "Have the dominant voice estimate the stories alone in advance, since a strong anchor speeds up planning and improves overall estimate accuracy"
    ],
    "answer": 1,
    "explanation": "Simultaneous reveal prevents anchoring; structured turns give quieter expertise space before the dominant view lands.",
@@ -678,7 +678,7 @@
    "q": "A team member shares that a teammate privately disclosed a serious health condition affecting availability. What should you do with that information?",
    "choices": [
     "Tell the team to explain absences",
-    "Post it in the risk register with their name",
+    "Share the condition with the team discreetly so everyone can plan their own work around the expected absences compassionately and practically",
     "Keep it confidential; adjust plans generically and encourage the member to share only what they choose with HR/PM",
     "Ask for medical proof"
    ],
@@ -694,7 +694,7 @@
     "Send daily angry emails",
     "Agree upfront on response SLAs, escalate early at the agreed threshold and pre-brief the approver on the decision",
     "Wait indefinitely",
-    "Decide and inform nobody"
+    "Escalate every pending approval to the sponsor immediately, since escalation is always the fastest route to a signature"
    ],
    "answer": 1,
    "explanation": "Proactive stakeholder management: agreed turnaround times, pre-briefing and a defined escalation path prevent critical-path stalls.",
@@ -744,7 +744,7 @@
    "id": "pm-p-054",
    "q": "Which feedback model structures corrective input as situation, behavior, impact?",
    "choices": [
-    "SWOT",
+    "Weighted shortest job first",
     "SBI",
     "RACI",
     "MoSCoW"
@@ -772,7 +772,7 @@
    "choices": [
     "Start hiring immediately",
     "Plan structured knowledge transfer: documentation, walkthroughs and paired work during notice",
-    "Offer counter-salary only",
+    "Start the replacement hiring process immediately, since headcount continuity matters more than knowledge continuity",
     "Escalate to the sponsor"
    ],
    "answer": 1,
@@ -822,7 +822,7 @@
    "id": "pm-p-060",
    "q": "A recurring disagreement keeps resurfacing because earlier resolutions were never recorded. What prevents this?",
    "choices": [
-    "Stronger personalities",
+    "Relitigate the topic each time it surfaces, since fresh discussion always produces better decisions than old records",
     "Documenting decisions in a decision log with owner and rationale, reviewed when topics recur",
     "More meetings",
     "Rotating facilitators"

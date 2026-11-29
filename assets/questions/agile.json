@@ -6,7 +6,7 @@
    "q": "The product owner wants a detailed 12-month feature roadmap with fixed dates. Stakeholders also expect requirements to change. What approach serves both?",
    "choices": [
     "A rolling roadmap with goals/themes by quarter and detailed backlog only for near iterations",
-    "Plan all 12 months in detail",
+    "Approve the roadmap as requested and protect the dates by adding a large management reserve to every feature estimate",
     "Fix the scope contractually",
     "Refuse any roadmap"
    ],
@@ -22,7 +22,7 @@
     "Commit to 40",
     "Forecast from measured velocity (~29) and negotiate scope instead of inflating commitments",
     "Add weekend work",
-    "Split stories smaller so the number looks higher"
+    "Commit to 40 points because management asked, and plan overtime in the next sprint to close the gap if needed"
    ],
    "answer": 1,
    "explanation": "Velocity is an empirical forecasting tool, not a target. Overcommitting produces undone work and unreliable plans.",
@@ -48,7 +48,7 @@
    "q": "A hybrid project runs fixed-price compliance documentation (predictive) and evolving app features (agile). How should reporting work?",
    "choices": [
     "Dual reporting: milestone/variance for the predictive part, burnup/flow for the agile part, unified at the value level",
-    "No reporting; hybrid is unmanageable",
+    "Run the entire project as one predictive plan with a single change board, since fixed-price scope legally forbids any iterative or incremental delivery",
     "Only velocity charts",
     "Only Gantt charts"
    ],
@@ -63,7 +63,7 @@
    "choices": [
     "Blame missed stories",
     "Inspect the increment with stakeholders and adapt the backlog",
-    "Assign tasks for next sprint",
+    "The sprint review is where the team demonstrates completed work to stakeholders and gathers feedback on the increment",
     "Team therapy"
    ],
    "answer": 1,
@@ -77,7 +77,7 @@
    "choices": [
     "Drop the sprint goal",
     "Start it and carry over",
-    "Extend the sprint by a week",
+    "Split the story so 8 points fit this sprint and carry the rest, without checking whether the split still delivers value",
     "Split the story into smaller valuable slices that fit, preserving the sprint goal"
    ],
    "answer": 3,
@@ -92,7 +92,7 @@
     "People look busy",
     "Fewer metrics",
     "Shorter cycle time by exposing bottlenecks and forcing finish-before-start",
-    "More parallel work"
+    "WIP limiting mainly raises individual utilization by keeping every team member busy on separate tasks"
    ],
    "answer": 2,
    "explanation": "Limiting work in process stops multitasking, surfaces blockers and shortens the time each item takes to complete (Little's Law).",
@@ -106,7 +106,7 @@
     "The PO can cancel the sprint; usually the team and PO renegotiate scope around the goal",
     "Ignore the finding",
     "Blame the estimator",
-    "Push through to the end"
+    "Continue to the end of the sprint because the sprint backlog is a fixed commitment that cannot be renegotiated"
    ],
    "answer": 0,
    "explanation": "If the goal is truly obsolete the PO may cancel; more often scope is renegotiated while the goal survives. The goal, not the task list, is the commitment.",
@@ -120,7 +120,7 @@
     "A myth",
     "Future cost of shortcuts; made visible on the backlog and paid down deliberately",
     "Only bad code from juniors",
-    "A reason to avoid refactoring"
+    "Technical debt is money owed to vendors for rushed development and is repaid through procurement renegotiation"
    ],
    "answer": 1,
    "explanation": "Debt is incurred consciously or accidentally; it must be visible, prioritized (e.g., a portion of capacity) and repaid to protect throughput.",
@@ -134,7 +134,7 @@
     "Let it finish",
     "Redirect: park the deep dive with the interested people after the standup",
     "Cancel standups",
-    "Ask the PO to attend less"
+    "Let the lecture finish, since deep technical sharing is the main purpose of the daily standup"
    ],
    "answer": 1,
    "explanation": "Standup is a 15-minute sync; detailed discussions are taken offline with whoever is needed ('take it offline').",
@@ -148,7 +148,7 @@
     "Ready gates pulling work into a sprint (clear, estimated, small); done gates counting it as complete (tested, integrated, accepted)",
     "They are synonyms",
     "Done is optional in Scrum",
-    "Ready is for managers only"
+    "Definition of ready describes when a finished story may be released to users; definition of done describes when a story may be pulled into a sprint"
    ],
    "answer": 0,
    "explanation": "DoR protects sprint planning quality; DoD protects increment quality. Done is mandatory in Scrum; ready is a useful convention.",
@@ -160,7 +160,7 @@
    "q": "A stakeholder complains agile means 'no documentation'. Best answer?",
    "choices": [
     "Agile values working software over comprehensive documentation - we document what has lasting value, not everything",
-    "Documentation is banned by Scrum",
+    "Agree with the stakeholder, and remove all documentation from the project so the team can focus purely on coding speed and story throughput",
     "Correct, nothing is written",
     "We will write twice as much"
    ],
@@ -176,7 +176,7 @@
     "Normal; testing is separate",
     "A broken DoD/silos: bring testing into the sprint with cross-functional ownership",
     "Hire more testers",
-    "Count stories as done when coded"
+    "It signals healthy specialization; testing next sprint is the standard agile pattern and needs no change"
    ],
    "answer": 1,
    "explanation": "Done means tested. Splitting test from build creates inventory and fake velocity; integrate quality into the same iteration.",
@@ -188,7 +188,7 @@
    "q": "When does relative estimation (story points) beat hours?",
    "choices": [
     "Never",
-    "Only when the CFO asks",
+    "Story points beat hours when the team needs contractual fixed-price commitments with penalty clauses",
     "Only for bugs",
     "When uncertainty is high; comparing sizes is faster and more honest than false precision in hours"
    ],
@@ -203,7 +203,7 @@
    "choices": [
     "None",
     "Improvement stalls; small frictions never surface and process debt accumulates",
-    "Faster delivery forever",
+    "The risk is minimal; retrospectives are optional ceremonies for teams that already communicate well",
     "Higher morale"
    ],
    "answer": 1,
@@ -216,7 +216,7 @@
    "q": "What is a spike?",
    "choices": [
     "A time-boxed investigation to reduce uncertainty before estimating or committing",
-    "A performance review",
+    "A spike is a large unplanned defect that forces the team to stop feature work for a full sprint",
     "A defect report",
     "A very large story"
    ],
@@ -230,7 +230,7 @@
    "q": "The business asks for a single big-bang release after 9 months of agile development. Problem?",
    "choices": [
     "It forfeits the main agile benefit - early value and feedback; release increments when valuable",
-    "Agile forbids releases",
+    "Nothing is wrong with the request; a single big-bang release at the end maximizes focus and avoids the overhead of repeated demos and feedback",
     "It saves testing",
     "None"
    ],
@@ -246,7 +246,7 @@
     "A bigger office",
     "More status reports",
     "Communities of practice, integration cadence, and possibly reorganizing around the product/value stream",
-    "Ignore; competition is healthy"
+    "Assign one team to own the component permanently and forbid the other team from touching it, whatever the backlog says"
    ],
    "answer": 2,
    "explanation": "Cross-team dependencies are reduced by aligning team structure to the value stream and synchronizing integration regularly.",
@@ -258,7 +258,7 @@
    "q": "What is 'servant leadership' in practice for an agile PM?",
    "choices": [
     "Keeping the budget secret",
-    "Doing whatever the team asks",
+    "Servant leadership means the PM personally completes the hardest tasks so the team is not slowed down",
     "Approving all pull requests",
     "Clearing impediments, protecting focus, coaching, and creating conditions for self-management"
    ],
@@ -271,7 +271,7 @@
    "id": "pm-a-020",
    "q": "A team's burndown is a flat line until the last day each sprint. Most likely cause and fix?",
    "choices": [
-    "Great multitasking",
+    "The burndown is healthy; finishing all work on the last day proves the estimates were perfectly accurate",
     "Broken tool only",
     "Lazy team",
     "Work items too large; slice smaller so progress shows continuously"
@@ -300,7 +300,7 @@
    "q": "A PO is never available and stories stall awaiting answers. Best structural fix?",
    "choices": [
     "Stop the project",
-    "Let the Scrum master write all stories silently",
+    "Keep the stories blocked and wait, since chasing the PO would disrespect their other commitments",
     "Developers guess requirements",
     "Secure empowered PO availability (or a delegated proxy) as a condition of the agile setup"
    ],
@@ -315,7 +315,7 @@
    "choices": [
     "Skip testing",
     "Run cheap experiments early to kill bad ideas before heavy investment",
-    "Celebrate failure",
+    "Fail fast means releasing unfinished features to production so users report the defects quickly",
     "Be reckless"
    ],
    "answer": 1,
@@ -327,7 +327,7 @@
    "id": "pm-a-024",
    "q": "A regulated industry project must keep formal sign-offs. Can it still be agile?",
    "choices": [
-    "Only pure Scrum is allowed",
+    "No; regulated sign-offs make agile impossible, so the project must return to a fully predictive lifecycle",
     "No",
     "Yes: hybrid - agile build with compliance artifacts, reviews and sign-offs embedded in the DoD",
     "Only waterfall works there"
@@ -342,7 +342,7 @@
    "q": "The team finishes 90% of every story but carries them over. Sprint review shows nothing done. Systemic fix?",
    "choices": [
     "Stop starting, start finishing: swarm to complete items before pulling new ones",
-    "Extend sprints to 4 weeks",
+    "Count the 90% finished stories as done at the review, since almost-complete work still demonstrates progress",
     "Lower the DoD",
     "Count 90% as done"
    ],
@@ -358,7 +358,7 @@
     "Coach develops agile capability across teams/org; Scrum master serves one team's process and impediments",
     "Identical titles",
     "Coach writes code",
-    "Scrum master manages budgets"
+    "A coach only teaches ceremonies while the Scrum master owns the product backlog and stakeholder priorities"
    ],
    "answer": 0,
    "explanation": "Scrum mastery is team-level process service; coaching extends to broader capability, leadership and organizational change.",
@@ -369,7 +369,7 @@
    "id": "pm-a-027",
    "q": "A stakeholder wants scope frozen AND dates fixed AND full agility. What do you explain?",
    "choices": [
-    "Only startups can be agile",
+    "Promise all three; good facilitation can deliver frozen scope, fixed dates and full agility together",
     "Agile has no constraints",
     "Fixing scope, date and cost removes the ability to adapt; fix at most two and let the third flex",
     "All three are possible"
@@ -386,7 +386,7 @@
     "Continuous review: fewer defects, shared knowledge, faster onboarding",
     "Less communication",
     "Half the cost",
-    "Twice the keyboards"
+    "Its main documented benefit is doubling code output, since two people type on the same problem at once"
    ],
    "answer": 0,
    "explanation": "Pairing trades some raw speed for built-in review, knowledge spread and reduced defect escape.",
@@ -399,7 +399,7 @@
    "choices": [
     "Nothing",
     "The team is slow",
-    "The chart is broken",
+    "It tells stakeholders the team is adding productive scope, so the release will be earlier than planned",
     "Scope is being added; date or capacity must move, making the trade-off visible"
    ],
    "answer": 3,
@@ -411,7 +411,7 @@
    "id": "pm-a-030",
    "q": "What is the primary purpose of an MVP?",
    "choices": [
-    "A demo for investors only",
+    "An MVP exists to impress investors with a polished demo of the final feature set",
     "A cheap final product",
     "Maximize validated learning about customers with minimal build",
     "The first full release"
@@ -427,7 +427,7 @@
    "choices": [
     "Insubordination",
     "Healthy: clear acceptance criteria are part of ready work and shared understanding",
-    "A reason to skip planning",
+    "This is a failure of agile discipline; the team must commit first and clarify criteria during the sprint",
     "A tooling problem"
    ],
    "answer": 1,
@@ -441,7 +441,7 @@
    "choices": [
     "Abandon agile",
     "Async-first: written standups, recorded demos, decisions in shared boards with clear response norms",
-    "Move everyone to one timezone",
+    "Move all ceremonies to written weekly email reports, since live conversation is impossible across time zones",
     "Insist on 4-hour meetings"
    ],
    "answer": 1,
@@ -455,7 +455,7 @@
    "choices": [
     "Decoration",
     "Extra meetings",
-    "Marketing slogans",
+    "Personas mainly add marketing flavor to refinement sessions and have no real effect on backlog ordering or acceptance criteria",
     "A concrete user model so stories describe real goals and acceptance criteria, not internal jargon"
    ],
    "answer": 3,
@@ -468,7 +468,7 @@
    "q": "An agile team keeps gold-plating stories beyond acceptance criteria. Best correction?",
    "choices": [
     "Let them; quality is free",
-    "Forbid all improvement ideas",
+    "Reward the gold-plating publicly, since consistently exceeding acceptance criteria shows craftsmanship and delights the product owner",
     "Re-anchor on acceptance criteria and the sprint goal; route extra ideas to the backlog for the PO to value",
     "Celebrate initiative"
    ],
@@ -482,7 +482,7 @@
    "q": "Which metric best reveals flow health in Kanban?",
    "choices": [
     "Meetings held",
-    "Story points invented",
+    "Velocity per sprint, since rising velocity proves flow is healthy",
     "Cycle time (and its trend)",
     "Lines of code"
    ],
@@ -496,7 +496,7 @@
    "q": "Mid-sprint, the product owner asks the team to add a 'small urgent feature'. What is the best response?",
    "choices": [
     "Ask the PO to prioritize it against the sprint backlog; only pull it in if the team swaps out equal work or the sprint goal changes via renegotiation",
-    "Add it on top of the sprint so the customer is happy",
+    "Add it to the current sprint immediately without discussion, because a product owner request always outranks the sprint goal, the team's forecast and the agreed definition of ready",
     "Refuse; scope can never change during a sprint",
     "Start it silently after hours"
    ],
@@ -512,7 +512,7 @@
     "Use the recent average (~30) as a guide and commit to what fits the sprint goal",
     "Commit to 20 to be safe",
     "Commit to 40 to stretch the team",
-    "Stop planning; velocity is useless"
+    "Plan the next sprint at 34 points, matching the best sprint, since teams should stretch toward their peak performance"
    ],
    "answer": 0,
    "explanation": "Velocity is a forecasting tool, not a target; planning near the observed average with the sprint goal in mind is empirical planning.",
@@ -524,7 +524,7 @@
    "q": "A distributed agile team in four time zones struggles to hold a live daily standup. What is the best adaptation?",
    "choices": [
     "Run an asynchronous written standup plus a short overlap-hour sync for blockers",
-    "Require everyone to join at 6 AM HQ time",
+    "Schedule the standup at 6 AM for the earliest zone and keep it mandatory, since equal discomfort is fair",
     "Let the PM write status for everyone",
     "Cancel standups entirely"
    ],
@@ -538,7 +538,7 @@
    "q": "The team finished all committed stories but two days remain in the sprint. What should they do next?",
    "choices": [
     "Start gold-plating finished features",
-    "Declare the sprint over early and idle",
+    "Use the two days to start the next sprint's stories early, since idle capacity is wasted capacity",
     "Pull the next highest-priority ready item or pay down technical debt with the PO's awareness",
     "Reopen closed stories to look busy"
    ],
@@ -552,7 +552,7 @@
    "q": "A retrospective keeps producing the same improvement item that never gets done. What is the best fix?",
    "choices": [
     "Stop holding retrospectives",
-    "Escalate the team to management",
+    "Close the item as ceremonial, since retrospectives are about airing feelings rather than completing actions",
     "Pick one item, assign an owner, add it to the backlog as a trackable task and review it next retro",
     "Vote on more items each retro"
    ],
@@ -566,7 +566,7 @@
    "q": "A story is marked done but the acceptance criteria were not verified. What is the correct view?",
    "choices": [
     "Done is whatever the PM says",
-    "It is done because code was merged",
+    "The story is done; marking it done is the team's internal convention and acceptance criteria are advisory",
     "It is not done; the definition of done and acceptance criteria must be met before closing",
     "It is done if the demo looked fine"
    ],
@@ -582,7 +582,7 @@
     "Freeze all work until the PO returns",
     "Agree on a proxy empowered by the PO for the period and refine stories earlier",
     "Let developers guess requirements",
-    "Promote the loudest stakeholder to PO permanently"
+    "Halt all work for two weeks, because proceeding without the PO always produces the wrong product"
    ],
    "answer": 1,
    "explanation": "A delegated proxy with explicit authority keeps flow; refinement ahead of sprints reduces dependence on ad-hoc answers.",
@@ -596,7 +596,7 @@
     "Remove the review step",
     "A review bottleneck; apply WIP limits and swarm on reviews before starting new dev",
     "Make the columns wider",
-    "Hire only more developers"
+    "Hire more reviewers, since a full review column always means a shortage of review capacity"
    ],
    "answer": 1,
    "explanation": "A full downstream column with an empty upstream one is a classic flow bottleneck; WIP limits plus swarming on the constraint restore flow.",
@@ -610,7 +610,7 @@
     "Hide the backlog",
     "Promise fixed dates for everything",
     "Publish a release forecast based on remaining backlog and measured velocity, updated each sprint",
-    "Switch to daily releases without notice"
+    "Promise fixed calendar dates for every feature on the roadmap, since stakeholders value the feeling of certainty more than forecast accuracy"
    ],
    "answer": 2,
    "explanation": "Empirical forecasting from velocity gives a transparent, revisable date range rather than a false fixed promise.",
@@ -622,7 +622,7 @@
    "q": "A team member says pair programming halves productivity and wants it banned. As agile leader, what is the best step?",
    "choices": [
     "Ignore the complaint",
-    "Mandate pairing 100% of the time",
+    "Agree and ban the practice outright, since one team member's feeling about a practice matters more than any documented evidence for it",
     "Review quality/defect data and team feedback together, then agree as a team when pairing is used",
     "Ban pairing immediately"
    ],
@@ -636,7 +636,7 @@
    "q": "During sprint review, a stakeholder demands the team switch to a new framework next sprint. What is the best handling?",
    "choices": [
     "Let the loudest stakeholder decide",
-    "Reject it because change is not allowed mid-product",
+    "Switch immediately, because stakeholder requests made at a sprint review must be honored at once",
     "Capture it as backlog input, have the PO assess value/cost and prioritize it transparently",
     "Start the migration tomorrow"
    ],
@@ -651,7 +651,7 @@
    "choices": [
     "The team is lazy",
     "Backlog items are being added mid-sprint without trade-offs or stories are poorly sliced",
-    "Velocity is too high",
+    "It mainly shows the team is too slow, so the fix is to pressure the team to increase velocity",
     "The chart is broken"
    ],
    "answer": 1,
@@ -665,7 +665,7 @@
    "choices": [
     "Skip it; agile teams are exempt",
     "Add security testing to the definition of done and automate it in the pipeline",
-    "Do a big security test once a year",
+    "Add a separate security documentation sprint after each release, keeping the evidence outside the stories",
     "Outsource all compliance to legal"
    ],
    "answer": 1,
@@ -678,7 +678,7 @@
    "q": "Two teams share one product backlog but plan independently, causing duplicate work. What is the lightest fix?",
    "choices": [
     "Hire a coordination manager",
-    "Merge into one 40-person standup",
+    "Let both teams keep planning independently; shared backlogs always lead to heavy coordination overhead",
     "Joint refinement and a shared dependency/sync moment each sprint",
     "Separate the backlogs completely"
    ],
@@ -692,7 +692,7 @@
    "q": "The PM assigns tasks to individuals each morning to 'save time'. The team has become passive. What should change?",
    "choices": [
     "Rotate the PM role daily",
-    "Assign tasks twice a day instead",
+    "Continue assigning tasks, since a passive team is proof that the PM's decisions are respected and efficient",
     "Move to team self-organization: members pull work in the daily, PM facilitates blockers",
     "Stop the daily meeting"
    ],
@@ -707,7 +707,7 @@
    "choices": [
     "Share findings with the PO, decide with available data or timebox one focused follow-up spike",
     "Pick the trendier technology",
-    "Extend the spike indefinitely",
+    "Extend the spike until a winner emerges, since picking without confidence would be irresponsible",
     "Abandon the feature"
    ],
    "answer": 0,
@@ -722,7 +722,7 @@
     "Build both versions of everything",
     "Re-prioritize the roadmap based on validated feedback and communicate the change with reasoning",
     "Cancel future demos",
-    "Ignore the demo; the roadmap is approved"
+    "Keep the approved roadmap unchanged for the quarter; formal sponsor sign-off always outranks demo feedback gathered from actual users"
    ],
    "answer": 1,
    "explanation": "Agile planning re-plans on feedback; the PO owns value decisions and must communicate roadmap changes transparently.",
@@ -733,7 +733,7 @@
    "id": "pm-a-053",
    "q": "The team estimates a story at 3 points while a senior member insists it is 13. Best facilitation move?",
    "choices": [
-    "Take the senior's number",
+    "Accept the senior member's 13 points, since seniority makes their estimate the most reliable",
     "Average the two numbers",
     "Drop the story",
     "Ask both to explain assumptions; the discussion surfaces hidden complexity before re-voting"
@@ -747,7 +747,7 @@
    "id": "pm-a-054",
    "q": "A critical production bug arrives mid-sprint. How should an agile team handle it?",
    "choices": [
-    "Finish the sprint untouched; bugs wait",
+    "Finish the sprint first, because protecting the sprint goal always outranks production stability",
     "The PO re-prioritizes; the team swarms the bug, and sprint scope is visibly adjusted",
     "Give it to one junior member alone",
     "Stop the sprint and cancel it"
@@ -761,7 +761,7 @@
    "id": "pm-a-055",
    "q": "Retrospective data shows most defects escape from unclear acceptance criteria. Which improvement fits best?",
    "choices": [
-    "Add a separate QA sprint after every dev sprint",
+    "Add a separate QA sprint after every development sprint, so acceptance criteria get clarified by the testers once the code is already written",
     "Adopt example-based refinement (e.g. acceptance criteria written as concrete scenarios) before stories enter sprints",
     "Test harder at sprint end",
     "Blame the testers"
@@ -791,7 +791,7 @@
     "A budget rule",
     "Detailed appropriately, estimated, emergent and prioritized",
     "A testing depth metric",
-    "A documentation standard"
+    "A budget rule limiting how much detail a backlog may contain before finance approval is required"
    ],
    "answer": 1,
    "explanation": "DEEP is the classic backlog quality test: items are detailed appropriately, estimated, emergent and prioritized.",
@@ -895,7 +895,7 @@
     "Ignoring the blocker",
     "Multiple team members focus together on the blocked item to finish it",
     "Hiring contractors",
-    "Cancelling the sprint"
+    "Swarming means asking the blocker to wait quietly while everyone finishes their own assignments first"
    ],
    "answer": 1,
    "explanation": "Swarming concentrates team capacity on the highest-priority stuck item, maximizing flow over individual utilization.",
@@ -946,7 +946,7 @@
    "choices": [
     "Code, compile, commit",
     "Card, conversation, confirmation",
-    "Cost, calendar, contract",
+    "Code, compile, commit - the three technical stages every story must pass through",
     "Create, check, close"
    ],
    "answer": 1,

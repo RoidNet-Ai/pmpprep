@@ -7,7 +7,7 @@
    "choices": [
     "Wait for the next audit",
     "Ignore until legal calls",
-    "Add a disclaimer to the website",
+    "Note it in the risk register and continue as planned, since legal compliance applies only after project closure",
     "Assess compliance impact on scope, data handling and deliverables; raise changes and risks as needed"
    ],
    "answer": 3,
@@ -20,7 +20,7 @@
    "q": "What is the purpose of a benefits management plan?",
    "choices": [
     "List project tasks",
-    "Describe the org chart",
+    "It documents the project team's bonus structure so benefits can be paid out when the schedule is met",
     "Track invoices",
     "Define the target benefits, how and when they are measured, and who owns realizing them"
    ],
@@ -34,7 +34,7 @@
    "q": "The project will deliver a system that changes how 300 employees work daily. What maximizes adoption?",
    "choices": [
     "Make usage mandatory by policy only",
-    "Deliver all features at once at year end",
+    "Send a single launch-day email announcing the new system, since informed employees adopt change on their own",
     "Engage users early, plan training and change management, and involve champions through delivery",
     "Email the manual on go-live day"
    ],
@@ -49,7 +49,7 @@
    "choices": [
     "Cancel the project immediately",
     "Add features secretly",
-    "Continue unchanged; the plan is approved",
+    "Accelerate by cutting scope and quality checks immediately, since being first to market always matters more than being correct or compliant",
     "Inform the sponsor with an updated business case view and options (accelerate, re-scope, reprioritize)"
    ],
    "answer": 3,
@@ -64,7 +64,7 @@
     "Team charter",
     "Business case (and the charter it feeds)",
     "Issue log",
-    "Risk register"
+    "The project charter alone, without any other supporting document"
    ],
    "answer": 1,
    "explanation": "The business case justifies the investment against strategic goals; the charter then authorizes the project to pursue those objectives.",
@@ -77,7 +77,7 @@
    "choices": [
     "Stricter legal/regulatory protections for minors' data that must be designed in",
     "Only marketing rules",
-    "Voluntary guidelines only",
+    "Standard adult-consent rules, since children's data carries no special regulatory class in most jurisdictions",
     "None extra"
    ],
    "answer": 0,
@@ -89,7 +89,7 @@
    "id": "pm-b-007",
    "q": "What is the difference between project success and product success?",
    "choices": [
-    "Product success is only about code quality",
+    "There is no real difference between them; project success and product success are simply two names for meeting the approved deadline",
     "Project success is delivery against constraints; product success is benefits/outcomes realized over time",
     "Project success is measured after 5 years",
     "They are the same"
@@ -106,7 +106,7 @@
     "Delay the project indefinitely",
     "Engage compliance/legal experts early and document the chosen interpretation and controls",
     "Assume the lenient reading",
-    "Copy a competitor's approach blindly"
+    "Pick the most convenient interpretation internally and proceed at full speed to avoid schedule impact"
    ],
    "answer": 1,
    "explanation": "Ambiguity is resolved with expert judgment and documented decisions, not assumptions or imitation.",
@@ -120,7 +120,7 @@
     "The project manager",
     "The business owner/sponsor (often via the PMO), since benefits accrue after delivery",
     "The vendor",
-    "The development team"
+    "The project manager, who personally owns benefits measurement and reporting for as long as the product is in use"
    ],
    "answer": 1,
    "explanation": "The PM enables benefits; the business owner/sponsor owns realizing them post-delivery, tracked against the benefits plan.",
@@ -131,7 +131,7 @@
    "id": "pm-b-010",
    "q": "An acquisition doubles the company's size mid-project. Likely business-environment impact?",
    "choices": [
-    "The project ends automatically",
+    "No impact is expected on the project; acquisitions only affect shareholders and corporate structure and never touch running delivery work",
     "Only the logo changes",
     "New stakeholders, governance changes, possible reprioritization or duplicate systems to reconcile",
     "None"
@@ -145,7 +145,7 @@
    "id": "pm-b-011",
    "q": "What does 'value delivery' mean in PMBOK 7's principle-based view?",
    "choices": [
-    "Maximizing billable hours",
+    "Delivering the maximum number of features per release, regardless of whether anyone uses them",
     "Finishing tasks fast",
     "Continually optimizing for the outcomes and benefits stakeholders actually value",
     "Writing thick plans"
@@ -161,7 +161,7 @@
    "choices": [
     "Hide the data category",
     "Sign the contract anyway",
-    "Proceed; encryption solves it",
+    "Keep the vendor and encrypt the data, since encryption removes all residency obligations in every jurisdiction",
     "Treat residency as a hard compliance constraint: re-evaluate vendor/architecture and document the decision"
    ],
    "answer": 3,
@@ -176,7 +176,7 @@
     "Compare current viability, risk and benefits against the business case to decide continue/adjust/stop",
     "Delay projects",
     "Sign timesheets",
-    "Celebrate milestones"
+    "A phase gate exists mainly to release the next tranche of team bonuses and vendor payments once the phase's deliverables are demonstrated"
    ],
    "answer": 0,
    "explanation": "Gates are decision points where governance re-confirms the investment or changes course - not ceremony.",
@@ -187,7 +187,7 @@
    "id": "pm-b-014",
    "q": "The project meets its date but adoption is 15% of target. Where was the gap most likely?",
    "choices": [
-    "Procurement",
+    "The gap was in development speed; faster coding would have raised adoption automatically",
     "Scheduling",
     "Estimation",
     "Benefits and change management: users were not engaged, trained or incentivized"
@@ -204,7 +204,7 @@
     "Team size only",
     "Requirements volatility, compliance needs, organizational culture and delivery cadence constraints",
     "The PM's certification",
-    "The tools already licensed"
+    "The project manager's personal experience, certifications and preferred style of working, since consistency matters more than context"
    ],
    "answer": 1,
    "explanation": "Approach selection (tailoring) weighs requirement stability, regulatory constraints, culture, team distribution and value-delivery cadence.",
@@ -216,7 +216,7 @@
    "q": "A sponsor wants to start without a business case to 'save time'. Best response?",
    "choices": [
     "Explain that the case protects the investment - draft a lightweight version and confirm value, cost and risk before committing",
-    "Start and backfill paperwork later",
+    "Agree and start the work immediately, writing the business case retrospectively once the funding has been spent and the first deliverables exist",
     "Refuse to work",
     "Agree; speed matters"
    ],
@@ -230,7 +230,7 @@
    "q": "What does ESG/compliance reporting mean for project documentation?",
    "choices": [
     "Only marketing cares",
-    "Delete old records faster",
+    "It means extra paperwork with no decision value, so it should be delegated to the most junior analyst",
     "Nothing changes",
     "Required evidence (audits, approvals, data handling records) must be planned and retained"
    ],
@@ -243,7 +243,7 @@
    "id": "pm-b-018",
    "q": "A government project loses its sponsoring minister after elections. Biggest immediate risk?",
    "choices": [
-    "Team morale only",
+    "The budget doubles automatically, since new ministers always fund their predecessors' projects",
     "Loss of sponsorship and funding priority - reconfirm mandate and stakeholder map urgently",
     "Longer holidays",
     "Nothing changes"
@@ -260,7 +260,7 @@
     "Baseline before delivery, then measure as capabilities roll out",
     "Never",
     "Only at the end",
-    "One year after closure"
+    "Benefits measurement starts after the product has been live for a full financial year"
    ],
    "answer": 0,
    "explanation": "You cannot show improvement without a baseline; measure before, during and after rollout per the benefits plan.",
@@ -274,7 +274,7 @@
     "A team preference",
     "A suggestion",
     "A limiting factor (budget, deadline, regulation, contract) the project must operate within",
-    "A risk that may happen"
+    "A constraint is simply a risk that has already occurred and been logged in the issue register for tracking"
    ],
    "answer": 2,
    "explanation": "Constraints bound options; assumptions are taken as true pending validation. Mixing them up breaks planning.",
@@ -287,7 +287,7 @@
    "choices": [
     "Cancel the project immediately",
     "Reassess the business case and value proposition with the sponsor before changing scope or schedule",
-    "Add every feature the competitor has",
+    "Cut testing and documentation to release before them, since market timing always outweighs quality in a competitive launch",
     "Cut testing to launch faster"
    ],
    "answer": 1,
@@ -300,7 +300,7 @@
    "q": "A key benefit in the business case will only materialize after project closure. Who should own tracking it?",
    "choices": [
     "The QA lead",
-    "Nobody; projects end at delivery",
+    "The project manager should own it, since they wrote the business case and know the numbers best",
     "The PM forever",
     "The sponsor/business owner, with the PM handing over a benefits measurement plan"
    ],
@@ -315,7 +315,7 @@
    "choices": [
     "Hide the classification from stakeholders",
     "Perform an impact assessment on scope, schedule, cost and compliance, then raise a change request",
-    "Continue as planned; certification is overhead",
+    "Continue operating under the old category until the regulator sends a formal cease-and-desist letter forcing a change",
     "Fire the compliance officer"
    ],
    "answer": 1,
@@ -329,7 +329,7 @@
    "choices": [
     "Guess the strategy",
     "Refuse to start",
-    "Copy last year's project",
+    "Translate 'support the strategy' into a generic slide and proceed, since alignment cannot be measured anyway",
     "Work with the sponsor to define measurable strategic objectives and success criteria for the charter"
    ],
    "answer": 3,
@@ -341,7 +341,7 @@
    "id": "pm-b-025",
    "q": "Your project depends on another team's platform migration that keeps slipping. Escalations go nowhere. What is the best next step?",
    "choices": [
-    "Publicly blame the other team",
+    "Replan the project to build its own replacement platform in parallel with delivery, eliminating the dependency on the other program entirely at any cost",
     "Build the platform yourself",
     "Wait silently",
     "Quantify the impact on your milestones and bring options (re-sequence, de-scope dependency, accept risk) to the steering committee"
@@ -356,7 +356,7 @@
    "q": "A stakeholder demands a feature that conflicts with the product's accessibility compliance commitment. How should the PM respond?",
    "choices": [
     "Ask legal to take the blame",
-    "Reject all stakeholder ideas",
+    "Deliver the feature exactly as requested and note the conflict in the issue log, since explicit stakeholder demands always override compliance concerns",
     "Explain the compliance obligation, assess the conflict and offer compliant alternatives through change control",
     "Implement it quietly"
    ],
@@ -369,7 +369,7 @@
    "id": "pm-b-027",
    "q": "Which artifact best communicates ongoing alignment between project outcomes and business value to executives?",
    "choices": [
-    "The source code repository",
+    "The weekly status report's traffic-light summary prepared for the sponsor each Friday",
     "A benefits realization summary tied to the business case metrics",
     "The team's timesheets",
     "The bug tracker"
@@ -384,7 +384,7 @@
    "q": "Exchange rate shifts raise the cost of imported equipment 18% mid-project. What is the correct first step?",
    "choices": [
     "Hide it until closing",
-    "Convert the budget to crypto",
+    "Absorb the increase silently within the budget and recover it later by reducing testing scope in the final phase",
     "Update the cost forecast and check contingency/management reserves and contract currency clauses",
     "Stop all procurement forever"
    ],
@@ -398,7 +398,7 @@
    "q": "A vendor offers a cheaper component that would void the product's safety certification. The schedule is tight. Decision?",
    "choices": [
     "Reject it: compliance and safety constraints override cost savings; document the decision",
-    "Delay the decision past launch",
+    "Accept the component for the savings and manage the certification risk through the issue log as it develops",
     "Accept it secretly",
     "Accept it and hope"
    ],
@@ -411,7 +411,7 @@
    "id": "pm-b-030",
    "q": "The CFO asks for a single number: is this project still worth funding at gate 3? What do you present?",
    "choices": [
-    "Number of meetings held",
+    "Present the earned value CPI alone, since cost efficiency is the only number a CFO gate review ever needs to see",
     "Lines of code written",
     "Updated business case: forecast cost at completion vs. expected benefits with risks and assumptions",
     "Team happiness score"
@@ -427,7 +427,7 @@
    "choices": [
     "The risk register",
     "The WBS dictionary",
-    "The communications plan",
+    "The risk register, because it lists every reason the project might fail",
     "The project charter with its business justification"
    ],
    "answer": 3,
@@ -442,7 +442,7 @@
     "Nothing; the plan is fixed",
     "This validated value data, reprioritizing the product backlog/roadmap",
     "Removal of the minor feature",
-    "A marketing campaign to change user taste"
+    "Hide the survey result, since roadmap commitments cannot change after approval"
    ],
    "answer": 1,
    "explanation": "Validated learning about real value should reshape priorities; plans serve value, not the reverse.",
@@ -453,7 +453,7 @@
    "id": "pm-b-033",
    "q": "Your project must cut 10% of budget. What is the most professional approach?",
    "choices": [
-    "Cut 10% of every line item evenly",
+    "Cut 10% from every work package evenly across the board and tell the team to absorb the reduction through efficiency and voluntary overtime",
     "Stop paying vendors",
     "Analyze options (de-scope low-value items, renegotiate contracts, adjust schedule) and present trade-offs for a sponsor decision",
     "Reduce QA to zero"
@@ -468,7 +468,7 @@
    "q": "A law firm warns that planned data collection may breach privacy rules in two markets. What should the PM do FIRST?",
    "choices": [
     "Delete the warning email",
-    "Move the data offshore secretly",
+    "Proceed exactly as planned and let the legal team handle any fines or takedown orders after launch",
     "Engage legal/privacy experts to assess and adjust requirements before that scope is built",
     "Collect the data anyway"
    ],
@@ -481,7 +481,7 @@
    "id": "pm-b-035",
    "q": "Which statement best describes the PM's role in benefits realization?",
    "choices": [
-    "Own all benefits personally forever",
+    "The PM personally owns every benefit forever, including operating the product after handover",
     "Facilitate measurement planning and handover; the business owns the benefits themselves",
     "Benefits are irrelevant to projects",
     "Only track costs"
@@ -511,7 +511,7 @@
     "Opportunity cost",
     "Sunk cost fallacy - prior spend is unrecoverable and irrelevant to the forward-looking decision",
     "Net present value",
-    "Benefits realization"
+    "It is sound financial reasoning; past investment is the strongest argument for continuing a project"
    ],
    "answer": 1,
    "explanation": "Sunk costs cannot be recovered; gate decisions should weigh remaining cost against remaining benefits only.",
