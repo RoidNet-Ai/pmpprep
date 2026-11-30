@@ -500,7 +500,7 @@
     "Pick neither",
     "Flip a coin"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Payback ignores the time value of money and all cash flows after payback; NPV captures total value, so B is the better economic case.",
    "source": "PMBOK Guide, business case; project selection methods"
   },

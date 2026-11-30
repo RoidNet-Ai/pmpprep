@@ -806,7 +806,7 @@
     "Cycle time includes queueing before start",
     "Lead time is measured in hours only"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Lead time is customer-visible (order to delivery); cycle time starts when work begins. The gap between them is waiting in the backlog.",
    "source": "PMI Agile Practice Guide, Kanban metrics"
   },

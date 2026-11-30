@@ -980,7 +980,7 @@
     "They are equal",
     "EMV cannot be compared"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "EMV = probability x impact. A: 0.3 x 40k = 12k; B: 0.1 x 100k = 10k. A ranks higher.",
    "source": "PMBOK Guide, risk management; EMV"
   },
@@ -993,7 +993,7 @@
     "1.2",
     "2.5"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "TCPI(BAC) = (BAC - EV) / (BAC - AC) = 120k / 100k = 1.2 - the remaining work must be done 20% more efficiently.",
    "source": "PMBOK Guide, cost management; earned value"
   },
