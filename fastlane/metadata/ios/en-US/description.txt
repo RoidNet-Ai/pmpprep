@@ -1,9 +1,10 @@
-US Commercial Driver's License knowledge-test prep, offline-first.
+PMP exam prep: 600 original questions with explanations.
 
-- Practice by category: general knowledge, air brakes, combination vehicles and endorsements
-- Timed exam simulator at the real 80% pass mark
+- Practice by category: people, process, business environment and agile
+- Timed exam mode
 - Missed-question review queue, bookmarks, search and per-category stats
-- Original questions, each with an explanation and a public federal source (49 CFR / FMCSA guidance)
-- English, works fully offline.
+- English, works offline
 
-Prep material only; your state DMV administers the actual test.
+Study material only.
+
+Not affiliated with or endorsed by the Project Management Institute.
