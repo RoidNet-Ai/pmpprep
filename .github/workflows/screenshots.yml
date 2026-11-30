@@ -28,7 +28,7 @@ jobs:
         run: flutter test test/screenshot_test.dart --update-goldens
       - uses: actions/upload-artifact@v4
         with:
-          name: cdlprep-screenshots
+          name: pmpprep-screenshots
           path: test/screenshots/
       - name: Send screenshots to Telegram
         if: ${{ inputs.send_telegram }}
@@ -40,5 +40,5 @@ jobs:
         run: |
           pip install telethon >/dev/null 2>&1
           for f in test/screenshots/*.png; do
-            python3 .github/scripts/send_to_telegram.py "$f" "CDL Prep screenshot: $(basename "$f")" || true
+            python3 .github/scripts/send_to_telegram.py "$f" "PMP Prep screenshot: $(basename "$f")" || true
           done

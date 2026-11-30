@@ -89,7 +89,7 @@ class Reminders {
     await _init();
     await _schedule(
       minutes(prefs),
-      prefs.getString('reminder_title') ?? 'CDL Prep',
+      prefs.getString('reminder_title') ?? 'PMP Prep',
       prefs.getString('reminder_body') ?? '',
     );
   }
