@@ -526,7 +526,7 @@
     "Logging defects",
     "Listing stakeholders"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The benefits register operationalizes the benefits management plan: each benefit gets an owner, metric, baseline and target date.",
    "source": "PMI Benefits Realization Management practice guide"
   },
@@ -535,11 +535,11 @@
    "q": "Before closing, what confirms the project is ready to hand over to operations?",
    "choices": [
     "The budget is exhausted",
-    "Transition criteria met: documentation, training, support model and operational acceptance complete",
     "The team is bored",
+    "Transition criteria met: documentation, training, support model and operational acceptance complete",
     "The contract ends"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "A controlled transition requires operational readiness: trained support, runbooks, SLAs and formal acceptance by the receiving organization.",
    "source": "PMBOK Guide, project closure; transition to operations"
   },
@@ -548,11 +548,11 @@
    "q": "Your public-sector project must follow formal procurement rules with mandatory open tendering. What is the main planning impact?",
    "choices": [
     "No impact",
-    "Longer procurement lead times and rigid evaluation steps must be built into the schedule",
+    "Fewer stakeholders",
     "Lower quality",
-    "Fewer stakeholders"
+    "Longer procurement lead times and rigid evaluation steps must be built into the schedule"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Regulated procurement adds fixed steps (notice periods, evaluation, standstill) that drive schedule and limit negotiation flexibility.",
    "source": "PMBOK Guide, procurement management; public procurement practice"
   },
@@ -565,7 +565,7 @@
     "Gold plating",
     "Fast tracking"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Lock-in concentrates long-term power and switching cost with one supplier; it should be assessed and mitigated contractually and technically.",
    "source": "PMBOK Guide, risk and procurement management"
   },
@@ -578,7 +578,7 @@
     "A testing technique",
     "An audit of old projects"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Multi-year projects face mid-flight regulatory change; scanning feeds the risk register and backlog before rules take effect.",
    "source": "PMI risk management guidance; compliance planning"
   },
@@ -587,11 +587,11 @@
    "q": "When should success metrics (KPIs) for a project's outcomes be defined?",
    "choices": [
     "After go-live",
-    "Before delivery starts, so design and measurement are aligned to the business case",
     "Only if the sponsor asks",
+    "Before delivery starts, so design and measurement are aligned to the business case",
     "At project close"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "KPIs defined up front anchor scope, design decisions and benefits measurement to the value the business case promised.",
    "source": "PMI Benefits Realization Management practice guide"
   },
@@ -600,11 +600,11 @@
    "q": "Who owns a post-implementation review and when does it happen?",
    "choices": [
     "The PM, before closure",
-    "The business/benefit owner, after enough operating time to measure actual outcomes",
+    "Nobody",
     "The vendor, during build",
-    "Nobody"
+    "The business/benefit owner, after enough operating time to measure actual outcomes"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "PIR happens months after handover, when real usage data exists; the business owner who owns benefits runs it, not the disbanded project team.",
    "source": "PMI Benefits Realization Management practice guide"
   },

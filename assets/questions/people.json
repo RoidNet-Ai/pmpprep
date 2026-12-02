@@ -706,11 +706,11 @@
    "q": "In vendor negotiations, why does the PM establish a BATNA before negotiating?",
    "choices": [
     "To threaten the vendor",
-    "Knowing the best alternative to a negotiated agreement defines the walk-away point and negotiating power",
     "To delay the contract",
+    "Knowing the best alternative to a negotiated agreement defines the walk-away point and negotiating power",
     "It is legally required"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A clear best alternative tells you the minimum acceptable deal; without it you negotiate blind.",
    "source": "Fisher and Ury, Getting to Yes; PMI negotiation guidance"
   },
@@ -731,12 +731,12 @@
    "id": "pm-p-053",
    "q": "Under expectancy theory, what must a team member believe to be motivated by a reward?",
    "choices": [
-    "That effort leads to performance, performance earns the reward and the reward is valued",
+    "That effort is invisible",
     "That rewards are random",
     "That everyone gets the same bonus",
-    "That effort is invisible"
+    "That effort leads to performance, performance earns the reward and the reward is valued"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Expectancy theory: motivation = expectancy (effort leads to performance) x instrumentality (performance earns reward) x valence (reward is valued).",
    "source": "Vroom, expectancy theory; PMI team motivation guidance"
   },
@@ -744,12 +744,12 @@
    "id": "pm-p-054",
    "q": "Which feedback model structures corrective input as situation, behavior, impact?",
    "choices": [
-    "Weighted shortest job first",
     "SBI",
+    "Weighted shortest job first",
     "RACI",
     "MoSCoW"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "SBI (situation-behavior-impact) keeps feedback specific and non-personal: when, what was observed, and its effect.",
    "source": "Center for Creative Leadership, SBI feedback model"
   },
@@ -762,7 +762,7 @@
     "End the meeting",
     "Vote immediately"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A parking lot acknowledges the concern, records it visibly for follow-up and keeps the session on its objective.",
    "source": "PMI facilitation guidance"
   },
@@ -784,8 +784,8 @@
    "q": "How should recognition be matched to team members for best effect?",
    "choices": [
     "Always in public, always cash",
-    "Match the individual's preference - some value public praise, others private thanks or time off",
     "Never recognize individuals",
+    "Match the individual's preference - some value public praise, others private thanks or time off",
     "Only at project close"
    ],
    "answer": 2,
@@ -797,9 +797,9 @@
    "q": "A team spans cultures with very different norms about direct criticism. What should the PM do?",
    "choices": [
     "Impose one cultural norm",
-    "Agree explicit team norms for feedback and check understanding, adapting delivery per person",
+    "Let conflicts resolve themselves",
     "Avoid feedback entirely",
-    "Let conflicts resolve themselves"
+    "Agree explicit team norms for feedback and check understanding, adapting delivery per person"
    ],
    "answer": 3,
    "explanation": "Cultural intelligence means agreeing explicit working agreements for feedback so neither silence nor bluntness damages trust.",
@@ -809,8 +809,8 @@
    "id": "pm-p-059",
    "q": "A newly formed virtual team feels transactional and guarded. What builds trust earliest?",
    "choices": [
-    "More status meetings",
     "Early face-to-face or rich-video kickoff with personal working agreements and rapid small wins",
+    "More status meetings",
     "Detailed monitoring dashboards",
     "Individual performance rankings"
    ],

@@ -780,7 +780,7 @@
     "Estimating stories faster",
     "Removing the product owner role"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Story maps arrange activities along the user journey, making it easy to see gaps and slice coherent releases by value.",
    "source": "PMI Agile Practice Guide, user story mapping"
   },
@@ -815,11 +815,11 @@
    "q": "On a cumulative flow diagram, one band keeps widening over several weeks. What does that signal?",
    "choices": [
     "Balanced flow",
-    "Work accumulating in that stage - a bottleneck forming",
     "The team is overstaffed",
+    "Work accumulating in that stage - a bottleneck forming",
     "The chart is broken"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "A widening band means arrivals into that stage exceed departures: WIP is piling up there and needs investigation.",
    "source": "PMI Agile Practice Guide, cumulative flow diagrams"
   },
@@ -828,11 +828,11 @@
    "q": "Why do agile teams prefer vertical story slices over horizontal ones?",
    "choices": [
     "Horizontal slices are illegal",
-    "Each vertical slice delivers end-to-end usable value, not one technical layer",
+    "They avoid all design",
     "They need fewer tests",
-    "They avoid all design"
+    "Each vertical slice delivers end-to-end usable value, not one technical layer"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "A vertical slice cuts through all layers to deliver something demonstrable; horizontal slices (UI only, DB only) deliver no standalone value.",
    "source": "PMI Agile Practice Guide, story splitting"
   },
@@ -840,12 +840,12 @@
    "id": "pm-a-061",
    "q": "When should a team's definition of done change?",
    "choices": [
-    "Never, once written",
-    "Only at project close",
     "When the team agrees quality expectations have risen or regulation adds criteria",
+    "Only at project close",
+    "Never, once written",
     "Whenever a story is hard to finish"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "DoD evolves deliberately through retrospection or new compliance needs - never relaxed mid-sprint to fit work in.",
    "source": "PMI Agile Practice Guide; Scrum Guide, definition of done"
   },
@@ -858,7 +858,7 @@
     "Defining the release date",
     "Replacing the business case"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "A vision anchors purpose and target users; backlog, roadmap and trade-offs all trace back to it.",
    "source": "PMI Agile Practice Guide, product vision"
   },
@@ -867,11 +867,11 @@
    "q": "How does agile release planning differ from a predictive schedule baseline?",
    "choices": [
     "It is a fixed commitment with dates per feature",
-    "It forecasts ranges from empirical throughput/velocity and re-plans each increment",
     "It is done once and frozen",
+    "It forecasts ranges from empirical throughput/velocity and re-plans each increment",
     "It removes all milestones"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Agile release plans are rolling forecasts built on observed delivery rates, updated as evidence accumulates, not fixed contractual baselines.",
    "source": "PMI Agile Practice Guide, release planning"
   },
@@ -906,11 +906,11 @@
    "q": "Why do continuous integration and trunk-based development matter to agile delivery?",
    "choices": [
     "They make code prettier",
-    "Small frequent integrations surface conflicts immediately, keeping the product releasable",
+    "They are only for open source",
     "They remove the need for testers",
-    "They are only for open source"
+    "Small frequent integrations surface conflicts immediately, keeping the product releasable"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Long-lived branches delay integration pain; CI on a shared trunk keeps the codebase continuously mergeable and releasable.",
    "source": "PMI Agile Practice Guide, technical excellence; Accelerate research"
   },
@@ -918,12 +918,12 @@
    "id": "pm-a-067",
    "q": "What is an 'enabler' in scaled agile work?",
    "choices": [
-    "A management bonus",
     "Work that builds the infrastructure, architecture or exploration needed for future features",
+    "A management bonus",
     "A type of defect",
     "A stakeholder role"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Enablers create the technical runway (architecture, tooling, spikes) that upcoming features depend on.",
    "source": "PMI Agile Practice Guide; SAFe enabler concept"
   },
@@ -936,7 +936,7 @@
     "Oral agreements only",
     "Cost plus unlimited fee"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Agile contracts fix capacity or a target cost and let the prioritized backlog flex, preserving adaptation while bounding spend.",
    "source": "PMI Agile Practice Guide, agile procurement"
   },
@@ -958,8 +958,8 @@
    "q": "Why are information radiators (visible boards, charts) preferred over status reports in agile teams?",
    "choices": [
     "They look modern",
-    "They give everyone real-time, low-effort visibility into work and blockers",
     "They hide bad news",
+    "They give everyone real-time, low-effort visibility into work and blockers",
     "They replace standups"
    ],
    "answer": 2,

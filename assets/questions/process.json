@@ -845,8 +845,8 @@
    "id": "pm-r-061",
    "q": "Testing software before release is an example of which cost-of-quality category?",
    "choices": [
-    "Prevention cost",
     "Appraisal cost",
+    "Prevention cost",
     "External failure cost",
     "Sunk cost"
    ],
@@ -876,7 +876,7 @@
     "Smoothing changes scope",
     "Leveling removes resources"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Leveling resolves over-allocation even at the cost of extending the schedule; smoothing adjusts within float so dates never move.",
    "source": "PMBOK Guide, schedule management; resource optimization"
   },
@@ -885,11 +885,11 @@
    "q": "In the critical chain method, what do project and feeding buffers protect against?",
    "choices": [
     "Scope creep",
-    "Statistical schedule uncertainty, replacing per-activity padding",
     "Vendor failure",
+    "Statistical schedule uncertainty, replacing per-activity padding",
     "Budget overrun only"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Critical chain strips safety from individual activities and pools it into buffers that protect the delivery date and the critical chain.",
    "source": "Goldratt, Critical Chain; PMBOK Guide schedule methods"
   },
@@ -898,11 +898,11 @@
    "q": "What does 'free float' measure for an activity?",
    "choices": [
     "Delay tolerable before the project end date slips",
-    "Delay tolerable before any successor's early start is delayed",
+    "The team's idle time",
     "The budget remaining",
-    "The team's idle time"
+    "Delay tolerable before any successor's early start is delayed"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Free float is the slip an activity can absorb without delaying any successor's early start; total float is measured against the project end date.",
    "source": "PMBOK Guide, schedule management; network analysis"
   },
@@ -923,12 +923,12 @@
    "id": "pm-r-067",
    "q": "Which document contains the detailed scope description, acceptance criteria, deliverables and exclusions?",
    "choices": [
-    "Project charter",
     "Project scope statement",
+    "Project charter",
     "Business case",
     "Stakeholder register"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "The scope statement carries the detailed scope, deliverables, acceptance criteria and exclusions; the charter only authorizes at high level.",
    "source": "PMBOK Guide, scope management"
   },
@@ -941,7 +941,7 @@
     "Project scope is the features",
     "Product scope covers cost"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Product scope = characteristics of the product; project scope = the work performed to deliver that product. Each has its own completion measure.",
    "source": "PMBOK Guide, scope management"
   },
@@ -950,11 +950,11 @@
    "q": "Who controls the release of contingency reserve versus management reserve?",
    "choices": [
     "Both are released by the sponsor",
-    "Contingency reserve is within the PM's baseline for known risks; management reserve needs sponsor/change approval",
     "The team controls both",
+    "Contingency reserve is within the PM's baseline for known risks; management reserve needs sponsor/change approval",
     "Finance controls both"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Contingency covers identified risks and sits in the baseline under PM control; management reserve covers unknown-unknowns and requires management approval.",
    "source": "PMBOK Guide, cost and risk management; reserve analysis"
   },
@@ -1002,11 +1002,11 @@
    "q": "How does configuration management relate to change control?",
    "choices": [
     "They are unrelated",
-    "Configuration management identifies and tracks deliverable versions; change control governs modifications to baselines",
+    "Change control only covers code",
     "Configuration management replaces change control",
-    "Change control only covers code"
+    "Configuration management identifies and tracks deliverable versions; change control governs modifications to baselines"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Configuration management keeps item versions and baselines identifiable; integrated change control decides whether baselined items may change.",
    "source": "PMBOK Guide, integration management"
   },
@@ -1027,12 +1027,12 @@
    "id": "pm-r-075",
    "q": "What is the difference between a residual risk and a secondary risk?",
    "choices": [
-    "They are the same",
     "Residual risk remains after a response; a secondary risk is caused by implementing the response",
+    "They are the same",
     "Secondary risk is smaller",
     "Residual risk is always positive"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Residual risk is what is left after treatment; secondary risk is new exposure created by the response itself (e.g. a workaround's side effects).",
    "source": "PMBOK Guide, risk management"
   },
