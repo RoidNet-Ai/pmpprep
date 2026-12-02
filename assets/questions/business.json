@@ -495,7 +495,7 @@
    "id": "pm-b-036",
    "q": "Two candidate projects: A pays back in 2 years with NPV 300k; B pays back in 4 years with NPV 900k. What should the PM advise?",
    "choices": [
-    "Always pick the faster payback",
+    "Always pick the faster payback, because cash returned sooner is always worth more than total value",
     "NPV is the stronger selection criterion; payback ignores value after the payback point",
     "Pick neither",
     "Flip a coin"
@@ -1147,7 +1147,7 @@
    "choices": [
     "The discount rate at which the project's NPV equals zero",
     "The ratio of discounted benefits to costs",
-    "The months needed to recover the investment",
+    "The months needed to recover the investment from project cash flows",
     "The sponsor's expected margin on the budget"
    ],
    "answer": 0,
@@ -1203,7 +1203,7 @@
    "choices": [
     "Updating the risk register",
     "Championing the project, securing funding and clearing escalated roadblocks",
-    "Approving the detailed schedule baseline's activity list",
+    "Approving the detailed schedule baseline's activity list and assigning resources",
     "Writing the WBS dictionary"
    ],
    "answer": 1,
@@ -1217,7 +1217,7 @@
    "choices": [
     "Run the weekly status meeting",
     "Provide senior oversight, resolve escalated trade-offs and confirm continued alignment",
-    "Write the product requirements",
+    "Write the product requirements and maintain the backlog on behalf of the product owner",
     "Audit the PM's expense reports"
    ],
    "answer": 1,
@@ -1245,7 +1245,7 @@
    "choices": [
     "A schedule risk breakdown",
     "Internal strengths and weaknesses alongside external opportunities and threats",
-    "A discounted cash-flow model",
+    "A discounted cash-flow model of the expected benefits over the project's lifetime",
     "A stakeholder register"
    ],
    "answer": 1,
@@ -1328,7 +1328,7 @@
    "q": "A division is running its fifth major transformation in two years and engagement scores on every new initiative keep falling. What phenomenon should leadership address?",
    "choices": [
     "Change fatigue from overlapping, insufficiently spaced initiatives",
-    "Scope creep across the portfolio",
+    "Scope creep across the portfolio caused by uncontrolled change requests",
     "A weak matrix structure",
     "Normal storming behavior"
    ],
@@ -1343,7 +1343,7 @@
    "choices": [
     "A big-bang rollout, to maximize speed",
     "A pilot, to validate with limited blast radius and gather real feedback",
-    "A phased cutover, to run systems in parallel",
+    "A phased cutover, to run the old and new systems in parallel for several months",
     "A dark launch, to hide features from users"
    ],
    "answer": 1,
@@ -1372,7 +1372,7 @@
     "The detailed cost baseline",
     "A crisp statement of who benefits, how, and why this beats alternatives",
     "The procurement strategy",
-    "The project's escalation matrix"
+    "The project's escalation matrix, listing who decides at each level of the hierarchy"
    ],
    "answer": 1,
    "explanation": "The value proposition names the target customer, the problem solved, the benefit delivered and the differentiator. Everything downstream, from scope to KPIs, traces back to it.",
@@ -1399,7 +1399,7 @@
    "choices": [
     "NPV is simpler to explain to sponsors",
     "NPV accounts for the time value of money; payback ignores cash flows after the break-even point",
-    "Payback requires a discount rate the PM cannot know",
+    "Payback requires a discount rate that the project manager cannot know or reasonably estimate in advance",
     "NPV always favors shorter projects"
    ],
    "answer": 1,
@@ -1411,7 +1411,7 @@
    "id": "pm-b-105",
    "q": "A portfolio board balances several safe low-return projects with two risky high-return bets. What is it managing?",
    "choices": [
-    "The critical path across projects",
+    "The critical path across projects and the dependencies between their schedules",
     "Portfolio risk balance aligned to the organization's risk appetite",
     "The resource histogram",
     "Earned value across the portfolio"
@@ -1425,7 +1425,7 @@
    "id": "pm-b-106",
    "q": "What set of conditions must be true before a project hands its product to operations and closes?",
    "choices": [
-    "The budget is fully spent and the team reassigned",
+    "The budget is fully spent, the team is reassigned and the sponsor has signed the final invoice for payment to the seller",
     "Transition criteria are met: training done, support model live, documentation accepted, open items assigned",
     "All change requests are rejected and archived",
     "The sponsor sends a thank-you note"
@@ -1442,7 +1442,7 @@
     "In the project's compliance and continuity requirements gathered up front",
     "In the post-implementation review only",
     "In the lessons-learned session",
-    "It is an operations problem, not the project's"
+    "It is an operations problem, not the project's, so no requirements need to be gathered"
    ],
    "answer": 0,
    "explanation": "Products that support critical processes inherit availability and recovery obligations; they belong in requirements and acceptance criteria from the start. Discovering them at handover forces expensive rework.",
@@ -1454,7 +1454,7 @@
    "q": "Two of a program's component projects each report modest benefits, yet together they unlock a market neither could enter alone. What does the program layer capture here?",
    "choices": [
     "Synergy benefits from managing components together",
-    "Scope economies from shared licenses",
+    "Scope economies from shared licenses and tooling across the components",
     "A larger contingency reserve",
     "Stronger contracts with vendors"
    ],
@@ -1467,7 +1467,7 @@
    "id": "pm-b-109",
    "q": "The business case lists 'improved customer satisfaction' and 'stronger brand' alongside cost savings. How should these intangibles be handled?",
    "choices": [
-    "Excluded; only hard numbers belong in a business case",
+    "Excluded; only hard numbers belong in a business case, since soft benefits cannot be audited",
     "Included with stated measurement proxies, keeping their uncertainty explicit",
     "Converted to dollar values using any formula",
     "Deferred to the marketing budget"
@@ -1495,7 +1495,7 @@
    "id": "pm-b-111",
    "q": "What does a PESTLE analysis add to a project's business case?",
    "choices": [
-    "Team salaries",
+    "Team salaries and a breakdown of labor costs for each person assigned to the project plan",
     "A scan of political, economic, social, technological, legal and environmental forces",
     "A WBS",
     "Test coverage"
@@ -1539,7 +1539,7 @@
    "choices": [
     "The smallest team size",
     "The smallest releasable chunk that delivers usable value to a stakeholder",
-    "The minimum viable team",
+    "The minimum viable team required to staff every phase of the whole project plan",
     "A budget floor"
    ],
    "answer": 1,
@@ -1551,7 +1551,7 @@
    "id": "pm-b-115",
    "q": "Before collecting large-scale personal data, the legal team requires a systematic privacy risk assessment. What is this called?",
    "choices": [
-    "A sprint review",
+    "A sprint review with the legal team present",
     "A data protection impact assessment (DPIA)",
     "A code review",
     "A phase gate"
@@ -1582,7 +1582,7 @@
     "Accept if under $100",
     "Decline and disclose the offer per the gifts policy",
     "Share it with the team",
-    "Accept but not tell anyone"
+    "Accept but not tell anyone, since the gift is under the limit"
    ],
    "answer": 1,
    "explanation": "The PMI Code requires avoiding conflicts of interest and refusing gifts that could influence decisions, with disclosure.",
@@ -1595,7 +1595,7 @@
    "choices": [
     "Nothing",
     "Business requirements state organizational goals; stakeholder requirements describe what specific groups need to reach them",
-    "Stakeholder requirements are always technical",
+    "Stakeholder requirements are always technical specifications, while business requirements are always financial targets set by the sponsor",
     "Business requirements come last"
    ],
    "answer": 1,
@@ -1610,7 +1610,7 @@
     "The most exciting",
     "Legally mandated compliance requirements with hard deadlines",
     "The cheapest",
-    "The sponsor's favorites"
+    "The sponsor's favorites, since the sponsor funds the whole project"
    ],
    "answer": 1,
    "explanation": "Mandatory compliance with fixed legal dates outranks discretionary scope; missing it can void the entire product.",
@@ -1621,7 +1621,7 @@
    "id": "pm-b-120",
    "q": "In stage-gate governance, what are 'tolerances'?",
    "choices": [
-    "Team working hours",
+    "Team working hours and the pre-agreed shift patterns across the project's phases",
     "Pre-agreed deviation limits within which the PM may act without escalation",
     "Budget totals",
     "Defect counts"
@@ -1637,7 +1637,7 @@
    "choices": [
     "Every weekly meeting",
     "A forecast breach of agreed tolerances",
-    "A completed milestone",
+    "A completed milestone reported on schedule",
     "A new team member"
    ],
    "answer": 1,
@@ -1651,7 +1651,7 @@
    "choices": [
     "Code coverage",
     "Whether people, processes, training and support can actually adopt the deliverable",
-    "Server rack space",
+    "Server rack space and the cooling capacity available in the primary hosting data center",
     "Logo colors"
    ],
    "answer": 1,
@@ -1665,7 +1665,7 @@
    "choices": [
     "Velocity",
     "Net Promoter Score (likelihood to recommend)",
-    "Story points",
+    "Story points completed per sprint by the team",
     "Uptime"
    ],
    "answer": 1,
@@ -1677,7 +1677,7 @@
    "id": "pm-b-124",
    "q": "What is a 'fast follower' strategy's project implication?",
    "choices": [
-    "Build everything first",
+    "Build everything first so that competitors cannot enter the market after your launch",
     "Let others prove the market, then deliver quickly with lessons from their mistakes",
     "Avoid competition",
     "Skip testing"
@@ -1693,7 +1693,7 @@
    "choices": [
     "A fine",
     "A supervised space to trial innovations under relaxed rules before full compliance applies",
-    "A legal document",
+    "A legal document that exempts a company from all regulation during the testing phase of its new product",
     "A test server"
    ],
    "answer": 1,
@@ -1707,7 +1707,7 @@
    "choices": [
     "None",
     "The delivering organization fixes covered defects for the agreed warranty window",
-    "The team disbands liability-free",
+    "The team disbands and the delivering organization carries no further liability of any kind",
     "The customer pays extra"
    ],
    "answer": 1,
@@ -1722,7 +1722,7 @@
     "For marketing",
     "License obligations (copyleft, attribution) and security advisories apply to every included component",
     "For color schemes",
-    "Open source has no rules"
+    "Open source has no rules, so its components never need to be tracked for licensing or security issues"
    ],
    "answer": 1,
    "explanation": "A software bill of materials enables license compliance and fast response to vulnerabilities like Log4Shell.",
@@ -1735,7 +1735,7 @@
    "choices": [
     "Parking space",
     "Benefits realization, when users bypass the delivered solution",
-    "Cable management",
+    "Cable management and the physical layout of wiring in the data center",
     "Office layout"
    ],
    "answer": 1,
@@ -1747,7 +1747,7 @@
    "id": "pm-b-129",
    "q": "What does delegation of authority define in project governance?",
    "choices": [
-    "Holiday schedules",
+    "Holiday schedules and the leave approval process for team members",
     "Who may approve which decisions, changes and spend levels",
     "Email etiquette",
     "Desk assignments"
@@ -1763,7 +1763,7 @@
    "choices": [
     "Staffing cuts",
     "Pre-agreed conditions under which the project will be stopped",
-    "Defect thresholds",
+    "Defect thresholds above which the testers must stop the current release",
     "Test cases"
    ],
    "answer": 1,
@@ -1778,7 +1778,7 @@
     "Nothing",
     "Pivot: redirect the work toward a revised business case",
     "Hide the change",
-    "Fire the sponsor"
+    "Fire the sponsor and restart the project with a new charter"
    ],
    "answer": 1,
    "explanation": "A pivot keeps validated work and re-aims it at the new opportunity, with a revised business case and approval.",
@@ -1789,7 +1789,7 @@
    "id": "pm-b-132",
    "q": "Why does a project align its architecture decisions with enterprise architecture?",
    "choices": [
-    "It is fashionable",
+    "It is fashionable, and enterprise architects require every project to follow the newest trends in the industry",
     "So the solution integrates, stays supportable and avoids duplicating organization-wide platforms",
     "To please vendors",
     "To slow delivery"
@@ -1805,7 +1805,7 @@
    "choices": [
     "Nothing useful",
     "Whether the organization can absorb the change, and what maturity gaps the project must close first",
-    "Only the budget",
+    "Only the budget the organization has set aside, without any view of its readiness to change its processes",
     "Team birthdays"
    ],
    "answer": 1,
@@ -1819,7 +1819,7 @@
    "choices": [
     "The newest tools",
     "Leadership sponsorship and workforce adoption, not the technology itself",
-    "Budget size alone",
+    "Budget size alone, since larger budgets always buy better tools and more skilled staff",
     "Vendor brand"
    ],
    "answer": 1,
@@ -1834,7 +1834,7 @@
     "It doubles paperwork",
     "On-time/on-budget delivery can still fail the business; outcome metrics keep both visible",
     "It is required by Git",
-    "Charters have no metrics"
+    "Charters have no metrics because success can only be judged after the product is released"
    ],
    "answer": 1,
    "explanation": "Delivery measures (time, cost) and outcome measures (adoption, benefit) answer different questions; both belong in the charter.",

@@ -5,6 +5,8 @@ PMP exam prep: 600 original questions with explanations.
 - Missed-question review queue, bookmarks, search and per-category stats
 - English, works offline
 
+Contains ads (Google AdMob).
+
 Study material only.
 
 Not affiliated with or endorsed by the Project Management Institute.

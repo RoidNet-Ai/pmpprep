@@ -1523,7 +1523,7 @@
    "id": "pm-r-113",
    "q": "A sponsor wants the probability of finishing by June 1, given uncertainty in dozens of activities. Which technique produces that probability curve?",
    "choices": [
-    "Critical path method",
+    "Critical path method analysis of the schedule network",
     "Resource leveling",
     "Fast tracking",
     "Monte Carlo simulation"
@@ -1677,7 +1677,7 @@
    "id": "pm-r-124",
    "q": "In a fixed-price incentive fee contract, the point at which the seller absorbs every additional dollar of cost is called what?",
    "choices": [
-    "The break-even point",
+    "The break-even point of the contract",
     "The ceiling price",
     "The point of total assumption",
     "The target cost"
@@ -1707,7 +1707,7 @@
    "choices": [
     "The process is stable and needs no attention",
     "A non-random pattern exists and the process should be investigated",
-    "The specification limits were drawn too tight",
+    "The specification limits were drawn too tight for the process capability",
     "The last seven measurements must be discarded"
    ],
    "answer": 1,
@@ -1747,7 +1747,7 @@
    "id": "pm-r-129",
    "q": "A tornado diagram in quantitative risk analysis is used to show what?",
    "choices": [
-    "The sequence of risk events over the project timeline",
+    "The sequence of risk events over the project timeline and their dependencies",
     "Which uncertain variables swing the project outcome the most",
     "The correlation between two risk categories",
     "The escalation path for high-impact risks"
@@ -1847,7 +1847,7 @@
    "choices": [
     "They are opposites",
     "Progressive elaboration is the principle of refining detail as information emerges; rolling wave is its scheduling application",
-    "Rolling wave is for budgets only",
+    "Rolling wave planning applies only to budgets and cost estimates, while progressive elaboration is limited to the scope statement alone",
     "Neither is used anymore"
    ],
    "answer": 1,
@@ -1861,7 +1861,7 @@
    "choices": [
     "A second WBS",
     "Detailed descriptions of each work package: scope, owner, estimates and acceptance criteria",
-    "A glossary of acronyms",
+    "A glossary of acronyms and project terminology used across all of the project management plan documents",
     "Risk scores"
    ],
    "answer": 1,
@@ -1875,7 +1875,7 @@
    "choices": [
     "They are identical",
     "The plan sets rules for building and controlling the schedule; the baseline is the approved schedule itself",
-    "The baseline comes first",
+    "The baseline is created first, and the plan is later derived from it to document how deviations get reported upward",
     "The plan is optional"
    ],
    "answer": 1,
@@ -1917,7 +1917,7 @@
    "choices": [
     "Nothing",
     "Two critical paths double the chance of delay; a slip on either delays the project",
-    "The schedule is wrong",
+    "The schedule is wrong, because a project network may only ever contain a single critical path",
     "Float doubles"
    ],
    "answer": 1,
@@ -1932,7 +1932,7 @@
     "Five days of slack",
     "The imposed date is 5 days inside the computed finish; compression is mandatory",
     "An extra holiday",
-    "A calculation error"
+    "A calculation error in the network logic that must be corrected before the schedule is baselined"
    ],
    "answer": 1,
    "explanation": "Negative float means the current plan misses the constraint; the PM must crash, fast-track or renegotiate.",
@@ -1973,7 +1973,7 @@
    "choices": [
     "Always",
     "When the earlier cost variance was a one-off and remaining work should proceed at the planned rate",
-    "When CPI is stable",
+    "When CPI is stable and the earlier overrun is expected to continue at the same rate for all remaining work",
     "Never"
    ],
    "answer": 1,
@@ -1988,7 +1988,7 @@
     "Surveys",
     "Systematically varying factors to find which combination optimizes the outcome",
     "Hiring testers",
-    "Writing test cases"
+    "Writing test cases that cover every requirement before the quality audit takes place in execution"
    ],
    "answer": 1,
    "explanation": "DOE tests multiple variables together, revealing interactions one-factor-at-a-time testing misses.",
@@ -2001,7 +2001,7 @@
    "choices": [
     "Sampling is always better",
     "Inspecting 100% of a large population costs more than the defects it prevents",
-    "Standards forbid full inspection",
+    "Standards forbid full inspection of deliverables in any project that has a signed quality plan",
     "It hides defects"
    ],
    "answer": 1,
@@ -2015,7 +2015,7 @@
    "choices": [
     "Team bonuses",
     "Mismatches between the cost baseline's spending curve and when funds are actually released",
-    "Currency exchange",
+    "Currency exchange differences between the contract currency and the performing organization's reporting currency",
     "Vendor invoices"
    ],
    "answer": 1,
@@ -2027,7 +2027,7 @@
    "id": "pm-r-149",
    "q": "An S-curve plots which earned value data?",
    "choices": [
-    "Defects over time",
+    "Defects found over time, plotted cumulatively against the number of inspections completed",
     "Cumulative planned value, earned value and actual cost over the project",
     "Team size",
     "Risk scores"
@@ -2044,7 +2044,7 @@
     "They are synonyms",
     "Appetite is overall willingness to take risk; tolerance is the acceptable variance around objectives; threshold is the trigger point for action",
     "Threshold is largest",
-    "Tolerance is for budgets only"
+    "Tolerance applies to budgets only, appetite applies only to schedules, and threshold is a legal limit imposed by external regulators, never by the sponsor"
    ],
    "answer": 1,
    "explanation": "Appetite sets the attitude, tolerance the acceptable range, and thresholds the specific points that demand response.",
@@ -2057,7 +2057,7 @@
    "choices": [
     "A team chart",
     "A hierarchy of risk categories that organizes identification and analysis",
-    "A WBS of deliverables",
+    "A work breakdown structure of deliverables that decomposes the project scope into work packages",
     "A contract type"
    ],
    "answer": 1,
@@ -2072,7 +2072,7 @@
     "Risk scores only",
     "Whether the data used to assess a risk is accurate, complete, reliable and current",
     "Database speed",
-    "Analyst seniority"
+    "Analyst seniority and training records of the people who performed the qualitative risk analysis"
    ],
    "answer": 1,
    "explanation": "Poor-quality risk data invalidates the analysis built on it; this assessment flags which assessments to distrust.",
@@ -2085,7 +2085,7 @@
    "choices": [
     "Good luck",
     "Optimism bias, corrected by reference-class forecasting",
-    "A rounding habit",
+    "A rounding habit, corrected by adding fixed contingency reserves",
     "Sandbagging"
    ],
    "answer": 1,
@@ -2099,7 +2099,7 @@
    "choices": [
     "It is cheaper",
     "It is the plan B executed when the contingency plan itself proves insufficient",
-    "It replaces the risk register",
+    "It replaces the risk register once the contingency reserve has been fully spent on the project",
     "It needs no trigger"
    ],
    "answer": 1,
@@ -2113,7 +2113,7 @@
    "choices": [
     "A risk owner",
     "An early warning sign (like a missed vendor milestone) that a risk is about to occur",
-    "A contract clause",
+    "A contract clause that lets the buyer terminate the agreement if the seller misses a milestone",
     "A meeting type"
    ],
    "answer": 1,
@@ -2141,7 +2141,7 @@
    "choices": [
     "They are identical",
     "Sole source means only one seller exists; single source means the buyer chose one among several",
-    "Single source is illegal",
+    "Single source is illegal in public procurement, while sole source is permitted in all cases without bids",
     "Sole source needs bids"
    ],
    "answer": 1,
@@ -2153,7 +2153,7 @@
    "id": "pm-r-158",
    "q": "What is the purpose of a bidder conference?",
    "choices": [
-    "Awarding the contract",
+    "Awarding the contract to the seller whose proposal was ranked highest by the evaluation team",
     "Ensuring all prospective sellers get identical clarifications before proposals are due",
     "Negotiating price",
     "Signing the contract"
@@ -2170,7 +2170,7 @@
     "To blame the seller",
     "To capture lessons on the procurement process for future contracts and settle records",
     "To delay payment",
-    "It is optional trivia"
+    "It is optional trivia that has no bearing on the lessons learned register or the final records"
    ],
    "answer": 1,
    "explanation": "Procurement audits document what worked in sourcing, negotiation and administration for the OPA library.",
@@ -2183,7 +2183,7 @@
    "choices": [
     "Email quotas",
     "The information each stakeholder actually needs, its format, frequency and channel",
-    "The meeting room size",
+    "The meeting room size and seating layout needed for the project's recurring status meetings",
     "The org chart"
    ],
    "answer": 1,

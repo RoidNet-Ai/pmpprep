@@ -803,7 +803,7 @@
    "choices": [
     "They are identical",
     "Lead time spans request to delivery; cycle time spans work started to done",
-    "Cycle time includes queueing before start",
+    "Cycle time includes all the queueing time before work on the item has been started",
     "Lead time is measured in hours only"
    ],
    "answer": 1,
@@ -1442,7 +1442,7 @@
     "To save time in the meeting",
     "To keep the product owner from voting",
     "To prevent anchoring, so early or senior voices do not bias other estimates",
-    "To make the highest estimate always win"
+    "To make the highest estimate always win so that the team commits to the safest number"
    ],
    "answer": 2,
    "explanation": "Simultaneous reveal removes anchoring bias; the spread of independent estimates then drives a useful discussion about what different members assumed about the work.",
@@ -1455,7 +1455,7 @@
    "choices": [
     "Write code, write test, refactor",
     "Write a failing test, make it pass, refactor",
-    "Refactor, write a failing test, deploy",
+    "Refactor, write a failing test, then deploy it to production",
     "Write all tests, then all code"
    ],
    "answer": 1,
@@ -1495,7 +1495,7 @@
    "id": "pm-a-111",
    "q": "Two identical production environments exist; traffic flips from blue to green only after green passes checks. What does this pattern mainly buy?",
    "choices": [
-    "Lower infrastructure cost",
+    "Lower infrastructure cost from running only one environment",
     "Automatic load balancing",
     "Near-zero-downtime deployment with instant rollback",
     "Smaller build artifacts"
@@ -1509,7 +1509,7 @@
    "id": "pm-a-112",
    "q": "What distinguishes continuous deployment from continuous delivery?",
    "choices": [
-    "Delivery uses containers; deployment uses virtual machines",
+    "Delivery uses containers and orchestration while deployment relies only on traditional virtual machines in production",
     "Deployment pushes every green build to production automatically; delivery keeps the release decision manual",
     "They are synonyms in agile guidance",
     "Deployment requires a release train; delivery does not"
@@ -1551,7 +1551,7 @@
    "id": "pm-a-115",
    "q": "Scrum's empirical process control rests on which three pillars?",
    "choices": [
-    "Planning, execution, closure",
+    "Planning, execution, monitoring, closure",
     "Transparency, inspection, adaptation",
     "Value, flow, quality",
     "Vision, roadmap, backlog"
@@ -1582,7 +1582,7 @@
     "MoSCoW analysis",
     "Kano classification",
     "Weighted shortest job first / cost of delay",
-    "First-in, first-out fairness"
+    "First-in, first-out fairness across the backlog queue"
    ],
    "answer": 2,
    "explanation": "WSJF sequences work by cost of delay divided by job size, maximizing economic value per unit time. High cost of delay with equal effort puts X first regardless of arrival order.",
@@ -1595,7 +1595,7 @@
    "choices": [
     "Illegal to ship without it",
     "Important but not vital; a workaround exists for now",
-    "Out of scope for this release entirely",
+    "Out of scope for this release entirely, and deferred without discussion",
     "A technical task the team wants to do"
    ],
    "answer": 1,
@@ -1622,7 +1622,7 @@
    "q": "Six Scrum teams on one product need to surface cross-team impediments daily without merging their stand-ups. Which mechanism fits?",
    "choices": [
     "A weekly steering committee",
-    "A program manager attending all six stand-ups",
+    "A program manager attending all six stand-ups and reporting upward",
     "A single shared Kanban board for all code",
     "A scrum of scrums with representatives from each team"
    ],
@@ -1637,7 +1637,7 @@
    "choices": [
     "They bill at a lower rate than specialists",
     "Deep skill in one area plus the ability to help in others smooths flow when bottlenecks appear",
-    "They need no onboarding to any new codebase",
+    "They need no onboarding to any new codebase because they already know every technology the team uses",
     "They can each cover the product owner role"
    ],
    "answer": 1,
@@ -1649,7 +1649,7 @@
    "id": "pm-a-122",
    "q": "A priority story stalls because the assigned developer is stuck while others finish their tasks. What does 'swarming' prescribe?",
    "choices": [
-    "Escalate the developer to the functional manager",
+    "Escalate the developer to the functional manager so the story gets reassigned later",
     "Add the story to next sprint's backlog",
     "Have available team members converge on the stuck item until it moves",
     "Split the story regardless of value"
@@ -1665,7 +1665,7 @@
    "choices": [
     "The project charter",
     "The team working agreement",
-    "The definition of done",
+    "The definition of done list",
     "The sprint contract"
    ],
    "answer": 1,
@@ -1680,7 +1680,7 @@
     "Welcome changing requirements",
     "Sustainable pace: constant rhythm indefinitely",
     "Face-to-face conversation",
-    "Simplicity: maximize work not done"
+    "Simplicity: the art of maximizing the amount of work not done"
    ],
    "answer": 1,
    "explanation": "The manifesto principle calls for a pace the sponsors, developers and users can hold indefinitely. Chronic overtime burns people out, degrades quality and makes velocity data meaningless.",
@@ -1691,7 +1691,7 @@
    "id": "pm-a-125",
    "q": "Which statement correctly reflects an Agile Manifesto VALUE?",
    "choices": [
-    "Documentation is prohibited on agile projects",
+    "Documentation is prohibited on agile projects of any kind or size",
     "Contracts should be replaced by trust alone",
     "Working software is valued over comprehensive documentation",
     "Processes and tools must always be eliminated"
@@ -1707,7 +1707,7 @@
    "choices": [
     "Review inspects the product with stakeholders; retrospective inspects the process with the team",
     "Review is optional; the retrospective is mandatory",
-    "Review covers people issues; retro covers the product demo",
+    "Review covers people issues and team conflicts, while the retrospective covers the product demo to stakeholders",
     "Review is for the Scrum master; retro is for the PO"
    ],
    "answer": 0,
@@ -1735,7 +1735,7 @@
    "choices": [
     "Whatever the PMO mandates for all projects",
     "The longest length that still gives useful feedback, matched to how often priorities realistically change",
-    "One week, always, because Scrum requires it",
+    "One week, always, because the Scrum framework requires it regardless of the product, the team or the release cadence",
     "Length equal to the release cycle"
    ],
    "answer": 1,
@@ -1763,7 +1763,7 @@
    "choices": [
     "Automated regression tests",
     "Extra features the customer did not ask for",
-    "Continuous integration builds",
+    "Continuous integration builds that run on every commit",
     "A co-located team room"
    ],
    "answer": 1,
@@ -1778,7 +1778,7 @@
     "Effort times value",
     "Cost of delay divided by job size",
     "Revenue minus cost",
-    "Story points times risk"
+    "Story points times risk exposure factor"
    ],
    "answer": 1,
    "explanation": "WSJF sequences work by cost of delay over duration: small items with high delay cost go first.",
@@ -1806,7 +1806,7 @@
     "ATDD is only for testers",
     "The whole team defines acceptance tests from the story first, then builds to satisfy them",
     "ATDD skips unit tests",
-    "TDD happens after release"
+    "TDD happens only after release, while ATDD is performed by the team during the planning stage"
    ],
    "answer": 1,
    "explanation": "ATDD starts each story with collaboratively written acceptance tests; TDD cycles unit-level red-green-refactor.",
@@ -1819,7 +1819,7 @@
    "choices": [
     "It is remote only",
     "The whole team works on one item at one workstation, rotating the driver",
-    "Two managers supervise",
+    "Two managers supervise the developers at a shared workstation and approve every commit",
     "It bans discussion"
    ],
    "answer": 1,
@@ -1834,7 +1834,7 @@
     "To punish weak services",
     "To verify the system survives real failures before users discover them",
     "To reduce cloud costs",
-    "To test the backup tapes"
+    "To test the backup tapes and confirm that the disaster recovery site is ready"
    ],
    "answer": 1,
    "explanation": "Controlled failure injection (killing instances, adding latency) proves resilience assumptions under real conditions.",
@@ -1845,7 +1845,7 @@
    "id": "pm-a-136",
    "q": "A service has a 99.9% availability SLO. What does the remaining 0.1% represent?",
    "choices": [
-    "Planned maintenance",
+    "Planned maintenance windows that the operations team schedules each month in advance",
     "The error budget: acceptable unreliability that can be 'spent' on releases",
     "A rounding error",
     "The monitoring cost"
@@ -1875,7 +1875,7 @@
    "choices": [
     "A yearly audit",
     "Continuous small improvements owned by the team itself",
-    "A new org chart",
+    "A new org chart that moves improvement work to a central team",
     "Longer sprints"
    ],
    "answer": 1,
@@ -1887,7 +1887,7 @@
    "id": "pm-a-139",
    "q": "What does value stream mapping reveal that a Gantt chart cannot?",
    "choices": [
-    "Resource salaries",
+    "Resource salaries and the exact cost of each person assigned to every step in the process",
     "Where lead time is actually consumed, especially queues and handoffs between steps",
     "The critical path",
     "Task owners"
@@ -1901,7 +1901,7 @@
    "id": "pm-a-140",
    "q": "Which metric best predicts whether a release's quality is improving over time?",
    "choices": [
-    "Lines of code per day",
+    "Lines of code written per day by each developer",
     "Escaped defects found by customers per release",
     "Hours logged",
     "Meetings attended"
@@ -1917,7 +1917,7 @@
    "choices": [
     "It is simpler",
     "It yields a probability distribution of completion dates instead of one fragile number",
-    "It removes the need for a backlog",
+    "It removes the need for a backlog because the simulation decides which items the team builds",
     "It works without data"
    ],
    "answer": 1,
@@ -1931,7 +1931,7 @@
    "choices": [
     "Rewriting from scratch",
     "Improving code structure without changing its external behavior, in small verified steps",
-    "Deleting unused features",
+    "Deleting unused features and dead code from the product to reduce the size of its backlog",
     "Upgrading frameworks"
    ],
    "answer": 1,
@@ -1945,7 +1945,7 @@
    "choices": [
     "Slow compilers",
     "Knowledge silos and bottlenecks where only one person dares touch a module",
-    "Too many meetings",
+    "Too many meetings and status reports that slow the delivery of each increment",
     "License costs"
    ],
    "answer": 1,
@@ -1960,7 +1960,7 @@
     "They replace the backlog",
     "They connect sprint work to measurable outcomes the organization cares about",
     "They set individual bonuses",
-    "They remove the need for reviews"
+    "They remove the need for reviews because progress is tracked automatically each quarter"
    ],
    "answer": 1,
    "explanation": "OKRs state the objective and measurable results; the team's backlog then serves those results.",
@@ -1973,7 +1973,7 @@
    "choices": [
     "Best practices",
     "Probing with safe-to-fail experiments, then sensing and responding",
-    "A detailed upfront plan",
+    "A detailed upfront plan with fixed requirements, followed by strict execution",
     "Doing nothing"
    ],
    "answer": 1,
@@ -1985,7 +1985,7 @@
    "id": "pm-a-146",
    "q": "What does the Stacey matrix use to pick a delivery approach?",
    "choices": [
-    "Budget and team size",
+    "Budget and team size, since larger budgets always require more predictive approaches",
     "Degree of requirement certainty and level of technical/technology uncertainty",
     "Vendor location",
     "Contract type"
@@ -2002,7 +2002,7 @@
     "Let them invent everything",
     "Teach one proven way to follow exactly before adapting it",
     "Skip all practices",
-    "Give them the hardest project"
+    "Give them the hardest project to force them to invent their own practices"
    ],
    "answer": 1,
    "explanation": "Beginners master the rules as taught (Shu) before they may bend them (Ha) or transcend them (Ri).",
@@ -2013,7 +2013,7 @@
    "id": "pm-a-148",
    "q": "A line worker pulls the 'Andon cord' in lean manufacturing. What is the software equivalent?",
    "choices": [
-    "Ignoring failing builds",
+    "Ignoring failing builds so that the team keeps its release schedule and delivers on time",
     "Anyone may stop the pipeline on a serious defect, and the team swarms to fix it first",
     "Releasing at night",
     "Deleting the defect log"
@@ -2030,7 +2030,7 @@
     "A bigger team",
     "A lane with strict limits letting true emergencies jump queues at a known cost",
     "Overtime pay",
-    "A faster server"
+    "A faster server tier that lets urgent work bypass the normal build queues at no cost to anyone"
    ],
    "answer": 1,
    "explanation": "Classes of service give different work items different treatment rules; expedite handles emergencies transparently.",
@@ -2043,7 +2043,7 @@
    "choices": [
     "For one story",
     "For quickly sizing a large backlog of many items by grouping similar ones",
-    "For fixed-price bids",
+    "For fixed-price bids where each story needs an exact estimate in staffing hours",
     "For bug triage"
    ],
    "answer": 1,
@@ -2055,7 +2055,7 @@
    "id": "pm-a-151",
    "q": "What does an 'ideal day' estimate measure that an elapsed-day estimate does not?",
    "choices": [
-    "Calendar dates",
+    "Calendar dates and the holidays that fall inside the planned iteration",
     "Effort assuming zero interruptions, meetings or context switches",
     "Overtime",
     "Team happiness"
@@ -2071,7 +2071,7 @@
    "choices": [
     "Two backlogs",
     "A discovery track validating ideas in parallel with a delivery track building validated ones",
-    "Two scrum masters",
+    "Two scrum masters who each share the facilitation duties for one team across alternating sprints",
     "Daily releases"
    ],
    "answer": 1,
@@ -2086,7 +2086,7 @@
     "Who caused it",
     "What system conditions and processes allowed the failure, and how to change them",
     "Legal liability",
-    "Cutting the on-call rota"
+    "Cutting the on-call rota to save money after the outage and reassigning the team members"
    ],
    "answer": 1,
    "explanation": "Blamelessness keeps people honest; fixes target conditions and process, not individuals.",
@@ -2100,7 +2100,7 @@
     "Daily status",
     "Selecting which ready candidates move into the board's input queue",
     "Salary review",
-    "Tool selection"
+    "Tool selection for the board, including which software vendor to buy"
    ],
    "answer": 1,
    "explanation": "Replenishment pulls new items into the system based on capacity and priority, keeping the board fed.",

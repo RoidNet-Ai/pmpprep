@@ -1371,7 +1371,7 @@
    "choices": [
     "Esteem needs dominate all other needs",
     "Lower safety needs are unmet, so higher esteem needs lose motivational force",
-    "The award is an extrinsic reward, which never motivates",
+    "The award is an extrinsic reward, which never motivates anyone facing job uncertainty",
     "Maslow's model applies only to physical work"
    ],
    "answer": 1,
@@ -1441,7 +1441,7 @@
    "choices": [
     "Split every difference down the middle",
     "Separate the people from the problem and attack interests, not positions",
-    "Make the first concession to build goodwill",
+    "Make the first concession to build goodwill and show the other side you are flexible",
     "Escalate to the sponsor immediately"
    ],
    "answer": 1,
@@ -1453,7 +1453,7 @@
    "id": "pm-p-108",
    "q": "When can withdrawing/avoiding be a legitimate conflict-resolution choice rather than a failure to lead?",
    "choices": [
-    "When the issue decides the project's critical path",
+    "When the issue decides the project's critical path and the delivery date cannot move at all",
     "When the issue is trivial, tempers need cooling, or others can resolve it better",
     "Only when the sponsor orders it",
     "Never; PMs must always confront"
@@ -1468,7 +1468,7 @@
    "q": "After discussion, the facilitator asks for a 'fist of five' vote and two members show two fingers. What happens next?",
    "choices": [
     "The majority wins and the meeting ends",
-    "The two are asked to leave the decision to the others",
+    "The two are asked to leave the decision to the others and sign the minutes as having agreed with it",
     "The dissenters explain concerns and the group adjusts until all can support the decision",
     "The PM makes the call unilaterally"
    ],
@@ -1481,7 +1481,7 @@
    "id": "pm-p-110",
    "q": "What does 'consensus' actually require of every team member in a decision?",
    "choices": [
-    "Enthusiastic personal agreement with the chosen option",
+    "Enthusiastic personal agreement with the chosen option from every single team member",
     "Written sign-off on the decision log",
     "Equal speaking time during the meeting",
     "Willingness to support the decision even if it was not their first choice"
@@ -1498,7 +1498,7 @@
     "To satisfy the records-retention policy only",
     "Agendas let people prepare and minutes convert discussion into accountable action items",
     "It proves the meeting happened for billing",
-    "It replaces the need for a communication plan"
+    "It replaces the need for a communication plan, because documents cover every stakeholder need"
    ],
    "answer": 1,
    "explanation": "An agenda sets expectations and lets attendees prepare; minutes with named owners and due dates make decisions and actions traceable. Meetings without them decay into recurring status theater.",
@@ -1511,7 +1511,7 @@
    "choices": [
     "Language translation always fails in projects",
     "High-context cultures convey meaning through situation and tone, not explicit words",
-    "Written contracts override all cultural differences",
+    "Written contracts override all cultural differences, so explicit clauses remove any ambiguity",
     "Video calls remove communication context"
    ],
    "answer": 1,
@@ -1553,7 +1553,7 @@
    "choices": [
     "Scheduling the workshop room",
     "Preparing the risk prompt list",
-    "Facilitating the session itself",
+    "Facilitating the session itself in person",
     "Ultimate accountability for the outcome"
    ],
    "answer": 3,
@@ -1579,7 +1579,7 @@
    "id": "pm-p-117",
    "q": "Why should a facilitator stay neutral on content during a requirements workshop?",
    "choices": [
-    "Neutrality keeps the facilitator's workload low",
+    "Neutrality keeps the facilitator's workload low and lets them focus on the schedule instead",
     "The PMO requires neutrality in all meetings",
     "Content ownership by participants builds their commitment and surfaces better information",
     "Neutral meetings always finish faster"
@@ -1622,7 +1622,7 @@
    "q": "How does a project coordinator differ from a project expeditor?",
    "choices": [
     "A coordinator has some authority to make decisions; an expeditor only communicates status",
-    "A coordinator manages budgets; an expeditor manages schedules",
+    "A coordinator manages budgets and approves contracts; an expeditor manages only the schedules",
     "They are identical roles in weak matrices",
     "An expeditor outranks the sponsor"
    ],
@@ -1637,7 +1637,7 @@
    "choices": [
     "A five-day external bootcamp next week",
     "Coaching and on-the-job practice timed before the work starts",
-    "Hiring a permanent replacement for the role",
+    "Hiring a permanent external replacement for the role this quarter",
     "Waiting for the annual training cycle"
    ],
    "answer": 1,
@@ -1650,7 +1650,7 @@
    "q": "The team debates two designs for an hour, the decider picks option A, and a member who argued for B says 'I disagree, and I will commit.' What is happening?",
    "choices": [
     "Groupthink",
-    "Destructive compliance",
+    "Destructive compliance with the decision",
     "Healthy disagree-and-commit execution",
     "Escalation avoidance"
    ],
@@ -1665,7 +1665,7 @@
    "choices": [
     "It keeps the meeting under thirty minutes",
     "Critique during generation shuts down participation and cuts the flow of ideas",
-    "The scribe cannot record objections fast enough",
+    "The scribe cannot record objections fast enough to keep up with the whole discussion",
     "Criticism is only legal in retrospectives"
    ],
    "answer": 1,
@@ -1705,7 +1705,7 @@
    "id": "pm-p-126",
    "q": "A PM tells the team 'here is the outcome I need, you decide how'. Which delegation approach is this?",
    "choices": [
-    "Micromanagement",
+    "Micromanagement of every single daily task",
     "Delegating outcomes rather than tasks",
     "Abdication",
     "Shadowing"
@@ -1721,7 +1721,7 @@
    "choices": [
     "Salary, office, title",
     "Autonomy, mastery and purpose",
-    "Deadlines, rules, reviews",
+    "Deadlines, rules, reviews, penalties",
     "Perks, food, games"
    ],
    "answer": 1,
@@ -1735,7 +1735,7 @@
    "choices": [
     "Ignore it",
     "Normalize it, cite their real achievements and pair them with a supportive mentor",
-    "Report it to HR as dishonesty",
+    "Report it to HR as dishonesty and record it in the new hire's permanent personnel file",
     "Reduce their responsibilities"
    ],
    "answer": 1,
@@ -1747,7 +1747,7 @@
    "id": "pm-p-129",
    "q": "What is the main purpose of regular one-on-one meetings between the PM and team members?",
    "choices": [
-    "Status for the sponsor",
+    "Status for the sponsor and a verbal summary of progress against the plan this month",
     "Private space for concerns, growth and feedback that never surfaces in groups",
     "Extra reporting",
     "Task assignment only"
@@ -1764,7 +1764,7 @@
     "It is too easy",
     "It incentivizes inflating estimates and destroys the collaboration agile depends on",
     "It costs too much",
-    "Velocity is secret"
+    "Velocity is secret and sharing it with anyone outside the team breaks the Scrum rules"
    ],
    "answer": 1,
    "explanation": "Velocity is a team forecasting tool; ranking individuals on it corrupts estimates and punishes helping others.",
@@ -1775,7 +1775,7 @@
    "id": "pm-p-131",
    "q": "Research on context switching says a developer juggling five tasks at once will most likely:",
    "choices": [
-    "Finish all five faster",
+    "Finish all five faster because parallel work keeps every task moving at the same time",
     "Lose significant effective time to reloading mental context with every switch",
     "Improve quality",
     "Multitask perfectly"
@@ -1791,7 +1791,7 @@
    "choices": [
     "More status meetings",
     "Block shared focus hours with a no-meeting rule the PM enforces",
-    "Cancel all meetings forever",
+    "Cancel all meetings forever and rely only on written updates from the team",
     "Longer days"
    ],
    "answer": 1,
@@ -1806,7 +1806,7 @@
     "Personal attacks",
     "Task conflict: debate about ideas and approaches",
     "Status rivalry",
-    "Relationship conflict"
+    "Relationship conflict: friction between personalities"
    ],
    "answer": 1,
    "explanation": "Task conflict surfaces better solutions; relationship (personal) conflict only damages trust.",
@@ -1820,7 +1820,7 @@
     "Declare a winner",
     "Get both sides to state the other's position to their satisfaction",
     "Separate them permanently",
-    "Escalate to HR immediately"
+    "Escalate to HR immediately and ask them to decide who is in the right"
    ],
    "answer": 1,
    "explanation": "Hearing each party restate the other's view defuses misperception before solutions are explored.",
@@ -1831,7 +1831,7 @@
    "id": "pm-p-135",
    "q": "When is the right time to raise a sensitive performance concern with a team member?",
    "choices": [
-    "At the annual review",
+    "At the annual review, when all of the year's feedback can be combined",
     "Promptly, privately and specifically, while the behavior is recent",
     "In the team standup",
     "Never"
@@ -1848,7 +1848,7 @@
     "A medical exam",
     "A periodic self-assessment where the team rates dimensions like delivery, fun and learning",
     "A code scan",
-    "A budget review"
+    "A budget review where the sponsor rates dimensions like cost, scope and schedule each quarter"
    ],
    "answer": 1,
    "explanation": "Health checks let teams track their own working climate over time and choose improvements.",
@@ -1861,7 +1861,7 @@
    "choices": [
     "Vacation days",
     "Each member's daily mood, revealing team morale trends early",
-    "Billable hours",
+    "Billable hours logged by each member, revealing utilization trends",
     "Defect counts"
    ],
    "answer": 1,
@@ -1873,7 +1873,7 @@
    "id": "pm-p-138",
    "q": "In the GRPI model, team problems are investigated in which order?",
    "choices": [
-    "Interpersonal first",
+    "Interpersonal first, then goals, then roles, then processes at last",
     "Goals, then roles, then processes, then interpersonal",
     "Randomly",
     "Processes last"
@@ -1889,7 +1889,7 @@
    "choices": [
     "Better focus",
     "The same defensive brain response as physical threats, shutting down collaboration",
-    "Higher pay demands",
+    "Higher pay demands from anyone whose status, certainty or fairness is threatened by the change",
     "Faster typing"
    ],
    "answer": 1,
@@ -1901,7 +1901,7 @@
    "id": "pm-p-140",
    "q": "In Bridges' transition model, change ends but transition begins with what stage?",
    "choices": [
-    "Celebration",
+    "Celebration: the team marks the new way of working before the neutral zone ends",
     "Endings: letting go of the old way, before the neutral zone and new beginnings",
     "Planning",
     "Training"
@@ -1929,7 +1929,7 @@
    "id": "pm-p-142",
    "q": "During a layoff announcement, a team shows denial, then anger, then bargaining. Which model describes this?",
    "choices": [
-    "Tuckman",
+    "Tuckman's stages of group development",
     "The Kubler-Ross change curve",
     "Maslow",
     "Cynefin"
@@ -1946,7 +1946,7 @@
     "It does not",
     "Emotions spread through teams (emotional contagion) and set the climate for performance",
     "Only HR cares",
-    "Moods are private"
+    "Moods are private and do not affect how other people on the team perform their daily work"
    ],
    "answer": 1,
    "explanation": "Leader mood is contagious; sustained negativity depresses team openness and risk-taking.",
@@ -1960,7 +1960,7 @@
     "Nobody is responsible",
     "The owner explains what happened and the fix, without personal punishment for honest error",
     "Someone is fired",
-    "The incident is hidden"
+    "The incident is hidden from management and the customers until the root cause has been found and fixed"
    ],
    "answer": 1,
    "explanation": "Holding people accountable for learning and fixes, not punishing mistakes, preserves reporting honesty.",
@@ -1974,7 +1974,7 @@
     "It is faster",
     "Simultaneous display prevents anchoring on the loudest voice and shows the degree of support",
     "It is secret",
-    "It needs no discussion"
+    "It needs no discussion at all, because the numbers alone decide the outcome of every decision"
    ],
    "answer": 1,
    "explanation": "Simultaneous 0-5 signals reveal both consensus level and outliers for discussion, avoiding cascade bias.",
@@ -1987,7 +1987,7 @@
    "choices": [
     "It never is",
     "Consensus only requires that every member can live with and support the decision",
-    "It means the PM decides",
+    "It means the PM decides after hearing everyone and the team accepts the final ruling",
     "It means voting ends"
    ],
    "answer": 1,
@@ -2002,7 +2002,7 @@
     "Nothing",
     "Legitimacy and urgency, so latent stakeholders are watched as salience shifts",
     "Salary bands",
-    "Office location"
+    "Office location, since nearby stakeholders always gain more influence over the project"
    ],
    "answer": 1,
    "explanation": "Salience classifies stakeholders by power, legitimacy and urgency, catching stakeholders the simple grid misses.",
@@ -2013,7 +2013,7 @@
    "id": "pm-p-148",
    "q": "What is the PM's best move when two executives give the team contradictory priorities?",
    "choices": [
-    "Pick the louder one",
+    "Pick the louder one and tell the team to follow that executive's priorities",
     "Facilitate a direct conversation between them to align on one priority",
     "Do both fully",
     "Quit"
@@ -2029,7 +2029,7 @@
    "choices": [
     "It saves money",
     "Rotation builds facilitation skill and prevents the PM's presence from censoring the discussion",
-    "It is required by Scrum",
+    "It is required by the Scrum Guide, which mandates that every team member facilitates in turn each sprint",
     "Facilitators burn out"
    ],
    "answer": 1,
@@ -2043,7 +2043,7 @@
    "choices": [
     "Deny it",
     "Support it: visible investment in growth improves retention and long-term team capability",
-    "Defer forever",
+    "Defer it forever because only goals that directly help the current sprint deserve any attention",
     "Make them pay"
    ],
    "answer": 1,
