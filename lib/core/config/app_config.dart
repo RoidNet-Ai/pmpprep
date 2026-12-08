@@ -32,4 +32,30 @@ class AppConfig {
   // Daily goal options (questions/day)
   static const List<int> dailyGoalOptions = [10, 20, 30];
   static const int defaultDailyGoal = 20;
+
+  // Standard RoidNet settings/contact config (skills: roidnet-standards)
+  static const bool isReligiousApp = false;
+  static const String feedbackCollection = 'feedback';
+  static String get privacyPolicyUrl =>
+      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
+  static String get termsOfUseUrl =>
+      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
+  static String get iqraUrl =>
+      'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
+  static String get ourAppsUrl =>
+      'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
+  static String get whatsappChannelUrl =>
+      'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
+  static const String roidnetUrl = 'https://roidnet.com/';
+  static const String supportEmail = 'info@roidnet.com';
+  static const String whatsappNumber = '+963933025098';
+  static const String contactPhone = '+963 933 025 098';
+  static String getWhatsappUrl(String languageCode) {
+    final isArabic = languageCode == 'ar';
+    final appName = isArabic ? appName : appName;
+    final message = isArabic
+        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
+        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
+    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
+  }
 }
