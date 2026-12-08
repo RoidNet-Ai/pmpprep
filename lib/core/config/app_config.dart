@@ -52,10 +52,10 @@ class AppConfig {
   static const String contactPhone = '+963 933 025 098';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
-    final appName = isArabic ? appName : appName;
+    final waName = appName;
     final message = isArabic
-        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
-        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
+        ? 'السلام عليكم، أنا قادم من تطبيق ($waName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
+        : 'Hello, I am coming from ($waName) app and I want to inquire about custom app development services.';
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
   }
 }
