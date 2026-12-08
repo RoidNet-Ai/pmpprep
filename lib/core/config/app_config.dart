@@ -21,7 +21,7 @@ class AppConfig {
   static const String website =
       'https://roidnet.com/?utm_source=$packageSuffix';
   static const String whatsapp =
-      'https://wa.me/905417121571?utm_source=$packageSuffix';
+      'https://wa.me/963933025098?utm_source=$packageSuffix';
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 
