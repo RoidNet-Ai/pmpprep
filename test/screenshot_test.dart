@@ -149,7 +149,11 @@ void main() {
     // so a second language pass cannot pick up an English category name.
     String catTitle(String lang, String id) {
       final t = Strings(lang).t('cat_$id');
-      return t == 'cat_$id' ? cats.firstWhere((c) => c.id == id).title : t;
+      if (t != 'cat_$id') return t;
+      for (final c in cats) {
+        if (c.id == id) return c.title;
+      }
+      return id;
     }
     final general = (await tester.runAsync(() => repo.questionsFor('people')))!;
     final hazmat = (await tester.runAsync(() => repo.questionsFor('process')))!;
@@ -237,7 +241,7 @@ void main() {
           tester,
           QuizPage(
               config: QuizConfig(
-                  title: catTitle(lang, 'daily'),
+                  title: catTitle(lang, 'people'),
                   questions: dq,
                   mode: QuizMode.practice,
                   categoryId: 'daily')),
