@@ -178,18 +178,17 @@ void main() {
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('01_home');
 
-  // Rule 1b: a pass that asked for a language must show that language.
-  // A pass that renders the default language instead did not run.
-  final onScreen = find
-      .byType(Text)
-      .evaluate()
-      .map((e) => (e.widget as Text).data ?? '')
-      .join(' ');
-  if (lang == 'ar') {
-    expect(RegExp(r'[\u0600-\u06FF]').hasMatch(onScreen), isTrue,
-        reason: 'SHOT_LANG=ar but nothing Arabic is on screen');
-  }
-
+      // Rule 1b: a pass that asked for a language must show that language on screen.
+      // A pass that rendered the app default instead did not run.
+      if (_lang == 'ar') {
+        expect(
+            find
+                .textContaining(RegExp(r"[\u0600-\u06FF]"))
+                .evaluate()
+                .isNotEmpty,
+            isTrue,
+            reason: 'SHOT_LANG=ar but nothing Arabic is on screen');
+      }
       final qs = general.take(5).toList();
       final quiz = QuizConfig(
         title: catTitle(lang, 'people'),
