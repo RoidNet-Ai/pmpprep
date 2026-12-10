@@ -153,7 +153,9 @@ void main() {
       for (final c in cats) {
         if (c.id == id) return c.title;
       }
-      return id;
+      throw StateError(
+          'no category title for id "$id" in language "$lang": the app has no such '
+          'category and no cat_$id string, so the frame would print the raw id');
     }
     final general = (await tester.runAsync(() => repo.questionsFor('people')))!;
     final hazmat = (await tester.runAsync(() => repo.questionsFor('process')))!;
