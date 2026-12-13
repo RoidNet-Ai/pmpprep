@@ -12,6 +12,11 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// Use the same resolved ID for the release manifest and its build guard.
+val releaseAdmobAppId = providers.environmentVariable("ADMOB_APP_ID_ANDROID")
+    .map { it.trim() }
+    .orElse("")
+
 android {
     namespace = "com.roidnet.pmpprep"
     compileSdk = 37
@@ -28,6 +33,7 @@ android {
     }
 
     defaultConfig {
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         applicationId = "com.roidnet.pmpprep"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -39,10 +45,6 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // AdMob app ID: Google test ID unless ADMOB_APP_ID_ANDROID is set in the build environment.
-        manifestPlaceholders["admobAppId"] =
-            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }
-                ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -61,6 +63,7 @@ android {
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
+            manifestPlaceholders["admobAppId"] = releaseAdmobAppId.get()
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -76,6 +79,25 @@ android {
         }
     }
 }
+
+// Refuse an invalid AdMob ID before processing or packaging a release.
+val requireAdmobAppIdForRelease by tasks.registering {
+    inputs.property("admobAppId", releaseAdmobAppId)
+    doLast {
+        val id = inputs.properties.getValue("admobAppId") as String
+        if (!id.matches(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}")) ||
+            id.startsWith("ca-app-pub-3940256099942544~")
+        ) {
+            throw GradleException(
+                "Release build requires a real AdMob app ID via ADMOB_APP_ID_ANDROID."
+            )
+        }
+    }
+}
+
+tasks.matching {
+    it.name == "preReleaseBuild" || it.name == "assembleRelease" || it.name == "bundleRelease"
+}.configureEach { dependsOn(requireAdmobAppIdForRelease) }
 
 kotlin {
     compilerOptions {
