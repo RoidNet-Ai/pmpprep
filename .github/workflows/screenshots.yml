@@ -6,7 +6,7 @@ on:
       send_telegram:
         description: 'Send screenshots to Telegram'
         required: false
-        default: true
+        default: false
         type: boolean
 
 jobs:

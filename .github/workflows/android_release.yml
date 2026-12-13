@@ -30,7 +30,7 @@ on:
       send_telegram:
         description: '📱 Send apk to Telegram'
         required: false
-        default: true
+        default: false
         type: boolean
 
 # Prevent concurrent builds for the same workflow to save resources
