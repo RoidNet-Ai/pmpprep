@@ -40,15 +40,18 @@ class ResultsPage extends ConsumerWidget {
                   Icon(
                     passed ? Icons.emoji_events : Icons.refresh,
                     size: 56,
-                    color: passed ? AppColors.correct(context) : AppColors.warning(context),
+                    color: passed
+                        ? AppColors.correct(context)
+                        : AppColors.warning(context),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     isExam
-                        ? context.tr(
-                            passed ? 'resultsPassed' : 'resultsFailed')
-                        : context.tr('resultsScore',
-                            {'correct': '$correct', 'total': '$total'}),
+                        ? context.tr(passed ? 'resultsPassed' : 'resultsFailed')
+                        : context.tr('resultsScore', {
+                            'correct': '$correct',
+                            'total': '$total',
+                          }),
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
@@ -57,13 +60,19 @@ class ResultsPage extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),
-                  Text(context.tr('resultsTime', {'time': _fmt(outcome.secondsUsed)})),
+                  Text(
+                    context.tr('resultsTime', {
+                      'time': _fmt(outcome.secondsUsed),
+                    }),
+                  ),
                   const SizedBox(height: 12),
                   LinearProgressIndicator(
                     value: total == 0 ? 0 : correct / total,
                     minHeight: 10,
                     borderRadius: BorderRadius.circular(5),
-                    color: passed ? AppColors.correct(context) : AppColors.wrong(context),
+                    color: passed
+                        ? AppColors.correct(context)
+                        : AppColors.wrong(context),
                   ),
                 ],
               ),
@@ -71,8 +80,10 @@ class ResultsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           if (outcome.missedIndexes.isNotEmpty) ...[
-            Text(context.tr('resultsReview'),
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.tr('resultsReview'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             for (final i in outcome.missedIndexes)
               Card(
@@ -81,8 +92,10 @@ class ResultsPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(outcome.config.questions[i].question,
-                          style: Theme.of(context).textTheme.titleSmall),
+                      Text(
+                        outcome.config.questions[i].question,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         '✗ ${outcome.config.questions[i].choices[outcome.answers[i] ?? 0]}',
@@ -93,8 +106,10 @@ class ResultsPage extends ConsumerWidget {
                         style: TextStyle(color: AppColors.correct(context)),
                       ),
                       const SizedBox(height: 6),
-                      ExplanationText(outcome.config.questions[i],
-                          style: Theme.of(context).textTheme.bodySmall),
+                      ExplanationText(
+                        outcome.config.questions[i],
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                       const SizedBox(height: 6),
                       Text(
                         '${context.tr('sourceLabel')}: ${outcome.config.questions[i].source}',
@@ -111,15 +126,17 @@ class ResultsPage extends ConsumerWidget {
               onPressed: () {
                 final missed = [
                   for (final i in outcome.missedIndexes)
-                    outcome.config.questions[i]
+                    outcome.config.questions[i],
                 ];
-                context.pushReplacement('/quiz',
-                    extra: QuizConfig(
-                      title: outcome.config.title,
-                      questions: missed..shuffle(),
-                      mode: QuizMode.practice,
-                      categoryId: outcome.config.categoryId,
-                    ));
+                context.pushReplacement(
+                  '/quiz',
+                  extra: QuizConfig(
+                    title: outcome.config.title,
+                    questions: missed..shuffle(),
+                    mode: QuizMode.practice,
+                    categoryId: outcome.config.categoryId,
+                  ),
+                );
               },
             ),
           ],

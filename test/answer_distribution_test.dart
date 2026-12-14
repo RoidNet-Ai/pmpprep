@@ -12,7 +12,9 @@ void main() {
     final files = dir
         .listSync()
         .whereType<File>()
-        .where((f) => f.path.endsWith('.json') && !f.path.endsWith('manifest.json'))
+        .where(
+          (f) => f.path.endsWith('.json') && !f.path.endsWith('manifest.json'),
+        )
         .toList();
     expect(files, isNotEmpty);
     var total = 0;
@@ -25,20 +27,30 @@ void main() {
         final a = q['answer'] as int;
         dist[a] = (dist[a] ?? 0) + 1;
         globalDist[a] = (globalDist[a] ?? 0) + 1;
-        expect(q['choices'][a], isNotEmpty,
-            reason: 'correct choice text must exist (${q['id']})');
+        expect(
+          q['choices'][a],
+          isNotEmpty,
+          reason: 'correct choice text must exist (${q['id']})',
+        );
       }
       total += qs.length;
       if (qs.length >= 16) {
         for (final e in dist.entries) {
-          expect(e.value / qs.length, lessThanOrEqualTo(0.6),
-              reason: '${f.path}: slot ${e.key} holds ${e.value}/${qs.length} answers');
+          expect(
+            e.value / qs.length,
+            lessThanOrEqualTo(0.6),
+            reason:
+                '${f.path}: slot ${e.key} holds ${e.value}/${qs.length} answers',
+          );
         }
       }
     }
     // Global: at least 3 distinct slots used overall.
-    expect(globalDist.keys.length, greaterThanOrEqualTo(3),
-        reason: 'answers must use at least 3 different slots ($globalDist)');
+    expect(
+      globalDist.keys.length,
+      greaterThanOrEqualTo(3),
+      reason: 'answers must use at least 3 different slots ($globalDist)',
+    );
     expect(total, greaterThan(0));
   });
 }

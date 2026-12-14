@@ -12,7 +12,11 @@ import '../../features/paywall/paywall_page.dart';
 /// Uses the device text-to-speech engine, so it works offline when the
 /// device has the voice installed. [language] is a BCP-47 tag such as en-US.
 class ReadAloudButton extends ConsumerStatefulWidget {
-  const ReadAloudButton({super.key, required this.text, this.language = 'en-US'});
+  const ReadAloudButton({
+    super.key,
+    required this.text,
+    this.language = 'en-US',
+  });
   final String text;
   final String language;
 
@@ -65,7 +69,9 @@ class _ReadAloudButtonState extends ConsumerState<ReadAloudButton> {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: context.tr('readAloud'),
-      icon: Icon(_speaking ? Icons.stop_circle_outlined : Icons.volume_up_outlined),
+      icon: Icon(
+        _speaking ? Icons.stop_circle_outlined : Icons.volume_up_outlined,
+      ),
       onPressed: _toggle,
     );
   }

@@ -66,22 +66,22 @@ class ExamResult {
   final String dateIso;
 
   Map<String, dynamic> toJson() => {
-        'categoryId': categoryId,
-        'correct': correct,
-        'total': total,
-        'passed': passed,
-        'secondsUsed': secondsUsed,
-        'dateIso': dateIso,
-      };
+    'categoryId': categoryId,
+    'correct': correct,
+    'total': total,
+    'passed': passed,
+    'secondsUsed': secondsUsed,
+    'dateIso': dateIso,
+  };
 
   factory ExamResult.fromJson(Map<String, dynamic> j) => ExamResult(
-        categoryId: j['categoryId'] as String,
-        correct: j['correct'] as int,
-        total: j['total'] as int,
-        passed: j['passed'] as bool,
-        secondsUsed: j['secondsUsed'] as int,
-        dateIso: j['dateIso'] as String,
-      );
+    categoryId: j['categoryId'] as String,
+    correct: j['correct'] as int,
+    total: j['total'] as int,
+    passed: j['passed'] as bool,
+    secondsUsed: j['secondsUsed'] as int,
+    dateIso: j['dateIso'] as String,
+  );
 }
 
 class ProgressData {
@@ -159,8 +159,7 @@ class ProgressData {
     return n;
   }
 
-  double get accuracy =>
-      totalAttempts == 0 ? 0 : totalCorrect / totalAttempts;
+  double get accuracy => totalAttempts == 0 ? 0 : totalCorrect / totalAttempts;
 
   static String _today() {
     final d = DateTime.now();
@@ -184,7 +183,8 @@ class ProgressData {
       day = day.subtract(const Duration(days: 1));
     }
     while (true) {
-      final key = '${day.year.toString().padLeft(4, '0')}-'
+      final key =
+          '${day.year.toString().padLeft(4, '0')}-'
           '${day.month.toString().padLeft(2, '0')}-'
           '${day.day.toString().padLeft(2, '0')}';
       if ((daily[key] ?? 0) > 0) {
@@ -258,8 +258,9 @@ class ProgressNotifier extends Notifier<ProgressData> {
         attempts: mapOf('attempts'),
         correct: mapOf('correct'),
         missedStreak: mapOf('missedStreak'),
-        bookmarks:
-            ((j['bookmarks'] as List<dynamic>?) ?? []).cast<String>().toSet(),
+        bookmarks: ((j['bookmarks'] as List<dynamic>?) ?? [])
+            .cast<String>()
+            .toSet(),
         exams: ((j['exams'] as List<dynamic>?) ?? [])
             .map((e) => ExamResult.fromJson(e as Map<String, dynamic>))
             .toList(),
@@ -268,8 +269,9 @@ class ProgressNotifier extends Notifier<ProgressData> {
         dailyGoal: j['dailyGoal'] as int? ?? AppConfig.defaultDailyGoal,
         onboarded: j['onboarded'] as bool? ?? false,
         targetClass: j['targetClass'] as String? ?? 'A',
-        endorsements:
-            ((j['endorsements'] as List<dynamic>?) ?? []).cast<String>().toSet(),
+        endorsements: ((j['endorsements'] as List<dynamic>?) ?? [])
+            .cast<String>()
+            .toSet(),
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
         lastCategory: j['lastCategory'] as String? ?? '',
         localeCode: j['localeCode'] as String? ?? 'system',
@@ -385,7 +387,10 @@ class ProgressNotifier extends Notifier<ProgressData> {
     await _save();
   }
 
-  Future<void> completeOnboarding(String targetClass, Set<String> endors) async {
+  Future<void> completeOnboarding(
+    String targetClass,
+    Set<String> endors,
+  ) async {
     state = state.copyWith(
       onboarded: true,
       targetClass: targetClass,
@@ -410,5 +415,6 @@ class ProgressNotifier extends Notifier<ProgressData> {
   }
 }
 
-final progressProvider =
-    NotifierProvider<ProgressNotifier, ProgressData>(ProgressNotifier.new);
+final progressProvider = NotifierProvider<ProgressNotifier, ProgressData>(
+  ProgressNotifier.new,
+);

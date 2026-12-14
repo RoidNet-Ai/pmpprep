@@ -80,11 +80,9 @@ class RoidnetSettingsSection extends StatelessWidget {
     final tiles = <Widget>[];
     void add(String key, IconData icon, String label, VoidCallback onTap) {
       if (skip.contains(key)) return;
-      tiles.add(ListTile(
-        leading: Icon(icon),
-        title: Text(label),
-        onTap: onTap,
-      ));
+      tiles.add(
+        ListTile(leading: Icon(icon), title: Text(label), onTap: onTap),
+      );
     }
 
     add('rate', Icons.star_rate_rounded, t('rate'), () async {
@@ -99,59 +97,94 @@ class RoidnetSettingsSection extends StatelessWidget {
     });
     add('feedback', Icons.feedback_outlined, t('feedback'), () {
       _roidnetLaunch(
-          'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent('${AppConfig.packageName} feedback')}');
+        'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent('${AppConfig.packageName} feedback')}',
+      );
     });
     if (!skip.contains('share')) {
-      tiles.add(Builder(
-        builder: (tileContext) => ListTile(
-          leading: const Icon(Icons.ios_share),
-          title: Text(t('share')),
-          onTap: () {
-            final box = tileContext.findRenderObject() as RenderBox?;
-            SharePlus.instance.share(ShareParams(
-              text: '${t('shareText')} ${AppConfig.playStoreUrl}',
-              sharePositionOrigin:
-                  box != null ? box.localToGlobal(Offset.zero) & box.size : null,
-            ));
-          },
+      tiles.add(
+        Builder(
+          builder: (tileContext) => ListTile(
+            leading: const Icon(Icons.ios_share),
+            title: Text(t('share')),
+            onTap: () {
+              final box = tileContext.findRenderObject() as RenderBox?;
+              SharePlus.instance.share(
+                ShareParams(
+                  text: '${t('shareText')} ${AppConfig.playStoreUrl}',
+                  sharePositionOrigin: box != null
+                      ? box.localToGlobal(Offset.zero) & box.size
+                      : null,
+                ),
+              );
+            },
+          ),
         ),
-      ));
+      );
     }
-    add('apps', Icons.apps_rounded, t('apps'),
-        () => _roidnetLaunch(AppConfig.ourAppsUrl));
-    add('channel', Icons.campaign_outlined, t('channel'),
-        () => _roidnetLaunch(AppConfig.whatsappChannelUrl));
+    add(
+      'apps',
+      Icons.apps_rounded,
+      t('apps'),
+      () => _roidnetLaunch(AppConfig.ourAppsUrl),
+    );
+    add(
+      'channel',
+      Icons.campaign_outlined,
+      t('channel'),
+      () => _roidnetLaunch(AppConfig.whatsappChannelUrl),
+    );
     if (AppConfig.isReligiousApp) {
-      add('iqra', Icons.school_outlined, t('iqra'),
-          () => _roidnetLaunch(AppConfig.iqraUrl));
+      add(
+        'iqra',
+        Icons.school_outlined,
+        t('iqra'),
+        () => _roidnetLaunch(AppConfig.iqraUrl),
+      );
     }
-    add('privacy', Icons.privacy_tip_outlined, t('privacy'),
-        () => _roidnetLaunch(AppConfig.privacyPolicyUrl));
-    add('terms', Icons.description_outlined, t('terms'),
-        () => _roidnetLaunch(AppConfig.termsOfUseUrl));
+    add(
+      'privacy',
+      Icons.privacy_tip_outlined,
+      t('privacy'),
+      () => _roidnetLaunch(AppConfig.privacyPolicyUrl),
+    );
+    add(
+      'terms',
+      Icons.description_outlined,
+      t('terms'),
+      () => _roidnetLaunch(AppConfig.termsOfUseUrl),
+    );
     if (!skip.contains('developer')) {
       tiles.add(const Divider(height: 1));
-      tiles.add(ListTile(
-        leading: const Icon(Icons.chat_outlined),
-        title: Text(t('contact')),
-        subtitle: Text(AppConfig.contactPhone, textDirection: TextDirection.ltr),
-        onTap: () => _roidnetLaunch(AppConfig.getWhatsappUrl(code)),
-      ));
-      tiles.add(ListTile(
-        leading: const Icon(Icons.language),
-        title: Text(t('website')),
-        subtitle: const Text('roidnet.com'),
-        onTap: () => _roidnetLaunch(AppConfig.roidnetUrl),
-      ));
-      tiles.add(ListTile(
-        leading: const Icon(Icons.info_outline),
-        title: Text(t('dev')),
-        subtitle: FutureBuilder<PackageInfo>(
-          future: PackageInfo.fromPlatform(),
-          builder: (c, snap) =>
-              Text('${t('version')}: ${snap.data?.version ?? ''}'),
+      tiles.add(
+        ListTile(
+          leading: const Icon(Icons.chat_outlined),
+          title: Text(t('contact')),
+          subtitle: Text(
+            AppConfig.contactPhone,
+            textDirection: TextDirection.ltr,
+          ),
+          onTap: () => _roidnetLaunch(AppConfig.getWhatsappUrl(code)),
         ),
-      ));
+      );
+      tiles.add(
+        ListTile(
+          leading: const Icon(Icons.language),
+          title: Text(t('website')),
+          subtitle: const Text('roidnet.com'),
+          onTap: () => _roidnetLaunch(AppConfig.roidnetUrl),
+        ),
+      );
+      tiles.add(
+        ListTile(
+          leading: const Icon(Icons.info_outline),
+          title: Text(t('dev')),
+          subtitle: FutureBuilder<PackageInfo>(
+            future: PackageInfo.fromPlatform(),
+            builder: (c, snap) =>
+                Text('${t('version')}: ${snap.data?.version ?? ''}'),
+          ),
+        ),
+      );
     }
     if (tiles.isEmpty) return const SizedBox.shrink();
     return Card(child: Column(children: tiles));

@@ -48,32 +48,40 @@ class StatsPage extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text(context.tr('statsByCategory'),
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.tr('statsByCategory'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           for (final c in cats)
             _CategoryStatTile(category: c, progress: progress),
           const SizedBox(height: 16),
-          Text(context.tr('statsExams'),
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.tr('statsExams'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
-          if (progress.exams.isEmpty)
-            Text(context.tr('statsNoExams')),
+          if (progress.exams.isEmpty) Text(context.tr('statsNoExams')),
           for (final e in progress.exams.reversed.take(20))
             Card(
               child: ListTile(
                 leading: Icon(
                   e.passed ? Icons.check_circle : Icons.cancel,
-                  color: e.passed ? AppColors.correct(context) : AppColors.wrong(context),
+                  color: e.passed
+                      ? AppColors.correct(context)
+                      : AppColors.wrong(context),
                 ),
-                title: Text(e.categoryId == 'mixed'
-                    ? context.tr('examAllMixed')
-                    : e.categoryId == 'challenge'
-                        ? context.tr('smartChallenge')
-                        : catTitle(e.categoryId)),
+                title: Text(
+                  e.categoryId == 'mixed'
+                      ? context.tr('examAllMixed')
+                      : e.categoryId == 'challenge'
+                      ? context.tr('smartChallenge')
+                      : catTitle(e.categoryId),
+                ),
                 subtitle: Text(e.dateIso.substring(0, 10)),
                 trailing: Text(
-                    '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}'),
+                  '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}',
+                ),
               ),
             ),
         ],

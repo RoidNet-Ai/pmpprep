@@ -24,8 +24,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       _query = q;
       _searching = true;
     });
-    final results =
-        await ref.read(questionRepositoryProvider).search(q);
+    final results = await ref.read(questionRepositoryProvider).search(q);
     if (mounted) {
       setState(() {
         _results = results;
@@ -50,36 +49,44 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       body: _searching
           ? const Center(child: CircularProgressIndicator())
           : _results.isEmpty
-              ? Center(
-                  child: Text(_query.length < 2 ? '' : context.tr('searchEmpty')),
-                )
-              : ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    FilledButton.icon(
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(
-                          '${context.tr('practiceStart')} (${_results.length})'),
-                      onPressed: () => context.push('/quiz',
-                          extra: QuizConfig(
-                            title: '"$_query"',
-                            questions: List.of(_results)..shuffle(),
-                            mode: QuizMode.practice,
-                            categoryId: 'search',
-                          )),
+          ? Center(
+              child: Text(_query.length < 2 ? '' : context.tr('searchEmpty')),
+            )
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                FilledButton.icon(
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(
+                    '${context.tr('practiceStart')} (${_results.length})',
+                  ),
+                  onPressed: () => context.push(
+                    '/quiz',
+                    extra: QuizConfig(
+                      title: '"$_query"',
+                      questions: List.of(_results)..shuffle(),
+                      mode: QuizMode.practice,
+                      categoryId: 'search',
                     ),
-                    const SizedBox(height: 12),
-                    for (final q in _results)
-                      Card(
-                        child: ListTile(
-                          title: Text(q.question,
-                              maxLines: 2, overflow: TextOverflow.ellipsis),
-                          subtitle: Text(q.source,
-                              style: Theme.of(context).textTheme.labelSmall),
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
+                const SizedBox(height: 12),
+                for (final q in _results)
+                  Card(
+                    child: ListTile(
+                      title: Text(
+                        q.question,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Text(
+                        q.source,
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
     );
   }
 }

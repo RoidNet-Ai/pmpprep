@@ -11,7 +11,10 @@ import '../../core/state/app_state.dart';
 enum PaywallSource { onboarding, result, limit, settings }
 
 class PaywallArgs {
-  const PaywallArgs({this.source = PaywallSource.settings, this.welcome = false});
+  const PaywallArgs({
+    this.source = PaywallSource.settings,
+    this.welcome = false,
+  });
   final PaywallSource source;
   final bool welcome;
 }
@@ -54,7 +57,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   String _defaultKind(Map<String, Package> pk) {
     final w = ref.read(progressProvider).testWindow;
-    if ((w == 'soon' || w == 'month') && pk.containsKey(BillingConfig.monthly)) {
+    if ((w == 'soon' || w == 'month') &&
+        pk.containsKey(BillingConfig.monthly)) {
       return BillingConfig.monthly;
     }
     if (pk.containsKey(BillingConfig.yearly)) return BillingConfig.yearly;
@@ -72,8 +76,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         billing.welcome!.availablePackages.isNotEmpty) {
       await notifier.markPaywall(welcome: true);
       if (!mounted) return;
-      context.pushReplacement('/paywall',
-          extra: PaywallArgs(source: widget.args.source, welcome: true));
+      context.pushReplacement(
+        '/paywall',
+        extra: PaywallArgs(source: widget.args.source, welcome: true),
+      );
       return;
     }
     if (mounted) context.pop();
@@ -81,14 +87,16 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   String _perWeek(BuildContext context, Package p) {
     final sp = p.storeProduct;
-    return context.tr('perWeek',
-        {'price': '${sp.currencyCode} ${(sp.price / 52).toStringAsFixed(2)}'});
+    return context.tr('perWeek', {
+      'price': '${sp.currencyCode} ${(sp.price / 52).toStringAsFixed(2)}',
+    });
   }
 
   String _perMonth(BuildContext context, Package p) {
     final sp = p.storeProduct;
-    return context.tr('perMonth',
-        {'price': '${sp.currencyCode} ${(sp.price / 12).toStringAsFixed(2)}'});
+    return context.tr('perMonth', {
+      'price': '${sp.currencyCode} ${(sp.price / 12).toStringAsFixed(2)}',
+    });
   }
 
   @override
@@ -148,8 +156,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
                     children: [
-                      Icon(Icons.check_circle,
-                          color: theme.colorScheme.primary, size: 20),
+                      Icon(
+                        Icons.check_circle,
+                        color: theme.colorScheme.primary,
+                        size: 20,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(child: Text(context.tr(k))),
                     ],
@@ -164,8 +175,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         ? const CircularProgressIndicator()
                         : Column(
                             children: [
-                              Text(context.tr('plansUnavailable'),
-                                  textAlign: TextAlign.center),
+                              Text(
+                                context.tr('plansUnavailable'),
+                                textAlign: TextAlign.center,
+                              ),
                               const SizedBox(height: 8),
                               OutlinedButton(
                                 onPressed: () => ref
@@ -188,7 +201,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       note: switch (k) {
                         BillingConfig.yearly =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
-                        BillingConfig.lifetime => context.tr('planLifetimeNote'),
+                        BillingConfig.lifetime => context.tr(
+                          'planLifetimeNote',
+                        ),
                         BillingConfig.weekly => context.tr('planRenewsWeekly'),
                         _ => context.tr('planRenewsMonthly'),
                       },
@@ -202,9 +217,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   onPressed: billing.loading
                       ? null
                       : () async {
-                          final ok =
-                              await ref.read(billingProvider.notifier).buy(sel);
-                          if (ok && context.mounted && context.canPop()) context.pop();
+                          final ok = await ref
+                              .read(billingProvider.notifier)
+                              .buy(sel);
+                          if (ok && context.mounted && context.canPop())
+                            context.pop();
                         },
                   child: Text(
                     _kind(sel) == BillingConfig.yearly &&
@@ -216,8 +233,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               if (billing.error == 'purchase' || billing.error == 'restore')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(context.tr('purchaseFailed'),
-                      style: TextStyle(color: theme.colorScheme.error)),
+                  child: Text(
+                    context.tr('purchaseFailed'),
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
                 ),
               TextButton(
                 onPressed: billing.loading
@@ -265,7 +284,9 @@ class _PlanCard extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-              color: selected ? cs.primary : Colors.transparent, width: 2),
+            color: selected ? cs.primary : Colors.transparent,
+            width: 2,
+          ),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -274,33 +295,48 @@ class _PlanCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                    color: cs.primary),
+                Icon(
+                  selected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: cs.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(children: [
-                        Flexible(
-                            child: Text(title,
-                                style: Theme.of(context).textTheme.titleMedium)),
-                        if (badge != null) ...[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
-                                color: cs.primary,
-                                borderRadius: BorderRadius.circular(8)),
-                            child: Text(badge!,
-                                style: TextStyle(
-                                    color: cs.onPrimary,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold)),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              title,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
                           ),
+                          if (badge != null) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: cs.primary,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                badge!,
+                                style: TextStyle(
+                                  color: cs.onPrimary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
-                      ]),
+                      ),
                       const SizedBox(height: 2),
                       Text(note, style: Theme.of(context).textTheme.bodySmall),
                     ],
@@ -336,8 +372,10 @@ class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
       if (!billing.gating || progress.resultPaywallShown) return;
       await ref.read(progressProvider.notifier).markPaywall(result: true);
       if (!mounted) return;
-      context.push('/paywall',
-          extra: const PaywallArgs(source: PaywallSource.result));
+      context.push(
+        '/paywall',
+        extra: const PaywallArgs(source: PaywallSource.result),
+      );
     });
   }
 

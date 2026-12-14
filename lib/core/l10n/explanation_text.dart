@@ -8,17 +8,21 @@ import '../models/question.dart';
 
 /// Translated explanations by question id, per language. English is the
 /// source text stored in the question itself.
-final explanationsProvider =
-    FutureProvider.family<Map<String, String>, String>((ref, lang) async {
-  if (lang != 'es' && lang != 'ar') return const {};
-  try {
-    final raw = await rootBundle.loadString('assets/questions/i18n/$lang.json');
-    return (jsonDecode(raw) as Map<String, dynamic>)
-        .map((k, v) => MapEntry(k, v as String));
-  } on Exception {
-    return const {};
-  }
-});
+final explanationsProvider = FutureProvider.family<Map<String, String>, String>(
+  (ref, lang) async {
+    if (lang != 'es' && lang != 'ar') return const {};
+    try {
+      final raw = await rootBundle.loadString(
+        'assets/questions/i18n/$lang.json',
+      );
+      return (jsonDecode(raw) as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v as String),
+      );
+    } on Exception {
+      return const {};
+    }
+  },
+);
 
 /// The explanation in the app language when a translation exists, else English.
 class ExplanationText extends ConsumerWidget {

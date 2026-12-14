@@ -54,8 +54,10 @@ class HomePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(context.tr('homeGreeting'),
-              style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.tr('homeGreeting'),
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 12),
           Card(
             child: Padding(
@@ -66,8 +68,10 @@ class HomePage extends ConsumerWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(context.tr('homeReadiness'),
-                            style: Theme.of(context).textTheme.titleMedium),
+                        child: Text(
+                          context.tr('homeReadiness'),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                       ),
                       Text(
                         total == 0
@@ -84,21 +88,30 @@ class HomePage extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   const SizedBox(height: 8),
-                  Text(context.tr('homeOfBank',
-                      {'done': '${progress.answeredCount}', 'total': '$total'})),
+                  Text(
+                    context.tr('homeOfBank', {
+                      'done': '${progress.answeredCount}',
+                      'total': '$total',
+                    }),
+                  ),
                   const SizedBox(height: 8),
                   _PassChance(progress: progress, total: total),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 16,
                     children: [
-                      Text(context.tr('homeDailyProgress', {
-                        'done': '${progress.todayCount}',
-                        'goal': '${progress.dailyGoal}'
-                      })),
-                      Text(context.tr(
+                      Text(
+                        context.tr('homeDailyProgress', {
+                          'done': '${progress.todayCount}',
+                          'goal': '${progress.dailyGoal}',
+                        }),
+                      ),
+                      Text(
+                        context.tr(
                           progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
-                          {'n': '${progress.streak}'})),
+                          {'n': '${progress.streak}'},
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -135,25 +148,33 @@ class HomePage extends ConsumerWidget {
                     if (all.isEmpty) return;
                     // Same question all day: index from the calendar date.
                     final now = DateTime.now();
-                    final day = DateTime(now.year, now.month, now.day)
-                            .millisecondsSinceEpoch ~/
+                    final day =
+                        DateTime(
+                          now.year,
+                          now.month,
+                          now.day,
+                        ).millisecondsSinceEpoch ~/
                         86400000;
                     final q = all[(day * 7919) % all.length];
-                    context.push('/quiz',
-                        extra: QuizConfig(
-                          title: context.tr('homeQuickDaily'),
-                          questions: [q],
-                          mode: QuizMode.practice,
-                          categoryId: 'daily',
-                        ));
+                    context.push(
+                      '/quiz',
+                      extra: QuizConfig(
+                        title: context.tr('homeQuickDaily'),
+                        questions: [q],
+                        mode: QuizMode.practice,
+                        categoryId: 'daily',
+                      ),
+                    );
                   },
                 ),
               ),
             ],
           ),
           const SizedBox(height: 20),
-          Text(context.tr('homeCategories'),
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.tr('homeCategories'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           for (final c in cats) _CategoryTile(category: c, icons: _icons),
         ],
@@ -174,27 +195,30 @@ class _WeakestCard extends ConsumerWidget {
     final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final byCat = {for (final q in all) q.id: q.categoryId};
-    final weak =
-        weakestCategoryId(progress.attempts, progress.correct, byCat);
+    final weak = weakestCategoryId(progress.attempts, progress.correct, byCat);
     if (weak == null) return const SizedBox.shrink();
     final tallies = categoryTallies(progress.attempts, progress.correct, byCat);
     final t = tallies[weak] ?? (0, 0);
     final pct = t.$1 == 0 ? 0 : (t.$2 / t.$1 * 100).round();
     final cat = cats.where((c) => c.id == weak).firstOrNull;
-    final title =
-        cat == null ? weak : context.cat(cat.id, cat.title);
+    final title = cat == null ? weak : context.cat(cat.id, cat.title);
     final questions =
         ref.watch(categoryQuestionsProvider(weak)).value ?? const <Question>[];
 
     return Card(
       child: ListTile(
-        leading: Icon(Icons.trending_down,
-            color: Theme.of(context).colorScheme.error),
+        leading: Icon(
+          Icons.trending_down,
+          color: Theme.of(context).colorScheme.error,
+        ),
         title: Text(context.tr('weakestTitle')),
         subtitle: Text(
-            '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}'),
-        trailing: Icon(icons[cat?.icon ?? 'school'] ?? Icons.school,
-            color: Theme.of(context).colorScheme.primary),
+          '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}',
+        ),
+        trailing: Icon(
+          icons[cat?.icon ?? 'school'] ?? Icons.school,
+          color: Theme.of(context).colorScheme.primary,
+        ),
         onTap: questions.isEmpty
             ? null
             : () {
@@ -215,8 +239,11 @@ class _WeakestCard extends ConsumerWidget {
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction(
-      {required this.icon, required this.label, required this.onTap});
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -233,9 +260,11 @@ class _QuickAction extends StatelessWidget {
             children: [
               Icon(icon, color: Theme.of(context).colorScheme.primary),
               const SizedBox(height: 6),
-              Text(label,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.labelLarge),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
             ],
           ),
         ),
@@ -254,17 +283,20 @@ class _CategoryTile extends ConsumerWidget {
     final questions =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     final progress = ref.watch(progressProvider);
-    final answered =
-        questions.where((q) => progress.attempts.containsKey(q.id)).length;
+    final answered = questions
+        .where((q) => progress.attempts.containsKey(q.id))
+        .length;
     final empty = questions.isEmpty;
     final allSample = questions.isNotEmpty && questions.every((q) => q.sample);
 
     return Card(
       child: ListTile(
-        leading: Icon(icons[category.icon] ?? Icons.school,
-            color: empty
-                ? Theme.of(context).disabledColor
-                : Theme.of(context).colorScheme.primary),
+        leading: Icon(
+          icons[category.icon] ?? Icons.school,
+          color: empty
+              ? Theme.of(context).disabledColor
+              : Theme.of(context).colorScheme.primary,
+        ),
         title: Row(
           children: [
             Flexible(child: Text(context.cat(category.id, category.title))),
@@ -277,18 +309,21 @@ class _CategoryTile extends ConsumerWidget {
             ],
           ],
         ),
-        subtitle: Text(empty
-            ? context.tr('comingSoon')
-            : context.tr('questionsCount', {'n': '${questions.length}'}) +
-                (answered > 0
-                    ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
-                    : '')),
+        subtitle: Text(
+          empty
+              ? context.tr('comingSoon')
+              : context.tr('questionsCount', {'n': '${questions.length}'}) +
+                    (answered > 0
+                        ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
+                        : ''),
+        ),
         trailing: empty
             ? null
             : _AccuracyBadge(questions: questions, progress: progress),
         onTap: empty
-            ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(context.tr('emptyCategoryBody'))))
+            ? () => ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(context.tr('emptyCategoryBody'))),
+              )
             : () {
                 ref
                     .read(progressProvider.notifier)
@@ -318,8 +353,10 @@ class _PassChance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (progress.answeredCount < 20 || total == 0) {
-      return Text(context.tr('homePassChanceNeed'),
-          style: Theme.of(context).textTheme.bodyMedium);
+      return Text(
+        context.tr('homePassChanceNeed'),
+        style: Theme.of(context).textTheme.bodyMedium,
+      );
     }
     final acc = progress.accuracy;
     final p = 1 / (1 + math.exp(-(acc - AppConfig.passScore) * 12));
@@ -331,15 +368,19 @@ class _PassChance extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(context.tr('homePassChance'),
-                  style: Theme.of(context).textTheme.titleSmall),
+              child: Text(
+                context.tr('homePassChance'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
             Text('$pct%', style: Theme.of(context).textTheme.titleMedium),
           ],
         ),
         const SizedBox(height: 2),
-        Text(context.tr('homePassChanceNote'),
-            style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          context.tr('homePassChanceNote'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }
@@ -379,8 +420,10 @@ class _AccuracyBadge extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: color),
         const SizedBox(width: 4),
-        Text('$pct%',
-            style: TextStyle(fontWeight: FontWeight.bold, color: color)),
+        Text(
+          '$pct%',
+          style: TextStyle(fontWeight: FontWeight.bold, color: color),
+        ),
         const Icon(Icons.chevron_right),
       ],
     );

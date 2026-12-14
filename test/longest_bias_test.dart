@@ -13,7 +13,9 @@ void main() {
     final files = dir
         .listSync()
         .whereType<File>()
-        .where((f) => f.path.endsWith('.json') && !f.path.endsWith('manifest.json'))
+        .where(
+          (f) => f.path.endsWith('.json') && !f.path.endsWith('manifest.json'),
+        )
         .toList();
     expect(files, isNotEmpty);
     var total = 0;
@@ -44,12 +46,18 @@ void main() {
       perFile[f.path] = fLongest / fTotal;
     }
     for (final e in perFile.entries) {
-      expect(e.value, lessThanOrEqualTo(0.45),
-          reason:
-              '${e.key}: correct choice is longest in ${(e.value * 100).round()}% of questions');
-    }
-    expect(longest / total, lessThanOrEqualTo(0.45),
+      expect(
+        e.value,
+        lessThanOrEqualTo(0.45),
         reason:
-            'overall: correct choice is longest in ${(100 * longest / total).round()}% of $total questions');
+            '${e.key}: correct choice is longest in ${(e.value * 100).round()}% of questions',
+      );
+    }
+    expect(
+      longest / total,
+      lessThanOrEqualTo(0.45),
+      reason:
+          'overall: correct choice is longest in ${(100 * longest / total).round()}% of $total questions',
+    );
   });
 }

@@ -23,10 +23,12 @@ void main() {
     for (final root in ['lib', 'store', 'fastlane']) {
       final dir = Directory(root);
       if (!dir.existsSync()) continue;
-      files.addAll(dir
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => exts.any(f.path.endsWith)));
+      files.addAll(
+        dir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => exts.any(f.path.endsWith)),
+      );
     }
     if (File('README.md').existsSync()) files.add(File('README.md'));
     for (final f in files) {

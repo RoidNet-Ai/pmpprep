@@ -12,10 +12,12 @@ class AdConfig {
       'ca-app-pub-3940256099942544/6300978111';
   static const String _testBannerIos = 'ca-app-pub-3940256099942544/2934735716';
 
-  static const String _definedBannerAndroid =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
-  static const String _definedBannerIos =
-      String.fromEnvironment('ADMOB_BANNER_IOS');
+  static const String _definedBannerAndroid = String.fromEnvironment(
+    'ADMOB_BANNER_ANDROID',
+  );
+  static const String _definedBannerIos = String.fromEnvironment(
+    'ADMOB_BANNER_IOS',
+  );
 
   /// True on iOS when tracking permission was not granted: request
   /// non-personalized ads only.

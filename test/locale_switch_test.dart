@@ -28,8 +28,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Home'), findsWidgets,
-        reason: 'initial en label visible');
+    expect(find.text('Home'), findsWidgets, reason: 'initial en label visible');
     expect(find.text('Inicio'), findsNothing);
 
     final element = tester.element(find.byType(CdlPrepApp));
@@ -37,10 +36,16 @@ void main() {
     await container.read(progressProvider.notifier).setLocale('es');
     await tester.pumpAndSettle();
 
-    expect(find.text('Inicio'), findsWidgets,
-        reason: 'es label visible after switch');
-    expect(find.text('Home'), findsNothing,
-        reason: 'old en label gone after switch');
+    expect(
+      find.text('Inicio'),
+      findsWidgets,
+      reason: 'es label visible after switch',
+    );
+    expect(
+      find.text('Home'),
+      findsNothing,
+      reason: 'old en label gone after switch',
+    );
   });
 
   testWidgets('first-run gate routes to onboarding', (tester) async {
@@ -59,7 +64,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(OnboardingPage), findsOneWidget,
-        reason: 'first run must route to onboarding');
+    expect(
+      find.byType(OnboardingPage),
+      findsOneWidget,
+      reason: 'first run must route to onboarding',
+    );
   });
 }

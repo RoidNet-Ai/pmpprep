@@ -81,9 +81,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         _finish();
                       }
                     },
-                    child: Text(_step < _steps - 1
-                        ? context.tr('continue')
-                        : context.tr('onboardingDone')),
+                    child: Text(
+                      _step < _steps - 1
+                          ? context.tr('continue')
+                          : context.tr('onboardingDone'),
+                    ),
                   ),
                 ],
               ),
@@ -110,16 +112,23 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         for (final k in ['welcomeB1', 'welcomeB2', 'welcomeB3'])
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Row(children: [
-              Icon(Icons.check_circle,
-                  size: 20, color: theme.colorScheme.primary),
-              const SizedBox(width: 10),
-              Expanded(child: Text(context.tr(k))),
-            ]),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  size: 20,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text(context.tr(k))),
+              ],
+            ),
           ),
         const SizedBox(height: 20),
-        Text(context.tr('settingsLanguage'),
-            style: theme.textTheme.titleMedium),
+        Text(
+          context.tr('settingsLanguage'),
+          style: theme.textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -149,10 +158,15 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(context.tr('onboardingTitle'), style: theme.textTheme.headlineSmall),
+        Text(
+          context.tr('onboardingTitle'),
+          style: theme.textTheme.headlineSmall,
+        ),
         const SizedBox(height: 8),
-        Text(context.tr('onboardingSubtitle'),
-            style: theme.textTheme.bodyMedium),
+        Text(
+          context.tr('onboardingSubtitle'),
+          style: theme.textTheme.bodyMedium,
+        ),
         const SizedBox(height: 20),
         Text(context.tr('onboardingClass'), style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -177,21 +191,29 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ),
         ),
         const SizedBox(height: 20),
-        Text(context.tr('onboardingEndorsements'),
-            style: theme.textTheme.titleMedium),
+        Text(
+          context.tr('onboardingEndorsements'),
+          style: theme.textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final e in _options.entries.where((e) =>
-                (ref.watch(categoriesProvider).value ?? const <QuizCategory>[])
-                    .any((c) => c.id == e.key)))
+            for (final e in _options.entries.where(
+              (e) =>
+                  (ref.watch(categoriesProvider).value ??
+                          const <QuizCategory>[])
+                      .any((c) => c.id == e.key),
+            ))
               FilterChip(
                 label: Text(context.cat(e.key, e.value)),
                 selected: _endorsements.contains(e.key),
-                onSelected: (sel) => setState(() =>
-                    sel ? _endorsements.add(e.key) : _endorsements.remove(e.key)),
+                onSelected: (sel) => setState(
+                  () => sel
+                      ? _endorsements.add(e.key)
+                      : _endorsements.remove(e.key),
+                ),
               ),
           ],
         ),
@@ -254,8 +276,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              context.tr('goalPlan',
-                  {'n': '$_goal', 'total': '$total', 'days': '$days'}),
+              context.tr('goalPlan', {
+                'n': '$_goal',
+                'total': '$total',
+                'days': '$days',
+              }),
               style: theme.textTheme.titleMedium,
             ),
           ),

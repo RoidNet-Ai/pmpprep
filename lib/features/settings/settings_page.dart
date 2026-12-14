@@ -16,6 +16,7 @@ import '../paywall/paywall_page.dart';
 import '../../core/state/app_state.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 

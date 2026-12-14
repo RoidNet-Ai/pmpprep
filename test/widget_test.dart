@@ -10,8 +10,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('question JSON assets are valid and complete', () async {
-    final manifestRaw =
-        await rootBundle.loadString('assets/questions/manifest.json');
+    final manifestRaw = await rootBundle.loadString(
+      'assets/questions/manifest.json',
+    );
     final manifest = jsonDecode(manifestRaw) as Map<String, dynamic>;
     final cats = manifest['categories'] as List<dynamic>;
     expect(cats, isNotEmpty);
@@ -35,8 +36,11 @@ void main() {
       }
       total += qs.length;
     }
-    expect(total, greaterThanOrEqualTo(100),
-        reason: 'bank should be rich, got $total');
+    expect(
+      total,
+      greaterThanOrEqualTo(100),
+      reason: 'bank should be rich, got $total',
+    );
   });
 
   test('repository search finds known questions', () async {
@@ -53,19 +57,20 @@ void main() {
     expect(cleared.missed, isEmpty);
   });
 
-  test('weakestCategoryId picks the lowest-accuracy category above threshold',
-      () {
-    final cat = {
-      for (var i = 0; i < 6; i++) 'a$i': 'agile',
-      for (var i = 0; i < 6; i++) 'b$i': 'business',
-    };
-    final attempts = {for (var i = 0; i < 6; i++) 'a$i': 1}
-      ..addAll({for (var i = 0; i < 6; i++) 'b$i': 1});
-    // agile: 1/6 correct, business: 5/6 correct -> agile is weakest.
-    final correct = {'a0': 1}
-      ..addAll({for (var i = 0; i < 5; i++) 'b$i': 1});
-    expect(weakestCategoryId(attempts, correct, cat), 'agile');
-  });
+  test(
+    'weakestCategoryId picks the lowest-accuracy category above threshold',
+    () {
+      final cat = {
+        for (var i = 0; i < 6; i++) 'a$i': 'agile',
+        for (var i = 0; i < 6; i++) 'b$i': 'business',
+      };
+      final attempts = {for (var i = 0; i < 6; i++) 'a$i': 1}
+        ..addAll({for (var i = 0; i < 6; i++) 'b$i': 1});
+      // agile: 1/6 correct, business: 5/6 correct -> agile is weakest.
+      final correct = {'a0': 1}..addAll({for (var i = 0; i < 5; i++) 'b$i': 1});
+      expect(weakestCategoryId(attempts, correct, cat), 'agile');
+    },
+  );
 
   test('weakestCategoryId returns null when nothing meets the threshold', () {
     final cat = {'a0': 'agile', 'a1': 'agile'};
@@ -76,7 +81,10 @@ void main() {
   test('categoryTallies ignores unknown questions and zero attempts', () {
     final cat = {'a0': 'agile', 'x9': 'agile'};
     final tallies = categoryTallies(
-        {'a0': 2, 'gone': 1, 'x9': 0}, {'a0': 1, 'gone': 1}, cat);
+      {'a0': 2, 'gone': 1, 'x9': 0},
+      {'a0': 1, 'gone': 1},
+      cat,
+    );
     expect(tallies, {'agile': (1, 1)});
   });
 }

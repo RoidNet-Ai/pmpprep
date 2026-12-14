@@ -15,11 +15,16 @@ class WhatsNewPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Icon(Icons.new_releases_outlined,
-              size: 48, color: Theme.of(context).colorScheme.primary),
+          Icon(
+            Icons.new_releases_outlined,
+            size: 48,
+            color: Theme.of(context).colorScheme.primary,
+          ),
           const SizedBox(height: 16),
-          Text(context.tr('whatsNewBody'),
-              style: Theme.of(context).textTheme.bodyLarge),
+          Text(
+            context.tr('whatsNewBody'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
         ],
       ),
     );
@@ -43,8 +48,10 @@ class StudyGuidesPage extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            child: Text(context.tr('guidesSub'),
-                style: Theme.of(context).textTheme.bodyMedium),
+            child: Text(
+              context.tr('guidesSub'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
           const SizedBox(height: 8),
           for (final cat in _categories)
@@ -78,8 +85,10 @@ class _GuideDetailPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Text(context.tr('guide_${category}_body'),
-              style: Theme.of(context).textTheme.bodyLarge),
+          Text(
+            context.tr('guide_${category}_body'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
         ],
       ),
     );

@@ -37,8 +37,10 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _limitHit()) {
-        context.pushReplacement('/paywall',
-            extra: const PaywallArgs(source: PaywallSource.limit));
+        context.pushReplacement(
+          '/paywall',
+          extra: const PaywallArgs(source: PaywallSource.limit),
+        );
       }
     });
     _watch = Stopwatch()..start();
@@ -115,15 +117,18 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         final q = config.questions[e.key];
         await notifier.recordAnswer(q.id, e.value == q.answerIndex);
       }
-      await notifier.recordExam(ExamResult(
-        categoryId: config.categoryId,
-        correct: outcome.correctCount,
-        total: config.questions.length,
-        passed: outcome.correctCount >=
-            (config.questions.length * AppConfig.passScore).ceil(),
-        secondsUsed: outcome.secondsUsed,
-        dateIso: DateTime.now().toIso8601String(),
-      ));
+      await notifier.recordExam(
+        ExamResult(
+          categoryId: config.categoryId,
+          correct: outcome.correctCount,
+          total: config.questions.length,
+          passed:
+              outcome.correctCount >=
+              (config.questions.length * AppConfig.passScore).ceil(),
+          secondsUsed: outcome.secondsUsed,
+          dateIso: DateTime.now().toIso8601String(),
+        ),
+      );
     }
     if (!mounted) return;
     context.pushReplacement('/results', extra: outcome);
@@ -137,11 +142,13 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         content: Text(ctx.tr('quitQuizBody')),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(ctx.tr('keepGoing'))),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('keepGoing')),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(ctx.tr('endSession'))),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('endSession')),
+          ),
         ],
       ),
     );
@@ -212,23 +219,25 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Text(q.question,
-                            style: Theme.of(context).textTheme.titleLarge,
-                            textDirection: TextDirection.ltr),
+                        child: Text(
+                          q.question,
+                          style: Theme.of(context).textTheme.titleLarge,
+                          textDirection: TextDirection.ltr,
+                        ),
                       ),
                       ReadAloudButton(
-                        text: '${q.question}. ${[
-                          for (var k = 0; k < q.choices.length; k++)
-                            '${String.fromCharCode(65 + k)}. ${q.choices[k]}'
-                        ].join('. ')}',
+                        text:
+                            '${q.question}. ${[for (var k = 0; k < q.choices.length; k++) '${String.fromCharCode(65 + k)}. ${q.choices[k]}'].join('. ')}',
                       ),
                     ],
                   ),
                   if (Localizations.localeOf(context).languageCode != 'en')
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
-                      child: Text(context.tr('questionsEnglishNote'),
-                          style: Theme.of(context).textTheme.bodySmall),
+                      child: Text(
+                        context.tr('questionsEnglishNote'),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ),
                   const SizedBox(height: 16),
                   for (var i = 0; i < q.choices.length; i++)
@@ -244,7 +253,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                   if (!isExam && _checked) ...[
                     const SizedBox(height: 16),
                     _ExplanationCard(
-                        correct: _picked == q.answerIndex, question: q),
+                      correct: _picked == q.answerIndex,
+                      question: q,
+                    ),
                   ],
                 ],
               ),
@@ -257,22 +268,25 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                   child: isExam
                       ? FilledButton(
                           onPressed: _picked == null ? null : _next,
-                          child: Text(_index == config.questions.length - 1
-                              ? context.tr('finishQuiz')
-                              : context.tr('nextQuestion')),
+                          child: Text(
+                            _index == config.questions.length - 1
+                                ? context.tr('finishQuiz')
+                                : context.tr('nextQuestion'),
+                          ),
                         )
                       : _checked
-                          ? FilledButton(
-                              onPressed: _next,
-                              child: Text(
-                                  _index == config.questions.length - 1
-                                      ? context.tr('finishQuiz')
-                                      : context.tr('nextQuestion')),
-                            )
-                          : FilledButton(
-                              onPressed: _picked == null ? null : _check,
-                              child: Text(context.tr('checkAnswer')),
-                            ),
+                      ? FilledButton(
+                          onPressed: _next,
+                          child: Text(
+                            _index == config.questions.length - 1
+                                ? context.tr('finishQuiz')
+                                : context.tr('nextQuestion'),
+                          ),
+                        )
+                      : FilledButton(
+                          onPressed: _picked == null ? null : _check,
+                          child: Text(context.tr('checkAnswer')),
+                        ),
                 ),
               ),
             ),
@@ -344,9 +358,13 @@ class _ChoiceTile extends StatelessWidget {
                 Expanded(child: Text(text, textDirection: TextDirection.ltr)),
                 if (icon != null) ...[
                   const SizedBox(width: 8),
-                  Icon(icon,
-                      size: 20,
-                      color: isCorrect ? AppColors.correct(context) : AppColors.wrong(context)),
+                  Icon(
+                    icon,
+                    size: 20,
+                    color: isCorrect
+                        ? AppColors.correct(context)
+                        : AppColors.wrong(context),
+                  ),
                 ],
               ],
             ),
@@ -372,9 +390,13 @@ class _ExplanationCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(correct ? Icons.check_circle : Icons.cancel,
-                    size: 18,
-                    color: correct ? AppColors.correct(context) : AppColors.wrong(context)),
+                Icon(
+                  correct ? Icons.check_circle : Icons.cancel,
+                  size: 18,
+                  color: correct
+                      ? AppColors.correct(context)
+                      : AppColors.wrong(context),
+                ),
                 const SizedBox(width: 6),
                 Text(
                   correct
@@ -382,14 +404,18 @@ class _ExplanationCard extends StatelessWidget {
                       : context.tr('wrongAnswer'),
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: correct ? AppColors.correct(context) : AppColors.wrong(context),
+                    color: correct
+                        ? AppColors.correct(context)
+                        : AppColors.wrong(context),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(context.tr('explanation'),
-                style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              context.tr('explanation'),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             const SizedBox(height: 4),
             ExplanationText(question),
             const SizedBox(height: 10),

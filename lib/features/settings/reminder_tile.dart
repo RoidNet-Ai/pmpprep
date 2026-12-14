@@ -25,10 +25,8 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
     _minutes = Reminders.minutes(p);
   }
 
-  String _fmt(BuildContext context) => TimeOfDay(
-        hour: _minutes ~/ 60,
-        minute: _minutes % 60,
-      ).format(context);
+  String _fmt(BuildContext context) =>
+      TimeOfDay(hour: _minutes ~/ 60, minute: _minutes % 60).format(context);
 
   Future<void> _apply(bool on, int minutes) async {
     final prefs = ref.read(prefsProvider);
@@ -37,8 +35,12 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
     final denied = context.tr('reminderDenied');
     final messenger = ScaffoldMessenger.of(context);
     if (on) {
-      final ok =
-          await Reminders.enable(prefs, minutes, title: title, body: body);
+      final ok = await Reminders.enable(
+        prefs,
+        minutes,
+        title: title,
+        body: body,
+      );
       if (!mounted) return;
       if (!ok) {
         setState(() => _on = false);
@@ -61,16 +63,20 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
     return ListTile(
       leading: const Icon(Icons.notifications_outlined),
       title: Text(context.tr('reminderSetting')),
-      subtitle: Text(_on
-          ? context.tr('reminderAt', {'t': _fmt(context)})
-          : context.tr('reminderOff')),
+      subtitle: Text(
+        _on
+            ? context.tr('reminderAt', {'t': _fmt(context)})
+            : context.tr('reminderOff'),
+      ),
       onTap: !_on
           ? null
           : () async {
               final t = await showTimePicker(
                 context: context,
-                initialTime:
-                    TimeOfDay(hour: _minutes ~/ 60, minute: _minutes % 60),
+                initialTime: TimeOfDay(
+                  hour: _minutes ~/ 60,
+                  minute: _minutes % 60,
+                ),
               );
               if (t != null) await _apply(true, t.hour * 60 + t.minute);
             },

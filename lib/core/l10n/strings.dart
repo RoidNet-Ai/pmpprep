@@ -13,7 +13,8 @@ class Strings {
       Strings(Localizations.localeOf(context).languageCode);
 
   String t(String key, [Map<String, String> args = const {}]) {
-    var value = (_table[code] ?? _table['en']!)[key] ?? _table['en']![key] ?? key;
+    var value =
+        (_table[code] ?? _table['en']!)[key] ?? _table['en']![key] ?? key;
     args.forEach((k, v) => value = value.replaceAll('{$k}', v));
     return value;
   }
@@ -86,7 +87,8 @@ class Strings {
       'smartSaved': 'Saved questions',
       'smartSavedSub': 'Your bookmarks',
       'smartDiagnostic': 'Diagnostic test',
-      'smartDiagnosticSub': '30 mixed questions, timed, no feedback until the end',
+      'smartDiagnosticSub':
+          '30 mixed questions, timed, no feedback until the end',
       'smartEmpty': 'Nothing here yet. Answer some questions first.',
       'homePassChance': 'Pass chance estimate',
       'homePassChanceNeed': 'Answer 20 questions to see your pass chance',
@@ -115,8 +117,7 @@ class Strings {
 
       // Exam
       'examTitle': 'Exam simulator',
-      'examSubtitle':
-          'Timed, no feedback until the end. Passing score: {pct}%, like the real thing.',
+      'examSubtitle': 'Timed, no feedback until the end. Passing score: {pct}%, like the real thing.',
       'examQuestions': '{n} questions',
       'examMinutes': '~{n} min',
       'examStart': 'Start exam',
@@ -137,7 +138,8 @@ class Strings {
       'reviewMissed': 'Missed questions',
       'reviewBookmarks': 'Bookmarked',
       'reviewEmptyMissed': 'No missed questions. Nice work.',
-      'reviewEmptyBookmarks': 'No bookmarks yet. Tap the bookmark icon on any question.',
+      'reviewEmptyBookmarks':
+          'No bookmarks yet. Tap the bookmark icon on any question.',
       'reviewCleared': 'Removed from missed after two correct answers in a row',
 
       // Search
@@ -165,15 +167,15 @@ class Strings {
       'settingsDailyGoal': 'Daily goal',
       'settingsDailyGoalSub': '{n} questions per day',
       'settingsReset': 'Reset all progress',
-      'settingsResetConfirm': 'This deletes every answer, streak and exam result. Sure?',
+      'settingsResetConfirm':
+          'This deletes every answer, streak and exam result. Sure?',
       'settingsResetYes': 'Reset everything',
       'cancel': 'Cancel',
       'settingsShare': 'Share this app',
       'settingsRate': 'Rate the app',
       'settingsAbout': 'About & disclaimer',
       'settingsPrivacy': 'Privacy',
-      'settingsPrivacyBody':
-          'Questions, answers and progress are stored on your phone and are not uploaded. No account is needed. The app shows ads through Google AdMob, which may use device identifiers and, where you allow it, personalized ads. In some regions you can change your ad choices when asked. Purchases are handled by the app store and RevenueCat; we do not see your payment details.',
+      'settingsPrivacyBody': 'Questions, answers and progress are stored on your phone and are not uploaded. No account is needed. The app shows ads through Google AdMob, which may use device identifiers and, where you allow it, personalized ads. In some regions you can change your ad choices when asked. Purchases are handled by the app store and RevenueCat; we do not see your payment details.',
       'developedBy': 'Developed by RoidNet',
       'customAppPitch': 'Request a custom mobile app for your business',
       'contactWhatsapp': 'WhatsApp',
@@ -182,8 +184,7 @@ class Strings {
 
       // Disclaimer
       'disclaimerTitle': 'About & disclaimer',
-      'disclaimerBody':
-          'PMP Prep contains practice questions written by RoidNet and aligned to the public PMP Exam Content Outline (People, Process, Business Environment). They are NOT official exam questions, and no one outside PMI knows the exact questions on your test.\n\nThe exam outline and PMI guidance change over time. Always confirm details with the current PMP Exam Content Outline and PMI publications before relying on them.\n\nEvery question shows its domain reference so you can verify it yourself.\n\nPMP Prep is an independent app. It is not affiliated with, sponsored by, or endorsed by the Project Management Institute, Inc. PMP, PMBOK and PMI are registered marks of the Project Management Institute, Inc.',
+      'disclaimerBody': 'PMP Prep contains practice questions written by RoidNet and aligned to the public PMP Exam Content Outline (People, Process, Business Environment). They are NOT official exam questions, and no one outside PMI knows the exact questions on your test.\n\nThe exam outline and PMI guidance change over time. Always confirm details with the current PMP Exam Content Outline and PMI publications before relying on them.\n\nEvery question shows its domain reference so you can verify it yourself.\n\nPMP Prep is an independent app. It is not affiliated with, sponsored by, or endorsed by the Project Management Institute, Inc. PMP, PMBOK and PMI are registered marks of the Project Management Institute, Inc.',
       'disclaimerAccept': 'I understand',
 
       // Misc
@@ -199,7 +200,8 @@ class Strings {
       'retry': 'Try again',
       'welcomeTitle': 'Pass your PMP exam on the next attempt',
       'welcomeSub': 'Practice that follows your progress, with every answer explained and sourced.',
-      'welcomeB1': 'Original questions aligned to the public PMP Exam Content Outline',
+      'welcomeB1':
+          'Original questions aligned to the public PMP Exam Content Outline',
       'welcomeB2': 'Timed mock exams with the real passing score',
       'welcomeB3': 'See your pass chance and weak topics',
       'settingsLanguage': 'Language',
@@ -222,7 +224,8 @@ class Strings {
       'paywallB2': 'Weak-area drills built from your mistakes',
       'paywallB3': 'Supports ongoing development',
       'paywallB4': 'Everything works offline',
-      'plansUnavailable': 'Plans could not be loaded. Check your connection and try again.',
+      'plansUnavailable':
+          'Plans could not be loaded. Check your connection and try again.',
       'perWeek': '{price} per week',
       'perMonth': '{price} per month',
       'plan_pro_weekly': 'Weekly',
@@ -235,12 +238,14 @@ class Strings {
       'planRecommended': 'Recommended',
       'ctaTrial': 'Start free trial',
       'ctaContinue': 'Continue',
-      'purchaseFailed': 'The purchase did not go through. You have not been charged.',
+      'purchaseFailed':
+          'The purchase did not go through. You have not been charged.',
       'restorePurchases': 'Restore purchases',
       'restoreOk': 'Purchases restored',
       'restoreNone': 'No purchases found to restore',
       'legalSub': 'Weekly, monthly and yearly plans renew automatically at the price shown until you cancel. Payment is charged to your store account. If it includes a free trial, you are charged when the trial ends unless you cancel before. The store shows the trial length and the charge date before you confirm. Manage or cancel any time in your store account settings.',
-      'legalOneOff': 'One-time payment charged to your store account. It does not renew.',
+      'legalOneOff':
+          'One-time payment charged to your store account. It does not renew.',
       'welcomeOffer': 'One-time welcome offer',
       'proUpgrade': 'Upgrade to Pro',
       'proActive': 'Pro is active',
@@ -261,7 +266,8 @@ Every question carries its own explanation and a source reference to the exam co
 New: a short study guide for each domain - find it under Settings > Study guides.''',
       'settingsGuides': '''Study guides''',
       'guidesTitle': '''Study guides''',
-      'guidesSub': '''A short orientation for each domain before you start drilling.''',
+      'guidesSub':
+          '''A short orientation for each domain before you start drilling.''',
       'guide_people_title': '''People''',
       'guide_people_body': '''The People domain covers leading teams: conflict resolution, coaching, motivation, negotiation, emotional intelligence and stakeholder engagement.
 
@@ -347,10 +353,13 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'smartSaved': 'Preguntas guardadas',
       'smartSavedSub': 'Tus marcadores',
       'smartDiagnostic': 'Prueba diagnóstica',
-      'smartDiagnosticSub': '30 preguntas mezcladas, con tiempo, sin respuestas hasta el final',
-      'smartEmpty': 'Todavía no hay nada aquí. Responde algunas preguntas primero.',
+      'smartDiagnosticSub':
+          '30 preguntas mezcladas, con tiempo, sin respuestas hasta el final',
+      'smartEmpty':
+          'Todavía no hay nada aquí. Responde algunas preguntas primero.',
       'homePassChance': 'Probabilidad estimada de aprobar',
-      'homePassChanceNeed': 'Responde 20 preguntas para ver tu probabilidad de aprobar',
+      'homePassChanceNeed':
+          'Responde 20 preguntas para ver tu probabilidad de aprobar',
       'homePassChanceNote': 'Se basa en tu precisión y en cuánto del banco has cubierto. Es una estimación, no una predicción.',
       'practiceStart': 'Empezar práctica',
       'practiceAll': 'Todas las preguntas',
@@ -390,7 +399,8 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'reviewBookmarks': 'Guardadas',
       'reviewEmptyMissed': 'No hay preguntas falladas. Buen trabajo.',
       'reviewEmptyBookmarks': 'Aún no hay guardadas. Toca el icono de marcador en cualquier pregunta.',
-      'reviewCleared': 'Se quita de falladas tras dos respuestas correctas seguidas',
+      'reviewCleared':
+          'Se quita de falladas tras dos respuestas correctas seguidas',
       'searchHint': 'Busca preguntas, temas, reglas...',
       'searchEmpty': 'Sin resultados. Prueba con otra palabra.',
       'statsTitle': 'Tus datos',
@@ -438,7 +448,8 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'welcomeTitle': 'Aprueba tu examen PMP en el próximo intento',
       'welcomeSub': 'Práctica que sigue tu progreso, con cada respuesta explicada y con su fuente.',
       'welcomeB1': 'Preguntas originales alineadas con el Exam Content Outline público de PMP',
-      'welcomeB2': 'Exámenes de práctica con tiempo y el puntaje real para aprobar',
+      'welcomeB2':
+          'Exámenes de práctica con tiempo y el puntaje real para aprobar',
       'welcomeB3': 'Mira tu probabilidad de aprobar y tus temas débiles',
       'settingsLanguage': 'Idioma',
       'langSystem': 'Idioma del dispositivo',
@@ -450,7 +461,8 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'date_later': 'En 1 a 3 meses',
       'date_none': 'Aún sin fecha',
       'goalTitle': 'Elige una meta diaria',
-      'goalSub': 'Un hábito pequeño cada día vale más que estudiar a última hora.',
+      'goalSub':
+          'Un hábito pequeño cada día vale más que estudiar a última hora.',
       'goalPlan': 'Con {n} preguntas al día cubres las {total} preguntas en unos {days} días.',
       'paywallTitle': 'Desbloquea todo para tu examen',
       'paywallLimitTitle': 'Ya usaste el examen de práctica gratis de hoy',
@@ -478,7 +490,8 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'restoreOk': 'Compras restauradas',
       'restoreNone': 'No hay compras para restaurar',
       'legalSub': 'Los planes semanal, mensual y anual se renuevan automáticamente al precio indicado hasta que los canceles. El pago se carga a tu cuenta de la tienda. Si incluye prueba gratis, se te cobra cuando termina la prueba, salvo que canceles antes. La tienda muestra la duración de la prueba y la fecha del cobro antes de que confirmes. Gestiona o cancela cuando quieras en los ajustes de tu cuenta de la tienda.',
-      'legalOneOff': 'Pago único cargado a tu cuenta de la tienda. No se renueva.',
+      'legalOneOff':
+          'Pago único cargado a tu cuenta de la tienda. No se renueva.',
       'welcomeOffer': 'Oferta de bienvenida, una sola vez',
       'proUpgrade': 'Pasar a Pro',
       'proActive': 'Pro activo',
@@ -570,7 +583,8 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'reminderAt': 'كل يوم الساعة {t}',
       'reminderTitle': 'حان وقت الدراسة',
       'reminderBody': 'بضعة أسئلة PMP اليوم تحافظ على سلسلة التزامك.',
-      'reminderDenied': 'الإشعارات محظورة. اسمح بها من إعدادات النظام لاستخدام التذكيرات.',
+      'reminderDenied':
+          'الإشعارات محظورة. اسمح بها من إعدادات النظام لاستخدام التذكيرات.',
       'homeQuickBookmarks': 'المحفوظة',
       'homeQuickSearch': 'بحث',
       'comingSoon': 'قريباً',
@@ -585,11 +599,13 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'smartSaved': 'الأسئلة المحفوظة',
       'smartSavedSub': 'إشاراتك المرجعية',
       'smartDiagnostic': 'اختبار تشخيصي',
-      'smartDiagnosticSub': '30 سؤالاً متنوعاً بوقت محدد ودون عرض الإجابات حتى النهاية',
+      'smartDiagnosticSub':
+          '30 سؤالاً متنوعاً بوقت محدد ودون عرض الإجابات حتى النهاية',
       'smartEmpty': 'لا شيء هنا بعد. أجب عن بعض الأسئلة أولاً.',
       'homePassChance': 'تقدير فرصة النجاح',
       'homePassChanceNeed': 'أجب عن 20 سؤالاً لترى فرصة نجاحك',
-      'homePassChanceNote': 'يعتمد على دقتك ومقدار ما غطيته من بنك الأسئلة. تقدير وليس توقعاً.',
+      'homePassChanceNote':
+          'يعتمد على دقتك ومقدار ما غطيته من بنك الأسئلة. تقدير وليس توقعاً.',
       'practiceStart': 'ابدأ التدريب',
       'practiceAll': 'كل الأسئلة',
       'practiceUnseen': 'غير المعروضة فقط',
@@ -627,7 +643,8 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'reviewMissed': 'الأسئلة الخاطئة',
       'reviewBookmarks': 'المحفوظة',
       'reviewEmptyMissed': 'لا توجد أسئلة خاطئة. عمل ممتاز.',
-      'reviewEmptyBookmarks': 'لا توجد أسئلة محفوظة بعد. اضغط على أيقونة الحفظ في أي سؤال.',
+      'reviewEmptyBookmarks':
+          'لا توجد أسئلة محفوظة بعد. اضغط على أيقونة الحفظ في أي سؤال.',
       'reviewCleared': 'يُزال من الخاطئة بعد إجابتين صحيحتين متتاليتين',
       'searchHint': 'ابحث في الأسئلة والمجالات والمصطلحات...',
       'searchEmpty': 'لا نتائج. جرّب كلمة أخرى.',
@@ -649,7 +666,8 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'settingsDailyGoal': 'الهدف اليومي',
       'settingsDailyGoalSub': '{n} سؤالاً يومياً',
       'settingsReset': 'مسح كل التقدم',
-      'settingsResetConfirm': 'سيحذف هذا كل الإجابات والسلسلة ونتائج الاختبارات. هل أنت متأكد؟',
+      'settingsResetConfirm':
+          'سيحذف هذا كل الإجابات والسلسلة ونتائج الاختبارات. هل أنت متأكد؟',
       'settingsResetYes': 'امسح كل شيء',
       'cancel': 'إلغاء',
       'settingsShare': 'شارك التطبيق',
@@ -727,7 +745,8 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'cat_process': 'العمليات',
       'cat_business': 'بيئة الأعمال',
       'cat_agile': 'أجايل والهجين',
-      'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
+      'questionsEnglishNote':
+          'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
       'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر مجالات PMP الاربعة: الاشخاص والعمليات وبيئة الاعمال واجايل.
@@ -772,7 +791,6 @@ extension Tr on BuildContext {
     final v = Strings.of(this).t('cat_$id');
     return v == 'cat_$id' ? fallback : v;
   }
-
 
   String tr(String key, [Map<String, String> args = const {}]) =>
       Strings.of(this).t(key, args);

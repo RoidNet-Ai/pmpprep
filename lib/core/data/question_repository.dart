@@ -66,17 +66,18 @@ class QuestionRepository {
     return out;
   }
 
-  Future<int> totalCount() async =>
-      (await allQuestions()).length;
+  Future<int> totalCount() async => (await allQuestions()).length;
 
   Future<List<Question>> search(String query) async {
     final q = query.trim().toLowerCase();
     if (q.length < 2) return const [];
     return (await allQuestions())
-        .where((x) =>
-            x.question.toLowerCase().contains(q) ||
-            x.choices.any((c) => c.toLowerCase().contains(q)) ||
-            x.explanation.toLowerCase().contains(q))
+        .where(
+          (x) =>
+              x.question.toLowerCase().contains(q) ||
+              x.choices.any((c) => c.toLowerCase().contains(q)) ||
+              x.explanation.toLowerCase().contains(q),
+        )
         .toList();
   }
 }
@@ -89,8 +90,7 @@ final categoriesProvider = FutureProvider<List<QuizCategory>>(
   (ref) => ref.watch(questionRepositoryProvider).categories(),
 );
 
-final categoryQuestionsProvider =
-    FutureProvider.family<List<Question>, String>(
+final categoryQuestionsProvider = FutureProvider.family<List<Question>, String>(
   (ref, id) => ref.watch(questionRepositoryProvider).questionsFor(id),
 );
 

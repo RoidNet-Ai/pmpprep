@@ -43,13 +43,17 @@ class Reminders {
 
   /// Asks for notification permission (Android 13+, iOS). True if allowed.
   static Future<bool> _permission() async {
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (android != null) {
       return await android.requestNotificationsPermission() ?? false;
     }
-    final ios = _plugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (ios != null) {
       return await ios.requestPermissions(alert: true, sound: true) ?? false;
     }
@@ -98,7 +102,13 @@ class Reminders {
     // Next local HH:mm, expressed as the same instant in UTC. The daily
     // repeat then keeps that instant; refresh() on each launch corrects it.
     final now = DateTime.now();
-    var at = DateTime(now.year, now.month, now.day, minutes ~/ 60, minutes % 60);
+    var at = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      minutes ~/ 60,
+      minutes % 60,
+    );
     if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
     final when = tz.TZDateTime.from(at.toUtc(), tz.UTC);
     await _plugin.zonedSchedule(

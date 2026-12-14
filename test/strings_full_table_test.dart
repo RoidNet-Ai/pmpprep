@@ -14,13 +14,22 @@ void main() {
       final keys = entry.value.keys.toSet();
       final missing = enKeys.difference(keys);
       final extra = keys.difference(enKeys);
-      expect(missing, isEmpty,
-          reason: "locale '${entry.key}' misses keys: $missing");
-      expect(extra, isEmpty,
-          reason: "locale '${entry.key}' has keys EN lacks: $extra");
+      expect(
+        missing,
+        isEmpty,
+        reason: "locale '${entry.key}' misses keys: $missing",
+      );
+      expect(
+        extra,
+        isEmpty,
+        reason: "locale '${entry.key}' has keys EN lacks: $extra",
+      );
       for (final k in keys) {
-        expect(entry.value[k]!.trim(), isNotEmpty,
-            reason: "locale '${entry.key}' key '$k' is blank");
+        expect(
+          entry.value[k]!.trim(),
+          isNotEmpty,
+          reason: "locale '${entry.key}' key '$k' is blank",
+        );
       }
     }
   });

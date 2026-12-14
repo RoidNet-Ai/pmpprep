@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/billing/billing.dart';
 import '../paywall/paywall_page.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,11 +20,16 @@ class DisclaimerPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Icon(Icons.verified_user_outlined,
-              size: 48, color: Theme.of(context).colorScheme.primary),
+          Icon(
+            Icons.verified_user_outlined,
+            size: 48,
+            color: Theme.of(context).colorScheme.primary,
+          ),
           const SizedBox(height: 16),
-          Text(context.tr('disclaimerBody'),
-              style: Theme.of(context).textTheme.bodyLarge),
+          Text(
+            context.tr('disclaimerBody'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
           const SizedBox(height: 24),
           if (!accepted)
             FilledButton(
@@ -35,9 +42,10 @@ class DisclaimerPage extends ConsumerWidget {
                 router.go('/home');
                 if (billing.gating && !firstShown) {
                   await notifier.markPaywall(first: true);
-                  router.push('/paywall',
-                      extra: const PaywallArgs(
-                          source: PaywallSource.onboarding));
+                  router.push(
+                    '/paywall',
+                    extra: const PaywallArgs(source: PaywallSource.onboarding),
+                  );
                 }
               },
               child: Text(context.tr('disclaimerAccept')),

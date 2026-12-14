@@ -14,7 +14,8 @@ class AppConfig {
   /// Free tier: full mock exams per day. Applies only when billing is
   /// configured (RevenueCat keys passed at build time).
   static const int freeMocksPerDay = 1;
-  static const bool adsEnabled = true; // banner only; IDs in core/ads/ad_config.dart
+  static const bool adsEnabled =
+      true; // banner only; IDs in core/ads/ad_config.dart
   static const bool iapEnabled = true;
 
   // Links (all external links carry UTM tracking).
@@ -26,7 +27,8 @@ class AppConfig {
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 
   // Exam rules
-  static const double passScore = 0.7; // study bar; PMI does not publish a passing percentage
+  static const double passScore =
+      0.7; // study bar; PMI does not publish a passing percentage
   static const int examTimePerQuestionSec = 77;
 
   // Daily goal options (questions/day)
