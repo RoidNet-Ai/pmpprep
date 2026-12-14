@@ -85,6 +85,18 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Fail on dart format drift
+        # Drift is invisible in a review and cheap to fix, so it fails the release build
+        # before the licenses and the compile, not after them. The pushes in this repo
+        # stay manual on purpose, so this lane is where the check can cost nothing.
+        run: |
+          files=$(git ls-files lib test integration_test test_driver 2>/dev/null | grep '\.dart$')
+          if [ -z "$files" ]; then
+            echo 'the format gate found no Dart files to check, which is a broken gate'
+            exit 1
+          fi
+          dart format --output=none --set-exit-if-changed $files
+
       - name: Accept Android Licenses
         run: yes | flutter doctor --android-licenses || true
 
