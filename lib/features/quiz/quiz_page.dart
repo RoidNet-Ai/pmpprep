@@ -464,6 +464,24 @@ class _ExplanationCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             ExplanationText(question),
+            if (question.why.length == question.choices.length) ...[
+              const SizedBox(height: 10),
+              Text(
+                context.tr('whyEachOption'),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 4),
+              for (var i = 0; i < question.choices.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    '${i == question.answerIndex ? '✓' : '✗'} '
+                    '${String.fromCharCode(65 + i)}. ${question.why[i]}',
+                    textDirection: TextDirection.ltr,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+            ],
             const SizedBox(height: 10),
             Chip(
               avatar: const Icon(Icons.menu_book_outlined, size: 16),

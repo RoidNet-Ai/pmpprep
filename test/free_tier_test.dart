@@ -63,23 +63,23 @@ void main() {
       expect(AppConfig.rewardedUnlockCount, 10);
     });
 
-    test('shipped domain sizes give 394 free and 1,097 locked', () {
-      final bank = _bank({'people': 404, 'process': 477, 'business': 266, 'agile': 344});
+    test('shipped domain sizes give 400 free and 1,600 locked', () {
+      final bank = _bank({'people': 559, 'process': 681, 'business': 386, 'agile': 374});
       final gate = FreeTierGate(bank: bank, pro: false);
       expect(gate.unlockedCount('people'), 100);
       expect(gate.unlockedCount('process'), 100);
-      expect(gate.unlockedCount('business'), 94); // ceil(266 * 0.35)
+      expect(gate.unlockedCount('business'), 100); // cap: ceil(386 * 0.35) > 100
       expect(gate.unlockedCount('agile'), 100);
-      expect(gate.totalUnlocked, 394);
-      expect(gate.totalLocked, 1097);
-      expect(gate.unlockedOnly(bank).length, 394);
+      expect(gate.totalUnlocked, 400);
+      expect(gate.totalLocked, 1600);
+      expect(gate.unlockedOnly(bank).length, 400);
       // Deterministic: the first ones in bank order, not a sample.
       expect(gate.isUnlocked(_q('people', 99)), isTrue);
       expect(gate.isKnownLocked(_q('people', 100)), isTrue);
-      expect(gate.isKnownLocked(_q('business', 94)), isTrue);
+      expect(gate.isKnownLocked(_q('business', 100)), isTrue);
     });
 
-    test('the bank that ships is gated at 394 free', () {
+    test('the bank that ships is gated at 400 free', () {
       final bank = <Question>[];
       for (final d in ['people', 'process', 'business', 'agile']) {
         final doc = jsonDecode(
@@ -89,10 +89,10 @@ void main() {
               d, Map<String, dynamic>.from(raw as Map)));
         }
       }
-      expect(bank.length, 1491);
+      expect(bank.length, 2000);
       final gate = FreeTierGate(bank: bank, pro: false);
-      expect(gate.totalUnlocked, 394);
-      expect(gate.totalLocked, 1097);
+      expect(gate.totalUnlocked, 400);
+      expect(gate.totalLocked, 1600);
     });
   });
 

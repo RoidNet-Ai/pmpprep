@@ -12,11 +12,14 @@ Arabic text keeps "PMP" in Latin script plus natural Arabic phrasing. No ad-remo
 
 ## Title EN (25/30): PMP Board: Exam Prep 2027
 ## Title AR (21/30): لوحة PMP لاختبار 2027
-## Short EN (72/80): Your PMP project board: 1,491 situational questions and a full 180 mock.
-## Short AR (70/80): لوحة مشروعك لاختبار PMP: 1,491 سؤال مواقف ومحاكاة كاملة من 180 سؤالًا.
+## Short EN (72/80): Your PMP project board: 2,000 situational questions and a full 180 mock.
+## Short AR (70/80): لوحة مشروعك لاختبار PMP: 2,000 سؤال مواقف ومحاكاة كاملة من 180 سؤالًا.
 ## Apple subtitle EN (25/30): Gantt plan, 180 mock test
 ## Apple subtitle AR (25/30): خطة جانت ومحاكاة 180 سؤال
-Full descriptions: fastlane metadata (EN + AR), identical in fastlane/
-and store/fastlane/. PMI non-affiliation and original-questions
-disclaimer in every locale; Arabic listing states questions are in
-English.
+Full descriptions: fastlane metadata (EN + AR + ES), identical in
+fastlane/ and store/fastlane/. PMI non-affiliation and
+original-questions disclaimer in every locale; Arabic and Spanish
+listings state questions are in English.
+## Title ES (25/30): PMP Board: Exam Prep 2027
+## Short ES (65/80): Tu tablero PMP: 2,000 preguntas situacionales y simulacro de 180.
+## Apple subtitle ES (25/30): Plan Gantt, simulacro 180

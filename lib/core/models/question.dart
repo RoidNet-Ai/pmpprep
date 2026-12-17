@@ -11,6 +11,7 @@ class Question {
     required this.answerIndex,
     required this.explanation,
     required this.source,
+    this.why = const [],
     this.sample = false,
   });
 
@@ -23,6 +24,10 @@ class Question {
 
   /// Human-readable source reference, e.g. "49 CFR §395.3(a)".
   final String source;
+
+  /// Per-choice rationale aligned with [choices]: why the best answer
+  /// wins and why each other choice is weaker. Empty on older items.
+  final List<String> why;
 
   /// True for the small dev fixture shipped before the full bank is ready.
   final bool sample;
@@ -42,6 +47,9 @@ class Question {
       categoryId: categoryId,
       question: question,
       choices: [for (final i in order) choices[i]],
+      why: why.length == choices.length
+          ? [for (final i in order) why[i]]
+          : why,
       answerIndex: order.indexOf(answerIndex),
       explanation: explanation,
       source: source,
@@ -58,6 +66,7 @@ class Question {
       answerIndex: json['answer'] as int,
       explanation: json['explanation'] as String,
       source: json['source'] as String,
+      why: (json['why'] as List<dynamic>? ?? const []).cast<String>(),
       sample: json['sample'] as bool? ?? false,
     );
   }

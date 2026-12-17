@@ -112,6 +112,18 @@ class ResultsPage extends ConsumerWidget {
                         outcome.config.questions[i],
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
+                      if (outcome.config.questions[i].why.length ==
+                          outcome.config.questions[i].choices.length)
+                        for (var j = 0;
+                            j < outcome.config.questions[i].choices.length;
+                            j++)
+                          Text(
+                            '${j == outcome.config.questions[i].answerIndex ? '✓' : '✗'} '
+                            '${String.fromCharCode(65 + j)}. '
+                            '${outcome.config.questions[i].why[j]}',
+                            textDirection: TextDirection.ltr,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                       const SizedBox(height: 6),
                       Text(
                         '${context.tr('sourceLabel')}: ${outcome.config.questions[i].source}',

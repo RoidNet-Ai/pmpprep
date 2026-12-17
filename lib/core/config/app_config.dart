@@ -12,8 +12,8 @@ class AppConfig {
 
   // Monetization: free tier + Pro (RevenueCat) + AdMob (5 formats).
   /// Free tier: 35% of every domain, capped at 100 questions per domain
-  /// (first in bank order). Bank 404/477/266/344 -> free 100/100/94/100
-  /// = 394 of 1,491; a rewarded ad unlocks 10 more in one domain.
+  /// (first in bank order). Bank 559/681/386/374 -> free 100/100/100/100
+  /// = 400 of 2,000; a rewarded ad unlocks 10 more in one domain.
   /// Fail-closed: no RevenueCat key / failure / offline keeps paid
   /// content locked and the free tier open; cached Pro unlocks all.
   static const double freeFractionPerDomain = 0.35;
@@ -31,7 +31,7 @@ class AppConfig {
   /// in the real paper, here they are their own practice domain and join
   /// the mock through the Process share.
   static const int fullMockQuestionCount = 180;
-  static const int fullMockDurationSec = 230 * 60;
+  static const int fullMockDurationSec = 240 * 60;
   static int? debugExamClockSec;
   static const Map<String, double> domainWeights = {
     'people': 0.33,
