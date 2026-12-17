@@ -102,7 +102,7 @@ jobs:
           cores: 4
           ram-size: 6144M
           heap-size: 1024M
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect -memory 6144 -cores 4
           script: |
             bash tool/release_proof.sh
       - uses: actions/upload-artifact@v4
