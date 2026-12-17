@@ -16,8 +16,8 @@ mkdir -p "$OUT"
 FAIL=0
 APK="${APK:-build/app/outputs/flutter-apk/app-release.apk}"
 
-shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; echo "captured $1"; }
-log_has() { adb logcat -d 2>/dev/null | grep -q "$1"; }
+shot() { timeout 20 adb exec-out screencap -p > "$OUT/$1.png" || true; echo "captured $1"; }
+log_has() { timeout 20 adb logcat -d 2>/dev/null | grep -q "$1"; }
 wait_log() {
   local pat="$1" secs="$2" label="$3" i
   for i in $(seq 1 "$secs"); do
@@ -39,7 +39,7 @@ dump_ui() {
   done
   return 1
 }
-tap_xy() { echo "tap xy $1 $2"; adb shell input tap "$1" "$2"; sleep 3; }
+tap_xy() { echo "tap xy $1 $2"; timeout 20 adb shell input tap "$1" "$2" || true; sleep 3; }
 # Tap centre of first node whose text/content-desc contains $1 (exact-ish).
 tap_text() {
   local needle="$1" xy
@@ -55,7 +55,7 @@ for m in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)
 PY
 )
   if [ -z "$xy" ]; then echo "tap_text MISS: $needle"; return 1; fi
-  echo "tap '$needle' at $xy"; adb shell input tap $xy; sleep 3; return 0
+  echo "tap '$needle' at $xy"; timeout 20 adb shell input tap $xy; sleep 3; return 0
 }
 # Tap an answer choice: the second long text block (the first is the
 # question itself), so layout changes cannot break the tap.
@@ -79,22 +79,23 @@ elif cands:
 PYEOF
 )
   if [ -z "$xy" ]; then echo "tap_choice MISS"; return 1; fi
-  echo "tap choice at $xy"; adb shell input tap $xy; sleep 2; return 0
+  echo "tap choice at $xy"; timeout 20 adb shell input tap $xy; sleep 2; return 0
 }
 close_ad() {
-  for xy in "1010 90" "1030 70" "60 90" "1010 160"; do adb shell input tap $xy || true; sleep 2; done
-  adb shell input keyevent KEYCODE_BACK || true; sleep 2
+  for xy in "1010 90" "1030 70" "60 90" "1010 160"; do timeout 20 adb shell input tap $xy || true; sleep 2; done
+  timeout 20 adb shell input keyevent KEYCODE_BACK || true; sleep 2
 }
 
-adb shell settings put global hide_error_dialogs 1 || true
-adb shell settings put global window_animation_scale 0 || true
-adb shell settings put global transition_animation_scale 0 || true
-adb shell settings put global animator_duration_scale 0 || true
-adb uninstall "$PKG" >/dev/null 2>&1 || true
-adb install "$APK" || { echo "::error::install failed"; exit 1; }
-adb logcat -c || true
-adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+timeout 20 adb shell settings put global hide_error_dialogs 1 || true
+timeout 20 adb shell settings put global window_animation_scale 0 || true
+timeout 20 adb shell settings put global transition_animation_scale 0 || true
+timeout 20 adb shell settings put global animator_duration_scale 0 || true
+timeout 60 adb uninstall "$PKG" >/dev/null 2>&1 || true
+timeout 180 adb install "$APK" || { echo "::error::install failed"; exit 1; }
+timeout 20 adb logcat -c || true
+timeout 30 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
+if ! timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then echo "::error::emulator device disappeared after launch"; exit 1; fi
 shot 01_onboarding
 # Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
 for i in 1 2 3 4; do tap_xy 885 2250; done
@@ -103,7 +104,7 @@ shot 02_disclaimer
 tap_text "I understand" || tap_xy 540 1885
 sleep 6
 shot 03_first_paywall
-adb logcat -d 2>/dev/null | grep -E 'Billing:|AdsInit:' | tail -20 || true
+timeout 20 adb logcat -d 2>/dev/null | grep -E 'Billing:|AdsInit:' | tail -20 || true
 # Close first paywall (X top-left) -> discount offer if priced, else home.
 tap_xy 70 190
 shot 04_after_close_discount_or_home
@@ -118,9 +119,9 @@ dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
 grep -oE 'text="(Board|Tasks|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
 # Rewarded entry on the board (visible before free quota ends): scroll
 # to the rewarded task card, open the locked sheet, tap watch-ad.
-adb shell input swipe 540 1700 540 700 400; sleep 2
+timeout 20 adb shell input swipe 540 1700 540 700 400; sleep 2
 shot 06b_board_scrolled
-tap_text "Watch an ad, unlock" || { adb shell input swipe 540 1700 540 700 400; sleep 2; tap_text "Watch an ad, unlock"; }
+tap_text "Watch an ad, unlock" || { timeout 20 adb shell input swipe 540 1700 540 700 400; sleep 2; tap_text "Watch an ad, unlock"; }
 sleep 2
 shot 06c_locked_sheet
 tap_text "Watch an ad" || tap_xy 540 1940
@@ -138,22 +139,22 @@ shot 09_home_after_rewarded
 # Native ad in Practice list.
 tap_xy 324 2280
 sleep 2
-adb shell input swipe 540 1800 540 500 400; sleep 2
-adb shell input swipe 540 1800 540 500 400; sleep 2
+timeout 20 adb shell input swipe 540 1800 540 500 400; sleep 2
+timeout 20 adb shell input swipe 540 1800 540 500 400; sleep 2
 wait_log "AdsInit: native loaded" 90 "native loaded" || true
 sleep 3
 shot 10_practice_native
 # Settings (WhatsApp button, no number as text).
 tap_xy 961 2280
 sleep 3
-adb shell input swipe 540 1800 540 600 400; sleep 2
+timeout 20 adb shell input swipe 540 1800 540 600 400; sleep 2
 shot 11_settings
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_settings.xml" || true
 if grep -qE '905510185488|963933025098' "$OUT/ui_settings.xml"; then echo "::error::phone number shown as text"; FAIL=1; else echo "OK: no phone number as text"; fi
 # App-open on resume after a real background stay.
 tap_xy 113 2280
-adb shell input keyevent KEYCODE_HOME; sleep 20
-adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+timeout 20 adb shell input keyevent KEYCODE_HOME; sleep 20
+timeout 30 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 wait_log "AdsInit: appopen shown" 60 "app-open shown on resume" || true
 sleep 3; shot 12_appopen_resume
 close_ad
@@ -169,9 +170,9 @@ if true; then
   # Check/Next/Finish bottom button twice. UI dumps in this loop
   # stalled earlier runs for tens of minutes.
   for q in $(seq 1 22); do
-    adb shell input tap 540 1100; sleep 1
-    adb shell input tap 540 2250; sleep 1
-    adb shell input tap 540 2250; sleep 1
+    timeout 20 adb shell input tap 540 1100; sleep 1
+    timeout 20 adb shell input tap 540 2250; sleep 1
+    timeout 20 adb shell input tap 540 2250; sleep 1
   done
   shot 13_results
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
@@ -181,12 +182,12 @@ else
   echo "::error::Random 20 entry not found"; FAIL=1
 fi
 # Launcher icon.
-adb shell input keyevent KEYCODE_HOME; sleep 3
-adb shell monkey -p com.google.android.apps.nexuslauncher -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+timeout 20 adb shell input keyevent KEYCODE_HOME; sleep 3
+timeout 20 adb shell monkey -p com.google.android.apps.nexuslauncher -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 sleep 2
-adb shell input swipe 540 2000 540 800 400; sleep 3
+timeout 20 adb shell input swipe 540 2000 540 800 400; sleep 3
 shot 15_launcher
-adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
+timeout 30 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
 grep -E 'AdsInit:|Billing:' "$OUT/logcat.txt" | tail -40 || true
 if grep -q 'FATAL EXCEPTION' "$OUT/logcat.txt"; then echo "::error::FATAL EXCEPTION"; FAIL=1; fi
 ls -la "$OUT"
