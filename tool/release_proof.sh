@@ -134,7 +134,7 @@ grep -oE 'text="(Board|Tasks|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-
 # to the rewarded task card, open the locked sheet, tap watch-ad.
 timeout 20 adb shell input swipe 540 1700 540 700 400; sleep 2
 shot 06b_board_scrolled
-tap_xy 540 610
+tap_xy 540 1080
 sleep 2
 shot 06c_locked_sheet
 tap_text "Watch an ad" || tap_xy 540 1700
@@ -184,10 +184,10 @@ if true; then
   # Check/Next/Finish bottom button twice. UI dumps in this loop
   # stalled earlier runs for tens of minutes.
   for q in $(seq 1 22); do
-    tap_choice || timeout 20 adb shell input tap 540 1100
-    tap_text "Check" || timeout 20 adb shell input tap 540 2250
-    if [ "$q" -eq 1 ]; then shot 12c_answer_explanation; fi
-    tap_text "Next" || tap_text "Finish" || timeout 20 adb shell input tap 540 2250
+    timeout 20 adb shell input tap 540 1030; sleep 2
+    timeout 20 adb shell input tap 540 2230; sleep 2
+    if [ "$q" -eq 1 ]; then shot 12c_answer_explanation; timeout 20 adb shell input swipe 540 1800 540 700 400; sleep 2; shot 12d_why_each_option; fi
+    timeout 20 adb shell input tap 540 2230; sleep 2
   done
   shot 13_results
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
