@@ -99,7 +99,7 @@ async def send_to_telegram(
                 progress_last["p"] = bucket
                 print(f"   ⬆️  {pct}% ({sent // (1024 * 1024)} / {total // (1024 * 1024)} MB)")
 
-        await client.send_file(
+        sent = await client.send_file(
             entity=target,
             file=file_path,
             caption=caption[:1024],  # Telegram caption limit
@@ -107,7 +107,37 @@ async def send_to_telegram(
             progress_callback=progress,
             force_document=True,
         )
-        print("✅ Sent to Telegram!")
+        print(f"✅ Sent to Telegram! message_id={sent.id}")
+        # Owner rule: only the newest APK of this app stays in the group.
+        # Delete older pmpprep APK documents, then verify one remains.
+        app_tag = os.environ.get("APK_APP_TAG", "pmpprep")
+        old_ids = []
+        async for msg in client.iter_messages(target, limit=500):
+            if msg.id == sent.id or not msg.document:
+                continue
+            name = ""
+            for attr in msg.document.attributes:
+                name = getattr(attr, "file_name", "") or name
+            text = (msg.message or "") + " " + name
+            if app_tag in text and ".apk" in text.lower():
+                old_ids.append(msg.id)
+        if old_ids:
+            await client.delete_messages(target, old_ids)
+            print(f"Deleted {len(old_ids)} old {app_tag} APK(s): {old_ids}")
+        remaining = []
+        async for msg in client.iter_messages(target, limit=500):
+            if not msg.document:
+                continue
+            name = ""
+            for attr in msg.document.attributes:
+                name = getattr(attr, "file_name", "") or name
+            text = (msg.message or "") + " " + name
+            if app_tag in text and ".apk" in text.lower():
+                remaining.append(msg.id)
+        print(f"Remaining {app_tag} APKs in chat: {remaining}")
+        if remaining != [sent.id]:
+            print("❌ Cleanup verification failed")
+            return 1
         return 0
     except Exception as e:  # noqa: BLE001
         print(f"❌ Telegram send failed: {e}")

@@ -1,9 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../../core/ads/rewarded_ad.dart';
 import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
+import '../../core/billing/store.dart';
+import '../../core/l10n/digits.dart';
+import '../../core/l10n/money.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 
@@ -14,9 +18,14 @@ class PaywallArgs {
   const PaywallArgs({
     this.source = PaywallSource.settings,
     this.welcome = false,
+    this.domainId,
   });
   final PaywallSource source;
   final bool welcome;
+
+  /// The domain a locked tap came from, when there is one: the paywall
+  /// then also offers the rewarded-ad unlock for that domain.
+  final String? domainId;
 }
 
 class PaywallPage extends ConsumerStatefulWidget {
@@ -30,74 +39,119 @@ class PaywallPage extends ConsumerStatefulWidget {
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   String? _selected;
 
+  @override
+  void initState() {
+    super.initState();
+    // A transient first-launch failure must not leave an empty paywall:
+    // refetch when the page opens with no plans.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final billing = ref.read(billingProvider);
+      if (billing.configured &&
+          !billing.loading &&
+          (billing.current?.plans.isEmpty ?? true)) {
+        ref.read(billingProvider.notifier).refreshOfferings();
+      }
+    });
+  }
+
   static const _order = [
+    BillingConfig.discountYearly,
+    BillingConfig.discountLifetime,
     BillingConfig.weekly,
     BillingConfig.monthly,
     BillingConfig.yearly,
     BillingConfig.lifetime,
   ];
 
-  String? _kind(Package p) {
-    final id = p.storeProduct.identifier;
-    for (final k in _order) {
-      if (id.contains(k)) return k;
-    }
-    return null;
-  }
-
-  Map<String, Package> _packages(Offering? o) {
-    final out = <String, Package>{};
+  Map<String, StorePlan> _packages(StoreOfferings? o) {
+    final out = <String, StorePlan>{};
     if (o == null) return out;
-    for (final p in o.availablePackages) {
-      final k = _kind(p);
-      if (k != null) out[k] = p;
+    for (final p in o.plans) {
+      if (_order.contains(p.kind)) out[p.kind] = p;
     }
     return out;
   }
 
-  String _defaultKind(Map<String, Package> pk) {
+  String _defaultKind(Map<String, StorePlan> pk) {
     final w = ref.read(progressProvider).testWindow;
-    if ((w == 'soon' || w == 'month') &&
-        pk.containsKey(BillingConfig.monthly)) {
+    if ((w == 'soon' || w == 'month') && pk.containsKey(BillingConfig.monthly)) {
       return BillingConfig.monthly;
     }
     if (pk.containsKey(BillingConfig.yearly)) return BillingConfig.yearly;
     return pk.keys.isEmpty ? '' : pk.keys.first;
   }
 
+  // Owner rule: closing the first paywall immediately shows the discount
+  // offer with its real discount products and prices; closing that goes
+  // home. If the discount offering has no priced plans (store has not
+  // activated them yet), never show an empty offer: go home instead.
   Future<void> _close() async {
-    final billing = ref.read(billingProvider);
-    final progress = ref.read(progressProvider);
-    final notifier = ref.read(progressProvider.notifier);
-    // One-time welcome offer when the first paywall is closed.
-    if (!widget.args.welcome &&
-        !progress.welcomeShown &&
-        billing.welcome != null &&
-        billing.welcome!.availablePackages.isNotEmpty) {
-      await notifier.markPaywall(welcome: true);
-      if (!mounted) return;
-      context.pushReplacement(
-        '/paywall',
-        extra: PaywallArgs(source: widget.args.source, welcome: true),
-      );
+    if (!mounted) return;
+    if (widget.args.welcome) {
+      context.go('/home');
       return;
     }
-    if (mounted) context.pop();
+    final billing = ref.read(billingProvider);
+    final discount = billing.welcome;
+    final hasDiscount = discount != null &&
+        discount.plans
+            .any((p) => BillingConfig.discountKinds.contains(p.kind));
+    if (hasDiscount && !billing.pro) {
+      context.pushReplacement('/paywall',
+          extra: PaywallArgs(
+              source: widget.args.source,
+              welcome: true,
+              domainId: widget.args.domainId));
+      return;
+    }
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home');
+    }
   }
 
-  String _perWeek(BuildContext context, Package p) {
-    final sp = p.storeProduct;
-    return context.tr('perWeek', {
-      'price': '${sp.currencyCode} ${(sp.price / 52).toStringAsFixed(2)}',
-    });
+  bool _watchingAd = false;
+
+  Future<void> _watchAd(String domainId) async {
+    if (_watchingAd) return;
+    setState(() => _watchingAd = true);
+    final earned = await ref.read(rewardedAdRunnerProvider)();
+    if (!mounted) return;
+    if (earned) {
+      await ref
+          .read(progressProvider.notifier)
+          .addRewardedUnlock(domainId, AppConfig.rewardedUnlockCount);
+    }
+    if (!mounted) return;
+    setState(() => _watchingAd = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          earned
+              ? context.tr('adRewardEarned',
+                  {'n': '${AppConfig.rewardedUnlockCount}'})
+              : context.tr('adUnavailable'),
+        ),
+      ),
+    );
   }
 
-  String _perMonth(BuildContext context, Package p) {
-    final sp = p.storeProduct;
-    return context.tr('perMonth', {
-      'price': '${sp.currencyCode} ${(sp.price / 12).toStringAsFixed(2)}',
-    });
+  /// The per-week and per-month notes are amounts the app works out itself, not
+  /// prices the store quoted, so they go through formatMoney: the currency decides
+  /// how many decimals there are, the reader's language decides the digits, and
+  /// the figure carries the approximate mark because the store's price is the
+  /// price the buyer is charged.
+  String _derived(BuildContext context, StorePlan p, int periods) {
+    final locale = Localizations.localeOf(context).toString();
+    return formatMoney(p.price / periods, p.currency, locale, approximate: true);
   }
+
+  String _perWeek(BuildContext context, StorePlan p) =>
+      context.tr('perWeek', {'price': _derived(context, p, 52)});
+
+  String _perMonth(BuildContext context, StorePlan p) =>
+      context.tr('perMonth', {'price': _derived(context, p, 12)});
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +168,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       _selected = _defaultKind(pk);
     }
     final sel = pk[_selected];
+    // The plan the page is acting on: the store package when one loaded, and
+    // nothing otherwise. A debug branch used to draw four invented prices here so
+    // an emulator could screenshot a selling paywall, and the frames it produced
+    // were evidence of something the app never shows. Deleted 2026-12-13: a frame
+    // that lies about the tree is worse than no frame.
+    final activeKind = sel?.kind;
+    // The store formats its own price; the app still owes the reader digits in
+    // the script they are reading. This used to happen only on the debug demo
+    // path, so a real Arabic screen showed Latin digits while every other number
+    // in the app was Arabic-Indic.
+    final langCode = Localizations.localeOf(context).languageCode;
     final headline = switch (widget.args.source) {
       PaywallSource.limit => context.tr('paywallLimitTitle'),
       PaywallSource.result => context.tr('paywallResultTitle'),
@@ -156,11 +221,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.check_circle,
-                        color: theme.colorScheme.primary,
-                        size: 20,
-                      ),
+                      Icon(Icons.check_circle,
+                          color: theme.colorScheme.primary, size: 20),
                       const SizedBox(width: 10),
                       Expanded(child: Text(context.tr(k))),
                     ],
@@ -175,10 +237,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         ? const CircularProgressIndicator()
                         : Column(
                             children: [
-                              Text(
-                                context.tr('plansUnavailable'),
-                                textAlign: TextAlign.center,
-                              ),
+                              Text(context.tr('plansUnavailable'),
+                                  textAlign: TextAlign.center),
                               const SizedBox(height: 8),
                               OutlinedButton(
                                 onPressed: () => ref
@@ -197,14 +257,16 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       selected: _selected == k,
                       onTap: () => setState(() => _selected = k),
                       title: context.tr('plan_$k'),
-                      price: pk[k]!.storeProduct.priceString,
+                      price: localizeDigits(pk[k]!.priceString, langCode),
                       note: switch (k) {
                         BillingConfig.yearly =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
-                        BillingConfig.lifetime => context.tr(
-                          'planLifetimeNote',
-                        ),
+                        BillingConfig.lifetime => context.tr('planLifetimeNote'),
                         BillingConfig.weekly => context.tr('planRenewsWeekly'),
+                        BillingConfig.discountYearly =>
+                          context.tr('planRenewsYearly'),
+                        BillingConfig.discountLifetime =>
+                          context.tr('planLifetimeNote'),
                         _ => context.tr('planRenewsMonthly'),
                       },
                       badge: k == BillingConfig.yearly
@@ -225,32 +287,46 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           }
                         },
                   child: Text(
-                    _kind(sel) == BillingConfig.yearly &&
-                            sel.storeProduct.introductoryPrice != null
+                    activeKind == BillingConfig.yearly && sel.hasIntroOffer
                         ? context.tr('ctaTrial')
                         : context.tr('ctaContinue'),
                   ),
                 ),
+              if (widget.args.domainId != null) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.ondemand_video_outlined),
+                  label: Text(context.tr('watchAdUnlock',
+                      {'n': '${AppConfig.rewardedUnlockCount}'})),
+                  onPressed: _watchingAd
+                      ? null
+                      : () => _watchAd(widget.args.domainId!),
+                ),
+              ],
               if (billing.error == 'purchase' || billing.error == 'restore')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    context.tr('purchaseFailed'),
-                    style: TextStyle(color: theme.colorScheme.error),
-                  ),
+                  child: Text(context.tr('purchaseFailed'),
+                      style: TextStyle(color: theme.colorScheme.error)),
                 ),
-              TextButton(
-                onPressed: billing.loading
-                    ? null
-                    : () => ref.read(billingProvider.notifier).restore(),
-                child: Text(context.tr('restorePurchases')),
-              ),
-              Text(
-                sel != null && _kind(sel) != BillingConfig.lifetime
-                    ? context.tr('legalSub')
-                    : context.tr('legalOneOff'),
-                style: theme.textTheme.bodySmall,
-              ),
+              // With no store there is nothing to restore, so the button would
+              // do nothing at all: leave it out instead of leaving it dead.
+              if (billing.configured)
+                TextButton(
+                  onPressed: billing.loading
+                      ? null
+                      : () => ref.read(billingProvider.notifier).restore(),
+                  child: Text(context.tr('restorePurchases')),
+                ),
+              // The terms follow the plan actually selected. With none selected
+              // there is no payment to describe, so no line is shown.
+              if (activeKind != null)
+                Text(
+                  activeKind != BillingConfig.lifetime
+                      ? context.tr('legalSub')
+                      : context.tr('legalOneOff'),
+                  style: theme.textTheme.bodySmall,
+                ),
             ],
           ),
         ),
@@ -278,6 +354,13 @@ class _PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    // On the selected card the ground is the primary container, so everything
+    // on it has to come from that pair: primary-on-primaryContainer is the
+    // same colour twice and disappears.
+    final fg = selected ? cs.onPrimaryContainer : cs.onSurface;
+    final fgSoft = selected
+        ? cs.onPrimaryContainer.withValues(alpha: 0.8)
+        : cs.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
@@ -285,9 +368,7 @@ class _PlanCard extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: selected ? cs.primary : Colors.transparent,
-            width: 2,
-          ),
+              color: selected ? cs.primary : Colors.transparent, width: 2),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -297,53 +378,56 @@ class _PlanCard extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  selected
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                  color: cs.primary,
-                ),
+                    selected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: selected ? cs.onPrimaryContainer : cs.primary),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              title,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                          ),
-                          if (badge != null) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: cs.primary,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                badge!,
+                      Row(children: [
+                        Flexible(
+                            child: Text(title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(color: fg))),
+                        if (badge != null) ...[
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                                color: selected
+                                    ? cs.onPrimaryContainer
+                                    : cs.primary,
+                                borderRadius: BorderRadius.circular(8)),
+                            child: Text(badge!,
                                 style: TextStyle(
-                                  color: cs.onPrimary,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ],
+                                    color: selected
+                                        ? cs.primaryContainer
+                                        : cs.onPrimary,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold)),
+                          ),
                         ],
-                      ),
+                      ]),
                       const SizedBox(height: 2),
-                      Text(note, style: Theme.of(context).textTheme.bodySmall),
+                      Text(note,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: fgSoft)),
                     ],
                   ),
                 ),
-                Text(price, style: Theme.of(context).textTheme.titleMedium),
+                Text(price,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: fg)),
               ],
             ),
           ),
@@ -353,30 +437,40 @@ class _PlanCard extends StatelessWidget {
   }
 }
 
-/// Shows the paywall once after the first practice result, and nothing
-/// otherwise. Place it inside a results screen.
+/// One paywall after the first finished session, never to a subscriber.
+/// Rendered invisibly on the results page; marks itself shown only after
+/// the push actually happens.
 class FirstResultPaywallTrigger extends ConsumerStatefulWidget {
   const FirstResultPaywallTrigger({super.key});
-
   @override
-  ConsumerState<FirstResultPaywallTrigger> createState() => _FrtState();
+  ConsumerState<FirstResultPaywallTrigger> createState() =>
+      _FirstResultPaywallTriggerState();
 }
 
-class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
+class _FirstResultPaywallTriggerState
+    extends ConsumerState<FirstResultPaywallTrigger> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 1800), () async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future<void>.delayed(const Duration(seconds: 1));
       if (!mounted) return;
-      final billing = ref.read(billingProvider);
       final progress = ref.read(progressProvider);
-      if (!billing.gating || progress.resultPaywallShown) return;
+      if (progress.resultPaywallShown || !progress.onboarded) return;
+      try {
+        await ref
+            .read(billingProvider.notifier)
+            .ensureReady()
+            .timeout(const Duration(seconds: 5));
+      } catch (_) {}
+      if (!mounted || !ref.read(billingProvider).gating) return;
       await ref.read(progressProvider.notifier).markPaywall(result: true);
-      if (!mounted) return;
-      context.push(
-        '/paywall',
-        extra: const PaywallArgs(source: PaywallSource.result),
-      );
+      if (mounted) {
+        context.push(
+          '/paywall',
+          extra: const PaywallArgs(source: PaywallSource.result),
+        );
+      }
     });
   }
 

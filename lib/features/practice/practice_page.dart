@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/banner_ad_bar.dart';
+import '../../core/ads/native_ad_tile.dart';
+import '../../core/billing/billing.dart';
+import '../../core/monetization/gate_provider.dart';
+import '../paywall/locked_sheet.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -19,13 +22,16 @@ class PracticePage extends ConsumerWidget {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('practiceTitle'))),
-      bottomNavigationBar: const BannerAdBar(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const _SmartModes(),
           const SizedBox(height: 8),
-          for (final c in cats) _PracticeTile(category: c),
+          for (final c in cats) ...[
+            _PracticeTile(category: c),
+            const SizedBox(height: 8),
+          ],
+          const NativeAdTile(),
         ],
       ),
     );
@@ -75,10 +81,14 @@ class _PracticeTile extends ConsumerWidget {
         ),
       );
     }
-    final unseen = questions
+    final gate = ref.watch(freeTierGateProvider);
+    final open = gate?.unlockedOnly(questions) ?? questions;
+    final locked = gate?.lockedCount(category.id) ?? 0;
+    final pro = ref.watch(billingProvider).pro;
+    final unseen = open
         .where((q) => !progress.attempts.containsKey(q.id))
         .toList();
-    final missed = questions
+    final missed = open
         .where((q) => progress.missed.contains(q.id))
         .toList();
     final answered = questions.length - unseen.length;
@@ -112,7 +122,7 @@ class _PracticeTile extends ConsumerWidget {
             runSpacing: 8,
             children: [
               FilledButton.tonal(
-                onPressed: () => _start(context, ref, questions, ''),
+                onPressed: () => _start(context, ref, open, ''),
                 child: Text(context.tr('practiceAll')),
               ),
               OutlinedButton(
@@ -143,6 +153,21 @@ class _PracticeTile extends ConsumerWidget {
               ),
             ],
           ),
+          if (!pro && locked > 0) ...[
+            const SizedBox(height: 8),
+            Text(context.tr('freeLockedCounts', {
+              'free': '${open.length}',
+              'locked': '$locked',
+            })),
+            const SizedBox(height: 4),
+            Wrap(spacing: 8, children: [
+              OutlinedButton.icon(
+                icon: const Icon(Icons.lock_open_outlined),
+                label: Text(context.tr('watchAdUnlock', {'n': '10'})),
+                onPressed: () => showLockedSheet(context, domainId: category.id),
+              ),
+            ]),
+          ],
         ],
       ),
     );
@@ -187,7 +212,9 @@ class _SmartModes extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final gate = ref.watch(freeTierGateProvider);
+    final all = gate?.unlockedOnly(bank) ?? bank;
     final progress = ref.watch(progressProvider);
 
     List<Question> hard() {
@@ -294,6 +321,7 @@ class _SmartModes extends ConsumerWidget {
             challenge(),
             mode: QuizMode.exam,
             categoryId: 'challenge',
+            proOnly: true,
             timeLimitSec: 20 * AppConfig.examTimePerQuestionSec,
           ),
         ),
@@ -307,6 +335,7 @@ class _SmartModes extends ConsumerWidget {
             context.tr('smartDiagnostic'),
             _take(all, 30),
             mode: QuizMode.exam,
+            proOnly: true,
             timeLimitSec: 30 * AppConfig.examTimePerQuestionSec,
           ),
         ),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
+import '../../core/monetization/gate_provider.dart';
 import '../../core/state/app_state.dart';
 import '../quiz/session.dart';
 
@@ -15,7 +16,9 @@ class ReviewPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final gate = ref.watch(freeTierGateProvider);
+    final all = gate?.unlockedOnly(bank) ?? bank;
     final missed = all.where((q) => progress.missed.contains(q.id)).toList();
     final bookmarked = all
         .where((q) => progress.bookmarks.contains(q.id))

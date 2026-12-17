@@ -1,1 +1,1 @@
-pmp,project management,pmbok,agile,scrum,capm,practice test,exam prep,risk,sprint
+pmp,project management,pmbok,agile,scrum,capm,practice test,exam prep,risk,sprint,mock,quiz

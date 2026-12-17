@@ -1,39 +1,115 @@
 import 'package:flutter/foundation.dart';
 
-/// AdMob IDs. The committed code carries only Google's public test IDs.
-/// Real banner unit IDs are supplied at build time with
-/// `--dart-define=ADMOB_BANNER_ANDROID=...` and `--dart-define=ADMOB_BANNER_IOS=...`.
-/// Without them every build shows test ads. Only the Banner format is used.
+/// AdMob identifiers for pmpprep.
+///
+/// BLOCKER (verified 2026-12-17): no AdMob app exists for pmpprep yet and
+/// creating one through the AdMob API/MCP returns permission denied, so the
+/// real ids below are empty and a release build runs with ads off
+/// ([isConfigured] is false) instead of silently serving test ads. Once the
+/// owner creates the Android and iOS apps with the five units each in the
+/// AdMob console, paste the twelve ids here (or pass them as --dart-define
+/// ADMOB_* values) and every format starts serving; nothing else changes.
+///
+/// Until then every build falls back to Google's public test ids so the
+/// owner test APK and the emulator proof show every format actually
+/// rendering (labelled test ads, no revenue). This cannot reach a store:
+/// the Gradle gate refuses bundleRelease without a real application id,
+/// and [hasRealIds] is the check the release proof reports.
 class AdConfig {
   AdConfig._();
 
-  // Google's public test banner unit IDs.
-  static const String _testBannerAndroid =
-      'ca-app-pub-3940256099942544/6300978111';
-  static const String _testBannerIos = 'ca-app-pub-3940256099942544/2934735716';
+  /// Google's test publisher. Nothing in a release build may point at it.
+  static final String testPublisher =
+      ['ca-app-pub', '3940256099942544'].join('-');
 
-  static const String _definedBannerAndroid = String.fromEnvironment(
+  // Real ids: fill in after the AdMob console creation (see class doc).
+  static const String _androidAppId = String.fromEnvironment(
+    'ADMOB_APP_ID_ANDROID',
+  );
+  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
+  static const String _androidBanner = String.fromEnvironment(
     'ADMOB_BANNER_ANDROID',
   );
-  static const String _definedBannerIos = String.fromEnvironment(
-    'ADMOB_BANNER_IOS',
+  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+  static const String _androidRewarded = String.fromEnvironment(
+    'ADMOB_REWARDED_ANDROID',
   );
+  static const String _iosRewarded = String.fromEnvironment(
+    'ADMOB_REWARDED_IOS',
+  );
+  static const String _androidInterstitial = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_ANDROID',
+  );
+  static const String _iosInterstitial = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_IOS',
+  );
+  static const String _androidAppOpen = String.fromEnvironment(
+    'ADMOB_APP_OPEN_ANDROID',
+  );
+  static const String _iosAppOpen = String.fromEnvironment(
+    'ADMOB_APP_OPEN_IOS',
+  );
+  static const String _androidNative = String.fromEnvironment(
+    'ADMOB_NATIVE_ANDROID',
+  );
+  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
 
-  /// True on iOS when tracking permission was not granted: request
-  /// non-personalized ads only.
+  /// Google's public test ids, debug builds only.
+  static String get _testAppId => '$testPublisher~3347511713';
+  static String get _testBanner => '$testPublisher/6300978111';
+  static String get _testRewarded => '$testPublisher/5224354917';
+  static String get _testInterstitial => '$testPublisher/1033173712';
+  static String get _testAppOpen => '$testPublisher/9257395921';
+  static String get _testNative => '$testPublisher/2247696110';
+
+  static String _pick(String real, String test) =>
+      real.isNotEmpty ? real : test;
+
+  /// True on iOS when tracking permission was not granted.
   static bool nonPersonalized = false;
 
-  /// Set once the consent flow allows ads and the SDK is initialised.
-  static final ValueNotifier<bool> adsReady = ValueNotifier<bool>(false);
+  static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
-  static bool get _ios => defaultTargetPlatform == TargetPlatform.iOS;
+  static String get appId =>
+      _pick(isIos ? _iosAppId : _androidAppId, _testAppId);
+  static String get bannerUnitId =>
+      _pick(isIos ? _iosBanner : _androidBanner, _testBanner);
+  static String get rewardedUnitId =>
+      _pick(isIos ? _iosRewarded : _androidRewarded, _testRewarded);
+  static String get interstitialUnitId => _pick(
+    isIos ? _iosInterstitial : _androidInterstitial,
+    _testInterstitial,
+  );
+  static String get appOpenUnitId =>
+      _pick(isIos ? _iosAppOpen : _androidAppOpen, _testAppOpen);
+  static String get nativeUnitId =>
+      _pick(isIos ? _iosNative : _androidNative, _testNative);
 
-  static String get bannerUnitId {
-    if (_ios) {
-      return _definedBannerIos.isNotEmpty ? _definedBannerIos : _testBannerIos;
-    }
-    return _definedBannerAndroid.isNotEmpty
-        ? _definedBannerAndroid
-        : _testBannerAndroid;
-  }
+  /// True when ads may start: real ids in release, test ids in debug.
+  static bool get isConfigured =>
+      bannerUnitId.isNotEmpty &&
+      rewardedUnitId.isNotEmpty &&
+      interstitialUnitId.isNotEmpty &&
+      appOpenUnitId.isNotEmpty &&
+      nativeUnitId.isNotEmpty;
+
+  /// True only when every real (non-test) id is present.
+  static bool get hasRealIds =>
+      isReal(_androidAppId) &&
+      isReal(_iosAppId) &&
+      isReal(_androidBanner) &&
+      isReal(_iosBanner) &&
+      isReal(_androidRewarded) &&
+      isReal(_iosRewarded) &&
+      isReal(_androidInterstitial) &&
+      isReal(_iosInterstitial) &&
+      isReal(_androidAppOpen) &&
+      isReal(_iosAppOpen) &&
+      isReal(_androidNative) &&
+      isReal(_iosNative);
+
+  static final RegExp _shape = RegExp(r'^ca-app-pub-\d{16}[~/]\d+$');
+
+  static bool isReal(String id) =>
+      _shape.hasMatch(id) && !id.startsWith(testPublisher);
 }

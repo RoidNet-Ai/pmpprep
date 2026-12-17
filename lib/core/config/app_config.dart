@@ -10,13 +10,34 @@ class AppConfig {
   static const String storeTitle = 'PMP Practice Test Prep 2027';
   static const String developerName = 'RoidNet';
 
-  // Monetization: AdMob banner on Home and Practice.
-  /// Free tier: full mock exams per day. Applies only when billing is
-  /// configured (RevenueCat keys passed at build time).
+  // Monetization: free tier + Pro (RevenueCat) + AdMob (5 formats).
+  /// Free tier: 35% of every domain, capped at 100 questions per domain
+  /// (first in bank order). Bank 404/477/266/344 -> free 100/100/94/100
+  /// = 394 of 1,491; a rewarded ad unlocks 10 more in one domain.
+  /// Fail-closed: no RevenueCat key / failure / offline keeps paid
+  /// content locked and the free tier open; cached Pro unlocks all.
+  static const double freeFractionPerDomain = 0.35;
+  static const int freeCapPerDomain = 100;
+  static const int rewardedUnlockCount = 10;
+
+  /// Free tier: full mock exams per day, drawn from the unlocked pool.
   static const int freeMocksPerDay = 1;
-  static const bool adsEnabled =
-      true; // banner only; IDs in core/ads/ad_config.dart
+  static const bool adsEnabled = true; // ids in core/ads/ad_config.dart
   static const bool iapEnabled = true;
+
+  /// Full mock: the real paper shape, 180 questions. Domain weights of
+  /// the July 2026 exam outline: People 33%, Process 41%, Business
+  /// Environment 26%; Agile & Hybrid questions ride inside those domains
+  /// in the real paper, here they are their own practice domain and join
+  /// the mock through the Process share.
+  static const int fullMockQuestionCount = 180;
+  static const int fullMockDurationSec = 230 * 60;
+  static int? debugExamClockSec;
+  static const Map<String, double> domainWeights = {
+    'people': 0.33,
+    'process': 0.41,
+    'business': 0.26,
+  };
 
   // Links (all external links carry UTM tracking).
   static const String website =
@@ -51,7 +72,6 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final waName = appName;

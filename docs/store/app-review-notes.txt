@@ -1,0 +1,44 @@
+PMP Prep - App Review Notes
+
+Purpose and audience: offline practice questions for adults preparing
+for the PMP certification exam. Original situational questions written
+by RoidNet, aligned to the public PMP Exam Content Outline (People,
+Process, Business Environment, plus Agile & Hybrid practice). Every
+question has an explanation and a domain reference.
+
+Not affiliated: This is an independent study app. It is not affiliated
+with, sponsored by, or endorsed by the Project Management Institute
+(PMI). PMP and PMBOK are registered marks of PMI. The questions are
+original practice material, not official or real exam questions. This
+disclaimer is shown in onboarding, in Settings, and in the store
+description.
+
+Access: no account, no login, no demo credentials. On first launch:
+onboarding (study track, focus domains, daily goal), then the
+disclaimer screen, then one paywall (close with the X to reach the
+discount offer, close again to reach Home). Free tier: 394 questions
+open (35% per category, cap 100), one timed mock per day from the free
+pool, full 180-question mock included. Locked questions show a lock
+sheet with two ways through: Pro, or a rewarded ad unlocking 10 more
+in that category.
+
+Paid content: Pro unlocks all 1,491 questions, challenge and
+diagnostic modes, unlimited mocks, and removes all ads.
+- pro_weekly / pro_monthly / pro_yearly: auto-renewing subscriptions,
+  unlock Pro while active.
+- pro_yearly_discount: discounted yearly subscription shown after the
+  first paywall is closed.
+- pro_lifetime: one-time non-consumable, Pro forever.
+- pro_lifetime_discount: discounted lifetime shown on the discount
+  offer.
+Restore Purchases is on the paywall and in Settings.
+
+External services: RevenueCat (purchases/entitlement), Google AdMob
+(banner, interstitial, app-open, native, rewarded; UMP consent in
+EEA/UK; ATT prompt on iOS before the ads SDK starts, non-personalized
+ads when not authorized). No backend, no analytics account, progress
+is stored only on the device. WhatsApp button in Settings opens a chat
+with the developer; no phone number is displayed.
+
+Regional differences: none in content. UI in English, Spanish and
+Arabic (RTL). Prices are localized by the store.
