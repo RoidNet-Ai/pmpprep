@@ -54,6 +54,15 @@ class AppTheme {
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
+      navigationBarTheme: const NavigationBarThemeData(height: 60),
+    );
+  }
+
+  /// Locale pass: Arabic gets a touch more line height for readability.
+  static ThemeData forLocale(ThemeData base, Locale locale) {
+    if (locale.languageCode != 'ar') return base;
+    return base.copyWith(
+      textTheme: base.textTheme.apply(heightFactor: 1.15),
     );
   }
 }

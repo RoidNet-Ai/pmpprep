@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
+import '../../core/monetization/gate_provider.dart';
 import '../quiz/session.dart';
 
 class SearchPage extends ConsumerStatefulWidget {
@@ -24,7 +25,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       _query = q;
       _searching = true;
     });
-    final results = await ref.read(questionRepositoryProvider).search(q);
+    final found = await ref.read(questionRepositoryProvider).search(q);
+    final gate = ref.read(freeTierGateProvider);
+    // Locked questions are not readable through search: they are left
+    // out entirely, so search cannot leak paid content.
+    final results = gate?.unlockedOnly(found) ?? found;
     if (mounted) {
       setState(() {
         _results = results;

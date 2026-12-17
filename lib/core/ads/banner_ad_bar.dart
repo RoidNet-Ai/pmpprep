@@ -4,12 +4,14 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../billing/billing.dart';
-import '../config/app_config.dart';
 import 'ad_config.dart';
+import 'ads_init.dart';
 
-/// Adaptive banner for the bottom of a screen. Collapses to nothing when ads
-/// are disabled, unsupported (web) or while no ad has loaded, so the layout
-/// never shows an empty box.
+/// The app's banner, directly above the bottom navigation bar.
+///
+/// It collapses to nothing until an ad has actually loaded, so a build with
+/// ads off, no consent, no fill or no network leaves no empty box behind. Only
+/// the Banner placement is used.
 class BannerAdBar extends ConsumerStatefulWidget {
   const BannerAdBar({super.key});
 
@@ -21,60 +23,86 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   BannerAd? _ad;
   bool _loaded = false;
   bool _requested = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_requested || !AppConfig.adsEnabled || kIsWeb) return;
-    _requested = true;
-    // Consent first: wait until the consent flow lets ads start.
-    if (AdConfig.adsReady.value) {
-      _load();
-    } else {
-      AdConfig.adsReady.addListener(_onReady);
-    }
-  }
-
-  void _onReady() {
-    if (AdConfig.adsReady.value) {
-      AdConfig.adsReady.removeListener(_onReady);
-      if (mounted) _load();
-    }
-  }
+  int _retries = 0;
 
   Future<void> _load() async {
-    final width = MediaQuery.of(context).size.width.truncate();
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
-    if (size == null || !mounted) return;
-    final ad = BannerAd(
-      adUnitId: AdConfig.bannerUnitId,
-      size: size,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
-      listener: BannerAdListener(
-        onAdLoaded: (_) {
-          if (mounted) setState(() => _loaded = true);
-        },
-        onAdFailedToLoad: (ad, _) => ad.dispose(),
-      ),
-    );
-    _ad = ad;
-    await ad.load();
+    if (_requested || !mounted || kIsWeb) return;
+    _requested = true;
+    try {
+      // A fixed 320x50 banner, not an anchored adaptive one. The adaptive size
+      // comes from a platform call made before the request, and a device run that
+      // drew no ad also logged nothing at all after ready: exactly what a call
+      // that hangs or throws there looks like from the outside. A fixed size has
+      // nothing to hang on.
+      const chosen = AdSize.banner;
+      final ad = BannerAd(
+        adUnitId: AdConfig.bannerUnitId,
+        size: chosen,
+        request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+        listener: BannerAdListener(
+          onAdLoaded: (_) {
+            debugPrint(
+              '${AdsInit.logTag}: banner loaded ${_ad?.size.width}x${_ad?.size.height}',
+            );
+            if (mounted) setState(() => _loaded = true);
+          },
+          onAdFailedToLoad: (ad, error) {
+            debugPrint(
+              '${AdsInit.logTag}: banner ${error.code} ${error.message}',
+            );
+            ad.dispose();
+            // No-fill is transient: retry a few times instead of leaving
+            // the session bannerless (emulator proof hit exactly this).
+            if (mounted && _retries < 5) {
+              _retries++;
+              _requested = false;
+              Future.delayed(
+                  Duration(seconds: 10 * _retries), () {
+                if (mounted) _load();
+              });
+            }
+          },
+        ),
+      );
+      _ad = ad;
+      debugPrint(
+        '${AdsInit.logTag}: banner requesting ${AdConfig.bannerUnitId}',
+      );
+      await ad.load();
+    } catch (e) {
+      debugPrint('${AdsInit.logTag}: banner load threw $e');
+    }
   }
 
   @override
   void dispose() {
-    AdConfig.adsReady.removeListener(_onReady);
     _ad?.dispose();
     super.dispose();
   }
 
   @override
+  void initState() {
+    super.initState();
+    // Awaited, not listened for: the device run showed the flag going true
+    // while the banner sat at nothing, so the banner waits on a Future.
+    AdsInit.whenReady().then((_) {
+      if (mounted) _load();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // A subscriber never sees the banner.
     if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
+    // Sits directly above the bottom navigation bar (see _Shell in
+    // app.dart), which owns the bottom safe-area inset; the banner only
+    // centres itself on the bar's surface colour.
+    return Container(
+      color: Theme.of(context).colorScheme.surface,
+      alignment: Alignment.center,
+      height: ad.size.height.toDouble(),
       child: SizedBox(
         width: ad.size.width.toDouble(),
         height: ad.size.height.toDouble(),

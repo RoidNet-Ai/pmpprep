@@ -17,6 +17,7 @@ void main() {
       'progress_v1': jsonEncode({
         'onboarded': true,
         'disclaimerAccepted': true,
+        'firstPaywallShown': true,
         'localeCode': 'en',
       }),
     });

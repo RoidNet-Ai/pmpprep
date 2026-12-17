@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/l10n/explanation_text.dart';
@@ -32,6 +33,7 @@ class ResultsPage extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const FirstResultPaywallTrigger(),
+          const _InterstitialOnResults(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(20),
@@ -149,4 +151,30 @@ class ResultsPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+
+/// Interstitial at the natural break after a finished session. The
+/// fullscreen manager enforces its own spacing and never shows to Pro.
+class _InterstitialOnResults extends ConsumerStatefulWidget {
+  const _InterstitialOnResults();
+  @override
+  ConsumerState<_InterstitialOnResults> createState() =>
+      _InterstitialOnResultsState();
+}
+
+class _InterstitialOnResultsState
+    extends ConsumerState<_InterstitialOnResults> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) FullScreenAds.maybeShowInterstitial();
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }

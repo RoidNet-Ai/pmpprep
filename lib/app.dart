@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/banner_ad_bar.dart';
+import 'core/ads/fullscreen_ads.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
@@ -13,6 +16,7 @@ import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
 import 'core/billing/billing.dart';
+import 'core/debug/shot_mode.dart';
 import 'features/practice/practice_page.dart';
 import 'features/quiz/quiz_page.dart';
 import 'features/quiz/results_page.dart';
@@ -73,17 +77,31 @@ final _router = GoRouter(
   ],
 );
 
+/// The app's router, exposed so a test can open a screen without depending on
+/// a tap that a rebuild can move out from under it.
+GoRouter get appRouter => _router;
+
 class CdlPrepApp extends ConsumerWidget {
   const CdlPrepApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    ref.watch(billingProvider); // starts billing; ads and limits follow it
+    final billing = ref.watch(billingProvider); // starts billing; ads follow
+    FullScreenAds.premium = billing.pro;
     final mode = switch (progress.themeCode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
+    };
+    // No ad on the way in: the banner lives in the shell above the bottom
+    // navigation bar (see _Shell), and an app-open ad may only land on a
+    // main tab past the first-run gate, never on onboarding or the paywall.
+    final pastFirstRun = progress.onboarded && progress.disclaimerAccepted;
+    FullScreenAds.canShowAppOpen = () {
+      final loc = _router.routeInformationProvider.value.uri.path;
+      const tabs = {'/home', '/practice', '/exam', '/review', '/settings'};
+      return pastFirstRun && tabs.contains(loc);
     };
     return MaterialApp.router(
       routerConfig: _router,
@@ -97,7 +115,13 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => _FirstRunGate(child: child!),
+      builder: (context, child) => Theme(
+        data: AppTheme.forLocale(
+          Theme.of(context),
+          Localizations.localeOf(context),
+        ),
+        child: _FirstRunGate(child: child!),
+      ),
     );
   }
 }
@@ -107,9 +131,15 @@ class _FirstRunGate extends ConsumerWidget {
   const _FirstRunGate({required this.child});
   final Widget child;
 
+  /// One fallback attempt per run for installs whose one-shot paywall was
+  /// burned by the old disclaimer race (flag never marked, popup never
+  /// shown). The disclaimer path remains the primary trigger.
+  static bool _fallbackTried = false;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
+    final shotRoute = debugShotRoute;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // The builder context sits above the Router, so
       // GoRouter.of(context) throws here; use the instance.
@@ -122,21 +152,53 @@ class _FirstRunGate extends ConsumerWidget {
           loc != '/disclaimer' &&
           loc != '/onboarding') {
         router.go('/disclaimer');
+      } else if (progress.onboarded &&
+          progress.disclaimerAccepted &&
+          !progress.firstPaywallShown &&
+          !_fallbackTried &&
+          const {'/home', '/practice', '/exam', '/review', '/settings'}
+              .contains(loc)) {
+        _fallbackTried = true;
+        final container = ProviderScope.containerOf(context);
+        () async {
+          try {
+            await container
+                .read(billingProvider.notifier)
+                .ensureReady()
+                .timeout(const Duration(seconds: 10));
+          } catch (_) {}
+          if (!container.read(billingProvider).gating) return;
+          router.push('/paywall',
+              extra:
+                  const PaywallArgs(source: PaywallSource.onboarding));
+          await container
+              .read(progressProvider.notifier)
+              .markPaywall(first: true);
+        }();
+      } else if (kDebugMode &&
+          progress.onboarded &&
+          progress.disclaimerAccepted &&
+          shotRoute != null) {
+        // Debug screenshot run: open the requested screen once, then forget it
+        // so the normal back stack behaves. The kDebugMode guard is the rule,
+        // not the flag: a release build never registers this route.
+        clearShotRoute();
+        router.push(shotRoute);
       }
     });
     return child;
   }
 }
 
-class _Shell extends StatefulWidget {
+class _Shell extends ConsumerStatefulWidget {
   const _Shell({required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  State<_Shell> createState() => _ShellState();
+  ConsumerState<_Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<_Shell> {
+class _ShellState extends ConsumerState<_Shell> {
   DateTime? _lastBack;
   StatefulNavigationShell get shell => widget.shell;
 
@@ -166,35 +228,47 @@ class _ShellState extends State<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
-              label: context.tr('tabHome'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.school_outlined),
-              selectedIcon: const Icon(Icons.school),
-              label: context.tr('tabPractice'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.timer_outlined),
-              selectedIcon: const Icon(Icons.timer),
-              label: context.tr('tabExam'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.replay_outlined),
-              selectedIcon: const Icon(Icons.replay),
-              label: context.tr('tabReview'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: context.tr('tabSettings'),
+        // The banner sits ABOVE the bottom navigation bar, in the same
+        // column, so it can never render under the tab buttons. It
+        // collapses to nothing until an ad loads and for subscribers.
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (ref.watch(progressProvider).onboarded &&
+                ref.watch(progressProvider).disclaimerAccepted)
+              const BannerAdBar(),
+            NavigationBar(
+              height: 60,
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) =>
+                  shell.goBranch(i, initialLocation: i == shell.currentIndex),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home),
+                  label: context.tr('tabHome'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.school_outlined),
+                  selectedIcon: const Icon(Icons.school),
+                  label: context.tr('tabPractice'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.timer_outlined),
+                  selectedIcon: const Icon(Icons.timer),
+                  label: context.tr('tabExam'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.replay_outlined),
+                  selectedIcon: const Icon(Icons.replay),
+                  label: context.tr('tabReview'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings),
+                  label: context.tr('tabSettings'),
+                ),
+              ],
             ),
           ],
         ),

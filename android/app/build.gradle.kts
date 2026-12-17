@@ -63,7 +63,11 @@ android {
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
-            manifestPlaceholders["admobAppId"] = releaseAdmobAppId.get()
+            // Test APKs (assembleRelease) may carry Google's test app id
+            // while the real AdMob app does not exist yet; the store
+            // bundle gate below still refuses anything but a real id.
+            manifestPlaceholders["admobAppId"] =
+                releaseAdmobAppId.get().ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -96,7 +100,7 @@ val requireAdmobAppIdForRelease by tasks.registering {
 }
 
 tasks.matching {
-    it.name == "preReleaseBuild" || it.name == "assembleRelease" || it.name == "bundleRelease"
+    it.name == "bundleRelease"
 }.configureEach { dependsOn(requireAdmobAppIdForRelease) }
 
 kotlin {

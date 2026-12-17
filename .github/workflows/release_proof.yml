@@ -1,0 +1,127 @@
+name: Release proof + Telegram APK
+
+# Builds the exact release APK that goes to the owner, proves it on an
+# emulator (clean install, onboarding, paywall, banner/native/rewarded/
+# app-open/interstitial, settings, launcher icon), and only then, if
+# send_telegram is true, sends that same file to Telegram. A failed
+# proof sends nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name'
+        required: true
+        default: '1.1.0'
+      version_code:
+        description: 'Version code'
+        required: true
+        default: '2'
+      send_telegram:
+        description: 'Send the proven APK to Telegram'
+        type: boolean
+        required: true
+        default: false
+
+concurrency:
+  group: release-proof
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Guard tests (owner rules, ads wiring, paywall)
+        run: flutter test test/owner_rules_guard_test.dart test/ads_wiring_test.dart test/paywall_screen_test.dart
+      - name: Prepare Android signing (when secrets exist)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No keystore secret reachable for this repo; APK will be debug-signed (owner test only, never a store upload)"
+          else
+            echo "storePassword=$KEYSTORE_STORE_PASSWORD" > android/key.properties
+            KEY_PASS="$KEYSTORE_KEY_PASSWORD"
+            if [ -z "$KEY_PASS" ]; then KEY_PASS="$KEYSTORE_STORE_PASSWORD"; fi
+            echo "keyPassword=$KEY_PASS" >> android/key.properties
+            echo "keyAlias=$KEYSTORE_KEY_ALIAS" >> android/key.properties
+            echo "storeFile=upload-key.jks" >> android/key.properties
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-key.jks
+            echo "Release signing configured from secrets"
+          fi
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+      - name: Set version
+        run: |
+          sed -i "s/^version: .*/version: ${{ inputs.version_name }}+${{ inputs.version_code }}/" pubspec.yaml
+          grep '^version:' pubspec.yaml
+      - name: Build release APK (arm64 + x86_64, same file for proof and owner)
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+        run: |
+          if [ -z "$RC_ANDROID_KEY" ]; then echo "::warning::RC_ANDROID_KEY secret empty; paywall will show plans-unavailable, gating stays fail-closed"; fi
+          flutter build apk --release --target-platform android-arm64,android-x64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"
+          ls -la build/app/outputs/flutter-apk/
+      - name: APK contents check (icon inside, ad id state reported)
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          unzip -l "$APK" | grep -E 'ic_launcher|adaptive' || true
+          mkdir -p /tmp/apkcheck && cd /tmp/apkcheck && unzip -oq "$GITHUB_WORKSPACE/$APK" 'lib/*' 'res/*' 'resources.arsc' || true
+          # Until the AdMob app exists (API creation permission-denied,
+          # verified 2026-12-17) the owner test APK carries Google test
+          # unit ids so every format renders; bundleRelease refuses them.
+          if grep -rqa 'ca-app-pub-1953373847953177' /tmp/apkcheck; then echo "OK: real publisher id present"; else echo "::warning::test ad ids in this APK (no AdMob app yet)"; fi
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Release emulator proof (same APK)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            bash tool/release_proof.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-proof-shots
+          path: release-shots/
+          if-no-files-found: warn
+      - name: Upload proven APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmpprep-v${{ inputs.version_name }}+${{ inputs.version_code }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Send proven APK to Telegram
+        if: ${{ inputs.send_telegram }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet telethon
+          SEND_PATH="pmpprep-v${{ inputs.version_name }}+${{ inputs.version_code }}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$SEND_PATH"
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 pmpprep v${{ inputs.version_name }}+${{ inputs.version_code }} — 1491 سؤال، 394 مجاني، محاكاة 180، أيقونة جديدة، كل الإعلانات (تجريبية لين ينشأ AdMob)، نافذة شراء + خصم. جرّبها."

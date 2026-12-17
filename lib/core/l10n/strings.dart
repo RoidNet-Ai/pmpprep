@@ -246,7 +246,7 @@ class Strings {
       'legalSub': 'Weekly, monthly and yearly plans renew automatically at the price shown until you cancel. Payment is charged to your store account. If it includes a free trial, you are charged when the trial ends unless you cancel before. The store shows the trial length and the charge date before you confirm. Manage or cancel any time in your store account settings.',
       'legalOneOff':
           'One-time payment charged to your store account. It does not renew.',
-      'welcomeOffer': 'One-time welcome offer',
+      'welcomeOffer': 'Special discount offer',
       'proUpgrade': 'Upgrade to Pro',
       'proActive': 'Pro is active',
       'examSuffix': 'exam',
@@ -256,10 +256,24 @@ class Strings {
       'cat_process': 'Process',
       'cat_business': 'Business Environment',
       'cat_agile': 'Agile & Hybrid',
+      'examFullMock': 'Full mock: 180 questions',
+      'examFullMockNote': 'Like the real paper: 180 questions, 230 minutes, weighted People 33%, Process 41%, Business Environment 26%.',
+      'planRenewsYearly': 'Renews every year until cancelled',
+      'plan_pro_yearly_discount': 'Yearly (discount)',
+      'plan_pro_lifetime_discount': 'Lifetime (discount)',
+      'lockedTitle': 'This is locked in the free tier',
+      'lockedBody': '{free} of {total} questions in this category are open. {locked} are locked.',
+      'lockedProBody': 'This mode is part of Pro. Free keeps about 100 questions in every category and one mock exam a day.',
+      'freeLockedCounts': '{free} free · {locked} locked',
+      'lockedCount': '{locked} locked',
+      'unlockWithPro': 'Unlock everything with Pro',
+      'watchAdUnlock': 'Watch an ad, unlock {n} more in this category',
+      'adUnavailable': 'No ad is available right now. Nothing was unlocked.',
+      'adRewardEarned': '{n} more questions unlocked in this category.',
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
-      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across the four PMP domains: People, Process, Business Environment and Agile.
+      'whatsNewBody': '''This release grows the question bank to 1,491 original practice questions across the four PMP domains: People, Process, Business Environment and Agile.
 
 Every question carries its own explanation and a source reference to the exam content outline or PMBOK topic it aligns with.
 
@@ -502,10 +516,24 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'cat_process': 'Procesos',
       'cat_business': 'Entorno de negocio',
       'cat_agile': 'Agile e híbrido',
+      'examFullMock': 'Simulacro completo: 180 preguntas',
+      'examFullMockNote': 'Como el examen real: 180 preguntas, 230 minutos, Personas 33%, Procesos 41%, Entorno de negocio 26%.',
+      'planRenewsYearly': 'Se renueva cada ano hasta que cancelas',
+      'plan_pro_yearly_discount': 'Anual (descuento)',
+      'plan_pro_lifetime_discount': 'De por vida (descuento)',
+      'lockedTitle': 'Esto está bloqueado en el nivel gratuito',
+      'lockedBody': '{free} de {total} preguntas de esta categoría están abiertas. {locked} están bloqueadas.',
+      'lockedProBody': 'Este modo es parte de Pro. Gratis incluye unas 100 preguntas en cada categoría y un simulacro al día.',
+      'freeLockedCounts': '{free} gratis · {locked} bloqueadas',
+      'lockedCount': '{locked} bloqueadas',
+      'unlockWithPro': 'Desbloquea todo con Pro',
+      'watchAdUnlock': 'Mira un anuncio y desbloquea {n} más en esta categoría',
+      'adUnavailable': 'No hay ningún anuncio disponible ahora. No se desbloqueó nada.',
+      'adRewardEarned': '{n} preguntas más desbloqueadas en esta categoría.',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
       'settingsWhatsNew': '''Novedades''',
       'whatsNewTitle': '''Novedades''',
-      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en los cuatro dominios PMP: Personas, Procesos, Entorno de Negocio y Agile.
+      'whatsNewBody': '''Esta version amplia el banco a 1,491 preguntas de practica originales en los cuatro dominios PMP: Personas, Procesos, Entorno de Negocio y Agile.
 
 Cada pregunta incluye su explicacion y una referencia al temario oficial o al tema del PMBOK con el que se alinea.
 
@@ -745,11 +773,25 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'cat_process': 'العمليات',
       'cat_business': 'بيئة الأعمال',
       'cat_agile': 'أجايل والهجين',
+      'examFullMock': 'محاكاة كاملة: 180 سؤالًا',
+      'examFullMockNote': 'مثل الاختبار الحقيقي: 180 سؤالًا في 230 دقيقة، الأشخاص 33% والعمليات 41% وبيئة الأعمال 26%.',
+      'planRenewsYearly': 'يتجدد كل سنة حتى تلغيه',
+      'plan_pro_yearly_discount': 'سنوي (خصم)',
+      'plan_pro_lifetime_discount': 'مدى الحياة (خصم)',
+      'lockedTitle': 'هذا مقفل في المستوى المجاني',
+      'lockedBody': '{free} من {total} سؤال في هذا القسم مفتوحة، و{locked} مقفلة.',
+      'lockedProBody': 'هذا الوضع جزء من «برو». المجاني يشمل نحو 100 سؤال في كل قسم ومحاكاة واحدة يوميًا.',
+      'freeLockedCounts': '{free} مجاني · {locked} مقفل',
+      'lockedCount': '{locked} مقفل',
+      'unlockWithPro': 'افتح كل شيء مع «برو»',
+      'watchAdUnlock': 'شاهد إعلانًا وافتح {n} أسئلة إضافية في هذا القسم',
+      'adUnavailable': 'لا يوجد إعلان متاح الآن. لم يُفتح شيء.',
+      'adRewardEarned': 'فُتحت {n} أسئلة إضافية في هذا القسم.',
       'questionsEnglishNote':
           'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
-      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر مجالات PMP الاربعة: الاشخاص والعمليات وبيئة الاعمال واجايل.
+      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 1,491 سؤال تدريبي اصلي عبر مجالات PMP الاربعة: الاشخاص والعمليات وبيئة الاعمال واجايل.
 
 كل سؤال يحمل شرحه الخاص ومرجعا الى مخطط محتوى الامتحان او موضوع PMBOK الذي يتوافق معه.
 

@@ -3,21 +3,21 @@
     {
       "id": "people",
       "title": "People",
-      "subtitle": "42% of the exam",
+      "subtitle": "33% of the exam",
       "icon": "groups",
       "endorsement": false
     },
     {
       "id": "process",
       "title": "Process",
-      "subtitle": "50% of the exam",
+      "subtitle": "41% of the exam",
       "icon": "account_tree",
       "endorsement": false
     },
     {
       "id": "business",
       "title": "Business Environment",
-      "subtitle": "8% of the exam",
+      "subtitle": "26% of the exam",
       "icon": "domain",
       "endorsement": false
     },
