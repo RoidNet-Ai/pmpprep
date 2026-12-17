@@ -5,7 +5,29 @@ import 'package:material_ui/material_ui.dart';
 /// [AppColors.wrong] or [AppColors.warning], which return a shade that
 /// meets WCAG AA (>= 4.5:1) against the current theme's surfaces.
 class AppColors {
-  static const Color seed = Color(0xFF1A237E); // navy
+  static const Color seed = Color(0xFF3730A3); // indigo 800
+
+  // Project-board identity: corporate indigo/violet with an amber
+  // critical path. Every domain owns one accent, like a work package
+  // colour on a kanban board.
+  static const Color indigo = Color(0xFF3730A3);
+  static const Color indigoDeep = Color(0xFF1E1B4B);
+  static const Color violet = Color(0xFF7C3AED);
+  static const Color amber = Color(0xFFF59E0B);
+  static const Color amberDeep = Color(0xFFB45309);
+  static const List<Color> domainAccents = [
+    Color(0xFF4F46E5), // people: indigo
+    Color(0xFF7C3AED), // process: violet
+    Color(0xFFB45309), // business: amber deep
+    Color(0xFF0F766E), // agile: teal
+  ];
+  static Color accentFor(String categoryId) => switch (categoryId) {
+        'people' => domainAccents[0],
+        'process' => domainAccents[1],
+        'business' => domainAccents[2],
+        'agile' => domainAccents[3],
+        _ => indigo,
+      };
 
   // Light-theme shades: AA on surface (#F7F9FE) and cards.
   static const Color _correctLight = Color(0xFF1B7340); // 5.6:1 / 5.0:1
@@ -40,21 +62,62 @@ class AppTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.seed,
       brightness: brightness,
+    ).copyWith(
+      primary: brightness == Brightness.light
+          ? AppColors.indigo
+          : const Color(0xFFA5B4FC),
+      secondary: brightness == Brightness.light
+          ? AppColors.violet
+          : const Color(0xFFC4B5FD),
+      tertiary: AppColors.amber,
     );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      // Task-card shape: medium corners and a visible outline, like a
+      // card pinned on a board — not the soft 16px generic tile.
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        color: scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
       ),
       appBarTheme: const AppBarTheme(centerTitle: false),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
-      navigationBarTheme: const NavigationBarThemeData(height: 60),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 60,
+        indicatorColor: AppColors.amber.withValues(alpha: 0.28),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => TextStyle(
+            fontSize: 13,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w800
+                : FontWeight.w600,
+          ),
+        ),
+      ),
     );
   }
 

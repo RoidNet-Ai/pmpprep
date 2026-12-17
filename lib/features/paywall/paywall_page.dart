@@ -10,6 +10,8 @@ import '../../core/l10n/digits.dart';
 import '../../core/l10n/money.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/project_board.dart';
 
 /// Where the paywall was opened from. Only used to pick the headline.
 enum PaywallSource { onboarding, result, limit, settings }
@@ -207,9 +209,102 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Chip(label: Text(context.tr('welcomeOffer'))),
                 ),
-              Text(headline, style: theme.textTheme.headlineSmall),
-              const SizedBox(height: 6),
-              Text(context.tr('paywallSub'), style: theme.textTheme.bodyMedium),
+              // Project-board header: Pro opens the whole schedule.
+              Container(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      AppColors.indigoDeep,
+                      AppColors.indigo,
+                      AppColors.violet,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.view_kanban, color: Colors.white),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            headline,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      context.tr('paywallSub'),
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.92),
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    GanttChart(
+                      today: 0.3,
+                      height: 96,
+                      rows: const [
+                        GanttRow(
+                          start: 0,
+                          end: 0.55,
+                          progress: 1,
+                          color: Color(0xFFA5B4FC),
+                        ),
+                        GanttRow(
+                          start: 0.14,
+                          end: 0.69,
+                          progress: 0.6,
+                          color: Color(0xFFC4B5FD),
+                        ),
+                        GanttRow(
+                          start: 0.28,
+                          end: 0.83,
+                          progress: 0.3,
+                          color: AppColors.amber,
+                        ),
+                        GanttRow(
+                          start: 0.42,
+                          end: 0.97,
+                          progress: 0,
+                          color: Color(0xFF5EEAD4),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.diamond,
+                          size: 16,
+                          color: AppColors.amber,
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            context.tr('boardMilestone'),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 16),
               for (final k in [
                 'paywallB1',

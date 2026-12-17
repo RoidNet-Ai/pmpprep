@@ -78,6 +78,19 @@ void main() {
     expect(billing, contains('pro_lifetime_discount'));
   });
 
+  test('project-board identity: Gantt, kanban and task cards on Home', () {
+    final home = read('lib/features/home/home_page.dart');
+    expect(home, contains('GanttChart'));
+    expect(home, contains('KanbanColumn'));
+    expect(home, contains('TaskCard'));
+    final board = read('lib/core/widgets/project_board.dart');
+    expect(board, contains('MilestoneSteps'));
+    expect(read('lib/features/onboarding/onboarding_page.dart'),
+        contains('MilestoneSteps'));
+    expect(read('lib/features/paywall/paywall_page.dart'),
+        contains('GanttChart'));
+  });
+
   test('rewarded entry visible on Home before free quota ends', () {
     expect(read('lib/features/home/home_page.dart'), contains('_RewardedCard'));
   });
