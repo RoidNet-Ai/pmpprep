@@ -95,7 +95,7 @@ grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[
 tap_xy 540 1010
 sleep 2
 shot 06b_locked_sheet
-tap_text "Watch an ad" || tap_xy 540 2050
+tap_text "Watch an ad" || tap_xy 540 1940
 if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
@@ -135,7 +135,7 @@ tap_xy 540 495
 if true; then
   shot 12b_quiz_start
   for q in $(seq 1 25); do
-    adb shell input tap 540 670; sleep 1
+    adb shell input tap 540 850; sleep 1
     adb shell input tap 540 2250; sleep 1
     adb shell input tap 540 2250; sleep 1
   done
