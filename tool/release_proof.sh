@@ -137,7 +137,7 @@ shot 06b_board_scrolled
 tap_xy 540 610
 sleep 2
 shot 06c_locked_sheet
-tap_text "Watch an ad" || tap_xy 540 1700
+tap_text "Watch an ad" || tap_xy 540 1930
 if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
