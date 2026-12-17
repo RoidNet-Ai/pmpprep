@@ -134,10 +134,10 @@ grep -oE 'text="(Board|Tasks|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-
 # to the rewarded task card, open the locked sheet, tap watch-ad.
 timeout 20 adb shell input swipe 540 1700 540 700 400; sleep 2
 shot 06b_board_scrolled
-tap_text "Watch an ad, unlock" || { timeout 20 adb shell input swipe 540 1700 540 700 400; sleep 2; tap_text "Watch an ad, unlock"; }
+tap_xy 540 610
 sleep 2
 shot 06c_locked_sheet
-tap_text "Watch an ad" || tap_xy 540 1940
+tap_text "Watch an ad" || tap_xy 540 1700
 if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
@@ -150,6 +150,7 @@ else
 fi
 shot 09_home_after_rewarded
 # Native ad in Practice list.
+tap_xy 113 2280
 tap_xy 324 2280
 sleep 2
 timeout 20 adb shell input swipe 540 1800 540 500 400; sleep 2
@@ -183,9 +184,10 @@ if true; then
   # Check/Next/Finish bottom button twice. UI dumps in this loop
   # stalled earlier runs for tens of minutes.
   for q in $(seq 1 22); do
-    timeout 20 adb shell input tap 540 1100; sleep 1
-    timeout 20 adb shell input tap 540 2250; sleep 1
-    timeout 20 adb shell input tap 540 2250; sleep 1
+    tap_choice || timeout 20 adb shell input tap 540 1100
+    tap_text "Check" || timeout 20 adb shell input tap 540 2250
+    if [ "$q" -eq 1 ]; then shot 12c_answer_explanation; fi
+    tap_text "Next" || tap_text "Finish" || timeout 20 adb shell input tap 540 2250
   done
   shot 13_results
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
