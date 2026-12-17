@@ -163,10 +163,12 @@ if true; then
   shot 12b_quiz_start
   dump_ui; cp "$OUT/ui.xml" "$OUT/ui_quiz.xml" || true
   if grep -q 'Question 1' "$OUT/ui_quiz.xml"; then echo "OK: free question opened"; else echo "::error::quiz did not open a question"; FAIL=1; fi
-  for q in $(seq 1 25); do
+  # One UI dump per question (tap_choice); Check/Next/Finish is the
+  # full-width bottom button, tapped by coordinates to keep this fast.
+  for q in $(seq 1 22); do
     tap_choice || adb shell input tap 540 1100
-    tap_text "Check" || adb shell input tap 540 2250
-    tap_text "Next" || tap_text "Finish" || adb shell input tap 540 2250
+    adb shell input tap 540 2250; sleep 2
+    adb shell input tap 540 2250; sleep 2
   done
   shot 13_results
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
