@@ -369,23 +369,9 @@ class _ChoiceTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border(
-                left: BorderSide(
-                  color: border ?? Theme.of(context).colorScheme.outlineVariant,
-                  width: border != null ? 6 : 1,
-                ),
-                top: BorderSide(
-                  color: border ?? Theme.of(context).colorScheme.outlineVariant,
-                  width: border != null ? 1.6 : 1,
-                ),
-                right: BorderSide(
-                  color: border ?? Theme.of(context).colorScheme.outlineVariant,
-                  width: border != null ? 1.6 : 1,
-                ),
-                bottom: BorderSide(
-                  color: border ?? Theme.of(context).colorScheme.outlineVariant,
-                  width: border != null ? 1.6 : 1,
-                ),
+              border: Border.all(
+                color: border ?? Theme.of(context).colorScheme.outlineVariant,
+                width: border != null ? 1.6 : 1,
               ),
             ),
             child: Row(

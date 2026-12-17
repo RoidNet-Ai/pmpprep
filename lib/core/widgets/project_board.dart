@@ -247,18 +247,34 @@ class KanbanColumn extends StatelessWidget {
           for (final line in lines) ...[
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(8),
-                border: Border(
-                  left: BorderSide(color: color, width: 4),
-                  top: BorderSide(color: theme.colorScheme.outlineVariant),
-                  right: BorderSide(color: theme.colorScheme.outlineVariant),
-                  bottom: BorderSide(color: theme.colorScheme.outlineVariant),
+                border: Border.all(color: theme.colorScheme.outlineVariant),
+              ),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      width: 4,
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: const BorderRadiusDirectional.only(
+                          topStart: Radius.circular(8),
+                          bottomStart: Radius.circular(8),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                        child: Text(line, style: theme.textTheme.bodyMedium),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              child: Text(line, style: theme.textTheme.bodyMedium),
             ),
             const SizedBox(height: 8),
           ],
@@ -289,7 +305,6 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     final content = Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(
@@ -312,20 +327,26 @@ class TaskCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            border: Border(
-              left: BorderSide(
-                color: rtl ? theme.colorScheme.outlineVariant : accent,
-                width: rtl ? 1 : 6,
-              ),
-              right: BorderSide(
-                color: rtl ? accent : theme.colorScheme.outlineVariant,
-                width: rtl ? 6 : 1,
-              ),
-              top: BorderSide(color: theme.colorScheme.outlineVariant),
-              bottom: BorderSide(color: theme.colorScheme.outlineVariant),
+            border: Border.all(color: theme.colorScheme.outlineVariant),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  width: 6,
+                  decoration: BoxDecoration(
+                    color: accent,
+                    borderRadius: const BorderRadiusDirectional.only(
+                      topStart: Radius.circular(10),
+                      bottomStart: Radius.circular(10),
+                    ),
+                  ),
+                ),
+                Expanded(child: content),
+              ],
             ),
           ),
-          child: content,
         ),
       ),
     );
