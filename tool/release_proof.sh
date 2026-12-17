@@ -187,7 +187,7 @@ if true; then
   # Check/Next/Finish bottom button twice. UI dumps in this loop
   # stalled earlier runs for tens of minutes.
   for q in $(seq 1 45); do
-    timeout 20 adb shell input tap 540 930; sleep 2
+    timeout 20 adb shell input tap 540 930; sleep 1; timeout 20 adb shell input tap 540 1120; sleep 2
     timeout 20 adb shell input tap 540 2230; sleep 2
     if [ "$q" -eq 1 ]; then shot 12c_answer_explanation; timeout 20 adb shell input swipe 540 1800 540 700 400; sleep 2; shot 12d_why_each_option; fi
     timeout 20 adb shell input tap 540 2230; sleep 2
