@@ -29,9 +29,11 @@ wait_log() {
 dump_ui() {
   local i
   for i in 1; do
-    adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-    adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    # uiautomator dump can hang forever with ad WebViews on screen;
+    # bound every dump so the proof can never stall on it.
+    timeout 20 adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1 || true
+    timeout 25 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    timeout 20 adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1 || true
     if [ -s "$OUT/ui.xml" ] && grep -q "$PKG" "$OUT/ui.xml"; then return 0; fi
     sleep 2
   done
@@ -95,7 +97,7 @@ adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
 shot 01_onboarding
 # Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
-for i in 1 2 3 4 5; do tap_text "Continue" || tap_text "Build my plan" || tap_xy 885 2250; done
+for i in 1 2 3 4; do tap_xy 885 2250; done
 sleep 3
 shot 02_disclaimer
 tap_text "I understand" || tap_xy 540 1885
@@ -163,12 +165,13 @@ if true; then
   shot 12b_quiz_start
   dump_ui; cp "$OUT/ui.xml" "$OUT/ui_quiz.xml" || true
   if grep -q 'Question 1' "$OUT/ui_quiz.xml"; then echo "OK: free question opened"; else echo "::error::quiz did not open a question"; FAIL=1; fi
-  # One UI dump per question (tap_choice); Check/Next/Finish is the
-  # full-width bottom button, tapped by coordinates to keep this fast.
+  # Coordinate taps only: first choice card, then the full-width
+  # Check/Next/Finish bottom button twice. UI dumps in this loop
+  # stalled earlier runs for tens of minutes.
   for q in $(seq 1 22); do
-    tap_choice || adb shell input tap 540 1100
-    adb shell input tap 540 2250; sleep 2
-    adb shell input tap 540 2250; sleep 2
+    adb shell input tap 540 1100; sleep 1
+    adb shell input tap 540 2250; sleep 1
+    adb shell input tap 540 2250; sleep 1
   done
   shot 13_results
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
