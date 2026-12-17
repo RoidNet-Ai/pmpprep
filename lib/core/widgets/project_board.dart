@@ -308,6 +308,8 @@ class TaskCard extends StatelessWidget {
     final content = Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           child,

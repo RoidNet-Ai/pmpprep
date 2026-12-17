@@ -155,10 +155,12 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 14),
           const _RewardedCard(),
           const _WeakestCard(),
-          Row(
-            children: [
-              Expanded(
-                child: _QuickAction(
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _QuickAction(
                   icon: Icons.timer_outlined,
                   label: context.tr('homeQuickExam'),
                   accent: AppColors.violet,
@@ -201,8 +203,9 @@ class HomePage extends ConsumerWidget {
                     );
                   },
                 ),
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 20),
           Row(
