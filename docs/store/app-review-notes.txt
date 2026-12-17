@@ -1,26 +1,38 @@
-PMP Prep - App Review Notes
+PMP Board: Exam Prep 2027 - App Review Notes
 
-Purpose and audience: offline practice questions for adults preparing
-for the PMP certification exam. Original situational questions written
-by RoidNet, aligned to the public PMP Exam Content Outline (People,
-Process, Business Environment, plus Agile & Hybrid practice). Every
-question has an explanation and a domain reference.
+Distinct identity (Guideline 4.3): this is the PMP project-board app.
+The home screen is a project board, not a generic question menu: a
+dark indigo Gantt study timeline (one bar per PMP domain, amber today
+line, milestone diamond for exam day), a kanban strip (To do / Doing /
+Done), and domain task cards with a colour stripe. Tabs are Board /
+Tasks / Exam / Review / Stats. The icon is the same Gantt chart with
+the amber critical path and milestone diamond, and the first
+screenshot shows the board. Content is PMP-specific and original:
+1,491 situational questions (People 404, Process 477, Business
+Environment 266, Agile and Hybrid 344), each with an explanation and
+an Exam Content Outline reference, plus a full 180-question mock
+weighted People 33% / Process 41% / Business Environment 26%.
 
-Not affiliated: This is an independent study app. It is not affiliated
-with, sponsored by, or endorsed by the Project Management Institute
-(PMI). PMP and PMBOK are registered marks of PMI. The questions are
-original practice material, not official or real exam questions. This
-disclaimer is shown in onboarding, in Settings, and in the store
-description.
+Purpose and audience: offline practice for adults preparing for the
+PMP certification exam, aligned to the public PMP Exam Content
+Outline (People, Process, Business Environment, plus Agile and Hybrid
+practice).
 
-Access: no account, no login, no demo credentials. On first launch:
-onboarding (study track, focus domains, daily goal), then the
-disclaimer screen, then one paywall (close with the X to reach the
-discount offer, close again to reach Home). Free tier: 394 questions
-open (35% per category, cap 100), one timed mock per day from the free
-pool, full 180-question mock included. Locked questions show a lock
-sheet with two ways through: Pro, or a rewarded ad unlocking 10 more
-in that category.
+Not affiliated: independent study app, not affiliated with, sponsored
+by, or endorsed by the Project Management Institute (PMI). PMP and
+PMBOK are registered marks of PMI. Questions are original practice
+material, not official or real exam questions. Disclaimer is shown in
+onboarding, in Settings, and in the store description in every locale.
+
+Access: no account, no login, no demo credentials. First launch:
+onboarding (study track, focus domains, daily goal), disclaimer, then
+one paywall (close with the X to reach the discount offer, close again
+to reach the Board home). Free tier: 394 questions open (35% per
+domain, cap 100: People 100, Process 100, Business Environment 94,
+Agile and Hybrid 100), 1 timed mock a day from the free pool, and the
+full 180-question mock shape. Locked questions show a lock sheet with
+two ways through: Pro, or a rewarded ad unlocking 10 more in that
+domain.
 
 Paid content: Pro unlocks all 1,491 questions, challenge and
 diagnostic modes, unlimited mocks, and removes all ads.
@@ -40,5 +52,6 @@ ads when not authorized). No backend, no analytics account, progress
 is stored only on the device. WhatsApp button in Settings opens a chat
 with the developer; no phone number is displayed.
 
-Regional differences: none in content. UI in English, Spanish and
-Arabic (RTL). Prices are localized by the store.
+Regional differences: none in content. UI in English, Arabic (RTL) and
+Spanish; questions and explanations are in English in every locale,
+and the listings say so. Prices are localized by the store.

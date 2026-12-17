@@ -1,1 +1,1 @@
-pmp,project management,pmi,agile,hybrid,certification,situational,mock exam,study
+project,management,agile,scrum,hybrid,situational,certification,study,questions,risk,sprint,kanban
