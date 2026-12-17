@@ -71,10 +71,10 @@ adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
 shot 01_onboarding
 # Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
-for i in 1 2 3 4; do tap_xy 885 2250; done
+for i in 1 2 3 4 5; do tap_text "Continue" || tap_text "Build my plan" || tap_xy 885 2250; done
 sleep 3
 shot 02_disclaimer
-tap_xy 540 1560
+tap_text "I understand" || tap_xy 540 1885
 sleep 6
 shot 03_first_paywall
 adb logcat -d 2>/dev/null | grep -E 'Billing:|AdsInit:' | tail -20 || true

@@ -103,7 +103,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        Icon(Icons.local_shipping, size: 56, color: theme.colorScheme.primary),
+        Icon(Icons.view_kanban, size: 56, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineSmall),
         const SizedBox(height: 8),
