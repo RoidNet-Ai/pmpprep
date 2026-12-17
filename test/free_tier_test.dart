@@ -219,7 +219,7 @@ void main() {
           categoryId: 'd1',
         ),
         answers: const {
-          0: [0]
+          0: 0
         },
         secondsUsed: 5,
       );
