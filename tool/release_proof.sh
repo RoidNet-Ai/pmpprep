@@ -92,12 +92,10 @@ dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
 grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
 # Rewarded entry in Practice (visible before free quota ends): open the
 # locked sheet from a category, then tap its watch-ad button.
-tap_xy 324 2280
-sleep 2
-tap_text "Watch an ad" || true
+tap_xy 540 1010
 sleep 2
 shot 06b_locked_sheet
-tap_text "Watch an ad" || tap_xy 540 1900
+tap_text "Watch an ad" || tap_xy 540 2050
 if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
@@ -111,6 +109,9 @@ fi
 shot 09_home_after_rewarded
 # Native ad in Practice list.
 tap_xy 324 2280
+sleep 2
+adb shell input swipe 540 1800 540 500 400; sleep 2
+adb shell input swipe 540 1800 540 500 400; sleep 2
 wait_log "AdsInit: native loaded" 90 "native loaded" || true
 sleep 3
 shot 10_practice_native
@@ -130,16 +131,15 @@ sleep 3; shot 12_appopen_resume
 close_ad
 # Interstitial at a natural break: finish a Random 20 quiz, leave results.
 tap_xy 324 2280
-tap_text "Random" || tap_xy 300 420
+tap_xy 540 495
 if true; then
   shot 12b_quiz_start
-  for q in $(seq 1 90); do
+  for q in $(seq 1 25); do
     adb shell input tap 540 670; sleep 1
     adb shell input tap 540 2250; sleep 1
     adb shell input tap 540 2250; sleep 1
   done
   shot 13_results
-  tap_text "Next: pick a domain" || tap_xy 540 945
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
   sleep 3; shot 14_interstitial_shown
   close_ad
