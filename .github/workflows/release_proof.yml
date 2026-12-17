@@ -12,11 +12,11 @@ on:
       version_name:
         description: 'Version name'
         required: true
-        default: '1.1.0'
+        default: '1.2.0'
       version_code:
         description: 'Version code'
         required: true
-        default: '2'
+        default: '3'
       send_telegram:
         description: 'Send the proven APK to Telegram'
         type: boolean
@@ -124,4 +124,4 @@ jobs:
           pip install --quiet telethon
           SEND_PATH="pmpprep-v${{ inputs.version_name }}+${{ inputs.version_code }}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$SEND_PATH"
-          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 pmpprep v${{ inputs.version_name }}+${{ inputs.version_code }} — 1491 سؤال، 394 مجاني، محاكاة 180، أيقونة جديدة، كل الإعلانات (تجريبية لين ينشأ AdMob)، نافذة شراء + خصم. جرّبها."
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 pmpprep v${{ inputs.version_name }}+${{ inputs.version_code }} — 1491 سؤال، 394 مجاني، محاكاة 180، هوية لوحة مشروع جديدة (كانبان + خط زمني Gantt + أيقونة مسار)، كل الإعلانات (تجريبية لين ينشأ AdMob)، نافذة شراء + خصم. جرّبها."

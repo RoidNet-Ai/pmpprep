@@ -244,13 +244,13 @@ class _ShellState extends ConsumerState<_Shell> {
                   shell.goBranch(i, initialLocation: i == shell.currentIndex),
               destinations: [
                 NavigationDestination(
-                  icon: const Icon(Icons.home_outlined),
-                  selectedIcon: const Icon(Icons.home),
+                  icon: const Icon(Icons.view_kanban_outlined),
+                  selectedIcon: const Icon(Icons.view_kanban),
                   label: context.tr('tabHome'),
                 ),
                 NavigationDestination(
-                  icon: const Icon(Icons.school_outlined),
-                  selectedIcon: const Icon(Icons.school),
+                  icon: const Icon(Icons.assignment_outlined),
+                  selectedIcon: const Icon(Icons.assignment),
                   label: context.tr('tabPractice'),
                 ),
                 NavigationDestination(
@@ -259,8 +259,8 @@ class _ShellState extends ConsumerState<_Shell> {
                   label: context.tr('tabExam'),
                 ),
                 NavigationDestination(
-                  icon: const Icon(Icons.replay_outlined),
-                  selectedIcon: const Icon(Icons.replay),
+                  icon: const Icon(Icons.fact_check_outlined),
+                  selectedIcon: const Icon(Icons.fact_check),
                   label: context.tr('tabReview'),
                 ),
                 NavigationDestination(

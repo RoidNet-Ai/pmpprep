@@ -29,8 +29,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Home'), findsWidgets, reason: 'initial en label visible');
-    expect(find.text('Inicio'), findsNothing);
+    expect(find.text('Board'), findsWidgets, reason: 'initial en label visible');
+    expect(find.text('Tablero'), findsNothing);
 
     final element = tester.element(find.byType(CdlPrepApp));
     final container = ProviderScope.containerOf(element);
@@ -38,12 +38,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text('Inicio'),
+      find.text('Tablero'),
       findsWidgets,
       reason: 'es label visible after switch',
     );
     expect(
-      find.text('Home'),
+      find.text('Board'),
       findsNothing,
       reason: 'old en label gone after switch',
     );

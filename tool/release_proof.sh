@@ -55,6 +55,30 @@ PY
   if [ -z "$xy" ]; then echo "tap_text MISS: $needle"; return 1; fi
   echo "tap '$needle' at $xy"; adb shell input tap $xy; sleep 3; return 0
 }
+# Tap an answer choice: the second long text block (the first is the
+# question itself), so layout changes cannot break the tap.
+tap_choice() {
+  dump_ui
+  local xy
+  xy=$(python3 - <<'PYEOF'
+import re
+xml = open('release-shots/ui.xml', encoding='utf8', errors='replace').read()
+cands = []
+for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
+    t = m.group(1)
+    x1, y1, x2, y2 = map(int, m.groups()[1:])
+    if len(t) >= 12 and y1 > 650 and y2 < 2050 and (x2 - x1) > 400:
+        cands.append((y1, (x1 + x2) // 2, (y1 + y2) // 2))
+cands.sort()
+if len(cands) >= 2:
+    print(cands[1][1], cands[1][2])
+elif cands:
+    print(cands[0][1], cands[0][2])
+PYEOF
+)
+  if [ -z "$xy" ]; then echo "tap_choice MISS"; return 1; fi
+  echo "tap choice at $xy"; adb shell input tap $xy; sleep 2; return 0
+}
 close_ad() {
   for xy in "1010 90" "1030 70" "60 90" "1010 160"; do adb shell input tap $xy || true; sleep 2; done
   adb shell input keyevent KEYCODE_BACK || true; sleep 2
@@ -89,12 +113,14 @@ wait_log "AdsInit: banner loaded" 90 "banner loaded" || true
 sleep 3
 shot 06_home_banner_above_nav
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
-grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
-# Rewarded entry in Practice (visible before free quota ends): open the
-# locked sheet from a category, then tap its watch-ad button.
-tap_xy 540 1010
+grep -oE 'text="(Board|Tasks|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
+# Rewarded entry on the board (visible before free quota ends): scroll
+# to the rewarded task card, open the locked sheet, tap watch-ad.
+adb shell input swipe 540 1700 540 700 400; sleep 2
+shot 06b_board_scrolled
+tap_text "Watch an ad, unlock" || { adb shell input swipe 540 1700 540 700 400; sleep 2; tap_text "Watch an ad, unlock"; }
 sleep 2
-shot 06b_locked_sheet
+shot 06c_locked_sheet
 tap_text "Watch an ad" || tap_xy 540 1940
 if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
@@ -131,13 +157,16 @@ sleep 3; shot 12_appopen_resume
 close_ad
 # Interstitial at a natural break: finish a Random 20 quiz, leave results.
 tap_xy 324 2280
-tap_xy 540 495
+sleep 2
+tap_text "Random 20" || tap_xy 540 495
 if true; then
   shot 12b_quiz_start
+  dump_ui; cp "$OUT/ui.xml" "$OUT/ui_quiz.xml" || true
+  if grep -q 'Question 1' "$OUT/ui_quiz.xml"; then echo "OK: free question opened"; else echo "::error::quiz did not open a question"; FAIL=1; fi
   for q in $(seq 1 25); do
-    adb shell input tap 540 850; sleep 1
-    adb shell input tap 540 2250; sleep 1
-    adb shell input tap 540 2250; sleep 1
+    tap_choice || adb shell input tap 540 1100
+    tap_text "Check" || adb shell input tap 540 2250
+    tap_text "Next" || tap_text "Finish" || adb shell input tap 540 2250
   done
   shot 13_results
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
