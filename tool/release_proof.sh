@@ -153,8 +153,7 @@ shot 09_home_after_rewarded
 tap_xy 113 2280
 tap_xy 324 2280
 sleep 2
-timeout 20 adb shell input swipe 540 1800 540 500 400; sleep 2
-timeout 20 adb shell input swipe 540 1800 540 500 400; sleep 2
+for i in 1 2 3 4; do timeout 20 adb shell input swipe 540 1800 540 500 400; sleep 2; done
 wait_log "AdsInit: native loaded" 90 "native loaded" || true
 sleep 3
 shot 10_practice_native
@@ -173,9 +172,13 @@ wait_log "AdsInit: appopen shown" 60 "app-open shown on resume" || true
 sleep 3; shot 12_appopen_resume
 close_ad
 # Interstitial at a natural break: finish a Random 20 quiz, leave results.
+tap_xy 70 190
+tap_xy 113 2280
 tap_xy 324 2280
 sleep 2
-tap_text "Random 20" || tap_xy 540 495
+for i in 1 2 3; do timeout 20 adb shell input swipe 540 700 540 1800 400; sleep 1; done
+shot 12a_tasks_top
+tap_xy 540 420
 if true; then
   shot 12b_quiz_start
   dump_ui; cp "$OUT/ui.xml" "$OUT/ui_quiz.xml" || true
