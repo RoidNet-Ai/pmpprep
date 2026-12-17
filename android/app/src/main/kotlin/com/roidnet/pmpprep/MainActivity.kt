@@ -11,6 +11,7 @@ import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin
  */
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        flutterEngine.plugins.add(GoogleMobileAdsPlugin())
         super.configureFlutterEngine(flutterEngine)
         GoogleMobileAdsPlugin.registerNativeAdFactory(
             flutterEngine, "listTile", ListTileNativeAdFactory(this)
