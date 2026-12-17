@@ -92,9 +92,13 @@ timeout 20 adb shell settings put global transition_animation_scale 0 || true
 timeout 20 adb shell settings put global animator_duration_scale 0 || true
 timeout 60 adb uninstall "$PKG" >/dev/null 2>&1 || true
 timeout 180 adb install "$APK" || { echo "::error::install failed"; exit 1; }
+echo "installed; devices:"; timeout 20 adb devices || true
+(timeout 240 adb logcat > "$OUT/logcat_live.txt" 2>&1 &)
 timeout 20 adb logcat -c || true
 timeout 30 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
+echo "after launch wait; devices:"; timeout 20 adb devices || true
+tail -n 60 "$OUT/logcat_live.txt" 2>/dev/null || true
 if ! timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then
   echo "device check failed; restarting adb server and retrying"
   adb kill-server >/dev/null 2>&1 || true
