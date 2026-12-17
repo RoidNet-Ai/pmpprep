@@ -2261,16 +2261,22 @@
     },
     {
       "id": "pm-p-167",
-      "q": "Choose the best definition of Servant leadership.",
+      "q": "A team is blocked by access approvals and unclear priorities. Which leadership approach BEST helps them deliver?",
       "choices": [
-        "a style that exchanges rewards and recognition for the work the team delivers",
-        "a style that puts the team's needs first and removes obstacles so the team can do its best work",
-        "removing impediments so the team can keep flowing",
-        "a hands-off style that gives the team full autonomy and intervenes rarely"
+        "Servant leadership: remove obstacles, support team needs, enable self-management",
+        "Transactional leadership: exchange rewards for delivered work only",
+        "Laissez-faire leadership: leave team fully alone and intervene rarely",
+        "Directive leadership: assign every task and check hourly"
       ],
-      "answer": 1,
-      "explanation": "Servant leadership is a style that puts the team's needs first and removes obstacles so the team can do its best work. The other choices are different items: a style that exchanges rewards and recognition for the work the team delivers describes Transactional leadership; a hands-off style that gives the team full autonomy and intervenes rarely describes Laissez-faire leadership; removing impediments so the team can keep flowing describes Servant leader's first duty.",
-      "source": "PMBOK: servant leadership"
+      "answer": 0,
+      "explanation": "Servant leadership puts team needs first and removes impediments so the team can self-manage and deliver value.",
+      "source": "PMP ECO July 2026, People: lead team",
+      "why": [
+        "Best: removes obstacles, enables team.",
+        "Rewards alone do not unblock work.",
+        "Hands-off absence leaves blockers.",
+        "Hourly direction kills ownership."
+      ]
     },
     {
       "id": "pm-p-168",
@@ -5352,6 +5358,2951 @@
       "answer": 0,
       "explanation": "Servant leader's first duty is removing impediments so the team can keep flowing. The other choices describe different items: Servant leadership is a style that puts the team's needs first and removes obstacles so the team can do its best work; Laissez-faire leadership is a hands-off style that gives the team full autonomy and intervenes rarely; Transactional leadership is a style that exchanges rewards and recognition for the work the team delivers.",
       "source": "Agile practice guide"
+    },
+    {
+      "id": "pm-p-405",
+      "q": "A hospital software team keeps missing handoffs because nurses, developers and trainers each use different terms for the same workflow. What should the PM do FIRST?",
+      "choices": [
+        "Escalate the confusion to the sponsor as a staffing problem",
+        "Add more status meetings so everyone hears every term more often",
+        "Ask each group to keep its own terms and translate only at go-live",
+        "Run a short session to agree one shared glossary and use it in plans, tickets and training"
+      ],
+      "answer": 3,
+      "explanation": "Shared language prevents rework. Agreeing terms early aligns expectations and communication before confusion reaches patients, training or acceptance tests.",
+      "why": [
+        "No staffing issue is shown; escalation avoids the real problem.",
+        "More meetings repeat confusion instead of removing it.",
+        "Leaves the mismatch in place until the riskiest moment.",
+        "Best: fixes the root cause together, early and cheaply."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-406",
+      "q": "Two analysts disagree about which customer segment matters most, and both quote different sponsor comments. What should the PM do NEXT?",
+      "choices": [
+        "Let the senior analyst decide because experience usually wins",
+        "Split the work equally between both segments to keep peace",
+        "Ask the team to vote and follow the majority view",
+        "Bring both views to the sponsor, confirm the priority, and record the decision for the team"
+      ],
+      "answer": 3,
+      "explanation": "Conflicting sponsor messages need one confirmed priority. A recorded decision stops parallel work and gives the team a clear vision to plan against.",
+      "why": [
+        "Seniority does not settle a sponsor-level priority.",
+        "Equal splits waste effort and may serve neither segment well.",
+        "A vote cannot replace sponsor authority on strategy.",
+        "Best: resolves the source conflict and makes it visible."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-407",
+      "q": "A new team member understands the tasks but not why the project matters, so their choices keep missing the customer outcome. What should the PM do BEST?",
+      "choices": [
+        "Pair them with the fastest worker and hope they absorb the purpose",
+        "Give them a thicker task list with more detail and deadlines",
+        "Wait for the first review to see whether quality improves",
+        "Walk through the project purpose, users and success measures, then link their next tasks to that outcome"
+      ],
+      "answer": 3,
+      "explanation": "People make better trade-offs when they know the outcome. Connecting purpose to the next tasks builds ownership without micromanaging how the work is done.",
+      "why": [
+        "Shadowing may help, but purpose is still left to chance.",
+        "More detail does not supply the missing purpose.",
+        "Waiting lets avoidable wrong choices reach the customer.",
+        "Best: builds understanding and ownership at the point of work."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-408",
+      "q": "During planning, a quiet tester spots a safety flaw but is talked over twice by confident engineers. What should the PM do FIRST?",
+      "choices": [
+        "Let the engineers finish because they own the design",
+        "Move on and revisit safety if time remains at the end",
+        "Ask the tester to send an email after the meeting",
+        "Pause, invite the tester to finish, and make sure the concern is heard and recorded"
+      ],
+      "answer": 3,
+      "explanation": "Psychological safety is proven in the moment. Protecting the quiet voice surfaces risk early and signals that evidence matters more than volume.",
+      "why": [
+        "Ownership does not justify silencing a safety concern.",
+        "Safety cannot depend on leftover time.",
+        "Email delays a live risk and teaches the tester to stay quiet.",
+        "Best: hears the risk now and models respect for all voices."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-409",
+      "q": "A remote designer in another time zone always receives decisions after they are final. Trust is falling. What should the PM do NEXT?",
+      "choices": [
+        "Require the designer to join every late-night call",
+        "Send longer summaries after each decision is made",
+        "Move all decisions to the designer's morning only",
+        "Agree decision windows and async review rules with the whole team, then rotate meeting times fairly"
+      ],
+      "answer": 3,
+      "explanation": "Inclusion needs a fair process, not heroic hours. Agreed windows and rotating times share the burden and let the designer influence decisions before they lock.",
+      "why": [
+        "Late-night attendance burns out one person.",
+        "Summaries inform but do not allow influence.",
+        "One-sided timing just moves the unfairness.",
+        "Best: fixes access and fairness for the whole team."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-410",
+      "q": "A strong developer finishes early but refuses to help a struggling teammate, saying it is not their task. What should the PM do BEST?",
+      "choices": [
+        "Assign all the struggling teammate's work to the strong developer",
+        "Report the developer to their manager for attitude",
+        "Let the struggling teammate fail so the lesson is learned",
+        "Talk privately about team goals, agree how they can help, and recognise collaborative behaviour"
+      ],
+      "answer": 3,
+      "explanation": "Team performance beats individual output. A private conversation links helping to shared goals and recognition, while forced overload or punishment damages trust.",
+      "why": [
+        "Dumping work punishes strength and hides the skill gap.",
+        "Escalation is premature before direct coaching.",
+        "Letting someone fail harms the project and morale.",
+        "Best: coaches toward team ownership without shaming."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-411",
+      "q": "After a failed release, the team blames each other in the retrospective and no actions are agreed. What should the PM do FIRST?",
+      "choices": [
+        "Cancel retrospectives until morale improves on its own",
+        "Name the person most at fault so the team can move on",
+        "Ask management to attend and judge what happened",
+        "Reset ground rules, focus on facts and system causes, and agree a few owned improvement actions"
+      ],
+      "answer": 3,
+      "explanation": "Blame blocks learning. A fact-based review of system causes produces owned actions and restores safety for honest discussion next time.",
+      "why": [
+        "Cancelling removes the main improvement forum.",
+        "Naming a culprit deepens fear and hides system causes.",
+        "Management judgement chills honest speaking.",
+        "Best: turns blame into learning and owned actions."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-412",
+      "q": "A stakeholder raises their voice at a junior analyst in a review meeting. The analyst goes silent. What should the PM do FIRST?",
+      "choices": [
+        "Ask the analyst to apologise to end the tension",
+        "Let it continue so the stakeholder feels heard",
+        "End the project review and reschedule for next month",
+        "Calmly stop the personal tone, restate the issue, and continue the discussion respectfully"
+      ],
+      "answer": 3,
+      "explanation": "The PM protects people and the discussion at once. Stopping personal attacks while keeping the issue on the table preserves both safety and progress.",
+      "why": [
+        "An apology from the target rewards bad behaviour.",
+        "Being heard does not require shouting at someone.",
+        "Delay loses the review and solves nothing.",
+        "Best: protects the person and keeps work moving."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-413",
+      "q": "Two departments both claim the same specialist for the same week, and each says their work is urgent. What should the PM do NEXT?",
+      "choices": [
+        "Tell the specialist to decide and absorb the conflict",
+        "Give the specialist to whoever asked first",
+        "Promise both departments full time and hope one slips",
+        "Compare impacts with both leads, agree a priority or split, and confirm it in the resource plan"
+      ],
+      "answer": 3,
+      "explanation": "Resource conflict needs transparent trade-offs. Comparing impact and recording the agreement prevents double-booking and hidden overload.",
+      "why": [
+        "The specialist should not carry a management conflict.",
+        "First-come ignores business impact.",
+        "Double promises create a certain failure.",
+        "Best: makes the trade-off explicit and planned."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-414",
+      "q": "A team member repeatedly interrupts others, and two colleagues have stopped offering ideas. What should the PM do BEST?",
+      "choices": [
+        "Ask colleagues to speak louder and compete",
+        "Interrupt them back so they feel how it is",
+        "Remove them from all discussions permanently",
+        "Coach the interrupter privately with examples, agree new habits, and reinforce turn-taking in meetings"
+      ],
+      "answer": 3,
+      "explanation": "Private coaching with concrete examples changes behaviour without public shame. Reinforcing turn-taking then protects quieter voices in the room.",
+      "why": [
+        "Competition rewards volume, not quality.",
+        "Retaliation models the same bad habit.",
+        "Permanent removal is disproportionate as a first step.",
+        "Best: addresses behaviour and protects participation."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-415",
+      "q": "A sponsor keeps changing priorities in hallway chats, so the team no longer trusts the backlog order. What should the PM do NEXT?",
+      "choices": [
+        "Freeze all priorities until the project ends",
+        "Tell the team to ignore the sponsor between meetings",
+        "Follow every hallway change immediately to stay responsive",
+        "Agree one visible priority list with the sponsor and route changes through it with impact noted"
+      ],
+      "answer": 3,
+      "explanation": "One visible list restores trust while still allowing change. Noting impact makes each reprioritisation a conscious trade-off, not a surprise.",
+      "why": [
+        "A total freeze ignores real business change.",
+        "Ignoring the sponsor breaks governance.",
+        "Instant changes destroy focus and trust.",
+        "Best: keeps change possible but visible and trusted."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-416",
+      "q": "A key user group was never consulted and now rejects the prototype at first sight. What should the PM do FIRST?",
+      "choices": [
+        "Ask the sponsor to order users to accept it",
+        "Defend the prototype because it met the written requirements",
+        "Rebuild everything from scratch without asking why",
+        "Meet the users, listen to their needs, and agree what must change before more build"
+      ],
+      "answer": 3,
+      "explanation": "Late engagement is fixed by listening first. Understanding real needs before rebuilding avoids a second rejection and rebuilds trust.",
+      "why": [
+        "Forced acceptance breeds resistance and workarounds.",
+        "Paper compliance does not create user acceptance.",
+        "Rebuilding blind repeats the original mistake.",
+        "Best: learns the real need before spending more."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-417",
+      "q": "An executive wants weekly detail, while frontline users want only changes that affect their shifts. What should the PM do BEST?",
+      "choices": [
+        "Send everyone the full executive pack to be safe",
+        "Send only short notes and let the executive ask for more",
+        "Hold one long meeting for both groups every week",
+        "Tailor communication: decision summary for the executive, practical change notes for users, same facts"
+      ],
+      "answer": 3,
+      "explanation": "Good communication fits the audience while keeping one truth. Tailoring format and depth respects time and improves decisions at both levels.",
+      "why": [
+        "Overloading users buries what affects them.",
+        "Starving the executive delays decisions.",
+        "One long meeting serves neither group well.",
+        "Best: right depth for each audience, one set of facts."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-418",
+      "q": "Rumours about job losses are spreading after a process automation announcement. The team is anxious and distracted. What should the PM do FIRST?",
+      "choices": [
+        "Promise no jobs will change to calm the team",
+        "Say nothing until every detail is final",
+        "Tell people to ignore rumours and focus",
+        "Share what is known, what is not decided, and when answers will come, with the sponsor aligned"
+      ],
+      "answer": 3,
+      "explanation": "Honest, bounded communication reduces rumour power. Stating knowns, unknowns and timing respects people without inventing promises.",
+      "why": [
+        "An unapproved promise destroys credibility later.",
+        "Silence lets rumours fill the gap.",
+        "Dismissing fear increases distrust.",
+        "Best: honest and timely, without false promises."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-419",
+      "q": "A mentor keeps solving a junior's problems instead of letting them learn, and the junior now waits for rescue. What should the PM do NEXT?",
+      "choices": [
+        "Give the junior only easy tasks from now on",
+        "Remove the mentor so the junior must cope alone",
+        "Praise the mentor for speed and continue as is",
+        "Agree a coaching approach: questions first, junior proposes options, mentor reviews the choice"
+      ],
+      "answer": 3,
+      "explanation": "Mentoring should build capability, not dependence. Questions and reviewed choices grow judgement while keeping a safety net.",
+      "why": [
+        "Easy tasks stall growth.",
+        "Abrupt removal risks failure and anxiety.",
+        "Speed now creates dependence later.",
+        "Best: builds skill and confidence with support."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-420",
+      "q": "Only one engineer understands the billing module, and they plan long leave soon. What should the PM do BEST?",
+      "choices": [
+        "Record one long video and hope it is enough",
+        "Cancel the engineer's leave to protect the project",
+        "Wait until leave starts to see what breaks",
+        "Pair a second engineer now, document key decisions, and let the backup lead a small change"
+      ],
+      "answer": 3,
+      "explanation": "Knowledge risk needs practice, not just documents. Pairing plus a led change proves the backup can really operate the module.",
+      "why": [
+        "Video alone rarely transfers judgement.",
+        "Cancelling leave punishes and keeps the risk.",
+        "Waiting turns a known risk into an incident.",
+        "Best: transfers skill and proves it before leave."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-421",
+      "q": "A stakeholder agrees in meetings but blocks approvals afterwards without explanation. What should the PM do NEXT?",
+      "choices": [
+        "Route approvals around the stakeholder quietly",
+        "Add more approval steps to force a response",
+        "Call out the behaviour in the next group meeting",
+        "Meet privately, ask what concerns sit behind the delay, and address them openly"
+      ],
+      "answer": 3,
+      "explanation": "Hidden concerns drive silent blocking. A private, curious conversation surfaces the real issue so it can be solved, not bypassed.",
+      "why": [
+        "Bypassing breaks governance and trust.",
+        "More steps slow everything further.",
+        "Public call-out creates defensiveness.",
+        "Best: finds and fixes the hidden concern."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-422",
+      "q": "The team is proud of a demo, but the customer says it solves the wrong problem. Energy drops. What should the PM do FIRST?",
+      "choices": [
+        "Hide the feedback until the next milestone",
+        "Tell the customer the demo matched the brief exactly",
+        "Ask the team to work harder on the same solution",
+        "Acknowledge the effort, explore the customer's real problem together, and replan the next slice"
+      ],
+      "answer": 3,
+      "explanation": "Protecting morale and facing reality go together. Exploring the real problem with the customer turns disappointment into a better next slice.",
+      "why": [
+        "Hiding feedback guarantees a bigger shock.",
+        "Brief-matching does not equal value.",
+        "More effort on the wrong problem wastes energy.",
+        "Best: honours effort and redirects to real value."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-423",
+      "q": "A team member's performance dropped after a family bereavement. Deadlines are near. What should the PM do BEST?",
+      "choices": [
+        "Ask the team to vote on how to handle it",
+        "Put them on a formal warning to protect the schedule",
+        "Say nothing and quietly give all their work to others",
+        "Talk privately with empathy, agree temporary workload adjustments, and cover critical work openly"
+      ],
+      "answer": 3,
+      "explanation": "Empathy with clear cover protects both person and project. Agreed adjustments are fairer and more reliable than silence or punishment.",
+      "why": [
+        "A vote invades a private matter.",
+        "Punishing grief destroys trust and retention.",
+        "Silent reassignment confuses and stigmatises.",
+        "Best: humane, clear and still protects delivery."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-424",
+      "q": "In a negotiation, a vendor raises price mid-project citing costs, while the budget is fixed. What should the PM do NEXT?",
+      "choices": [
+        "Cut quality silently to absorb the rise",
+        "Threaten to cancel everything today",
+        "Accept immediately to avoid any delay",
+        "Explore interests and options together: scope, timing, terms or phased delivery within budget"
+      ],
+      "answer": 3,
+      "explanation": "Interest-based negotiation finds trades beyond price. Exploring scope, timing and terms protects budget without silent quality loss.",
+      "why": [
+        "Silent quality cuts harm users and trust.",
+        "Threats close down creative options.",
+        "Instant acceptance breaks the budget constraint.",
+        "Best: creates options that respect the fixed budget."
+      ],
+      "source": "PMP ECO July 2026, People: negotiate"
+    },
+    {
+      "id": "pm-p-425",
+      "q": "A product owner and architect disagree on build versus buy, and the team waits idle. What should the PM do FIRST?",
+      "choices": [
+        "Escalate without preparing any comparison",
+        "Build a small version of both options fully",
+        "Let the louder voice win to restart work quickly",
+        "Facilitate a decision session with criteria, costs and risks, and record the chosen path"
+      ],
+      "answer": 3,
+      "explanation": "Idle teams need a structured decision. Shared criteria and recorded reasoning end the stall and make the trade-off reviewable.",
+      "why": [
+        "Escalation without analysis wastes sponsor time.",
+        "Building both fully doubles cost.",
+        "Volume is not a decision criterion.",
+        "Best: decides on evidence and unblocks the team."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-426",
+      "q": "New joiners keep asking the same setup questions, slowing senior staff. What should the PM do BEST?",
+      "choices": [
+        "Ban questions during focus hours",
+        "Hire only experienced staff from now on",
+        "Tell seniors to answer faster each time",
+        "Create a short onboarding guide and buddy rota, then improve it from new joiner feedback"
+      ],
+      "answer": 3,
+      "explanation": "Repeated questions signal a system gap. A living guide plus buddies spreads load and shortens time to productivity.",
+      "why": [
+        "Banning questions slows learning more.",
+        "Hiring policy does not help current joiners.",
+        "Faster answers keep the bottleneck.",
+        "Best: fixes the system and spreads the load."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-427",
+      "q": "A stakeholder wants daily calls, but the team says this steals build time and adds no decisions. What should the PM do NEXT?",
+      "choices": [
+        "Cancel all stakeholder contact to protect the team",
+        "Keep daily calls exactly as demanded forever",
+        "Send the PM alone and hide team concerns",
+        "Agree the decision purpose, try a shorter cadence with async updates, and review after two weeks"
+      ],
+      "answer": 3,
+      "explanation": "Cadence should serve decisions. A time-boxed trial with async updates balances access and focus, then evidence decides.",
+      "why": [
+        "Cutting contact damages trust and decisions.",
+        "Permanent daily calls ignore the cost.",
+        "Hiding concerns prevents a real fix.",
+        "Best: tests a better cadence with evidence."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-428",
+      "q": "Two teams blame each other for integration failures, and each shows green status. What should the PM do FIRST?",
+      "choices": [
+        "Add separate reports for each team weekly",
+        "Accept both green reports and move on",
+        "Pick the team with the better record as right",
+        "Bring both teams to one shared test, agree facts, and assign joint fixes with owners"
+      ],
+      "answer": 3,
+      "explanation": "Shared facts end blame. One joint test exposes the interface truth and creates joint ownership of fixes.",
+      "why": [
+        "More separate reports deepen silos.",
+        "Green reports hide a red interface.",
+        "Reputation does not diagnose integration.",
+        "Best: creates shared truth and joint ownership."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-429",
+      "q": "A talented analyst wants growth, but their current role offers no new challenges. They may leave. What should the PM do BEST?",
+      "choices": [
+        "Ignore it; retention is HR's problem only",
+        "Promise a promotion you cannot approve",
+        "Load them with more of the same work",
+        "Discuss career goals, find a stretch assignment with support, and agree a growth plan"
+      ],
+      "answer": 3,
+      "explanation": "Growth conversations retain talent. A supported stretch assignment plus a plan shows a future without false promises.",
+      "why": [
+        "Managers own retention day to day.",
+        "False promises destroy credibility.",
+        "More sameness speeds departure.",
+        "Best: real growth with honest support."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-430",
+      "q": "During a crisis call, everyone talks at once and no decision is recorded. What should the PM do FIRST?",
+      "choices": [
+        "End the call and decide alone afterwards",
+        "Ask everyone to email opinions separately",
+        "Let the call run; energy means engagement",
+        "Take facilitation: one speaker at a time, options listed, decision and owner recorded before closing"
+      ],
+      "answer": 3,
+      "explanation": "Crisis needs structure, not volume. Facilitated turns and a recorded decision convert urgency into action.",
+      "why": [
+        "Solo decisions lose critical input.",
+        "Separate emails fragment the picture.",
+        "Energy without decisions wastes the crisis window.",
+        "Best: turns noise into a recorded decision."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-431",
+      "q": "A customer praises one team member publicly but criticises another by name in the same message. What should the PM do NEXT?",
+      "choices": [
+        "Reply defending the criticised member in public",
+        "Forward the message to everyone unchanged",
+        "Remove the criticised member from customer work at once",
+        "Thank the customer, address the issue privately with the member, and share credit with the whole team"
+      ],
+      "answer": 3,
+      "explanation": "Public naming needs private handling. Protecting the individual while fixing the issue keeps trust with both customer and team.",
+      "why": [
+        "Public defence escalates the exchange.",
+        "Forwarding spreads public blame.",
+        "Instant removal skips fair review.",
+        "Best: protects the person and still fixes the issue."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-432",
+      "q": "Stakeholders keep asking for status in different formats, and the PM spends Fridays reformatting. What should the PM do BEST?",
+      "choices": [
+        "Refuse all custom requests without discussion",
+        "Send raw data and let each group format it",
+        "Work weekends to satisfy every format",
+        "Agree one source dashboard with views per audience, and stop duplicate manual reports"
+      ],
+      "answer": 3,
+      "explanation": "One source with tailored views ends reformatting waste and keeps numbers consistent across audiences.",
+      "why": [
+        "Refusal without discussion damages trust.",
+        "Raw data shifts burden and invites errors.",
+        "Weekend work hides a broken process.",
+        "Best: one truth, tailored views, less waste."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-433",
+      "q": "A team agrees to a plan in the room, but afterwards several say it is impossible. What should the PM do NEXT?",
+      "choices": [
+        "Add overtime to make the plan possible",
+        "Ask who complained and challenge them",
+        "Hold everyone to the plan they nodded at",
+        "Create a safe check: anonymous risks, revisit estimates together, and adjust the plan openly"
+      ],
+      "answer": 3,
+      "explanation": "Silent disagreement means the room was not safe. Surfacing risks and replanning openly beats forced commitment to a false plan.",
+      "why": [
+        "Overtime masks an impossible plan.",
+        "Hunting complainers kills future honesty.",
+        "Nods under pressure are not commitment.",
+        "Best: surfaces truth and replans honestly."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-434",
+      "q": "A regulator stakeholder needs evidence in a strict format, while the team prefers informal demos. What should the PM do BEST?",
+      "choices": [
+        "Delay regulator contact until the final audit",
+        "Tell the regulator demos should be enough",
+        "Produce both fully separate evidence packs by hand",
+        "Map demo outputs to the regulator's evidence format and agree what proof is produced each cycle"
+      ],
+      "answer": 3,
+      "explanation": "Compliance evidence can be designed into delivery. Mapping outputs to the required format avoids duplicate packs and audit surprises.",
+      "why": [
+        "Late contact invites audit failure.",
+        "Informal demos do not meet audit needs.",
+        "Duplicate packs waste effort and drift apart.",
+        "Best: builds evidence into normal delivery."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-435",
+      "q": "A senior engineer mocks a junior's question in chat. Others react with laughing emojis. What should the PM do FIRST?",
+      "choices": [
+        "Mock the senior back to balance it",
+        "Ban the junior from asking in chat",
+        "Ignore chat humour; it builds culture",
+        "Address it promptly: restate respect norms, support the junior, and coach the senior privately"
+      ],
+      "answer": 3,
+      "explanation": "Small public mockery sets culture. A prompt, calm reset protects learning and signals respect is non-negotiable.",
+      "why": [
+        "Retaliation lowers the standard further.",
+        "Punishing the asker is backwards.",
+        "Mockery culture silences questions.",
+        "Best: resets norms and protects learning."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-436",
+      "q": "The sponsor wants a success story for the board, but results are mixed and risks remain. What should the PM do BEST?",
+      "choices": [
+        "Refuse to present until everything is green",
+        "Polish the story and omit the risks this once",
+        "Blame dependencies for all remaining risk",
+        "Present honest progress, evidence of value, remaining risks and the plan to address them"
+      ],
+      "answer": 3,
+      "explanation": "Boards need truth to govern. Balanced reporting with a plan builds credibility that polished stories destroy when facts emerge.",
+      "why": [
+        "Waiting for green hides decision needs.",
+        "Omitting risks misleads governance.",
+        "Blame avoids ownership.",
+        "Best: honest value, risks and plan together."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-437",
+      "q": "A cross-cultural team misreads direct feedback as personal attack, and reviews have gone silent. What should the PM do NEXT?",
+      "choices": [
+        "Route all feedback through the PM only",
+        "Stop giving feedback to avoid offence",
+        "Tell everyone to be tougher and direct",
+        "Agree feedback norms together: facts, impact, request; practise on low-risk examples"
+      ],
+      "answer": 3,
+      "explanation": "Shared feedback norms bridge styles. A facts-impact-request structure keeps honesty while reducing personal sting.",
+      "why": [
+        "PM bottleneck slows all learning.",
+        "No feedback means no improvement.",
+        "Toughness ignores real cultural difference.",
+        "Best: keeps honesty, lowers personal sting."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-438",
+      "q": "A key stakeholder never attends reviews but later rejects decisions made there. What should the PM do FIRST?",
+      "choices": [
+        "Proceed and treat absence as approval forever",
+        "Cancel reviews until they attend",
+        "Send longer minutes with more detail",
+        "Ask what format and timing would work, agree how their input and approval will be captured"
+      ],
+      "answer": 3,
+      "explanation": "Absence plus rejection signals a broken engagement design. Agreeing capture of input and approval fixes both access and authority.",
+      "why": [
+        "Assumed approval invites later rejection.",
+        "Cancelling reviews stalls everyone.",
+        "Longer minutes do not create agreement.",
+        "Best: redesigns engagement and approval capture."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-439",
+      "q": "Team velocity rose after overtime, and management wants overtime made permanent. What should the PM do BEST?",
+      "choices": [
+        "Tell the team to slow down secretly",
+        "Hide the overtime so management cannot copy it",
+        "Accept permanent overtime while output is high",
+        "Show quality, defect and burnout data, and propose sustainable pace with focused priorities"
+      ],
+      "answer": 3,
+      "explanation": "Short bursts are not a pace. Data on defects and burnout plus prioritisation protects long-term delivery.",
+      "why": [
+        "Secret slowdowns are dishonest.",
+        "Hiding data breaks trust.",
+        "Permanent overtime burns out the team.",
+        "Best: evidence plus a sustainable alternative."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-440",
+      "q": "A stakeholder asks the PM to keep a material risk secret from the sponsor. What should the PM do NEXT?",
+      "choices": [
+        "Wait until the risk becomes an issue",
+        "Keep the secret to preserve the relationship",
+        "Tell the sponsor but blame the stakeholder",
+        "Explain you cannot hide material risk, help frame it constructively, and escalate through governance"
+      ],
+      "answer": 3,
+      "explanation": "Material risks belong in governance. Helping frame the message supports the stakeholder without breaching duty.",
+      "why": [
+        "Waiting removes options to respond.",
+        "Secrecy breaches professional duty.",
+        "Blame damages trust unnecessarily.",
+        "Best: honest governance with supportive framing."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-441",
+      "q": "Two product owners give the team opposite acceptance decisions on the same feature. What should the PM do FIRST?",
+      "choices": [
+        "Pause acceptance, bring both owners together, agree one decision rule and record the outcome",
+        "Accept the feature twice under both rules",
+        "Follow the owner who spoke last",
+        "Let developers choose the easier decision"
+      ],
+      "answer": 0,
+      "explanation": "Opposite authority must be unified before work proceeds. One decision rule prevents rework and team whiplash.",
+      "why": [
+        "Best: unifies authority and records the rule.",
+        "Double acceptance is incoherent.",
+        "Last voice is arbitrary.",
+        "Ease is not acceptance criteria."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-442",
+      "q": "A team member wants to present to executives but freezes in rehearsals. What should the PM do BEST?",
+      "choices": [
+        "Replace them with a confident speaker permanently",
+        "Let them present unprepared to learn fast",
+        "Tell them confidence is required for the role",
+        "Coach with small audiences, structured story and practice, and offer a co-presenter first time"
+      ],
+      "answer": 3,
+      "explanation": "Confidence grows through graded practice and support. Coaching plus co-presenting builds capability without public failure.",
+      "why": [
+        "Permanent replacement blocks growth.",
+        "Unprepared exposure risks harm.",
+        "Demanding confidence does not create it.",
+        "Best: builds skill safely and progressively."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-443",
+      "q": "Users complain training is too technical, while trainers say users skip sessions. What should the PM do NEXT?",
+      "choices": [
+        "Make training mandatory with penalties",
+        "Cancel training and rely on manuals",
+        "Observe real users, redesign training around their tasks, and schedule within shift patterns",
+        "Add more technical detail to be thorough"
+      ],
+      "answer": 2,
+      "explanation": "Both complaints point to fit, not effort. Task-based training in shift-friendly slots addresses relevance and attendance together.",
+      "why": [
+        "Penalties force attendance, not learning.",
+        "Manuals alone rarely change practice.",
+        "Best: fixes relevance and access together.",
+        "More jargon worsens the complaint."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-444",
+      "q": "A sponsor interrupts team demos to redesign features live, leaving the team demoralised. What should the PM do BEST?",
+      "choices": [
+        "Let redesign happen live; sponsor pays",
+        "Ban the sponsor from demos",
+        "Agree demo purpose and feedback route with the sponsor, capturing redesign ideas for backlog review",
+        "Tell the team to ignore sponsor comments"
+      ],
+      "answer": 2,
+      "explanation": "Demos need a feedback contract. Capturing ideas for review respects sponsor input without derailing the team live.",
+      "why": [
+        "Live redesign destroys focus and morale.",
+        "Banning the sponsor breaks governance.",
+        "Best: channels input without live derailment.",
+        "Ignoring the sponsor is untenable."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-445",
+      "q": "An offshore vendor team feels treated as order-takers and stops suggesting improvements. What should the PM do NEXT?",
+      "choices": [
+        "Ask for ideas but never respond to them",
+        "Tighten specifications so suggestions are unnecessary",
+        "Replace the vendor for low engagement",
+        "Invite vendor ideas into planning, share context and outcomes, and credit good suggestions visibly"
+      ],
+      "answer": 3,
+      "explanation": "Partners contribute when context and credit flow. Inviting ideas with visible response rebuilds ownership across the boundary.",
+      "why": [
+        "Unanswered ideas kill future input.",
+        "Tighter specs waste vendor expertise.",
+        "Replacement skips a fixable cause.",
+        "Best: treats vendor as partner with context."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-446",
+      "q": "A decision was made without the operations team, who must run the system after launch. They are resisting. What should the PM do FIRST?",
+      "choices": [
+        "Acknowledge the miss, involve operations now in runnability decisions, and adjust the plan",
+        "Ask the sponsor to order cooperation",
+        "Hide launch details until handover day",
+        "Tell operations to accept and adapt"
+      ],
+      "answer": 0,
+      "explanation": "Operators own the long life of the system. Acknowledging exclusion and involving them now converts resistance into design input.",
+      "why": [
+        "Best: repairs trust and improves runnability.",
+        "Forced cooperation is fragile.",
+        "Surprise handover invites failure.",
+        "Orders breed workarounds."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-447",
+      "q": "A team member takes credit for joint work in status meetings. Colleagues are withdrawing. What should the PM do BEST?",
+      "choices": [
+        "Tell colleagues to claim credit louder",
+        "Stop inviting them to status meetings",
+        "Publicly correct them next meeting to shame them",
+        "Coach privately with examples, agree credit-sharing habits, and name contributors in your own updates"
+      ],
+      "answer": 3,
+      "explanation": "Private coaching plus modelled credit-sharing changes the norm without public shame that would harden behaviour.",
+      "why": [
+        "Louder claiming worsens the culture.",
+        "Exclusion avoids the real issue.",
+        "Shame hardens behaviour.",
+        "Best: coaches and models fair credit."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-448",
+      "q": "Stakeholders disagree on what success means: speed for sales, stability for operations. What should the PM do NEXT?",
+      "choices": [
+        "Facilitate a success-criteria session, balance both measures, and agree trade-off rules",
+        "Pick speed because revenue is visible",
+        "Pick stability because incidents are visible",
+        "Measure neither and report activity only"
+      ],
+      "answer": 0,
+      "explanation": "Competing success definitions need balanced measures and trade-off rules agreed before delivery pressure hits.",
+      "why": [
+        "Best: balances measures with agreed rules.",
+        "One-sided speed harms operations.",
+        "One-sided stability harms the market.",
+        "Activity is not success."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-449",
+      "q": "A junior PM is overwhelmed by stakeholder requests arriving all day. What should the senior PM do FIRST?",
+      "choices": [
+        "Tell them to answer everything immediately",
+        "Take over all stakeholder contact permanently",
+        "Help triage requests, agree response windows, and coach prioritisation with real examples",
+        "Advise ignoring low-status requesters"
+      ],
+      "answer": 2,
+      "explanation": "Coaching triage builds capability while protecting the junior now. Permanent takeover prevents growth.",
+      "why": [
+        "Instant answers destroy focus.",
+        "Takeover creates dependence.",
+        "Best: supports now and builds skill.",
+        "Ignoring people damages trust."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-450",
+      "q": "A team celebrates hitting dates by cutting testing, and defects reach customers. What should the PM do BEST?",
+      "choices": [
+        "Remove dates so quality can recover",
+        "Blame testers for missing defects",
+        "Praise dates and quietly add testers later",
+        "Redefine done with the team to include quality gates, and celebrate defect-free releases"
+      ],
+      "answer": 3,
+      "explanation": "What gets celebrated gets repeated. Redefining done and celebrating quality shifts behaviour at the source.",
+      "why": [
+        "Removing dates loses control.",
+        "Blame misses the incentive cause.",
+        "Praising date-cutting repeats it.",
+        "Best: changes the definition of success."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-451",
+      "q": "An expert stakeholder dominates workshops, and user representatives stop speaking. What should the PM do NEXT?",
+      "choices": [
+        "Structure input: silent writing, round-robin user views first, expert responds after",
+        "Ask users to send views by email only",
+        "Let the expert lead; knowledge should win",
+        "Exclude the expert from workshops"
+      ],
+      "answer": 0,
+      "explanation": "Facilitation structure balances power. Users first, expert after, keeps expertise while restoring user voice.",
+      "why": [
+        "Best: balances power with structure.",
+        "Email-only marginalises users.",
+        "Dominance silences user truth.",
+        "Exclusion loses needed expertise."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-452",
+      "q": "A team member disagrees with a technical decision and keeps relitigating it in every meeting. What should the PM do BEST?",
+      "choices": [
+        "Silence them in meetings from now on",
+        "Reopen the decision weekly to keep peace",
+        "Hear the concern once fully, confirm decision and review trigger, then ask for commitment to execute",
+        "Let them build their alternative in parallel secretly"
+      ],
+      "answer": 2,
+      "explanation": "Dissent deserves a hearing, then commitment. A review trigger respects the concern without endless relitigation.",
+      "why": [
+        "Silencing loses future warnings.",
+        "Weekly reopening stalls delivery.",
+        "Best: hears, decides, commits, reviews on trigger.",
+        "Secret parallel work wastes effort."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-453",
+      "q": "Communication to night-shift staff always arrives after decisions affect their work. What should the PM do NEXT?",
+      "choices": [
+        "Ask night staff to check email at home",
+        "Accept the gap as unavoidable",
+        "Add night-shift representatives to planning and time releases of changes for their start of shift",
+        "Send messages earlier in the day shift only"
+      ],
+      "answer": 2,
+      "explanation": "Timing is part of communication design. Representation plus shift-timed release closes the gap fairly.",
+      "why": [
+        "Home checking invades rest.",
+        "Accepting a fixable gap is unfair.",
+        "Best: designs timing around real shifts.",
+        "Day-only timing repeats the gap."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-454",
+      "q": "A stakeholder's expectations were set by a sales promise the project cannot meet. What should the PM do FIRST?",
+      "choices": [
+        "Quietly reduce scope elsewhere to fit",
+        "Align with sales and sponsor, then reset expectations with the stakeholder using options and impacts",
+        "Promise to try harder and hope it works",
+        "Blame sales in front of the stakeholder"
+      ],
+      "answer": 1,
+      "explanation": "Resetting expectations needs internal alignment first, then honest options. Blame or hope only delays the reckoning.",
+      "why": [
+        "Silent cuts break other commitments.",
+        "Best: aligns internally, resets honestly.",
+        "Hope is not a plan.",
+        "Public blame damages credibility."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-455",
+      "q": "The team wants to adopt a new tool, but half fear it will slow them down. What should the PM do BEST?",
+      "choices": [
+        "Ban the tool to avoid conflict",
+        "Mandate the tool for everyone tomorrow",
+        "Let each person choose with no shared data",
+        "Pilot with volunteers on real work, measure effect, and decide together from evidence"
+      ],
+      "answer": 3,
+      "explanation": "A measured pilot converts fear and hype into evidence, and joint decision builds adoption.",
+      "why": [
+        "Banning wastes potential gain.",
+        "Mandates breed resistance.",
+        "Fragmented choice prevents learning.",
+        "Best: evidence-based, jointly decided."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-456",
+      "q": "A project board shows every task green, yet the team privately says the launch will slip. What should the PM do FIRST?",
+      "choices": [
+        "Ask what the board is not showing, surface hidden risks safely, and correct the status honestly",
+        "Trust the board because it is the official record",
+        "Demand names of who doubts the plan",
+        "Add more green metrics to reassure leadership"
+      ],
+      "answer": 0,
+      "explanation": "Private doubt with public green means reporting is unsafe or incomplete. Surfacing hidden risk early protects the launch decision.",
+      "why": [
+        "Best: finds hidden truth and fixes status.",
+        "Official records can still be wrong.",
+        "Naming doubters kills honesty.",
+        "More green deepens the illusion."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-457",
+      "q": "A stakeholder speaks only through their assistant, and messages arrive distorted. What should the PM do NEXT?",
+      "choices": [
+        "Accept distortion as normal hierarchy",
+        "Bypass the assistant secretly",
+        "Complain about the assistant to the stakeholder",
+        "Agree direct touchpoints for key decisions and confirm understanding in writing with both"
+      ],
+      "answer": 3,
+      "explanation": "Key decisions need direct confirmation. Agreed touchpoints plus written confirmation reduce distortion without disrespecting roles.",
+      "why": [
+        "Distortion causes wrong decisions.",
+        "Secret bypass breaks trust.",
+        "Complaints damage the relationship.",
+        "Best: direct confirmation, respectful process."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-458",
+      "q": "Two teams share a goal but compete for praise, withholding useful information. What should the PM do BEST?",
+      "choices": [
+        "Create joint measures and shared demos so success requires and rewards collaboration",
+        "Rank teams publicly to sharpen effort",
+        "Ask leaders to order sharing",
+        "Separate their goals completely"
+      ],
+      "answer": 0,
+      "explanation": "Incentives shape behaviour. Joint measures and demos make collaboration the path to recognition.",
+      "why": [
+        "Best: aligns incentives with sharing.",
+        "Ranking fuels withholding.",
+        "Orders without incentives fade.",
+        "Separation loses the shared goal."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-459",
+      "q": "A team member is brilliant but dismissive in code reviews, and juniors avoid submitting work. What should the PM do NEXT?",
+      "choices": [
+        "Let the brilliant member review everything alone",
+        "Remove code reviews to reduce friction",
+        "Coach on review tone with examples, agree review norms, and track participation recovery",
+        "Tell juniors to toughen up"
+      ],
+      "answer": 2,
+      "explanation": "Review culture gates contribution. Coaching plus norms restores submission flow without losing rigour.",
+      "why": [
+        "Solo review worsens bottleneck.",
+        "Removing reviews harms quality.",
+        "Best: fixes tone, keeps rigour, restores flow.",
+        "Toughening up ignores power imbalance."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-460",
+      "q": "A sponsor asks for a named individual to be removed after one tense meeting. What should the PM do FIRST?",
+      "choices": [
+        "Remove the person immediately as ordered",
+        "Understand facts and impact, discuss options with the sponsor, and address behaviour fairly first",
+        "Refuse without hearing the sponsor's concern",
+        "Move the person secretly to another project"
+      ],
+      "answer": 1,
+      "explanation": "Removal demands need facts and fairness. Understanding impact and addressing behaviour first protects people and delivery.",
+      "why": [
+        "Instant removal may punish unfairly.",
+        "Best: facts, fairness and options first.",
+        "Refusal ignores sponsor concern.",
+        "Secret moves hide the issue."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-461",
+      "q": "Users keep workarounds because they do not trust the new system yet. What should the PM do BEST?",
+      "choices": [
+        "Blame users for resisting change",
+        "Ban workarounds on day one",
+        "Ignore workarounds; usage will follow",
+        "Run side-by-side trials with support, publish reliability results, and retire workarounds by agreement"
+      ],
+      "answer": 3,
+      "explanation": "Trust is earned with evidence and support. Side-by-side trials prove reliability before workarounds retire.",
+      "why": [
+        "Blame deepens resistance.",
+        "Bans without trust create hidden work.",
+        "Ignoring stalls adoption.",
+        "Best: builds trust with proof and support."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-462",
+      "q": "A meeting ends with nods, but no owner or date for the key action. What should the PM do FIRST?",
+      "choices": [
+        "Close by naming owner, date and next check, and record it where all can see",
+        "Send minutes and hope someone volunteers",
+        "Reopen the whole discussion next week",
+        "Assume the most senior person owns it"
+      ],
+      "answer": 0,
+      "explanation": "Actions without owners evaporate. Naming owner, date and check at close converts agreement into execution.",
+      "why": [
+        "Best: owner, date and visibility at close.",
+        "Hope is not assignment.",
+        "Reopening wastes the agreement.",
+        "Assumed ownership usually means none."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-463",
+      "q": "A team is split between two design directions, each with strong evidence. What should the PM do NEXT?",
+      "choices": [
+        "Merge both designs into one compromise",
+        "Ask the sponsor to pick without evidence",
+        "Prototype the riskiest assumption of each, compare results against agreed criteria, then decide",
+        "Vote and follow the larger faction"
+      ],
+      "answer": 2,
+      "explanation": "Evidence beats faction. Testing riskiest assumptions against criteria decides with learning, not politics.",
+      "why": [
+        "Compromise may keep both flaws.",
+        "Sponsor guessing wastes authority.",
+        "Best: tests assumptions, decides on criteria.",
+        "Votes measure popularity, not merit."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-464",
+      "q": "A stakeholder's team keeps missing review deadlines, delaying approvals. What should the PM do BEST?",
+      "choices": [
+        "Complain to the sponsor first",
+        "Agree realistic review windows, smaller batches and escalation path with the stakeholder lead",
+        "Send bigger batches earlier to compensate",
+        "Skip their review to save time"
+      ],
+      "answer": 1,
+      "explanation": "Review delay is a capacity and batch-size problem. Smaller batches and agreed windows speed flow without skipping control.",
+      "why": [
+        "Sponsor complaint skips local fix.",
+        "Best: fixes flow with agreed windows.",
+        "Bigger batches slow review more.",
+        "Skipping review risks acceptance."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-465",
+      "q": "A new manager wants daily individual reports from every team member. Morale drops. What should the PM do NEXT?",
+      "choices": [
+        "Show team-level outcomes and risks, propose lighter reporting, and agree what decisions it feeds",
+        "Refuse all reporting to the manager",
+        "Ask team to inflate reports to look busy",
+        "Comply silently and let morale fall"
+      ],
+      "answer": 0,
+      "explanation": "Reporting should feed decisions, not surveillance. Team outcomes plus lighter cadence protect morale and usefulness.",
+      "why": [
+        "Best: decision-focused, lighter reporting.",
+        "Refusal blocks legitimate oversight.",
+        "Inflated reports are dishonest.",
+        "Silent compliance harms trust."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-466",
+      "q": "During onboarding, a hire from a competitor keeps saying their old way was better. What should the PM do BEST?",
+      "choices": [
+        "Adopt their old way wholesale",
+        "Invite their ideas into improvement reviews while teaching local context and constraints",
+        "Isolate them from process discussions",
+        "Tell them to forget the old company completely"
+      ],
+      "answer": 1,
+      "explanation": "Outside experience is an asset with context. Channelling ideas into reviews gains improvement without blind copying.",
+      "why": [
+        "Wholesale copying ignores fit.",
+        "Best: uses experience with local context.",
+        "Isolation breeds resentment.",
+        "Dismissal wastes fresh insight."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-467",
+      "q": "A customer contact changes three times in two months, and decisions keep reopening. What should the PM do NEXT?",
+      "choices": [
+        "Hide past decisions to move faster",
+        "Refuse to work with new contacts",
+        "Maintain a decision log, brief each new contact on it, and agree how changes are approved",
+        "Restart requirements with each new contact"
+      ],
+      "answer": 2,
+      "explanation": "Continuity lives in records and briefing. A decision log plus change rule stops reopening by default.",
+      "why": [
+        "Hiding decisions invites conflict.",
+        "Refusal stalls the project.",
+        "Best: continuity through log and briefing.",
+        "Restarting wastes months."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-468",
+      "q": "Team members compete to answer the sponsor, talking over each other in steering meetings. What should the PM do FIRST?",
+      "choices": [
+        "Ask sponsor to pick a favourite",
+        "Stop bringing the team to steering",
+        "Let the fastest speaker lead always",
+        "Agree who speaks to which topic, prepare together, and present one coherent story"
+      ],
+      "answer": 3,
+      "explanation": "Prepared roles create coherence and confidence. One story with named speakers beats competing voices.",
+      "why": [
+        "Favourites divide the team.",
+        "Excluding team loses credibility.",
+        "Fastest is not clearest.",
+        "Best: prepared roles, one coherent story."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-469",
+      "q": "A quiet stakeholder's silence is taken as consent, but their team later resists. What should the PM do BEST?",
+      "choices": [
+        "Check explicitly with them in a setting where they can speak, and confirm decisions in writing",
+        "Ask others to speak for them",
+        "Treat silence as consent permanently",
+        "Move faster before resistance grows"
+      ],
+      "answer": 0,
+      "explanation": "Silence is not consent. Explicit checks in safe settings surface resistance while it is still cheap to address.",
+      "why": [
+        "Best: explicit check, written confirmation.",
+        "Proxy voices distort views.",
+        "Assumed consent creates later resistance.",
+        "Speed deepens the problem."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-470",
+      "q": "A team lead hoards decisions, so work queues behind their approvals. What should the PM do NEXT?",
+      "choices": [
+        "Tell team to bypass the lead quietly",
+        "Agree decision rights: what team decides alone, what needs lead, what escalates, with examples",
+        "Add a second approver for everything",
+        "Accept queues as quality control"
+      ],
+      "answer": 1,
+      "explanation": "Clear decision rights unblock flow while keeping control where risk warrants. Hoarding is a design problem, not diligence.",
+      "why": [
+        "Quiet bypass breaks trust.",
+        "Best: right-sized decision rights unblock flow.",
+        "Double approval slows more.",
+        "Queues are waste, not quality."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-471",
+      "q": "After a reorganisation, two managers both think they own the project team. What should the PM do FIRST?",
+      "choices": [
+        "Split team loyalty between both",
+        "Wait for reorganisation to settle itself",
+        "Follow whichever manager shouts loudest",
+        "Clarify ownership and escalation with both managers and sponsor, and communicate it to the team"
+      ],
+      "answer": 3,
+      "explanation": "Dual ownership paralyses teams. Clarified ownership and escalation, communicated clearly, restores direction.",
+      "why": [
+        "Split loyalty creates conflict.",
+        "Waiting prolongs paralysis.",
+        "Volume is not authority.",
+        "Best: clarifies ownership and tells the team."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-472",
+      "q": "A stakeholder praises the plan but never releases their experts for workshops. What should the PM do BEST?",
+      "choices": [
+        "Run workshops without experts",
+        "Book experts without telling their manager",
+        "Show the cost of delay, agree named expert time in calendars, and escalate only if it slips again",
+        "Cancel workshops and guess requirements"
+      ],
+      "answer": 2,
+      "explanation": "Verbal support without resources is a scheduling negotiation. Named calendar time plus visible delay cost converts praise into participation.",
+      "why": [
+        "Expert-free workshops guess.",
+        "Secret booking breaks trust.",
+        "Best: converts praise into booked expert time.",
+        "Guessing requirements risks rework."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-473",
+      "q": "A team member's jokes at another culture's expense are making colleagues withdraw. What should the PM do FIRST?",
+      "choices": [
+        "Laugh along to keep atmosphere light",
+        "Stop it clearly, restate respect expectations, and follow up privately with those affected",
+        "Wait to see if anyone formally complains",
+        "Move affected colleagues to another team"
+      ],
+      "answer": 1,
+      "explanation": "Respect norms are enforced in the moment. Clear stop plus private follow-up protects people and culture.",
+      "why": [
+        "Laughing endorses the behaviour.",
+        "Best: stops harm, supports affected people.",
+        "Waiting lets harm continue.",
+        "Moving targets punishes victims."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-474",
+      "q": "Estimates keep being padded because the team fears punishment for misses. What should the PM do NEXT?",
+      "choices": [
+        "Separate estimates from blame, review variance for learning, and reward honest forecasting",
+        "Accept padding as the real plan",
+        "Demand tighter estimates by decree",
+        "Punish the next miss to set an example"
+      ],
+      "answer": 0,
+      "explanation": "Fear inflates estimates. Blame-free variance review restores honest forecasting and better decisions.",
+      "why": [
+        "Best: honesty rewarded, variance learned from.",
+        "Accepted padding hides capacity.",
+        "Decrees increase fear and padding.",
+        "Punishment confirms the fear."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-475",
+      "q": "A user champion loves the product but oversells it to peers, creating false expectations. What should the PM do BEST?",
+      "choices": [
+        "Let overselling continue; enthusiasm helps",
+        "Correct peers publicly each time",
+        "Silence the champion completely",
+        "Align champion messaging with real capability and roadmap, and give them accurate talking points"
+      ],
+      "answer": 3,
+      "explanation": "Champions need accurate ammunition. Aligned messaging keeps enthusiasm without false promises.",
+      "why": [
+        "Overselling creates backlash.",
+        "Public correction embarrasses champion.",
+        "Silencing loses an ally.",
+        "Best: enthusiasm with accurate facts."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-476",
+      "q": "Two specialists refuse to document because knowledge is job security. What should the PM do NEXT?",
+      "choices": [
+        "Threaten replacement if they refuse",
+        "Document around them without their input",
+        "Recognise expertise, make documentation part of done, and pair them as reviewers and mentors",
+        "Accept undocumented critical knowledge"
+      ],
+      "answer": 2,
+      "explanation": "Security fears ease with recognition and status as mentors. Making documentation part of done normalises sharing.",
+      "why": [
+        "Threats increase hoarding.",
+        "Bypassing loses accuracy.",
+        "Best: recognition plus documentation as done.",
+        "Undocumented knowledge is a risk."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-477",
+      "q": "A stakeholder meeting keeps drifting into solution design before the problem is agreed. What should the PM do FIRST?",
+      "choices": [
+        "Pick a solution to stop drift",
+        "Park solutions visibly, agree problem, users and success measures, then explore options",
+        "Let design continue; it feels productive",
+        "End meetings until stakeholders behave"
+      ],
+      "answer": 1,
+      "explanation": "Problem agreement precedes solution quality. Parking ideas respects input while restoring sequence.",
+      "why": [
+        "Picking early locks in guesswork.",
+        "Best: problem first, solutions parked not lost.",
+        "Early design solves guessed problems.",
+        "Ending meetings stalls alignment."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-478",
+      "q": "A team member asks for feedback but reacts defensively to every point. What should the PM do BEST?",
+      "choices": [
+        "Ask what feedback format helps, give specific examples, and agree one change to practise",
+        "Increase feedback volume to break through",
+        "Stop giving feedback entirely",
+        "Give feedback only in writing anonymously"
+      ],
+      "answer": 0,
+      "explanation": "Feedback needs a receivable format. Agreeing format and one practised change turns defensiveness into growth.",
+      "why": [
+        "Best: receivable format, one change at a time.",
+        "Volume overwhelms and hardens.",
+        "No feedback stalls growth.",
+        "Anonymous notes build distrust."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-479",
+      "q": "Remote standups became status theatre; blockers surface days late. What should the PM do NEXT?",
+      "choices": [
+        "Lengthen standup to cover everything",
+        "Cancel standups and rely on chat",
+        "Require cameras and detailed reports",
+        "Refocus standup on blockers and help needed, move status to the board, and timebox strictly"
+      ],
+      "answer": 3,
+      "explanation": "Standups exist to surface blockers fast. Moving status to the board restores purpose and speed.",
+      "why": [
+        "Longer theatre worsens delay.",
+        "Chat alone hides blockers.",
+        "Reports deepen theatre.",
+        "Best: blockers first, status on board."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-480",
+      "q": "A sponsor's deputy gives instructions that contradict the sponsor's stated goals. What should the PM do FIRST?",
+      "choices": [
+        "Follow sponsor goals and ignore deputy silently",
+        "Follow deputy; they are closer to work",
+        "Check alignment with the sponsor diplomatically before acting on conflicting instructions",
+        "Ask team which instruction they prefer"
+      ],
+      "answer": 2,
+      "explanation": "Conflicting authority needs alignment at the top. A diplomatic check prevents wasted work and political traps.",
+      "why": [
+        "Silent ignoring creates conflict.",
+        "Closeness does not resolve contradiction.",
+        "Best: aligns authority before acting.",
+        "Team preference cannot settle authority."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-481",
+      "q": "A high performer is bored and starts side projects that distract the team. What should the PM do BEST?",
+      "choices": [
+        "Give them everyone else's hard tasks",
+        "Ban all side projects immediately",
+        "Offer a meaningful challenge aligned to project goals and agree boundaries for exploration",
+        "Ignore it while output stays high"
+      ],
+      "answer": 2,
+      "explanation": "Boredom signals unused capacity. A meaningful aligned challenge channels energy productively.",
+      "why": [
+        "Dumping tasks burns them out.",
+        "Bans waste initiative.",
+        "Best: channels energy into project value.",
+        "Distraction spreads if ignored."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-482",
+      "q": "Stakeholders want certainty on a discovery-heavy feature with unknown feasibility. What should the PM do NEXT?",
+      "choices": [
+        "Pad the estimate heavily in secret",
+        "Propose a timeboxed discovery with decision criteria, then commit based on evidence",
+        "Promise a date to satisfy the room",
+        "Refuse any estimate until built"
+      ],
+      "answer": 1,
+      "explanation": "Unknown feasibility needs discovery, not promises. A timebox with criteria converts uncertainty into a commitable plan.",
+      "why": [
+        "Secret padding hides uncertainty.",
+        "Best: discovery first, evidence-based commit.",
+        "False certainty destroys trust later.",
+        "Refusal blocks planning."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-483",
+      "q": "A team agrees ground rules but breaks them under deadline pressure. What should the PM do FIRST?",
+      "choices": [
+        "Enforce rules with penalties immediately",
+        "Drop ground rules as unrealistic",
+        "Blame deadline pressure and move on",
+        "Name the drift kindly, revisit why rules exist, and recommit or adjust them openly"
+      ],
+      "answer": 3,
+      "explanation": "Rules tested under pressure need recommitment or honest adjustment, not penalties or abandonment.",
+      "why": [
+        "Penalties kill safety.",
+        "Dropping rules loses protection.",
+        "Blame changes nothing.",
+        "Best: recommit or adjust openly."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-484",
+      "q": "An influential stakeholder spreads doubt about the project in corridor conversations. What should the PM do BEST?",
+      "choices": [
+        "Engage them directly, hear concerns, share evidence, and invite them into governance",
+        "Exclude them from information flow",
+        "Ask sponsor to silence them",
+        "Counter with your own corridor campaign"
+      ],
+      "answer": 0,
+      "explanation": "Corridor doubt grows in darkness. Direct engagement with evidence and a governance seat converts critic to participant.",
+      "why": [
+        "Best: engages critic with evidence and role.",
+        "Exclusion fuels doubt.",
+        "Silencing creates martyrdom.",
+        "Counter-campaigns deepen politics."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-485",
+      "q": "A junior's mistake caused a customer incident. The team wants to hide who did it. What should the PM do NEXT?",
+      "choices": [
+        "Remove the junior from all customer work forever",
+        "Own the incident as a team, fix system guards, support the junior, and report facts honestly",
+        "Hide the incident entirely",
+        "Name the junior to the customer"
+      ],
+      "answer": 1,
+      "explanation": "Team ownership plus system fixes prevent recurrence. Honest reporting without scapegoating keeps trust.",
+      "why": [
+        "Permanent removal skips learning.",
+        "Best: team ownership, system fix, honest facts.",
+        "Hiding incidents breaches trust.",
+        "Naming scapegoats destroys safety."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-486",
+      "q": "Workshops produce long wish lists with no priority, and the team cannot start. What should the PM do FIRST?",
+      "choices": [
+        "Ask each stakeholder to defend their list",
+        "Start with the easiest wishes to show progress",
+        "Build a little of everything at once",
+        "Facilitate prioritisation by value, risk and effort, agree a first slice, and park the rest visibly"
+      ],
+      "answer": 3,
+      "explanation": "Unprioritised wishes paralyse. Value-risk-effort prioritisation and a first slice create startable work.",
+      "why": [
+        "Defence rounds entrench positions.",
+        "Easiest may be worthless.",
+        "Thin spread finishes nothing.",
+        "Best: prioritises and slices first work."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-487",
+      "q": "A team member dominates chat channels with long debates, burying decisions. What should the PM do BEST?",
+      "choices": [
+        "Agree channel norms: decisions in a log, debates timeboxed, summaries posted",
+        "Let debates run; engagement is good",
+        "Move all communication to email",
+        "Ban the member from chat"
+      ],
+      "answer": 0,
+      "explanation": "Channel norms protect decisions from burial. Logs and summaries keep signal findable.",
+      "why": [
+        "Best: norms keep decisions findable.",
+        "Buried decisions cause rework.",
+        "Email fragments more.",
+        "Banning loses their input."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-488",
+      "q": "A stakeholder expects the PM to manage their internal team conflicts too. What should the PM do NEXT?",
+      "choices": [
+        "Take over their team management",
+        "Refuse any help at all",
+        "Clarify boundaries, offer facilitation for project interfaces, and return internal issues to their lead",
+        "Report the stakeholder to sponsor"
+      ],
+      "answer": 2,
+      "explanation": "Boundaries protect both projects. Helping at interfaces while returning internal management keeps accountability clear.",
+      "why": [
+        "Takeover exceeds authority.",
+        "Total refusal damages partnership.",
+        "Best: clear boundaries, help at interfaces.",
+        "Reporting skips direct clarity."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-489",
+      "q": "Two cultures in one team celebrate success differently; one feels unrecognised. What should the PM do BEST?",
+      "choices": [
+        "Stop recognition to avoid unfairness",
+        "Ask how each group prefers recognition and mix public, private and team credit fairly",
+        "Use only public praise for everyone",
+        "Recognise only measurable output"
+      ],
+      "answer": 1,
+      "explanation": "Recognition must fit the receiver. Asking preferences and mixing forms makes credit feel fair.",
+      "why": [
+        "No recognition demotivates all.",
+        "Best: recognition fitted to receivers.",
+        "One form misses some people.",
+        "Output-only ignores collaboration."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-490",
+      "q": "A product owner is unavailable for weeks, and the team guesses priorities. What should the PM do FIRST?",
+      "choices": [
+        "Agree a delegate and decision limits, use the last confirmed priorities, and log assumptions",
+        "Ask sponsor to become product owner daily",
+        "Let team guess freely until return",
+        "Stop all work until owner returns"
+      ],
+      "answer": 0,
+      "explanation": "Absence needs delegated authority with limits. Last confirmed priorities plus logged assumptions keep work aligned.",
+      "why": [
+        "Best: delegate, limits, logged assumptions.",
+        "Sponsor daily is unrealistic.",
+        "Guessing diverges from value.",
+        "Stopping wastes weeks."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-491",
+      "q": "Feedback from users is filtered through sales, arriving as feature demands without context. What should the PM do NEXT?",
+      "choices": [
+        "Cut sales out of feedback flow",
+        "Accept demands as requirements",
+        "Ask users to write formal specifications",
+        "Create direct user feedback sessions and share raw insights with sales and team together"
+      ],
+      "answer": 3,
+      "explanation": "Filtered demands lose context. Direct sessions with shared raw insight align sales, users and team.",
+      "why": [
+        "Cutting sales loses relationships.",
+        "Demands without context mislead.",
+        "Formal specs burden users.",
+        "Best: direct insight, shared together."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-492",
+      "q": "A team keeps reopening settled decisions whenever a new person joins. What should the PM do BEST?",
+      "choices": [
+        "Hide decision history from joiners",
+        "Re-decide everything with each joiner",
+        "Brief joiners from the decision log and require new evidence to reopen a decision",
+        "Forbid joiners from questioning anything"
+      ],
+      "answer": 2,
+      "explanation": "Decision logs onboard joiners efficiently. Requiring new evidence balances fresh eyes with stability.",
+      "why": [
+        "Hiding history breeds suspicion.",
+        "Re-deciding stalls progress.",
+        "Best: log briefing, evidence to reopen.",
+        "Forbidding questions wastes insight."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-493",
+      "q": "An executive asks for a simpler story than the data supports for a press release. What should the PM do NEXT?",
+      "choices": [
+        "Offer a clear but accurate story, flag what cannot be claimed, and agree wording with evidence",
+        "Leak the real data to correct it",
+        "Refuse to help with communications",
+        "Approve the simpler story as requested"
+      ],
+      "answer": 0,
+      "explanation": "Clarity must not become falsehood. Accurate wording with flagged limits protects credibility and ethics.",
+      "why": [
+        "Best: clear, accurate, evidence-based.",
+        "Leaking breaches trust.",
+        "Refusal abandons influence.",
+        "False claims breach ethics."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-494",
+      "q": "Team members work late to impress, and errors rise the next day. What should the PM do FIRST?",
+      "choices": [
+        "Praise late work publicly as commitment",
+        "Add morning checks to catch errors",
+        "Model and reward sustainable hours, track error patterns, and address workload causes",
+        "Ban laptops after hours by policy"
+      ],
+      "answer": 2,
+      "explanation": "Rewarded overwork creates errors. Modelling sustainable pace and fixing workload causes breaks the cycle.",
+      "why": [
+        "Praising late work repeats it.",
+        "Checks catch symptoms only.",
+        "Best: rewards sustainability, fixes causes.",
+        "Bans ignore workload causes."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-495",
+      "q": "A stakeholder group feels consulted too late on every change. What should the PM do BEST?",
+      "choices": [
+        "Consult earlier but ignore input",
+        "Map decision points, invite them before options narrow, and show how input changed outcomes",
+        "Reduce changes to avoid consultation",
+        "Send decisions earlier as information only"
+      ],
+      "answer": 1,
+      "explanation": "Early consultation with visible influence rebuilds trust. Showing how input mattered proves it is not theatre.",
+      "why": [
+        "Theatre consultation worsens trust.",
+        "Best: early input, visible influence.",
+        "Avoiding change harms value.",
+        "Information is not consultation."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-496",
+      "q": "A mentor and mentee have mismatched styles and sessions feel tense. What should the PM do NEXT?",
+      "choices": [
+        "Force them to continue unchanged",
+        "End mentoring for the mentee",
+        "Blame the mentee's attitude",
+        "Discuss expectations with both, adjust format or rematch without blame"
+      ],
+      "answer": 3,
+      "explanation": "Fit matters in mentoring. Adjusting format or rematching without blame protects learning.",
+      "why": [
+        "Forcing tension wastes sessions.",
+        "Ending punishes the mentee.",
+        "Blame skips fit analysis.",
+        "Best: adjust or rematch without blame."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-497",
+      "q": "A team celebrates a milestone while another team that enabled it feels invisible. What should the PM do BEST?",
+      "choices": [
+        "Keep celebration within the delivering team",
+        "Tell enabling team their turn will come",
+        "Credit enabling teams explicitly in the celebration and share the story of joint success",
+        "Cancel celebrations to avoid jealousy"
+      ],
+      "answer": 2,
+      "explanation": "Joint success needs joint credit. Explicit recognition of enablers sustains collaboration.",
+      "why": [
+        "Silo celebration breeds resentment.",
+        "Vague promises feel empty.",
+        "Best: joint credit for joint success.",
+        "Cancelling loses morale value."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-498",
+      "q": "Difficult feedback about a stakeholder's behaviour must be delivered. What should the PM do FIRST?",
+      "choices": [
+        "Ask someone else to deliver it anonymously",
+        "Deliver it in the group meeting for witnesses",
+        "Send it by email to avoid conversation",
+        "Prepare facts, impact and request, choose private setting, and invite their perspective"
+      ],
+      "answer": 3,
+      "explanation": "Behaviour feedback needs privacy, facts and dialogue. Preparation plus invitation to respond keeps it constructive.",
+      "why": [
+        "Anonymous delivery lacks courage.",
+        "Group delivery shames.",
+        "Email avoids needed dialogue.",
+        "Best: private, factual, dialogic."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-499",
+      "q": "A team member's idea was adopted but presented by their lead without credit. What should the PM do NEXT?",
+      "choices": [
+        "Remove lead from presentations",
+        "Restore credit visibly, coach the lead privately, and agree idea attribution habits",
+        "Ignore it; ideas belong to the team",
+        "Tell member to present louder next time"
+      ],
+      "answer": 1,
+      "explanation": "Credit theft, even careless, silences ideas. Visible restoration plus coaching repairs trust.",
+      "why": [
+        "Removal is disproportionate first.",
+        "Best: restores credit, coaches lead.",
+        "Ignoring teaches silence.",
+        "Louder is not the fix."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-500",
+      "q": "Stakeholders request conflicting report metrics, each favouring their department. What should the PM do BEST?",
+      "choices": [
+        "Agree balanced project measures tied to outcomes, publish definitions, and report all consistently",
+        "Pick the sponsor's metric only",
+        "Report each department's favourite separately",
+        "Stop reporting metrics altogether"
+      ],
+      "answer": 0,
+      "explanation": "Balanced outcome measures with published definitions prevent metric gaming by department.",
+      "why": [
+        "Best: balanced measures, clear definitions.",
+        "Single metric distorts behaviour.",
+        "Separate favourites hide trade-offs.",
+        "No metrics blind governance."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-501",
+      "q": "A new team forms from merged departments with old rivalries. What should the PM do FIRST?",
+      "choices": [
+        "Keep department subgroups separate",
+        "Build shared purpose, working agreements and early joint wins to form one identity",
+        "Impose one department's ways on all",
+        "Let rivalry drive performance"
+      ],
+      "answer": 1,
+      "explanation": "Merged teams need shared identity. Purpose, agreements and joint wins replace rivalry with belonging.",
+      "why": [
+        "Separation preserves rivalry.",
+        "Best: shared identity and joint wins.",
+        "Imposition creates resistance.",
+        "Rivalry destroys collaboration."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-502",
+      "q": "A stakeholder is supportive but uninformed, approving everything without reading. What should the PM do NEXT?",
+      "choices": [
+        "Enjoy fast approvals while they last",
+        "Send longer documents to force reading",
+        "Bypass them since approval is rubber stamp",
+        "Give concise decision briefs with risks and options, and confirm understanding before approval"
+      ],
+      "answer": 3,
+      "explanation": "Rubber-stamp approval is governance risk. Concise briefs with risks make approval informed and defensible.",
+      "why": [
+        "Fast uninformed approval risks reversal.",
+        "Longer docs reduce reading.",
+        "Bypass breaks governance.",
+        "Best: informed approval via concise briefs."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-503",
+      "q": "Team chat humour targets a new joiner's accent. They stop posting. What should the PM do FIRST?",
+      "choices": [
+        "Tell joiner humour means acceptance",
+        "Remove joiner from chat to protect them",
+        "Intervene promptly, restate inclusion norms, support the joiner, and coach offenders privately",
+        "Wait for a formal complaint"
+      ],
+      "answer": 2,
+      "explanation": "Accent mockery is exclusion. Prompt intervention and support restore belonging and norms.",
+      "why": [
+        "Reframing mockery dismisses impact.",
+        "Removing target punishes victim.",
+        "Best: stops exclusion, supports joiner.",
+        "Waiting lets harm continue."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-504",
+      "q": "A project needs weekend work once for a cutover. The team fears it becomes routine. What should the PM do BEST?",
+      "choices": [
+        "Agree scope, compensation and recovery time in advance, and confirm it is exceptional with sponsor",
+        "Promise it will never happen again absolutely",
+        "Hide the weekend need until Friday",
+        "Order weekend work without discussion"
+      ],
+      "answer": 0,
+      "explanation": "Exceptional work needs explicit terms and recovery. Advance agreement prevents routine creep and resentment.",
+      "why": [
+        "Best: explicit terms, recovery, exception confirmed.",
+        "Absolute promises may break.",
+        "Surprise destroys trust.",
+        "Orders breed resentment."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-505",
+      "q": "Users distrust surveys because past feedback changed nothing. Response rates collapsed. What should the PM do NEXT?",
+      "choices": [
+        "Close the loop: publish what changed from past feedback, act visibly, then ask again",
+        "Send more survey reminders",
+        "Offer prizes for responses only",
+        "Stop asking users altogether"
+      ],
+      "answer": 0,
+      "explanation": "Feedback trust requires visible action. Closing the loop before asking again restores response quality.",
+      "why": [
+        "Best: proves feedback matters first.",
+        "Reminders annoy without trust.",
+        "Prizes buy quantity, not trust.",
+        "Silence loses user truth."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-506",
+      "q": "A lead gives vague praise but detailed criticism, and team confidence is falling. What should the PM do BEST?",
+      "choices": [
+        "Replace lead immediately",
+        "Coach balanced feedback: specific strengths, specific growth points, and regular recognition",
+        "Add anonymous praise wall only",
+        "Tell team to focus only on criticism"
+      ],
+      "answer": 1,
+      "explanation": "Specific recognition builds confidence to hear growth points. Coaching balance fixes the pattern at source.",
+      "why": [
+        "Replacement skips coaching.",
+        "Best: balanced, specific feedback coaching.",
+        "Praise wall alone feels hollow.",
+        "Criticism-only crushes confidence."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-507",
+      "q": "Two stakeholders negotiate through the PM, refusing to meet each other. What should the PM do FIRST?",
+      "choices": [
+        "Carry messages between them indefinitely",
+        "Escalate immediately without trying dialogue",
+        "Bring them together with a facilitated agenda focused on shared outcomes and trade-offs",
+        "Decide for both to end the stalemate"
+      ],
+      "answer": 2,
+      "explanation": "Shuttle diplomacy distorts and delays. Facilitated direct dialogue on shared outcomes resolves faster.",
+      "why": [
+        "Indefinite shuttling distorts.",
+        "Escalation skips dialogue.",
+        "Best: direct facilitated dialogue.",
+        "Deciding exceeds authority."
+      ],
+      "source": "PMP ECO July 2026, People: negotiate"
+    },
+    {
+      "id": "pm-p-508",
+      "q": "A team member always volunteers, then burns out and misses deadlines. What should the PM do NEXT?",
+      "choices": [
+        "Praise volunteering and add more",
+        "Stop assigning them anything",
+        "Let burnout teach the lesson",
+        "Review their load together, teach saying no with options, and redistribute work visibly"
+      ],
+      "answer": 3,
+      "explanation": "Chronic volunteering needs load visibility and boundary coaching, not praise that fuels overload.",
+      "why": [
+        "More praise fuels burnout.",
+        "Zero work wastes capability.",
+        "Burnout lessons harm people.",
+        "Best: visible load, boundary coaching."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-509",
+      "q": "A stakeholder wants the PM to guarantee a benefit the project only enables. What should the PM do BEST?",
+      "choices": [
+        "Let finance guarantee it instead",
+        "Refuse to discuss benefits at all",
+        "Clarify enabling versus owning benefits, agree measures and owners, and report contribution honestly",
+        "Guarantee the benefit to secure support"
+      ],
+      "answer": 2,
+      "explanation": "Projects enable benefits; owners realise them. Clear ownership and honest contribution reporting prevent false guarantees.",
+      "why": [
+        "Shifting guarantee changes nothing.",
+        "Silence loses value story.",
+        "Best: clear benefit ownership and measures.",
+        "False guarantees destroy credibility."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-510",
+      "q": "In a workshop, senior voices anchor estimates before juniors speak. What should the PM do FIRST?",
+      "choices": [
+        "Exclude seniors from estimation",
+        "Average all numbers without discussion",
+        "Let seniors anchor; experience is efficient",
+        "Collect silent individual estimates first, then discuss ranges and assumptions together"
+      ],
+      "answer": 3,
+      "explanation": "Silent first estimates prevent anchoring and reveal real uncertainty for discussion.",
+      "why": [
+        "Excluding seniors loses knowledge.",
+        "Blind averaging hides assumptions.",
+        "Anchoring biases the team.",
+        "Best: independent estimates, then discuss."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-511",
+      "q": "A customer escalates emotionally after repeated small failures. What should the PM do FIRST?",
+      "choices": [
+        "Promise perfection from now on",
+        "Acknowledge impact, summarise failures honestly, present recovery plan with dates and owner",
+        "Defend each failure as minor",
+        "Ask customer to calm down before talking"
+      ],
+      "answer": 1,
+      "explanation": "Emotional escalation needs acknowledgement plus a credible recovery plan, not defence or perfection promises.",
+      "why": [
+        "Perfection promises will break.",
+        "Best: empathy, honesty, recovery plan.",
+        "Defence inflames emotion.",
+        "Demanding calm dismisses impact."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-512",
+      "q": "A team lead filters bad news upward, so sponsor hears surprises late. What should the PM do NEXT?",
+      "choices": [
+        "Agree early-warning norms, reward prompt risk raising, and review surprises without blame",
+        "Accept late news as leadership style",
+        "Go around lead to team daily",
+        "Punish the lead for filtering"
+      ],
+      "answer": 0,
+      "explanation": "Filtering grows from fear of reaction. Rewarding early warnings and blame-free review restores flow.",
+      "why": [
+        "Best: rewards early warning, no blame.",
+        "Late surprises harm governance.",
+        "Bypassing undermines lead.",
+        "Punishment increases filtering."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-513",
+      "q": "Two experts give opposite advice and both cite experience. The team is stuck. What should the PM do BEST?",
+      "choices": [
+        "Define decision criteria, test or analyse both paths, and record why the chosen path wins",
+        "Delay until experts agree alone",
+        "Split difference between both advices",
+        "Follow the expert with longer service"
+      ],
+      "answer": 0,
+      "explanation": "Criteria and evidence resolve expert standoffs better than seniority or compromise.",
+      "why": [
+        "Best: criteria, evidence, recorded rationale.",
+        "Waiting stalls the team.",
+        "Split may combine flaws.",
+        "Seniority is not evidence."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-514",
+      "q": "A stakeholder's expectations grew from a demo of a prototype mistaken for finished product. What should the PM do NEXT?",
+      "choices": [
+        "Blame presenter for overselling",
+        "Let them believe it is nearly done",
+        "Rush prototype to production unchanged",
+        "Clarify prototype purpose and gaps, show roadmap to production quality, and agree acceptance criteria"
+      ],
+      "answer": 3,
+      "explanation": "Prototype confusion needs explicit gap and roadmap clarity before expectations harden into commitments.",
+      "why": [
+        "Blame skips expectation reset.",
+        "False belief explodes later.",
+        "Rushing prototype risks quality.",
+        "Best: clarifies gaps and acceptance path."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-515",
+      "q": "A team member prefers written updates; others want verbal discussion. Decisions get lost. What should the PM do BEST?",
+      "choices": [
+        "Let each style run separately",
+        "Record everything verbatim always",
+        "Discuss verbally, record decisions in writing, and confirm actions in the shared log",
+        "Force everyone to one style only"
+      ],
+      "answer": 2,
+      "explanation": "Combining discussion with written decision records respects styles while keeping one truth.",
+      "why": [
+        "Separate styles fragment truth.",
+        "Verbatim records bury decisions.",
+        "Best: discuss, record, confirm in log.",
+        "One style excludes some."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-516",
+      "q": "A sponsor publicly questions team competence after a missed milestone. What should the PM do FIRST?",
+      "choices": [
+        "Blame a named team member",
+        "Respond with facts, causes and recovery plan, and address tone privately with sponsor after",
+        "Defend team emotionally in public",
+        "Accept blame silently to keep peace"
+      ],
+      "answer": 1,
+      "explanation": "Public challenge needs factual calm in the room and tone discussion privately after, protecting team and governance.",
+      "why": [
+        "Naming blame destroys safety.",
+        "Best: facts now, tone privately after.",
+        "Emotional defence escalates.",
+        "Silent acceptance demoralises team."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-517",
+      "q": "New stakeholders join mid-project with no context and reopen basics. What should the PM do NEXT?",
+      "choices": [
+        "Restart project initiation for them",
+        "Send full archive to read alone",
+        "Ignore their questions as late",
+        "Provide a concise context pack, buddy them with existing stakeholders, and brief decision history"
+      ],
+      "answer": 3,
+      "explanation": "Context packs and buddies integrate late stakeholders without restarting the project.",
+      "why": [
+        "Restarting wastes progress.",
+        "Archive dump overwhelms.",
+        "Ignoring breeds resistance.",
+        "Best: context, buddy, decision history."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-518",
+      "q": "A team is proud of speed but customers report confusion after each release. What should the PM do BEST?",
+      "choices": [
+        "Blame customers for not reading notes",
+        "Release faster so confusion passes",
+        "Add user readiness measures to done: guidance, support readiness and confusion tracking",
+        "Slow releases to quarterly only"
+      ],
+      "answer": 2,
+      "explanation": "Speed without readiness shifts cost to users. Readiness in done balances pace and adoption.",
+      "why": [
+        "Blame ignores design gap.",
+        "Faster confusion compounds.",
+        "Best: readiness part of done.",
+        "Quarterly batches increase risk."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-519",
+      "q": "A quiet expert's warnings were ignored twice and both risks happened. What should the PM do FIRST?",
+      "choices": [
+        "Acknowledge the misses, create explicit risk-review space for their input, and act visibly",
+        "Blame team for ignoring them",
+        "Tell expert to speak louder next time",
+        "Wait for next warning to test"
+      ],
+      "answer": 0,
+      "explanation": "Ignored warnings need acknowledgement and structural space, proving input now matters.",
+      "why": [
+        "Best: acknowledges and creates space.",
+        "Blame skips structure.",
+        "Louder is not the system fix.",
+        "Waiting repeats the pattern."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-520",
+      "q": "Stakeholders agree goals but not priorities when resources shrink. What should the PM do NEXT?",
+      "choices": [
+        "Let teams decide cuts silently",
+        "Force-rank outcomes with sponsor, agree what stops or slows, and communicate trade-offs",
+        "Cut every area equally by percentage",
+        "Hide resource shrink and hope"
+      ],
+      "answer": 1,
+      "explanation": "Shrinking resources need explicit force-ranking and stop decisions, not equal cuts that starve everything.",
+      "why": [
+        "Silent cuts fragment strategy.",
+        "Best: force-rank, stop explicitly, communicate.",
+        "Equal cuts weaken all outcomes.",
+        "Hiding shrink guarantees surprise."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-521",
+      "q": "A team member's caregiving duties clash with a fixed daily meeting. What should the PM do BEST?",
+      "choices": [
+        "Exclude them from decisions in that meeting",
+        "Explore flexible timing or async input that keeps them included without penalty",
+        "Require attendance regardless",
+        "Ask them to arrange care around work always"
+      ],
+      "answer": 1,
+      "explanation": "Inclusion can be designed. Flexible timing or async input keeps contribution without penalty.",
+      "why": [
+        "Exclusion loses their voice.",
+        "Best: flexible inclusion by design.",
+        "Rigid attendance penalises caregiving.",
+        "One-sided burden is unfair."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-522",
+      "q": "A vendor blames the client team publicly for delays in a joint meeting. What should the PM do FIRST?",
+      "choices": [
+        "Let client team defend themselves alone",
+        "Blame vendor back publicly",
+        "Redirect to shared facts and joint recovery actions, then address conduct privately with vendor lead",
+        "End partnership discussion immediately"
+      ],
+      "answer": 2,
+      "explanation": "Public blame needs redirection to facts and joint recovery, with conduct handled privately after.",
+      "why": [
+        "Abandoning team breaks trust.",
+        "Counter-blame escalates.",
+        "Best: facts and joint recovery first.",
+        "Ending skips recovery."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-523",
+      "q": "Users ask for a feature that would harm a minority group of users. What should the PM do NEXT?",
+      "choices": [
+        "Explore impacts on all groups, seek inclusive alternatives, and escalate ethical trade-off if needed",
+        "Build it; majority demand wins",
+        "Hide the impact from decision makers",
+        "Reject without explanation"
+      ],
+      "answer": 0,
+      "explanation": "Majority demand does not erase minority harm. Inclusive alternatives and transparent trade-offs protect ethics.",
+      "why": [
+        "Best: inclusive alternatives, transparent trade-off.",
+        "Majority rule can cause harm.",
+        "Hiding impact is unethical.",
+        "Unexplained rejection breeds distrust."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-524",
+      "q": "A team lead answers every question directed at the team. Members stop preparing. What should the PM do BEST?",
+      "choices": [
+        "Remove lead from meetings",
+        "Tell members to interrupt lead",
+        "Let lead answer; it is efficient",
+        "Agree speaking roles, direct questions to owners, and coach lead to pause and invite"
+      ],
+      "answer": 3,
+      "explanation": "Answering for others creates dependence. Directed questions and coaching restore ownership.",
+      "why": [
+        "Removal loses lead value.",
+        "Interrupting worsens dynamics.",
+        "Efficiency now, dependence later.",
+        "Best: owners answer, lead invites."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-525",
+      "q": "Communication plans exist but nobody reads the monthly report. What should the PM do NEXT?",
+      "choices": [
+        "Stop reporting entirely",
+        "Ask readers what decisions they make, redesign report around those, and cut unused sections",
+        "Mandate read receipts",
+        "Add more charts to attract readers"
+      ],
+      "answer": 1,
+      "explanation": "Reports must serve decisions. Redesigning around reader decisions cuts waste and raises use.",
+      "why": [
+        "No reporting blinds governance.",
+        "Best: decision-based report redesign.",
+        "Read receipts force clicks, not use.",
+        "More charts add noise."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-526",
+      "q": "A stakeholder insists on attending every team ceremony, slowing candour. What should the PM do BEST?",
+      "choices": [
+        "Cancel ceremonies they attend",
+        "Ban stakeholder from all ceremonies",
+        "Agree which ceremonies need stakeholder input, protect team-only spaces, and share outcomes transparently",
+        "Let them attend everything silently"
+      ],
+      "answer": 2,
+      "explanation": "Ceremony purpose defines attendance. Protecting team candour while sharing outcomes balances transparency and safety.",
+      "why": [
+        "Cancelling loses ceremony value.",
+        "Total ban damages trust.",
+        "Best: purpose-based attendance, shared outcomes.",
+        "Silent presence still chills."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-527",
+      "q": "A team member received harsh customer feedback and wants to quit the project. What should the PM do FIRST?",
+      "choices": [
+        "Confront customer angrily",
+        "Remove them from project immediately",
+        "Tell them feedback is part of job, move on",
+        "Listen, separate feedback on work from worth, agree support and next steps together"
+      ],
+      "answer": 3,
+      "explanation": "Harsh feedback needs human support and perspective before decisions. Listening first retains people and learning.",
+      "why": [
+        "Angry confrontation escalates.",
+        "Removal confirms rejection.",
+        "Dismissal deepens hurt.",
+        "Best: listens, supports, agrees next steps."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-528",
+      "q": "Two departments use same words for different approval levels, causing false sign-offs. What should the PM do NEXT?",
+      "choices": [
+        "Define approval levels with examples, rename ambiguous terms, and confirm in governance doc",
+        "Add extra approvals to be safe",
+        "Let each department keep meanings",
+        "Tell teams to read more carefully"
+      ],
+      "answer": 0,
+      "explanation": "Ambiguous approval language causes false sign-off. Definitions with examples and renamed terms fix governance.",
+      "why": [
+        "Best: defines levels, renames ambiguity.",
+        "Extra approvals slow without clarity.",
+        "Dual meanings repeat errors.",
+        "Carefulness does not fix ambiguity."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-529",
+      "q": "A project vision poster exists, but daily choices contradict it. What should the PM do BEST?",
+      "choices": [
+        "Remove vision as useless",
+        "Use vision in prioritisation reviews, call out contradictions kindly, and update vision if reality changed",
+        "Print bigger posters",
+        "Punish choices that contradict poster"
+      ],
+      "answer": 1,
+      "explanation": "Vision lives in decisions, not posters. Using it in prioritisation makes it operational.",
+      "why": [
+        "Removing loses direction.",
+        "Best: vision applied in real decisions.",
+        "Bigger posters change nothing.",
+        "Punishment kills discussion."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-530",
+      "q": "A team member hoards customer contact, filtering all feedback. What should the PM do NEXT?",
+      "choices": [
+        "Agree shared customer access, joint sessions and feedback log so team hears users directly",
+        "Let them remain sole contact for consistency",
+        "Ask customer to bypass them secretly",
+        "Cut them out of customer contact"
+      ],
+      "answer": 0,
+      "explanation": "Filtered feedback distorts learning. Shared access and logs give team direct user truth.",
+      "why": [
+        "Best: shared access, direct feedback.",
+        "Sole contact filters truth.",
+        "Secret bypass breaks trust.",
+        "Cutting out wastes relationship."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-531",
+      "q": "During conflict, one party uses data, other uses anecdotes, and they talk past each other. What should the PM do FIRST?",
+      "choices": [
+        "Let louder evidence style prevail",
+        "Declare stories always win",
+        "Declare data always wins",
+        "Agree what evidence would settle it, gather both data and user stories, then decide together"
+      ],
+      "answer": 3,
+      "explanation": "Evidence standards must be agreed before arguing conclusions. Combining data and stories gives full picture.",
+      "why": [
+        "Volume is not evidence.",
+        "Stories alone miss scale.",
+        "Data alone misses lived impact.",
+        "Best: agreed evidence, both types, joint decide."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-532",
+      "q": "A stakeholder's trust fell after a surprise cost increase. What should the PM do BEST?",
+      "choices": [
+        "Blame market and move on",
+        "Hide future cost risks to avoid alarm",
+        "Explain causes transparently, show controls added, and agree early cost warning thresholds",
+        "Promise costs will never rise again"
+      ],
+      "answer": 2,
+      "explanation": "Trust rebuilds through transparency and controls. Early warning thresholds prevent next surprise.",
+      "why": [
+        "Blame avoids ownership.",
+        "Hiding risks repeats surprise.",
+        "Best: transparency, controls, warning thresholds.",
+        "Impossible promises break trust."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-533",
+      "q": "A team wants autonomy but escalates every small decision. What should the PM do NEXT?",
+      "choices": [
+        "Set decision boundaries with examples, support first autonomous calls, and review outcomes without blame",
+        "Take back all decisions",
+        "Tell them autonomy means no help",
+        "Punish escalations to force independence"
+      ],
+      "answer": 0,
+      "explanation": "Autonomy grows within clear boundaries and supported practice, not abandonment or punishment.",
+      "why": [
+        "Best: boundaries plus supported practice.",
+        "Taking back kills autonomy.",
+        "No-help autonomy is abandonment.",
+        "Punishment increases escalation fear."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-534",
+      "q": "Meeting notes record decisions but not dissent, so concerns resurface later. What should the PM do BEST?",
+      "choices": [
+        "Hold separate secret dissent meetings",
+        "Record dissent and review triggers alongside decisions, and revisit when triggers occur",
+        "Ban dissent after decisions",
+        "Record only final decisions for clarity"
+      ],
+      "answer": 1,
+      "explanation": "Recorded dissent with triggers respects concerns without blocking execution, and prevents resurfacing surprises.",
+      "why": [
+        "Secret meetings fragment trust.",
+        "Best: dissent recorded with triggers.",
+        "Banning dissent silences warnings.",
+        "Decision-only notes hide risk."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-535",
+      "q": "A cross-team dependency owner is unresponsive, blocking three teams. What should the PM do FIRST?",
+      "choices": [
+        "Tell teams to build around silently",
+        "Wait quietly another week",
+        "Blame owner in status report",
+        "Escalate through agreed path with impact evidence, while teams prepare workarounds"
+      ],
+      "answer": 3,
+      "explanation": "Blocking dependencies need escalation with impact plus workarounds, balancing urgency and progress.",
+      "why": [
+        "Silent workaround may waste work.",
+        "Waiting multiplies blockage.",
+        "Blame does not unblock.",
+        "Best: escalates with impact, prepares workaround."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-536",
+      "q": "A team member's religious observance conflicts with a launch date. What should the PM do BEST?",
+      "choices": [
+        "Require attendance; launch is priority",
+        "Exclude them from launch credit",
+        "Discuss respectfully, explore cover or timing options, and avoid penalising observance",
+        "Ask team to vote on accommodation"
+      ],
+      "answer": 2,
+      "explanation": "Respectful accommodation planning protects inclusion and launch cover without penalty.",
+      "why": [
+        "Forcing attendance discriminates.",
+        "Excluding credit is unfair.",
+        "Best: respectful options, no penalty.",
+        "Voting on rights is wrong."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-537",
+      "q": "Stakeholders praise transparency but punish bearers of bad news with extra scrutiny. What should the PM do NEXT?",
+      "choices": [
+        "Share bad news only with sponsor",
+        "Agree how bad news will be received, focus scrutiny on response plan, and protect early warners",
+        "Stop sharing bad news early",
+        "Let warners absorb scrutiny alone"
+      ],
+      "answer": 1,
+      "explanation": "Punished transparency disappears. Agreed reception norms protect early warning behaviour.",
+      "why": [
+        "Sponsor-only flow bottlenecks.",
+        "Best: protects warners, scrutinises response.",
+        "Hiding bad news harms decisions.",
+        "Abandoning warners kills honesty."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-538",
+      "q": "A product decision affects frontline staff who were not represented. What should the PM do FIRST?",
+      "choices": [
+        "Ask managers to sell decision harder",
+        "Inform frontline after rollout",
+        "Pause rollout, hear frontline impact, and adjust decision or support before proceeding",
+        "Proceed; decision already made"
+      ],
+      "answer": 2,
+      "explanation": "Unrepresented impact needs hearing before rollout locks harm in. Pausing briefly prevents larger resistance.",
+      "why": [
+        "Harder selling ignores impact.",
+        "Late informing breeds resistance.",
+        "Best: hears impact before rollout.",
+        "Proceeding locks in harm."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-539",
+      "q": "A team lead's feedback is always delayed until appraisal time. What should the PM do BEST?",
+      "choices": [
+        "Collect anonymous feedback instead",
+        "Accept appraisal as feedback moment",
+        "Give feedback to team yourself bypassing lead",
+        "Coach timely feedback habits: small, specific, close to event, with follow-up"
+      ],
+      "answer": 3,
+      "explanation": "Timely small feedback changes behaviour; appraisal dumps do not. Coaching lead builds lasting habit.",
+      "why": [
+        "Anonymous routes avoid coaching.",
+        "Delayed feedback cannot correct.",
+        "Bypassing undermines lead.",
+        "Best: timely, specific, coached habit."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-540",
+      "q": "Two stakeholders want opposite features for same user journey. What should the PM do NEXT?",
+      "choices": [
+        "Map journey with users, test both paths, and decide by user outcome evidence",
+        "Alternate features monthly",
+        "Follow higher-ranking stakeholder",
+        "Build both and let users choose settings"
+      ],
+      "answer": 0,
+      "explanation": "User journey evidence resolves opposite feature demands better than rank or settings sprawl.",
+      "why": [
+        "Best: user evidence decides path.",
+        "Alternating destroys consistency.",
+        "Rank ignores user outcome.",
+        "Settings sprawl confuses users."
+      ],
+      "source": "PMP ECO July 2026, People: negotiate"
+    },
+    {
+      "id": "pm-p-541",
+      "q": "A team is demoralised by repeated scope cuts that remove their best work. What should the PM do BEST?",
+      "choices": [
+        "Hide cuts until last moment",
+        "Tell team not to care about work",
+        "Promise cuts will return later",
+        "Explain value-based cuts honestly, preserve learning, and involve team in choosing what remains"
+      ],
+      "answer": 3,
+      "explanation": "Honest value explanation and involvement preserve morale through cuts better than hiding or false promises.",
+      "why": [
+        "Hiding cuts shocks morale.",
+        "Detachment kills craftsmanship.",
+        "False return promises break trust.",
+        "Best: honest cuts, team involvement."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-542",
+      "q": "A stakeholder communicates only by long emails; team misses key asks. What should the PM do NEXT?",
+      "choices": [
+        "Agree summary format with decisions and asks at top, and confirm actions in shared log",
+        "Forward emails to whole team",
+        "Ignore emails until meetings",
+        "Reply with even longer emails"
+      ],
+      "answer": 0,
+      "explanation": "Format agreement surfaces asks and decisions. Shared log confirmation prevents missed actions.",
+      "why": [
+        "Best: summary format, logged actions.",
+        "Forwarding spreads confusion.",
+        "Ignoring misses decisions.",
+        "Longer emails bury asks more."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-543",
+      "q": "A junior stakeholder is intimidated by executives and never raises risks. What should the PM do FIRST?",
+      "choices": [
+        "Raise their risks without attribution always",
+        "Create pre-briefs and written risk input, and invite their view explicitly in meetings",
+        "Exclude them from executive meetings",
+        "Tell them to be braver"
+      ],
+      "answer": 1,
+      "explanation": "Structured input routes give intimidated stakeholders voice without demanding bravery alone.",
+      "why": [
+        "Unattributed raising may help once, not build voice.",
+        "Best: structured voice, explicit invitation.",
+        "Exclusion silences risk.",
+        "Bravery advice ignores power gap."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-544",
+      "q": "Team velocity is compared across teams with different work, causing gaming. What should the PM do BEST?",
+      "choices": [
+        "Tie bonuses to velocity",
+        "Publish league table monthly",
+        "Stop cross-team velocity ranking, measure outcomes and flow per team context",
+        "Rank more precisely with adjustments"
+      ],
+      "answer": 2,
+      "explanation": "Velocity is team-local and gameable. Outcome and flow measures in context prevent distortion.",
+      "why": [
+        "Bonuses maximise distortion.",
+        "League tables fuel gaming.",
+        "Best: outcomes and flow, no ranking.",
+        "Adjusted ranking still games."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-545",
+      "q": "A decision maker wants options but always picks cheapest regardless of risk. What should the PM do NEXT?",
+      "choices": [
+        "Present cheapest only to please",
+        "Hide cheap option",
+        "Refuse to present options",
+        "Present total cost including risk, rework and delay, with recommendation and trade-off explicit"
+      ],
+      "answer": 3,
+      "explanation": "Total cost framing makes risk visible in the choice, respecting decision maker authority with full facts.",
+      "why": [
+        "Cheapest-only hides risk.",
+        "Hiding options manipulates.",
+        "Refusal blocks decision.",
+        "Best: total cost, explicit trade-off."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-546",
+      "q": "A team member challenges PM decisions publicly with personal remarks. What should the PM do FIRST?",
+      "choices": [
+        "Reverse decision to end conflict",
+        "Stay calm, address issue on merits, and discuss personal tone privately afterwards",
+        "Respond with personal remarks back",
+        "Ban them from meetings"
+      ],
+      "answer": 1,
+      "explanation": "Merits in public, tone in private. Calm separation protects authority and relationship.",
+      "why": [
+        "Reversing rewards personal attack.",
+        "Best: merits public, tone private.",
+        "Retaliation lowers standard.",
+        "Banning silences challenge."
+      ],
+      "source": "PMP ECO July 2026, People: emotional intelligence"
+    },
+    {
+      "id": "pm-p-547",
+      "q": "Knowledge sharing sessions are lectures nobody applies. What should the PM do BEST?",
+      "choices": [
+        "Turn sessions into practice clinics on real current problems with follow-up actions",
+        "Cancel sharing sessions",
+        "Record lectures for later viewing",
+        "Make attendance mandatory with quiz"
+      ],
+      "answer": 0,
+      "explanation": "Application clinics convert knowledge into practice on real problems, unlike passive lectures.",
+      "why": [
+        "Best: practice on real problems.",
+        "Cancelling loses sharing.",
+        "Recordings rarely get applied.",
+        "Mandatory quizzes force attendance, not use."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-548",
+      "q": "A stakeholder's approval is needed but they travel constantly. What should the PM do NEXT?",
+      "choices": [
+        "Wait for return each time",
+        "Approve on their behalf",
+        "Agree delegate, approval windows and async evidence pack so decisions do not wait for travel",
+        "Escalate every approval to sponsor"
+      ],
+      "answer": 2,
+      "explanation": "Delegation and async evidence keep governance moving without unauthorised approval.",
+      "why": [
+        "Waiting stalls decisions.",
+        "Self-approval breaches governance.",
+        "Best: delegate, windows, async evidence.",
+        "Sponsor escalation overloads."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-549",
+      "q": "Team members hide mistakes fearing blame, so defects surface late. What should the PM do FIRST?",
+      "choices": [
+        "Name mistake makers in reports",
+        "Increase defect penalties",
+        "Thank early mistake reporters publicly, fix system causes, and separate learning from punishment",
+        "Add secret quality checks"
+      ],
+      "answer": 2,
+      "explanation": "Rewarded early reporting surfaces defects while cheap. Blame drives hiding.",
+      "why": [
+        "Naming shames and silences.",
+        "Penalties increase hiding.",
+        "Best: thanks reporters, fixes system.",
+        "Secret checks build distrust."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-550",
+      "q": "A sponsor wants team to skip user testing to save two weeks. What should the PM do BEST?",
+      "choices": [
+        "Show risk and rework cost of skipping, propose lean test with key users in days",
+        "Skip testing as ordered silently",
+        "Refuse sponsor instruction outright",
+        "Test secretly without telling sponsor"
+      ],
+      "answer": 0,
+      "explanation": "Lean testing protects value within time pressure. Showing rework risk makes trade-off informed.",
+      "why": [
+        "Best: lean test, informed trade-off.",
+        "Silent skipping risks adoption.",
+        "Outright refusal breaks governance.",
+        "Secret testing breaks trust."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-551",
+      "q": "Two teams use different definitions of done, causing integration surprises. What should the PM do NEXT?",
+      "choices": [
+        "Add integration phase at end to fix all",
+        "Agree shared done criteria for integration points and check them at handoffs together",
+        "Let each team keep its definition",
+        "Impose one team's definition without discussion"
+      ],
+      "answer": 1,
+      "explanation": "Shared done at integration points prevents surprise. Joint handoff checks make criteria real.",
+      "why": [
+        "End phase discovers too late.",
+        "Best: shared done, joint handoff checks.",
+        "Separate definitions repeat surprise.",
+        "Imposition breeds resistance."
+      ],
+      "source": "PMP ECO July 2026, People: common vision"
+    },
+    {
+      "id": "pm-p-552",
+      "q": "A stakeholder's feedback is always 'make it better' without specifics. What should the PM do FIRST?",
+      "choices": [
+        "Guess improvements and rebuild",
+        "Ignore vague feedback",
+        "Ask team to interpret freely",
+        "Ask for examples, users and success criteria, and prototype options for concrete reaction"
+      ],
+      "answer": 3,
+      "explanation": "Vague feedback needs examples and criteria. Prototypes elicit concrete reaction.",
+      "why": [
+        "Guessing wastes rebuild.",
+        "Ignoring loses stakeholder input.",
+        "Free interpretation diverges.",
+        "Best: examples, criteria, prototype reaction."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
+    },
+    {
+      "id": "pm-p-553",
+      "q": "A team lead micromanages tasks, and members stopped thinking ahead. What should the PM do BEST?",
+      "choices": [
+        "Micromanage the lead in return",
+        "Tell team to ignore lead instructions",
+        "Coach outcome-based delegation, agree check-in points, and let team plan how",
+        "Remove lead immediately"
+      ],
+      "answer": 2,
+      "explanation": "Outcome delegation with check-ins restores thinking while keeping control points.",
+      "why": [
+        "Counter-micromanagement models wrong.",
+        "Ignoring lead breaks structure.",
+        "Best: outcomes delegated, check-ins agreed.",
+        "Removal skips coaching."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-554",
+      "q": "Crisis communication reached executives before affected users, angering users. What should the PM do NEXT?",
+      "choices": [
+        "Delay all communication until resolved",
+        "Fix notification order: affected users first with actions, executives in parallel, templates ready",
+        "Inform executives earlier next time",
+        "Blame communications team publicly"
+      ],
+      "answer": 1,
+      "explanation": "Affected users need first actionable notice. Parallel executive flow and templates prevent repeat anger.",
+      "why": [
+        "Delay leaves users blind.",
+        "Best: users first, executives parallel.",
+        "Earlier executives worsens gap.",
+        "Blame skips system fix."
+      ],
+      "source": "PMP ECO July 2026, People: plan communication"
+    },
+    {
+      "id": "pm-p-555",
+      "q": "A team member's promotion was denied; they feel project work is invisible. What should the PM do BEST?",
+      "choices": [
+        "Review evidence of impact together, agree visibility plan and growth actions with their manager",
+        "Give them only visible tasks now",
+        "Tell them project work does not count",
+        "Promise promotion next cycle"
+      ],
+      "answer": 0,
+      "explanation": "Impact evidence and visibility planning address invisibility honestly with manager alignment.",
+      "why": [
+        "Best: evidence, visibility, growth plan.",
+        "Visible-only tasks distort work.",
+        "Dismissal confirms invisibility.",
+        "False promise breaks trust."
+      ],
+      "source": "PMP ECO July 2026, People: lead team"
+    },
+    {
+      "id": "pm-p-556",
+      "q": "Stakeholders demand a single date for work with major unknowns. What should the PM do NEXT?",
+      "choices": [
+        "Refuse any date",
+        "Give earliest possible date",
+        "Give single date with hidden buffer",
+        "Give range with confidence, key unknowns and date when range will narrow"
+      ],
+      "answer": 3,
+      "explanation": "Ranges with confidence and narrowing plan are honest planning under uncertainty.",
+      "why": [
+        "Refusal blocks planning.",
+        "Earliest date misleads.",
+        "Hidden buffer deceives.",
+        "Best: range, confidence, narrowing plan."
+      ],
+      "source": "PMP ECO July 2026, People: stakeholder expectations"
+    },
+    {
+      "id": "pm-p-557",
+      "q": "A workshop's loudest stakeholder rewrites others' sticky notes. What should the PM do FIRST?",
+      "choices": [
+        "End workshop immediately",
+        "Let them rewrite; they know best",
+        "Restate facilitation rules, restore original notes, and use structured voting",
+        "Ask others to write louder"
+      ],
+      "answer": 2,
+      "explanation": "Facilitation rules protect every voice's input. Restoring notes and structured voting repairs fairness.",
+      "why": [
+        "Ending loses workshop value.",
+        "Rewriting erases voices.",
+        "Best: rules restored, structured voting.",
+        "Volume contest worsens."
+      ],
+      "source": "PMP ECO July 2026, People: manage conflict"
+    },
+    {
+      "id": "pm-p-558",
+      "q": "A team relies on heroics from one person for every release. What should the PM do BEST?",
+      "choices": [
+        "Document release steps, rotate release lead with support, and automate repeated checks",
+        "Ban hero from releases suddenly",
+        "Add more releases to spread load",
+        "Reward hero and continue"
+      ],
+      "answer": 0,
+      "explanation": "Hero dependence is a system risk. Rotation, documentation and automation build resilient releases.",
+      "why": [
+        "Best: rotation, docs, automation.",
+        "Sudden ban risks release.",
+        "More releases increase load.",
+        "Rewarding heroics repeats risk."
+      ],
+      "source": "PMP ECO July 2026, People: knowledge transfer"
+    },
+    {
+      "id": "pm-p-559",
+      "q": "A stakeholder feels decisions favour another department. What should the PM do NEXT?",
+      "choices": [
+        "Favour them next decision to balance",
+        "Share decision criteria and evidence openly, invite challenge, and adjust if criteria were biased",
+        "Dismiss feeling as politics",
+        "Hide criteria to avoid debate"
+      ],
+      "answer": 1,
+      "explanation": "Transparent criteria test fairness claims. Inviting challenge either builds trust or reveals bias to fix.",
+      "why": [
+        "Balancing favour corrupts criteria.",
+        "Best: transparent criteria, open challenge.",
+        "Dismissal deepens suspicion.",
+        "Hiding criteria fuels doubt."
+      ],
+      "source": "PMP ECO July 2026, People: engage stakeholders"
     }
   ]
 }

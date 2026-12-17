@@ -8,15 +8,15 @@ Study for the PMP certification exam the way you run a project. This app turns y
 ✅ Domain task cards with a colour stripe, like work packages on a board
 ✅ Readiness and pass-chance estimates from your accuracy and coverage. They are estimates to guide study, not a promise or a prediction
 
-📌 1,491 ORIGINAL SITUATIONAL QUESTIONS
-✅ People: 404 questions on leading teams, conflict, coaching and stakeholders
-✅ Process: 477 questions on scope, schedule, cost, quality, risk, procurement and integration
-✅ Business Environment: 266 questions on compliance, benefits, governance and change
-✅ Agile and Hybrid: 344 questions on Scrum, servant leadership, tailoring and flow
-✅ Every question has a clear explanation and a reference to the exam domain it tests, so you learn why the best answer is best
+📌 2,000 ORIGINAL SITUATIONAL QUESTIONS
+✅ People: 559 questions on leading teams, conflict, coaching and stakeholders
+✅ Process: 681 questions on scope, schedule, cost, quality, risk, procurement and integration
+✅ Business Environment: 386 questions on compliance, benefits, governance and change
+✅ Agile and Hybrid: 374 questions on Scrum, servant leadership, tailoring and flow
+✅ Every question has a clear explanation and a domain reference. The newest 513 also explain why each option is best or weaker
 
 📌 FULL MOCK EXAMS
-✅ Full mock: 180 questions in 230 minutes, weighted People 33%, Process 41% and Business Environment 26%, with agile and hybrid questions inside the paper
+✅ Full mock: 180 questions in 240 minutes, weighted People 33%, Process 41% and Business Environment 26%, with agile and hybrid questions inside the paper
 ✅ Mixed paper: 50 timed questions from all domains
 ✅ Domain papers: 20 timed questions for one domain at a time
 ✅ Answers stay hidden until the end, like the real exam, and your exam history shows your trend
@@ -34,7 +34,7 @@ Study for the PMP certification exam the way you run a project. This app turns y
 ✅ Contains ads. Pro removes all ads
 
 📌 FREE AND PRO
-Free: 394 of 1,491 questions open (100 People, 100 Process, 94 Business Environment and 100 Agile and Hybrid), plus 1 timed mock a day from the free questions. Watch a rewarded ad to unlock 10 more questions in one domain. Pro unlocks all 1,491 questions, challenge and diagnostic modes and unlimited mocks, and removes all ads.
+Free: 400 of 2,000 questions open (100 People, 100 Process, 100 Business Environment and 100 Agile and Hybrid), plus 1 timed mock a day from the free questions. Watch a rewarded ad to unlock 10 more questions in one domain. Pro unlocks all 2,000 questions, challenge and diagnostic modes and unlimited mocks, and removes all ads.
 
 📌 IMPORTANT DISCLAIMER
 This is an independent study app. It is not affiliated with, sponsored by, or endorsed by the Project Management Institute, Inc. (PMI). PMP and PMBOK are registered marks of PMI. All questions are original practice material written for this app and aligned to the public PMP Exam Content Outline. They are not official or real exam questions.

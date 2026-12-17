@@ -2792,16 +2792,22 @@
     },
     {
       "id": "pm-b-209",
-      "q": "What does Product owner mean in project management?",
+      "q": "Stakeholders keep asking developers to reorder features, and value decisions stall. Who should own backlog ordering and product value?",
       "choices": [
-        "the collection of projects and programs managed together to meet strategic goals",
-        "a group of related projects managed together for benefits not available separately",
-        "the person who owns the value of the product and orders the backlog",
-        "the person who funds the project, owns the business case and clears escalations"
+        "The product owner, who orders the backlog by value",
+        "The sponsor, who funds the project and owns the business case",
+        "The portfolio board managing projects for strategic goals",
+        "The program manager coordinating related projects for benefits"
       ],
-      "answer": 2,
-      "explanation": "Product owner is the person who owns the value of the product and orders the backlog. The other choices are different items: the person who funds the project, owns the business case and clears escalations describes Sponsor; a group of related projects managed together for benefits not available separately describes Program; the collection of projects and programs managed together to meet strategic goals describes Portfolio.",
-      "source": "Agile practice guide"
+      "answer": 0,
+      "explanation": "Backlog ordering and product value belong to the product owner. Sponsor, portfolio and program roles operate at funding and strategic levels, not item ordering.",
+      "source": "PMP ECO July 2026, Business: governance",
+      "why": [
+        "Best: owns product value and backlog order.",
+        "Sponsor funds and champions, does not order backlog.",
+        "Portfolio manages strategic collection, not product backlog.",
+        "Program coordinates projects, not product value ordering."
+      ]
     },
     {
       "id": "pm-b-210",
@@ -3543,6 +3549,2286 @@
       "answer": 3,
       "explanation": "Output is a product or deliverable the project produces. The other choices describe different items: Outcome is a measurable result for the business that a set of outputs produces; Benefits map is a diagram linking each deliverable to the outcome and benefit it is meant to produce; Return on investment is the gain from an investment expressed as a proportion of its cost.",
       "source": "PMBOK: value delivery"
+    },
+    {
+      "id": "pm-b-267",
+      "q": "New privacy regulation affects data the project collects, effective before launch. What should the PM do FIRST?",
+      "choices": [
+        "Let developers interpret regulation alone",
+        "Launch before regulation and fix later",
+        "Ignore until audit",
+        "Assess compliance impact with legal, update scope, design and schedule through change control"
+      ],
+      "answer": 3,
+      "explanation": "Regulatory change needs legal impact assessment and controlled plan update before launch.",
+      "why": [
+        "Developer interpretation lacks authority.",
+        "Launching early risks penalty.",
+        "Ignoring invites audit failure.",
+        "Best: legal assessment, controlled update."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-268",
+      "q": "Project benefits depend on market growth that has stalled. What should the PM do NEXT?",
+      "choices": [
+        "Cut quality to protect benefits",
+        "Hide market change",
+        "Revalidate business case with sponsor, present continue, pivot or stop options with evidence",
+        "Continue spending as planned"
+      ],
+      "answer": 2,
+      "explanation": "Stalled market undermines business case; sponsor needs evidence-based options.",
+      "why": [
+        "Quality cuts harm remaining value.",
+        "Hiding change deceives sponsor.",
+        "Best: revalidates case, options presented.",
+        "Continuing blind wastes funds."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-269",
+      "q": "Governance board meets quarterly, but project decisions cannot wait. What should the PM do BEST?",
+      "choices": [
+        "Decide everything without board",
+        "Wait quarterly for all decisions",
+        "Agree delegated decision limits between boards, escalate only beyond thresholds with evidence",
+        "Bypass board secretly"
+      ],
+      "answer": 2,
+      "explanation": "Delegated limits keep governance and speed balanced.",
+      "why": [
+        "Deciding all exceeds authority.",
+        "Quarterly waiting stalls project.",
+        "Best: delegated limits, threshold escalation.",
+        "Secret bypass breaches governance."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-270",
+      "q": "Organisational change resistance grows; departments fear losing control. What should the PM do FIRST?",
+      "choices": [
+        "Blame departments for resistance",
+        "Hide change until launch",
+        "Force change by sponsor order only",
+        "Engage department leaders, map impacts, co-design transition and support measures"
+      ],
+      "answer": 3,
+      "explanation": "Co-designed transition addresses control fears and builds adoption.",
+      "why": [
+        "Blame deepens fear.",
+        "Hiding change shocks departments.",
+        "Force breeds covert resistance.",
+        "Best: engages leaders, co-designs transition."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-271",
+      "q": "Competitor launches similar product earlier with lower price. What should the PM do NEXT?",
+      "choices": [
+        "Rush launch unfinished",
+        "Cut price blindly",
+        "Analyse competitor impact on business case, differentiate value, present strategic options to sponsor",
+        "Ignore competitor launch"
+      ],
+      "answer": 2,
+      "explanation": "Competitor move requires business case and differentiation review, not panic.",
+      "why": [
+        "Unfinished rush harms reputation.",
+        "Blind price cut destroys margin.",
+        "Best: analyses impact, strategic options.",
+        "Ignoring loses market position."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-272",
+      "q": "Project success measures conflict with organisational strategy shift. What should the PM do BEST?",
+      "choices": [
+        "Continue and hope strategy returns",
+        "Keep old measures",
+        "Hide strategy shift from team",
+        "Realign success measures with sponsor to new strategy, adjust scope or stop if value gone"
+      ],
+      "answer": 3,
+      "explanation": "Strategy shift requires realigning measures and possibly stopping obsolete work.",
+      "why": [
+        "Hope wastes investment.",
+        "Old measures misdirect effort.",
+        "Hiding shift confuses team.",
+        "Best: realigns measures, adjusts or stops."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-273",
+      "q": "Compliance audit finds missing approvals in project records. What should the PM do FIRST?",
+      "choices": [
+        "Fabricate approval records",
+        "Hide audit finding",
+        "Blame approvers publicly",
+        "Disclose gap, reconstruct evidence honestly, fix approval process, agree remediation with compliance"
+      ],
+      "answer": 3,
+      "explanation": "Honest disclosure and process fix restore compliance integrity.",
+      "why": [
+        "Fabrication is unethical.",
+        "Hiding breaches compliance.",
+        "Blame skips remediation.",
+        "Best: discloses, reconstructs, fixes process."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-274",
+      "q": "Change control board approves changes without checking strategic fit. What should the PM do NEXT?",
+      "choices": [
+        "Approve all changes faster",
+        "Reject changes lacking strategy automatically",
+        "Add strategic fit and benefit impact to change template, involve sponsor in major changes",
+        "Hide strategy from board"
+      ],
+      "answer": 2,
+      "explanation": "Strategic fit in change analysis prevents drift from organisational goals.",
+      "why": [
+        "Faster approval worsens drift.",
+        "Automatic rejection blocks adaptation.",
+        "Best: strategic fit in change decisions.",
+        "Hiding strategy blinds board."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-275",
+      "q": "Impediment: legal review queue delays every release by weeks. What should the PM do BEST?",
+      "choices": [
+        "Blame legal team publicly",
+        "Bypass legal review",
+        "Accept delay silently",
+        "Escalate with impact data, agree review SLA and early legal involvement in design"
+      ],
+      "answer": 3,
+      "explanation": "Systemic impediment needs SLA and early involvement, not bypass.",
+      "why": [
+        "Blame damages partnership.",
+        "Bypassing risks compliance.",
+        "Silent acceptance repeats delay.",
+        "Best: SLA, early legal involvement."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-276",
+      "q": "Issue log grows; same impediments recur each month. What should the PM do FIRST?",
+      "choices": [
+        "Close old issues without fixing",
+        "Add more issues to log",
+        "Analyse recurring causes, assign systemic fixes with owners, track impediment age",
+        "Escalate every issue to sponsor"
+      ],
+      "answer": 2,
+      "explanation": "Recurring impediments need systemic cause fixes, not longer logs.",
+      "why": [
+        "Closing unfixed hides problems.",
+        "More log entries change nothing.",
+        "Best: systemic fixes, age tracked.",
+        "Escalating all overloads sponsor."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-277",
+      "q": "Risk of supplier bankruptcy rises; project depends on their component. What should the PM do NEXT?",
+      "choices": [
+        "Wait for bankruptcy announcement",
+        "Switch supplier overnight unqualified",
+        "Assess exposure, qualify alternative, negotiate continuity and escrow protections",
+        "Stockpile component indefinitely"
+      ],
+      "answer": 2,
+      "explanation": "Supplier financial risk needs alternative qualification and continuity protection.",
+      "why": [
+        "Waiting loses options.",
+        "Unqualified switch risks quality.",
+        "Best: qualifies alternative, continuity protection.",
+        "Indefinite stockpile ties cash."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-278",
+      "q": "Continuous improvement suggestions are collected but never implemented. What should the PM do BEST?",
+      "choices": [
+        "Implement all suggestions at once",
+        "Collect more suggestions",
+        "Stop asking for suggestions",
+        "Prioritise improvements by impact, implement small changes, measure effect, report back"
+      ],
+      "answer": 3,
+      "explanation": "Implemented measured improvements sustain improvement culture.",
+      "why": [
+        "All at once chaos.",
+        "More collection without action cynical.",
+        "Stopping loses ideas.",
+        "Best: prioritised, implemented, measured."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-279",
+      "q": "Process improvement saves time in one department but shifts burden to another. What should the PM do FIRST?",
+      "choices": [
+        "Force burdened department to absorb",
+        "Celebrate local saving only",
+        "Revert improvement immediately",
+        "Measure end-to-end impact, redesign with both departments, share benefit fairly"
+      ],
+      "answer": 3,
+      "explanation": "End-to-end measurement prevents local optimisation shifting burden.",
+      "why": [
+        "Forcing absorption breeds resistance.",
+        "Local saving may harm whole.",
+        "Blind revert loses potential.",
+        "Best: end-to-end redesign, fair benefit."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-280",
+      "q": "Employees fear automation will eliminate their roles; adoption stalls. What should the PM do NEXT?",
+      "choices": [
+        "Promise no role changes ever",
+        "Force adoption by deadline",
+        "Communicate role evolution honestly, provide reskilling paths, involve employees in design",
+        "Hide automation plans"
+      ],
+      "answer": 2,
+      "explanation": "Honest role evolution and reskilling address fear driving stall.",
+      "why": [
+        "False promise breaks trust.",
+        "Force breeds resistance.",
+        "Best: honest evolution, reskilling, involvement.",
+        "Hiding plans fuels rumours."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-281",
+      "q": "External economic downturn cuts customer budgets; project revenue forecast falls. What should the PM do BEST?",
+      "choices": [
+        "Spend faster before cuts",
+        "Hide downturn impact",
+        "Keep original forecast",
+        "Reforecast benefits, present scope and timing options to sponsor, protect core value"
+      ],
+      "answer": 3,
+      "explanation": "Economic change requires reforecast and sponsor options protecting core value.",
+      "why": [
+        "Fast spending wastes funds.",
+        "Hiding impact deceives.",
+        "Original forecast is fiction.",
+        "Best: reforecasts, options, protects core."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-282",
+      "q": "Governance requires stage gate evidence, but team sees it as bureaucracy. What should the PM do FIRST?",
+      "choices": [
+        "Blame governance for delay",
+        "Skip gate evidence",
+        "Explain gate purpose, streamline evidence from existing artifacts, prepare early with team",
+        "Create separate gate documents duplicating work"
+      ],
+      "answer": 2,
+      "explanation": "Streamlined evidence from existing artifacts makes gates useful, not bureaucratic.",
+      "why": [
+        "Blame skips streamlining.",
+        "Skipping gates breaches governance.",
+        "Best: purpose explained, evidence streamlined.",
+        "Duplication wastes effort."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-283",
+      "q": "Data breach in similar industry raises stakeholder concern about project security. What should the PM do NEXT?",
+      "choices": [
+        "Reassure without review",
+        "Blame other industry company",
+        "Hide security posture",
+        "Review security controls against threat, brief stakeholders on protections and gaps, fund fixes"
+      ],
+      "answer": 3,
+      "explanation": "External breach is prompt to verify own controls and brief honestly.",
+      "why": [
+        "Empty reassurance lacks evidence.",
+        "Blame skips own review.",
+        "Hiding posture increases fear.",
+        "Best: reviews controls, briefs gaps, funds fixes."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-284",
+      "q": "Change request aligns with strategy but breaks compliance deadline. What should the PM do BEST?",
+      "choices": [
+        "Hide deadline conflict",
+        "Reject change without analysis",
+        "Present trade-off to sponsor and compliance, seek phased approach protecting deadline",
+        "Approve change ignoring deadline"
+      ],
+      "answer": 2,
+      "explanation": "Strategic value versus compliance deadline needs phased trade-off decision.",
+      "why": [
+        "Hiding conflict deceives.",
+        "Blind rejection loses value.",
+        "Best: phased trade-off with compliance.",
+        "Ignoring deadline risks penalty."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-285",
+      "q": "Key impediment is outside PM authority: budget approval from finance committee. What should the PM do FIRST?",
+      "choices": [
+        "Blame finance committee",
+        "Spend without approval",
+        "Escalate with impact, options and decision date needed, prepare workaround meanwhile",
+        "Wait silently for committee"
+      ],
+      "answer": 2,
+      "explanation": "Escalation with impact and workaround manages authority-bound impediment.",
+      "why": [
+        "Blame skips escalation.",
+        "Unapproved spend breaches governance.",
+        "Best: escalates impact, prepares workaround.",
+        "Silent waiting stalls project."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-286",
+      "q": "Organisational risk appetite tightens after losses; project risk exposure now exceeds tolerance. What should the PM do NEXT?",
+      "choices": [
+        "Keep old risk responses",
+        "Hide exposure from sponsor",
+        "Accept exposure silently",
+        "Reassess risks against new appetite, strengthen responses or reduce scope with sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Changed risk appetite requires reassessment and sponsor decision.",
+      "why": [
+        "Old responses may exceed tolerance.",
+        "Hiding exposure breaches governance.",
+        "Silent acceptance exceeds authority.",
+        "Best: reassesses, strengthens or reduces scope."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-287",
+      "q": "Improvement experiment fails; team wants to hide result. What should the PM do BEST?",
+      "choices": [
+        "Hide failed experiment",
+        "Repeat same experiment hoping",
+        "Share learning openly, analyse why, decide next experiment, credit team for testing",
+        "Punish team for failure"
+      ],
+      "answer": 2,
+      "explanation": "Open learning from failed experiments drives continuous improvement.",
+      "why": [
+        "Hiding wastes learning.",
+        "Repeating blindly wastes.",
+        "Best: shares learning, credits testing.",
+        "Punishment stops experiments."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-288",
+      "q": "New executive sponsor has different priorities than previous sponsor. What should the PM do FIRST?",
+      "choices": [
+        "Hide project from new sponsor",
+        "Restart project from scratch",
+        "Continue old priorities silently",
+        "Brief project value and status, confirm priorities and success measures, adjust plan through governance"
+      ],
+      "answer": 3,
+      "explanation": "Sponsor change requires priority confirmation and governed plan adjustment.",
+      "why": [
+        "Hiding breaches governance.",
+        "Restart wastes progress.",
+        "Old priorities may be obsolete.",
+        "Best: briefs, confirms priorities, adjusts governed."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-289",
+      "q": "Regulatory guidance is ambiguous; team interpretations differ. What should the PM do NEXT?",
+      "choices": [
+        "Delay project until guidance perfect",
+        "Let each team interpret alone",
+        "Seek authoritative interpretation from compliance or regulator, document decision and rationale",
+        "Choose easiest interpretation"
+      ],
+      "answer": 2,
+      "explanation": "Ambiguous regulation needs authoritative interpretation documented.",
+      "why": [
+        "Perfect guidance may never come.",
+        "Separate interpretations diverge.",
+        "Best: authoritative interpretation documented.",
+        "Easiest may breach regulation."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-290",
+      "q": "Benefit realisation requires business process change nobody owns. What should the PM do BEST?",
+      "choices": [
+        "Remove benefit from business case",
+        "Let PM own business process forever",
+        "Deliver system and hope process changes",
+        "Assign business change owner, plan adoption activities, track benefit measures after launch"
+      ],
+      "answer": 3,
+      "explanation": "Benefits need business change ownership beyond system delivery.",
+      "why": [
+        "Removing benefit undermines case.",
+        "PM forever unrealistic.",
+        "Hope does not change process.",
+        "Best: change owner, adoption plan, tracked benefits."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-291",
+      "q": "Currency fluctuation raises imported equipment cost 25%. What should the PM do FIRST?",
+      "choices": [
+        "Absorb cost silently",
+        "Cancel equipment order",
+        "Assess cost impact, explore hedging, local sourcing or scope options, seek sponsor decision",
+        "Blame finance for fluctuation"
+      ],
+      "answer": 2,
+      "explanation": "Currency impact needs options analysis and sponsor decision.",
+      "why": [
+        "Silent absorption breaks budget.",
+        "Cancelling may kill scope.",
+        "Best: impact assessed, options, sponsor decides.",
+        "Blame skips options."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-292",
+      "q": "Project portfolio priority drops; resources may be reallocated. What should the PM do NEXT?",
+      "choices": [
+        "Demand resources remain regardless",
+        "Stop work immediately without decision",
+        "Hide priority drop from team",
+        "Present value and cost of delay, agree resource decision with portfolio governance, replan honestly"
+      ],
+      "answer": 3,
+      "explanation": "Portfolio priority change needs value-based resource decision and honest replan.",
+      "why": [
+        "Demanding ignores portfolio.",
+        "Stopping without decision wastes.",
+        "Hiding drop confuses team.",
+        "Best: value presented, governed decision, replan."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-293",
+      "q": "Ethics concern: vendor offers personal gift to PM during selection. What should the PM do BEST?",
+      "choices": [
+        "Accept gift quietly",
+        "Hide offer and recuse secretly",
+        "Accept and favour vendor",
+        "Decline gift, disclose offer per policy, continue selection impartially with records"
+      ],
+      "answer": 3,
+      "explanation": "Gifts during selection must be declined and disclosed to protect integrity.",
+      "why": [
+        "Quiet acceptance breaches ethics.",
+        "Secret recusal lacks transparency.",
+        "Favouring vendor is corruption.",
+        "Best: declines, discloses, impartial selection."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-294",
+      "q": "Change board decisions are not communicated to affected teams. What should the PM do FIRST?",
+      "choices": [
+        "Assume teams will hear",
+        "Let teams discover changes in work",
+        "Publish decision log, notify affected teams, update baselines and verify alignment",
+        "Send decisions only to board"
+      ],
+      "answer": 2,
+      "explanation": "Change decisions must reach affected teams with baseline updates.",
+      "why": [
+        "Assumption causes misalignment.",
+        "Discovery causes rework.",
+        "Best: publishes, notifies, verifies alignment.",
+        "Board-only flow stalls work."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-295",
+      "q": "Impediment removal takes longer than sprint; team workarounds accumulate debt. What should the PM do NEXT?",
+      "choices": [
+        "Stop team work until removed",
+        "Hide debt from stakeholders",
+        "Let workarounds become permanent",
+        "Escalate impediment with debt impact, agree workaround limits and removal date"
+      ],
+      "answer": 3,
+      "explanation": "Workaround debt needs escalation with limits and removal commitment.",
+      "why": [
+        "Stopping wastes capacity.",
+        "Hiding debt deceives.",
+        "Permanent workaround accumulates debt.",
+        "Best: escalates debt, limits workaround."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-296",
+      "q": "Strategic risk: technology platform may be discontinued by vendor. What should the PM do BEST?",
+      "choices": [
+        "Ignore vendor roadmap",
+        "Migrate immediately without analysis",
+        "Assess roadmap and exit options, plan migration path, negotiate support commitments",
+        "Lock in longer contract"
+      ],
+      "answer": 2,
+      "explanation": "Platform discontinuation risk needs exit planning and support commitments.",
+      "why": [
+        "Ignoring risks stranding.",
+        "Blind migration wastes.",
+        "Best: exit options, migration path planned.",
+        "Longer lock-in worsens risk."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-297",
+      "q": "Kaizen event produces ideas but no follow-through ownership. What should the PM do FIRST?",
+      "choices": [
+        "Implement all ideas immediately",
+        "File ideas as improvement complete",
+        "Hold another kaizen event",
+        "Assign owners, dates and measures for top ideas, review progress in governance cadence"
+      ],
+      "answer": 3,
+      "explanation": "Follow-through ownership converts kaizen ideas into results.",
+      "why": [
+        "All at once overwhelms.",
+        "Filing is not implementing.",
+        "Another event without follow-through repeats.",
+        "Best: owners, dates, measures assigned."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-298",
+      "q": "Change fatigue: staff face third transformation in two years. What should the PM do NEXT?",
+      "choices": [
+        "Hide transformation scope",
+        "Push change faster to finish sooner",
+        "Acknowledge fatigue, sequence changes, involve staff in pacing, protect core operations",
+        "Blame staff for resistance"
+      ],
+      "answer": 2,
+      "explanation": "Change fatigue needs sequencing, involvement and operational protection.",
+      "why": [
+        "Hiding scope fuels distrust.",
+        "Faster push deepens fatigue.",
+        "Best: sequences, involves, protects operations.",
+        "Blame ignores fatigue cause."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-299",
+      "q": "Social trend shifts customer expectation to mobile-first; project is desktop-only. What should the PM do BEST?",
+      "choices": [
+        "Blame customers for changing",
+        "Ignore trend",
+        "Rebuild mobile without analysis",
+        "Validate trend with customer data, present mobile scope options and business impact to sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Customer trend needs validation and strategic scope options.",
+      "why": [
+        "Blame skips adaptation.",
+        "Ignoring loses customers.",
+        "Blind rebuild wastes.",
+        "Best: validates trend, presents options."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-300",
+      "q": "Governance roles overlap: sponsor, steering committee and PMO all approve same items. What should the PM do FIRST?",
+      "choices": [
+        "Let approvers fight it out",
+        "Seek all approvals every time",
+        "Clarify decision rights matrix, remove duplicate approvals, communicate authority levels",
+        "Bypass all governance"
+      ],
+      "answer": 2,
+      "explanation": "Decision rights clarity removes duplicate approval waste.",
+      "why": [
+        "Fighting stalls decisions.",
+        "All approvals waste time.",
+        "Best: decision matrix, duplicates removed.",
+        "Bypassing breaches governance."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-301",
+      "q": "Accessibility regulation requires product changes late in project. What should the PM do NEXT?",
+      "choices": [
+        "Launch inaccessible and fix later",
+        "Let developers guess accessibility",
+        "Ignore regulation for existing users",
+        "Assess accessibility gaps with experts, prioritise fixes, route cost and date impact through change control"
+      ],
+      "answer": 3,
+      "explanation": "Accessibility compliance needs expert assessment and controlled fixes.",
+      "why": [
+        "Inaccessible launch excludes users, risks penalty.",
+        "Guessing misses requirements.",
+        "Ignoring breaches regulation.",
+        "Best: expert assessment, controlled fixes."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-302",
+      "q": "Emergency change is needed to fix production outage; normal board is next week. What should the PM do BEST?",
+      "choices": [
+        "Fix without any record",
+        "Let vendor decide emergency change",
+        "Use emergency change path with authorised approver, document, review retrospectively",
+        "Wait for board while outage continues"
+      ],
+      "answer": 2,
+      "explanation": "Emergency path balances urgent fix with authorised record and retrospective review.",
+      "why": [
+        "Unrecorded fix risks audit.",
+        "Vendor deciding lacks authority.",
+        "Best: authorised emergency path, documented.",
+        "Waiting prolongs outage."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-303",
+      "q": "Team impediment is unclear product priority; work switches daily. What should the PM do FIRST?",
+      "choices": [
+        "Stop all work until perfect clarity",
+        "Pick priorities as PM alone",
+        "Escalate priority clarity to product owner and sponsor, agree stable priority window",
+        "Let team switch daily"
+      ],
+      "answer": 2,
+      "explanation": "Priority instability impediment needs owner clarity and stable window.",
+      "why": [
+        "Stopping wastes capacity.",
+        "PM alone lacks product authority.",
+        "Best: priority clarity, stable window.",
+        "Daily switching wastes focus."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-304",
+      "q": "Reputational risk from project delay is rising in media. What should the PM do NEXT?",
+      "choices": [
+        "Hide delay from media",
+        "Blame vendor publicly",
+        "Promise unrealistic recovery date",
+        "Align communication with sponsor and PR, share honest status and recovery plan, monitor sentiment"
+      ],
+      "answer": 3,
+      "explanation": "Reputational risk needs aligned honest communication and recovery plan.",
+      "why": [
+        "Hiding delay fuels speculation.",
+        "Public blame damages relationships.",
+        "Unrealistic promise breaks trust.",
+        "Best: aligned honest communication, recovery plan."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-305",
+      "q": "Improvement metric is gamed: tickets closed fast but reopened often. What should the PM do BEST?",
+      "choices": [
+        "Reward fast closure more",
+        "Remove metrics entirely",
+        "Punish ticket closers",
+        "Add reopen rate and customer outcome to metric set, review gaming causes with team"
+      ],
+      "answer": 3,
+      "explanation": "Balanced metrics prevent gaming single measures.",
+      "why": [
+        "Rewarding speed worsens gaming.",
+        "No metrics blind improvement.",
+        "Punishment hides gaming.",
+        "Best: balanced metrics, gaming causes reviewed."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-306",
+      "q": "Middle managers feel bypassed by transformation communication to staff. What should the PM do FIRST?",
+      "choices": [
+        "Blame managers for feeling bypassed",
+        "Remove managers from change",
+        "Brief managers first, equip them to answer questions, involve them in change design",
+        "Communicate to staff only"
+      ],
+      "answer": 2,
+      "explanation": "Managers need briefing and equipment to lead change, not bypass.",
+      "why": [
+        "Blame deepens resistance.",
+        "Removing managers loses leadership.",
+        "Best: briefs and equips managers first.",
+        "Staff-only bypass undermines managers."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-307",
+      "q": "Political change may alter funding for public project. What should the PM do NEXT?",
+      "choices": [
+        "Hide political risk",
+        "Spend funding fast before change",
+        "Scenario-plan funding outcomes, protect core deliverables, engage sponsor on contingency",
+        "Assume funding unchanged"
+      ],
+      "answer": 2,
+      "explanation": "Political funding risk needs scenario planning and core protection.",
+      "why": [
+        "Hiding risk deceives sponsor.",
+        "Fast spending wastes.",
+        "Best: scenario plans, protects core.",
+        "Assuming unchanged risks stop."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-308",
+      "q": "Business case benefits are double-counted across two projects. What should the PM do BEST?",
+      "choices": [
+        "Let both projects claim full benefit",
+        "Keep double counting",
+        "Remove benefits from both",
+        "Reconcile benefit attribution with portfolio, restate cases honestly, adjust priorities"
+      ],
+      "answer": 3,
+      "explanation": "Benefit double-counting distorts portfolio decisions; reconciliation restores honesty.",
+      "why": [
+        "Full claims inflate value.",
+        "Double counting deceives portfolio.",
+        "Removing both understates value.",
+        "Best: reconciles attribution, restates honestly."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-309",
+      "q": "Environmental regulation requires waste disposal changes in construction project. What should the PM do FIRST?",
+      "choices": [
+        "Hide waste disposal from inspectors",
+        "Continue old disposal method",
+        "Let subcontractor decide alone",
+        "Assess disposal compliance, update method, cost and schedule through change control with experts"
+      ],
+      "answer": 3,
+      "explanation": "Environmental compliance needs expert method update through change control.",
+      "why": [
+        "Hiding breaches ethics.",
+        "Old method risks penalty.",
+        "Subcontractor alone lacks oversight.",
+        "Best: expert assessment, controlled update."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-310",
+      "q": "Change requester bypasses board by asking developers directly. What should the PM do NEXT?",
+      "choices": [
+        "Let developers implement directly",
+        "Hide bypass from board",
+        "Redirect request through change process, protect developers, explain route to requester",
+        "Punish requester publicly"
+      ],
+      "answer": 2,
+      "explanation": "Bypass must be redirected to protect baseline and developers.",
+      "why": [
+        "Direct implementation breaks baseline.",
+        "Hiding bypass erodes control.",
+        "Best: redirects through process, protects team.",
+        "Public punishment damages relationship."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-311",
+      "q": "Impediment board shows items aged 60 days with no escalation. What should the PM do BEST?",
+      "choices": [
+        "Close aged items as stale",
+        "Add new impediments only",
+        "Blame team for ageing",
+        "Review aged impediments, escalate with impact, assign executive owners and decision dates"
+      ],
+      "answer": 3,
+      "explanation": "Aged impediments need executive escalation and decision dates.",
+      "why": [
+        "Closing stale hides blockage.",
+        "New items ignore old blockage.",
+        "Blame skips escalation.",
+        "Best: escalates aged items, executive owners."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-312",
+      "q": "Climate event threatens project site and supply routes. What should the PM do FIRST?",
+      "choices": [
+        "Continue as planned hoping weather passes",
+        "Hide threat from team",
+        "Activate contingency for site safety and supply alternatives, communicate status to stakeholders",
+        "Cancel project immediately"
+      ],
+      "answer": 2,
+      "explanation": "Climate threat needs safety contingency and supply alternatives activated early.",
+      "why": [
+        "Hoping risks safety.",
+        "Hiding endangers team.",
+        "Best: safety contingency, supply alternatives.",
+        "Cancelling prematurely loses value."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-313",
+      "q": "Retrospective actions repeat but never enter backlog. What should the PM do NEXT?",
+      "choices": [
+        "Drop retrospective actions",
+        "Assign actions without capacity",
+        "Add top improvement actions to backlog with capacity allocation, track completion",
+        "Hold more retrospectives"
+      ],
+      "answer": 2,
+      "explanation": "Improvement actions need backlog capacity to happen.",
+      "why": [
+        "Dropping actions wastes learning.",
+        "No capacity means no completion.",
+        "Best: backlog capacity allocated, tracked.",
+        "More retros without action cynical."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-314",
+      "q": "Training for new process is scheduled after go-live. What should the PM do BEST?",
+      "choices": [
+        "Keep training after go-live",
+        "Train only managers",
+        "Cancel training; system is intuitive",
+        "Move training before go-live with practice environment, support super-users at launch"
+      ],
+      "answer": 3,
+      "explanation": "Training before go-live with practice prevents adoption failure.",
+      "why": [
+        "After go-live training is late.",
+        "Managers-only misses users.",
+        "Intuitive assumption risks errors.",
+        "Best: training before launch, super-users ready."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-315",
+      "q": "Labour market shortage raises contractor rates sharply. What should the PM do FIRST?",
+      "choices": [
+        "Hide rate increase",
+        "Replace contractors with unskilled staff",
+        "Reforecast resource cost, explore retention, training or scope options with sponsor",
+        "Accept rates silently"
+      ],
+      "answer": 2,
+      "explanation": "Labour shortage cost impact needs reforecast and sponsor options.",
+      "why": [
+        "Hiding increase deceives.",
+        "Unskilled replacement risks quality.",
+        "Best: reforecasts, explores options.",
+        "Silent acceptance breaks budget."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-316",
+      "q": "Steering committee receives 100-page pack; decisions are rushed. What should the PM do NEXT?",
+      "choices": [
+        "Add executive summary to 100 pages only",
+        "Cancel steering committee",
+        "Present pack verbally without pre-read",
+        "Provide concise decision pack: options, impacts, recommendation; appendix for detail"
+      ],
+      "answer": 3,
+      "explanation": "Concise decision packs improve governance quality.",
+      "why": [
+        "Summary alone still buries decisions.",
+        "Cancelling loses governance.",
+        "No pre-read rushes decisions.",
+        "Best: concise options, impacts, recommendation."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-317",
+      "q": "Intellectual property in vendor deliverable is unclear; organisation may not own it. What should the PM do BEST?",
+      "choices": [
+        "Use deliverable without rights",
+        "Blame vendor for ambiguity",
+        "Clarify IP ownership and licence rights with legal before acceptance and payment",
+        "Accept deliverable and hope ownership clear"
+      ],
+      "answer": 2,
+      "explanation": "IP rights must be clarified before acceptance to avoid lock-in disputes.",
+      "why": [
+        "Using without rights breaches law.",
+        "Blame skips clarification.",
+        "Best: clarifies IP before acceptance.",
+        "Hoping risks ownership dispute."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-318",
+      "q": "Scope change is approved but funding source unspecified. What should the PM do FIRST?",
+      "choices": [
+        "Ask team to absorb cost",
+        "Use contingency without approval",
+        "Implement and find funding later",
+        "Confirm funding source and budget update before implementing change"
+      ],
+      "answer": 3,
+      "explanation": "Approved change needs confirmed funding before implementation.",
+      "why": [
+        "Team absorption hides cost.",
+        "Unapproved contingency misuse.",
+        "Implementing unfunded risks budget.",
+        "Best: confirms funding before implementing."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-319",
+      "q": "Dependency impediment: another project delays shared platform. What should the PM do NEXT?",
+      "choices": [
+        "Build duplicate platform secretly",
+        "Wait for platform silently",
+        "Blame other project publicly",
+        "Escalate through portfolio governance with impact, agree interim interface or resequencing"
+      ],
+      "answer": 3,
+      "explanation": "Shared platform delay needs portfolio escalation and interim options.",
+      "why": [
+        "Duplicate platform wastes funds.",
+        "Silent waiting stalls project.",
+        "Public blame damages collaboration.",
+        "Best: portfolio escalation, interim options."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-320",
+      "q": "Cybersecurity threat level rises; project launch is next week. What should the PM do BEST?",
+      "choices": [
+        "Delay launch indefinitely without review",
+        "Launch ignoring threat",
+        "Review launch security readiness, patch critical gaps, brief sponsor on residual risk decision",
+        "Hide threat from sponsor"
+      ],
+      "answer": 2,
+      "explanation": "Launch security review with residual risk decision protects organisation.",
+      "why": [
+        "Indefinite delay loses value.",
+        "Ignoring threat risks breach.",
+        "Best: reviews readiness, sponsor risk decision.",
+        "Hiding threat breaches governance."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-321",
+      "q": "Standard process is improved centrally but teams not informed. What should the PM do FIRST?",
+      "choices": [
+        "Keep old process locally",
+        "Let teams discover new process",
+        "Force compliance without explanation",
+        "Communicate change with rationale, training and feedback route, monitor adoption"
+      ],
+      "answer": 3,
+      "explanation": "Process improvement needs communication, training and adoption monitoring.",
+      "why": [
+        "Local old process fragments.",
+        "Discovery causes confusion.",
+        "Force without rationale breeds resistance.",
+        "Best: communicates, trains, monitors adoption."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-322",
+      "q": "Change champions are named but given no time or authority. What should the PM do NEXT?",
+      "choices": [
+        "Blame champions for slow adoption",
+        "Remove champion role",
+        "Allocate champion time, define role and escalation route, recognise their contribution",
+        "Add more champions without time"
+      ],
+      "answer": 2,
+      "explanation": "Champions need time, role clarity and recognition to influence change.",
+      "why": [
+        "Blame skips resourcing.",
+        "Removing role loses influence.",
+        "Best: time, role, recognition allocated.",
+        "More champions without time repeats failure."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-323",
+      "q": "Customer demand surges beyond project capacity planning. What should the PM do BEST?",
+      "choices": [
+        "Hide surge from sponsor",
+        "Reject surge demand silently",
+        "Accept all demand and fail",
+        "Assess capacity options, prioritise demand, present scaling investment case to sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Demand surge needs capacity and investment decision, not overcommitment.",
+      "why": [
+        "Hiding surge misses opportunity.",
+        "Silent rejection loses customers.",
+        "Accepting all guarantees failure.",
+        "Best: capacity options, investment case."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-324",
+      "q": "Project is technically successful but strategically obsolete before launch. What should the PM do FIRST?",
+      "choices": [
+        "Launch obsolete product anyway",
+        "Blame strategy team",
+        "Present obsolescence evidence to sponsor, options to pivot, repurpose or stop, protect team morale",
+        "Hide obsolescence until launch"
+      ],
+      "answer": 2,
+      "explanation": "Strategic obsolescence needs sponsor pivot or stop decision before launch waste.",
+      "why": [
+        "Launching obsolete wastes resources.",
+        "Blame skips options.",
+        "Best: evidence, pivot or stop options.",
+        "Hiding delays decision."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-325",
+      "q": "Audit trail for financial approvals is incomplete. What should the PM do NEXT?",
+      "choices": [
+        "Hide incomplete trail",
+        "Stop all spending permanently",
+        "Reconstruct trail from evidence, disclose gaps to finance, strengthen approval recording",
+        "Fabricate trail"
+      ],
+      "answer": 2,
+      "explanation": "Honest reconstruction and stronger recording restore financial control.",
+      "why": [
+        "Hiding breaches finance control.",
+        "Stopping all spending paralyses.",
+        "Best: reconstructs, discloses, strengthens.",
+        "Fabrication is fraud."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-326",
+      "q": "Change freeze period approaches; many changes queue. What should the PM do BEST?",
+      "choices": [
+        "Approve all before freeze",
+        "Let teams implement during freeze secretly",
+        "Reject all queued changes",
+        "Prioritise changes by risk and value, defer non-critical, communicate freeze rules clearly"
+      ],
+      "answer": 3,
+      "explanation": "Freeze prioritisation protects stability while allowing critical change.",
+      "why": [
+        "Approving all destabilises.",
+        "Secret implementation breaches freeze.",
+        "Rejecting all blocks critical fixes.",
+        "Best: prioritises, defers non-critical, clear rules."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-327",
+      "q": "Sponsor wants project stopped early because benefits already achieved. What should the PM do FIRST?",
+      "choices": [
+        "Continue to planned end regardless",
+        "Hide benefits to keep project alive",
+        "Stop abruptly without closure",
+        "Verify benefits, plan orderly closure, redeploy resources, capture lessons and remaining obligations"
+      ],
+      "answer": 3,
+      "explanation": "Early benefit achievement can justify orderly early closure and resource redeployment.",
+      "why": [
+        "Continuing wastes resources.",
+        "Hiding benefits is dishonest.",
+        "Abrupt stop leaves obligations.",
+        "Best: verifies benefits, orderly closure."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-328",
+      "q": "New tax rule affects project procurement costs. What should the PM do NEXT?",
+      "choices": [
+        "Hide cost increase",
+        "Let vendor absorb tax silently",
+        "Assess tax impact with finance, update forecast and procurement approach through governance",
+        "Ignore tax rule until invoice"
+      ],
+      "answer": 2,
+      "explanation": "Tax change impact needs finance assessment and forecast update.",
+      "why": [
+        "Hiding deceives sponsor.",
+        "Vendor absorption unlikely, unagreed.",
+        "Best: finance assessment, forecast updated.",
+        "Ignoring surprises budget."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-329",
+      "q": "Organisational merger creates duplicate projects. What should the PM do BEST?",
+      "choices": [
+        "Continue duplicates competing",
+        "Hide duplicate from sponsor",
+        "Compare duplicate scope and value with portfolio, recommend merge, stop or differentiate",
+        "Race to launch first"
+      ],
+      "answer": 2,
+      "explanation": "Duplicate projects after merger need portfolio merge or stop decision.",
+      "why": [
+        "Competing duplicates waste funds.",
+        "Hiding duplicate deceives portfolio.",
+        "Best: compares, recommends merge or stop.",
+        "Racing wastes quality."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-330",
+      "q": "Staff turnover in business unit threatens adoption knowledge. What should the PM do FIRST?",
+      "choices": [
+        "Rely on departing staff memory",
+        "Delay adoption indefinitely",
+        "Blame HR for turnover",
+        "Capture process knowledge, train backups, embed change in procedures and systems"
+      ],
+      "answer": 3,
+      "explanation": "Knowledge capture and embedded procedures protect adoption through turnover.",
+      "why": [
+        "Memory leaves with staff.",
+        "Delay loses momentum.",
+        "Blame skips capture.",
+        "Best: captures knowledge, trains backups."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-331",
+      "q": "Inflation erodes fixed budget purchasing power. What should the PM do NEXT?",
+      "choices": [
+        "Keep nominal budget plan",
+        "Cut quality silently",
+        "Reforecast with inflation indices, present scope or funding options, protect critical deliverables",
+        "Hide inflation impact"
+      ],
+      "answer": 2,
+      "explanation": "Inflation requires reforecast and sponsor options protecting critical scope.",
+      "why": [
+        "Nominal plan is fiction.",
+        "Silent quality cut harms value.",
+        "Best: reforecasts, options, protects critical.",
+        "Hiding deceives sponsor."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-332",
+      "q": "Board asks for project health in one page; team prepares 40 slides. What should the PM do BEST?",
+      "choices": [
+        "Hide risks to fit page",
+        "Present 40 slides quickly",
+        "Refuse board format request",
+        "Summarise health, forecast, top risks and decisions needed on one page, appendix available"
+      ],
+      "answer": 3,
+      "explanation": "One-page health with decisions respects board governance needs.",
+      "why": [
+        "Hiding risks deceives board.",
+        "40 slides rush decisions.",
+        "Refusal breaches governance.",
+        "Best: concise health, risks, decisions."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-333",
+      "q": "Whistleblower alleges procurement favouritism in project. What should the PM do FIRST?",
+      "choices": [
+        "Reveal whistleblower identity",
+        "Investigate own team alone",
+        "Protect whistleblower, escalate to compliance for independent review, preserve records",
+        "Dismiss allegation as rumour"
+      ],
+      "answer": 2,
+      "explanation": "Allegations need independent compliance review and whistleblower protection.",
+      "why": [
+        "Revealing identity endangers person.",
+        "Self-investigation lacks independence.",
+        "Best: protects whistleblower, independent review.",
+        "Dismissal may hide corruption."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-334",
+      "q": "Change impact analysis ignores operational readiness. What should the PM do NEXT?",
+      "choices": [
+        "Let operations discover changes",
+        "Approve changes without readiness",
+        "Remove change template",
+        "Add operations impact, training and support readiness to change template, reassess pending changes"
+      ],
+      "answer": 3,
+      "explanation": "Operational readiness belongs in change impact analysis.",
+      "why": [
+        "Discovery causes incidents.",
+        "Approving unready changes risks launch.",
+        "Removing template loses control.",
+        "Best: readiness in template, reassesses pending."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-335",
+      "q": "Impediment: test data approval takes month each cycle. What should the PM do BEST?",
+      "choices": [
+        "Wait month each cycle silently",
+        "Copy production data without approval",
+        "Skip testing needing data",
+        "Agree synthetic data approach with compliance, automate provisioning, measure cycle improvement"
+      ],
+      "answer": 3,
+      "explanation": "Synthetic data with compliance removes approval bottleneck safely.",
+      "why": [
+        "Silent waiting repeats delay.",
+        "Unapproved copy risks privacy.",
+        "Skipping tests risks quality.",
+        "Best: synthetic data, automated provisioning."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-336",
+      "q": "Supply chain disruption doubles lead time for critical parts. What should the PM do FIRST?",
+      "choices": [
+        "Hide lead time change",
+        "Wait for supply to normalise",
+        "Activate alternative sourcing, resequence work, communicate date impact with options",
+        "Order double quantity blindly"
+      ],
+      "answer": 2,
+      "explanation": "Supply disruption needs alternative sourcing and resequencing with honest impact.",
+      "why": [
+        "Hiding deceives sponsor.",
+        "Waiting stalls project.",
+        "Best: alternative sourcing, resequenced work.",
+        "Blind double order ties cash."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-337",
+      "q": "Improvement backlog competes with feature backlog; improvements always lose. What should the PM do NEXT?",
+      "choices": [
+        "Let features always win",
+        "Hide improvement work in features",
+        "Stop improvements",
+        "Allocate explicit improvement capacity, show cost of delay for technical debt to sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Explicit capacity protects improvement from feature pressure.",
+      "why": [
+        "Features winning accumulates debt.",
+        "Hiding work distorts planning.",
+        "Stopping improvements degrades system.",
+        "Best: allocated capacity, debt cost shown."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-338",
+      "q": "Union consultation required before workflow change; PM was unaware. What should the PM do BEST?",
+      "choices": [
+        "Proceed without consultation",
+        "Hide workflow change from union",
+        "Pause rollout planning, engage union consultation properly, adjust timeline with sponsor",
+        "Blame HR for not informing"
+      ],
+      "answer": 2,
+      "explanation": "Required consultation must happen before workflow change rollout.",
+      "why": [
+        "Proceeding breaches agreement.",
+        "Hiding destroys trust.",
+        "Best: pauses, consults properly, adjusts timeline.",
+        "Blame skips consultation."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-339",
+      "q": "Technology shift makes chosen platform legacy before launch. What should the PM do FIRST?",
+      "choices": [
+        "Hide platform shift",
+        "Launch legacy platform blindly",
+        "Migrate immediately without analysis",
+        "Assess platform viability, migration cost and timing options, present strategic recommendation"
+      ],
+      "answer": 3,
+      "explanation": "Platform shift needs viability and migration options analysis.",
+      "why": [
+        "Hiding deceives sponsor.",
+        "Blind legacy launch strands product.",
+        "Blind migration wastes.",
+        "Best: viability assessed, strategic options."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-340",
+      "q": "Portfolio board wants project paused to fund higher priority. What should the PM do NEXT?",
+      "choices": [
+        "Continue secretly",
+        "Refuse portfolio decision",
+        "Plan orderly pause: preserve state, release resources, define restart criteria and costs",
+        "Stop abruptly losing state"
+      ],
+      "answer": 2,
+      "explanation": "Orderly pause preserves restart ability and releases resources.",
+      "why": [
+        "Secret continuation breaches governance.",
+        "Refusal ignores portfolio authority.",
+        "Best: orderly pause, restart criteria defined.",
+        "Abrupt stop loses state."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-341",
+      "q": "Safety incident occurs on project site. What should the PM do FIRST?",
+      "choices": [
+        "Resume work to protect schedule",
+        "Blame injured worker",
+        "Hide incident from sponsor",
+        "Ensure people safety, secure site, report per policy, investigate causes before resuming affected work"
+      ],
+      "answer": 3,
+      "explanation": "Safety first, reporting and investigation before resuming affected work.",
+      "why": [
+        "Schedule over safety is wrong.",
+        "Blaming worker skips causes.",
+        "Hiding incident breaches duty.",
+        "Best: safety, reporting, investigation first."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-342",
+      "q": "Change request benefits one department but harms another. What should the PM do BEST?",
+      "choices": [
+        "Let departments fight",
+        "Reject without hearing both",
+        "Assess cross-department impact, facilitate trade-off decision with sponsor, mitigate harm",
+        "Approve for requesting department only"
+      ],
+      "answer": 2,
+      "explanation": "Cross-department trade-off needs sponsor decision with mitigation.",
+      "why": [
+        "Fighting stalls decision.",
+        "Blind rejection loses value.",
+        "Best: impact assessed, sponsor trade-off.",
+        "One-sided approval harms other."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-343",
+      "q": "Access to customer site is impediment; approvals take weeks. What should the PM do NEXT?",
+      "choices": [
+        "Blame customer publicly",
+        "Cancel site work",
+        "Agree access process and lead times with customer, schedule visits early, escalate delays with impact",
+        "Arrive without approval"
+      ],
+      "answer": 2,
+      "explanation": "Access process agreement and early scheduling remove site impediment.",
+      "why": [
+        "Public blame damages relationship.",
+        "Cancelling loses needed work.",
+        "Best: agreed process, early scheduling.",
+        "Unapproved arrival breaches security."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-344",
+      "q": "Key person risk: sponsor may leave organisation. What should the PM do FIRST?",
+      "choices": [
+        "Accelerate spending before sponsor leaves",
+        "Hide project from successor",
+        "Hope sponsor stays",
+        "Document sponsor decisions and rationale, build steering committee support, plan succession briefing"
+      ],
+      "answer": 3,
+      "explanation": "Sponsor succession planning protects project continuity.",
+      "why": [
+        "Fast spending wastes funds.",
+        "Hiding breaches governance.",
+        "Hope is not continuity plan.",
+        "Best: documents decisions, builds committee support."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-345",
+      "q": "Lean waste: approvals, handoffs and waiting dominate process. What should the PM do BEST?",
+      "choices": [
+        "Tell staff to work faster",
+        "Accept waste as control",
+        "Map value stream, eliminate non-value steps, delegate approvals, measure lead time",
+        "Add coordinators for handoffs"
+      ],
+      "answer": 2,
+      "explanation": "Value stream mapping eliminates waste while keeping needed control.",
+      "why": [
+        "Faster work in wasteful process barely helps.",
+        "Accepting waste loses value.",
+        "Best: maps stream, eliminates waste.",
+        "Coordinators add handoffs."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-346",
+      "q": "Behaviour change needed: staff must record data daily, currently weekly. What should the PM do NEXT?",
+      "choices": [
+        "Accept weekly data",
+        "Mandate daily recording with penalties only",
+        "Record data for staff centrally",
+        "Explain why, make recording easy, provide feedback on data use, recognise consistent recording"
+      ],
+      "answer": 3,
+      "explanation": "Behaviour change needs purpose, ease, feedback and recognition.",
+      "why": [
+        "Weekly data may be too late.",
+        "Penalties alone breed resentment.",
+        "Central recording removes ownership.",
+        "Best: purpose, ease, feedback, recognition."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-347",
+      "q": "Market regulation opens new customer segment project could serve. What should the PM do FIRST?",
+      "choices": [
+        "Expand scope immediately",
+        "Promise segment launch date",
+        "Ignore new segment",
+        "Validate segment opportunity, assess scope and compliance impact, present expansion option"
+      ],
+      "answer": 3,
+      "explanation": "New segment opportunity needs validation and compliance assessment before expansion.",
+      "why": [
+        "Immediate expansion risks scope.",
+        "Promising date without analysis misleads.",
+        "Ignoring misses opportunity.",
+        "Best: validates opportunity, presents option."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-348",
+      "q": "Project governance audit recommends stronger benefits tracking. What should the PM do BEST?",
+      "choices": [
+        "Blame audit for extra work",
+        "File recommendation without action",
+        "Implement benefit measures, owner and review cadence, report progress to board",
+        "Track benefits only at closure"
+      ],
+      "answer": 2,
+      "explanation": "Benefits tracking implementation answers governance audit with value.",
+      "why": [
+        "Blame skips improvement.",
+        "Filing without action fails audit.",
+        "Best: measures, owner, cadence implemented.",
+        "Closure tracking is late."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-349",
+      "q": "Contractor violates site safety rules repeatedly. What should the PM do NEXT?",
+      "choices": [
+        "Blame workers only",
+        "Hide violations from sponsor",
+        "Stop unsafe work, enforce corrective action per contract, verify compliance before resuming",
+        "Warn verbally and continue"
+      ],
+      "answer": 2,
+      "explanation": "Repeated safety violations require stop, correction and verification.",
+      "why": [
+        "Worker blame skips contractor system.",
+        "Hiding breaches duty.",
+        "Best: stops unsafe work, verifies correction.",
+        "Verbal warning already failed."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-350",
+      "q": "Change freeze exception requested for cosmetic feature. What should the PM do FIRST?",
+      "choices": [
+        "Reject without explanation",
+        "Implement secretly during freeze",
+        "Approve exception casually",
+        "Assess risk versus cosmetic value, defer to after freeze unless sponsor accepts risk formally"
+      ],
+      "answer": 3,
+      "explanation": "Freeze exceptions need risk-value assessment and formal acceptance.",
+      "why": [
+        "Unexplained rejection frustrates.",
+        "Secret implementation breaches freeze.",
+        "Casual exception erodes freeze.",
+        "Best: risk-value assessed, formal acceptance."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-351",
+      "q": "Impediment: environment provisioning manual and slow. What should the PM do BEST?",
+      "choices": [
+        "Share one environment for all testing",
+        "Request environments earlier only",
+        "Automate provisioning with infrastructure as code, measure lead time, train team",
+        "Accept manual delay"
+      ],
+      "answer": 2,
+      "explanation": "Automation removes provisioning impediment sustainably.",
+      "why": [
+        "Shared environment causes conflicts.",
+        "Earlier requests still queue.",
+        "Best: automates provisioning, measures improvement.",
+        "Accepting delay wastes cycles."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-352",
+      "q": "Pandemic-like disruption may force remote work suddenly. What should the PM do NEXT?",
+      "choices": [
+        "Prepare remote work contingency: access, tools, communication cadence, critical role backups",
+        "Cancel project at first disruption",
+        "Hide contingency need",
+        "Assume office always available"
+      ],
+      "answer": 0,
+      "explanation": "Remote contingency preparation protects continuity.",
+      "why": [
+        "Best: remote contingency prepared.",
+        "Cancelling prematurely loses value.",
+        "Hiding need delays preparation.",
+        "Assuming office risks stoppage."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-353",
+      "q": "Quality improvement reduces defects but slows release; stakeholders complain. What should the PM do FIRST?",
+      "choices": [
+        "Ignore stakeholder complaints",
+        "Slow releases further without analysis",
+        "Remove quality checks to speed release",
+        "Show total lead time and failure cost data, optimise checks, agree balanced release criteria"
+      ],
+      "answer": 3,
+      "explanation": "Balanced data optimises quality and speed together.",
+      "why": [
+        "Ignoring complaints damages trust.",
+        "Slowing blindly loses value.",
+        "Removing checks raises failures.",
+        "Best: total cost data, balanced criteria."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-354",
+      "q": "Super-users are overloaded supporting colleagues after launch. What should the PM do BEST?",
+      "choices": [
+        "Remove super-user role",
+        "Let super-users burn out",
+        "Tell colleagues to stop asking",
+        "Recognise load, add support capacity, create guides from common questions, rotate super-users"
+      ],
+      "answer": 3,
+      "explanation": "Super-user load needs capacity, guides and rotation.",
+      "why": [
+        "Removing role loses support.",
+        "Burnout loses champions.",
+        "Stopping questions hides issues.",
+        "Best: capacity, guides, rotation added."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-355",
+      "q": "Exchange rate makes offshore team cheaper but communication cost rises. What should the PM do NEXT?",
+      "choices": [
+        "Evaluate total cost including coordination, quality and delay, not rate alone",
+        "Move all work offshore for rate",
+        "Keep all work local regardless",
+        "Hide coordination cost"
+      ],
+      "answer": 0,
+      "explanation": "Total cost evaluation prevents rate-only outsourcing mistakes.",
+      "why": [
+        "Best: total cost evaluated.",
+        "Rate-only ignores coordination.",
+        "Local regardless may waste.",
+        "Hiding cost deceives."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-356",
+      "q": "Business case payback period extends beyond sponsor tolerance. What should the PM do FIRST?",
+      "choices": [
+        "Hide payback extension",
+        "Promise original payback",
+        "Present revised payback, options to accelerate benefits or reduce scope, seek sponsor decision",
+        "Cut quality to restore payback"
+      ],
+      "answer": 2,
+      "explanation": "Payback beyond tolerance needs sponsor options decision.",
+      "why": [
+        "Hiding extension deceives.",
+        "False promise breaks trust.",
+        "Best: revised payback, options presented.",
+        "Quality cuts harm benefits."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-357",
+      "q": "Data retention policy conflicts with project archive plan. What should the PM do BEST?",
+      "choices": [
+        "Delete archive to satisfy policy blindly",
+        "Hide conflict from compliance",
+        "Archive everything forever",
+        "Align archive retention with policy and legal, document exceptions with approval"
+      ],
+      "answer": 3,
+      "explanation": "Retention alignment with legal prevents policy breach.",
+      "why": [
+        "Blind deletion may breach duties.",
+        "Hiding conflict breaches compliance.",
+        "Forever archiving risks privacy.",
+        "Best: aligns retention, approved exceptions."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-358",
+      "q": "Change board approves change but team capacity unavailable. What should the PM do NEXT?",
+      "choices": [
+        "Schedule change by priority and capacity, communicate start date, avoid overloading team",
+        "Start change immediately overloading team",
+        "Cancel approved change silently",
+        "Hide capacity gap"
+      ],
+      "answer": 0,
+      "explanation": "Approved changes still need capacity scheduling.",
+      "why": [
+        "Best: schedules by priority and capacity.",
+        "Overload burns team, delays all.",
+        "Silent cancellation breaks decision.",
+        "Hiding gap misleads board."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-359",
+      "q": "Impediment: decision maker unavailable for month. What should the PM do FIRST?",
+      "choices": [
+        "Decide without authority",
+        "Stop project for month",
+        "Agree delegate authority, prepare decision briefs, escalate only beyond delegate limits",
+        "Wait month for decisions"
+      ],
+      "answer": 2,
+      "explanation": "Delegate authority keeps decisions moving within limits.",
+      "why": [
+        "Unauthorised decisions breach governance.",
+        "Stopping wastes month.",
+        "Best: delegate authority, decision briefs.",
+        "Waiting stalls project."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-360",
+      "q": "Fraud risk in expense claims rises during remote work. What should the PM do BEST?",
+      "choices": [
+        "Ignore fraud risk",
+        "Accuse whole team",
+        "Strengthen expense controls, sample audits, communicate policy, investigate anomalies fairly",
+        "Remove expense reimbursement"
+      ],
+      "answer": 2,
+      "explanation": "Controls and fair investigation manage fraud risk without blanket accusation.",
+      "why": [
+        "Ignoring invites loss.",
+        "Blanket accusation destroys trust.",
+        "Best: controls, audits, fair investigation.",
+        "Removing reimbursement harms staff."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-361",
+      "q": "Process standardisation across regions ignores local regulation differences. What should the PM do NEXT?",
+      "choices": [
+        "Standardise core, localise regulated steps, document variations with compliance approval",
+        "Hide local variations",
+        "Let regions diverge completely",
+        "Force one process everywhere"
+      ],
+      "answer": 0,
+      "explanation": "Core standard with local regulated variation balances efficiency and compliance.",
+      "why": [
+        "Best: core standard, localised regulation.",
+        "Hiding variations risks audit.",
+        "Complete divergence loses efficiency.",
+        "Forcing one process breaches local law."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-362",
+      "q": "Launch communication reaches headquarters but not regional offices. What should the PM do FIRST?",
+      "choices": [
+        "Blame regional offices",
+        "Resend headquarters email louder",
+        "Assume regions will hear",
+        "Use regional channels and leaders, confirm receipt and understanding, support local questions"
+      ],
+      "answer": 3,
+      "explanation": "Regional channel design ensures launch communication lands.",
+      "why": [
+        "Blame skips channel fix.",
+        "Louder HQ email still misses.",
+        "Assumption leaves regions unready.",
+        "Best: regional channels, confirmed understanding."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-363",
+      "q": "Competitor patent may block project feature. What should the PM do BEST?",
+      "choices": [
+        "Seek legal patent review, design around or licence options, assess schedule impact",
+        "Hide patent risk",
+        "Remove feature without legal review",
+        "Launch feature ignoring patent"
+      ],
+      "answer": 0,
+      "explanation": "Patent risk needs legal review and design-around options.",
+      "why": [
+        "Best: legal review, design-around options.",
+        "Hiding deceives sponsor.",
+        "Blind removal may lose value unnecessarily.",
+        "Ignoring risks injunction."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-364",
+      "q": "Project funding is annual; multi-year benefits need commitment. What should the PM do NEXT?",
+      "choices": [
+        "Hide funding uncertainty",
+        "Spend multi-year budget in year one",
+        "Assume annual funding renews",
+        "Present multi-year value and staged funding gates, secure sponsor commitment path"
+      ],
+      "answer": 3,
+      "explanation": "Staged funding gates secure multi-year path within annual cycles.",
+      "why": [
+        "Hiding uncertainty deceives.",
+        "Front spending wastes.",
+        "Assuming renewal risks stop.",
+        "Best: staged gates, commitment path."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-365",
+      "q": "Conflict of interest: evaluator owns shares in bidder. What should the PM do FIRST?",
+      "choices": [
+        "Hide share ownership",
+        "Cancel procurement entirely",
+        "Remove evaluator from selection, disclose conflict, re-evaluate affected scores impartially",
+        "Let evaluator continue"
+      ],
+      "answer": 2,
+      "explanation": "Conflict removal and impartial re-evaluation protect selection integrity.",
+      "why": [
+        "Hiding breaches ethics.",
+        "Cancelling may be disproportionate.",
+        "Best: removes evaluator, re-evaluates impartially.",
+        "Continuing biases selection."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-366",
+      "q": "Change impact on training is overlooked; users unprepared at launch. What should the PM do BEST?",
+      "choices": [
+        "Cancel change",
+        "Blame users for unpreparedness",
+        "Add training impact to change analysis, update materials and schedule before launch",
+        "Launch and train later"
+      ],
+      "answer": 2,
+      "explanation": "Training impact in change analysis prevents launch unpreparedness.",
+      "why": [
+        "Cancelling loses change value.",
+        "Blame skips analysis gap.",
+        "Best: training impact assessed, updated pre-launch.",
+        "Late training harms adoption."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-367",
+      "q": "Impediment: shared test environment booked by other projects. What should the PM do NEXT?",
+      "choices": [
+        "Agree booking governance, create isolated environments or schedule windows with portfolio",
+        "Test in production",
+        "Fight for environment daily",
+        "Skip testing"
+      ],
+      "answer": 0,
+      "explanation": "Booking governance or isolation removes environment contention.",
+      "why": [
+        "Best: booking governance, isolated options.",
+        "Production testing risks users.",
+        "Daily fighting wastes time.",
+        "Skipping tests risks quality."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-368",
+      "q": "Geopolitical tension threatens offshore delivery centre. What should the PM do FIRST?",
+      "choices": [
+        "Hide geopolitical risk",
+        "Assume centre unaffected",
+        "Transfer all work overnight",
+        "Assess exposure, prepare work transfer contingency, communicate risk to sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Geopolitical exposure needs transfer contingency preparation.",
+      "why": [
+        "Hiding deceives sponsor.",
+        "Assuming safety risks stoppage.",
+        "Overnight transfer chaos.",
+        "Best: exposure assessed, transfer contingency ready."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-369",
+      "q": "Automation improvement eliminates manual checks that caught rare errors. What should the PM do BEST?",
+      "choices": [
+        "Analyse rare error impact, add automated detection or sampling, monitor escape rate",
+        "Automate and ignore rare errors",
+        "Blame automation team",
+        "Keep all manual checks forever"
+      ],
+      "answer": 0,
+      "explanation": "Automation must preserve rare-error detection proportionately.",
+      "why": [
+        "Best: detection added, escape monitored.",
+        "Ignoring rare errors risks impact.",
+        "Blame skips analysis.",
+        "Forever manual loses efficiency."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-370",
+      "q": "Change story focuses on cost saving; staff hear job cuts. What should the PM do NEXT?",
+      "choices": [
+        "Promise no jobs affected absolutely",
+        "Repeat cost saving message louder",
+        "Reframe around customer value and role evolution, address job concerns honestly with leaders",
+        "Hide cost saving motive"
+      ],
+      "answer": 2,
+      "explanation": "Honest reframing addresses job fear behind resistance.",
+      "why": [
+        "Absolute promise may break.",
+        "Louder cost message deepens fear.",
+        "Best: value framing, honest job discussion.",
+        "Hiding motive fuels rumours."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-371",
+      "q": "Customer segment shrinks due to demographic shift. What should the PM do FIRST?",
+      "choices": [
+        "Hide demographic shift",
+        "Build for shrinking segment faster",
+        "Keep original demand forecast",
+        "Revalidate demand forecast, explore adjacent segments, present pivot options to sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Demographic shift requires demand revalidation and pivot options.",
+      "why": [
+        "Hiding deceives sponsor.",
+        "Faster building wastes.",
+        "Original forecast is fiction.",
+        "Best: revalidates demand, pivot options."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-372",
+      "q": "Governance decision is made but rationale not recorded; later challenged. What should the PM do BEST?",
+      "choices": [
+        "Record decision rationale, options considered and dissent, store in governance log",
+        "Re-decide without rationale",
+        "Rely on memory of decision",
+        "Hide challenge"
+      ],
+      "answer": 0,
+      "explanation": "Recorded rationale defends governance decisions later.",
+      "why": [
+        "Best: rationale and dissent recorded.",
+        "Re-deciding wastes time.",
+        "Memory fades and disputes.",
+        "Hiding challenge erodes trust."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-373",
+      "q": "Export control regulation restricts sharing project data with offshore team. What should the PM do NEXT?",
+      "choices": [
+        "Hide sharing from compliance",
+        "Share data and hope undetected",
+        "Remove offshore team without analysis",
+        "Stop restricted sharing, seek compliance guidance, redesign work allocation legally"
+      ],
+      "answer": 3,
+      "explanation": "Export control requires stopping restricted sharing and legal redesign.",
+      "why": [
+        "Hiding breaches law.",
+        "Sharing risks severe penalty.",
+        "Blind removal may be unnecessary.",
+        "Best: stops sharing, compliance-guided redesign."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-374",
+      "q": "Change request duplicates existing feature under different name. What should the PM do FIRST?",
+      "choices": [
+        "Hide existing feature",
+        "Reject request rudely",
+        "Identify duplication, show existing capability, close or merge request with requester agreement",
+        "Build duplicate feature"
+      ],
+      "answer": 2,
+      "explanation": "Duplication identification saves build and clarifies capability.",
+      "why": [
+        "Hiding feature confuses users.",
+        "Rude rejection damages relationship.",
+        "Best: identifies duplication, merges request.",
+        "Duplicate build wastes funds."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-375",
+      "q": "Impediment: procurement approval for small tools takes months. What should the PM do BEST?",
+      "choices": [
+        "Bypass procurement for tools",
+        "Accept months delay",
+        "Create delegated low-value procurement path with controls, measure cycle time improvement",
+        "Let team buy personally"
+      ],
+      "answer": 2,
+      "explanation": "Delegated low-value path with controls removes small procurement bottleneck.",
+      "why": [
+        "Bypassing breaches policy.",
+        "Accepting delay wastes productivity.",
+        "Best: delegated path with controls.",
+        "Personal buying creates reimbursement risk."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-376",
+      "q": "Insurance coverage for project risks is unclear. What should the PM do NEXT?",
+      "choices": [
+        "Review coverage with risk and legal, fill gaps or accept exposure formally with sponsor",
+        "Hide coverage gaps",
+        "Assume insurance covers all",
+        "Buy maximum insurance blindly"
+      ],
+      "answer": 0,
+      "explanation": "Coverage review clarifies transferred versus retained risk.",
+      "why": [
+        "Best: reviews coverage, formal acceptance of gaps.",
+        "Hiding gaps deceives sponsor.",
+        "Assuming coverage risks loss.",
+        "Blind maximum wastes premium."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-377",
+      "q": "Benchmarking shows competitor releases monthly; project releases yearly. What should the PM do FIRST?",
+      "choices": [
+        "Release yearly but announce monthly",
+        "Ignore competitor cadence",
+        "Match monthly releases immediately",
+        "Analyse release cadence value and constraints, pilot faster increments, measure customer response"
+      ],
+      "answer": 3,
+      "explanation": "Cadence improvement needs pilot and customer response measurement.",
+      "why": [
+        "False announcement deceives.",
+        "Ignoring loses competitiveness.",
+        "Immediate matching risks quality.",
+        "Best: analyses cadence, pilots faster increments."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-378",
+      "q": "Adoption metrics show one region lagging; others succeed. What should the PM do BEST?",
+      "choices": [
+        "Hide regional gap",
+        "Punish lagging region",
+        "Investigate regional barriers, share successful practices, tailor support to lagging region",
+        "Force identical rollout pace"
+      ],
+      "answer": 2,
+      "explanation": "Regional barrier investigation and tailored support close adoption gap.",
+      "why": [
+        "Hiding gap prevents help.",
+        "Punishment ignores barriers.",
+        "Best: investigates barriers, tailors support.",
+        "Identical pace ignores context."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
+    },
+    {
+      "id": "pm-b-379",
+      "q": "Energy price spike raises operating cost of delivered system. What should the PM do NEXT?",
+      "choices": [
+        "Hide cost from sponsor",
+        "Ignore operating cost",
+        "Cancel system immediately",
+        "Assess operating cost impact, explore efficiency options, update benefits case with sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Operating cost change affects benefits case and efficiency options.",
+      "why": [
+        "Hiding deceives sponsor.",
+        "Ignoring understates cost.",
+        "Cancelling prematurely loses value.",
+        "Best: assesses impact, efficiency options."
+      ],
+      "source": "PMP ECO July 2026, Business: external environment"
+    },
+    {
+      "id": "pm-b-380",
+      "q": "Project board wants benefits in financial terms only; intangible benefits matter. What should the PM do FIRST?",
+      "choices": [
+        "Present financial and intangible benefits with measures, agree balanced success criteria",
+        "Refuse board request",
+        "Convert intangibles to invented money",
+        "Drop intangible benefits"
+      ],
+      "answer": 0,
+      "explanation": "Balanced benefits presentation avoids invented financialisation.",
+      "why": [
+        "Best: balanced benefits, agreed criteria.",
+        "Refusal blocks governance.",
+        "Invented money deceives.",
+        "Dropping intangibles understates value."
+      ],
+      "source": "PMP ECO July 2026, Business: governance"
+    },
+    {
+      "id": "pm-b-381",
+      "q": "Bribery risk in country where project operates is high. What should the PM do BEST?",
+      "choices": [
+        "Pay facilitation fees quietly",
+        "Hide bribery risk",
+        "Avoid country operations entirely without analysis",
+        "Apply anti-bribery controls, train team, use transparent procurement, escalate solicitations"
+      ],
+      "answer": 3,
+      "explanation": "Anti-bribery controls and transparency protect project integrity.",
+      "why": [
+        "Quiet fees are bribery.",
+        "Hiding risk breaches ethics.",
+        "Avoiding without analysis loses opportunity.",
+        "Best: controls, training, transparent procurement."
+      ],
+      "source": "PMP ECO July 2026, Business: compliance"
+    },
+    {
+      "id": "pm-b-382",
+      "q": "Change board lacks technical expertise for complex change. What should the PM do NEXT?",
+      "choices": [
+        "Reject complex changes automatically",
+        "Approve complex change without expertise",
+        "Add technical advisor to board, require impact analysis from architecture, document advice",
+        "Let developers approve own change"
+      ],
+      "answer": 2,
+      "explanation": "Technical advice strengthens change board decisions.",
+      "why": [
+        "Automatic rejection blocks value.",
+        "Approving blind risks system.",
+        "Best: technical advisor, architecture analysis.",
+        "Self-approval lacks independence."
+      ],
+      "source": "PMP ECO July 2026, Business: change control"
+    },
+    {
+      "id": "pm-b-383",
+      "q": "Impediment: data migration window only available quarterly. What should the PM do FIRST?",
+      "choices": [
+        "Plan migration rehearsals, align schedule to windows, prepare rollback and contingency",
+        "Delay project indefinitely",
+        "Migrate outside window without approval",
+        "Ignore window constraint"
+      ],
+      "answer": 0,
+      "explanation": "Migration window planning with rehearsal and rollback protects cutover.",
+      "why": [
+        "Best: rehearsals, window-aligned schedule, rollback.",
+        "Indefinite delay loses value.",
+        "Unapproved migration risks operations.",
+        "Ignoring constraint falsifies schedule."
+      ],
+      "source": "PMP ECO July 2026, Business: impediments"
+    },
+    {
+      "id": "pm-b-384",
+      "q": "Reputation risk from greenwashing claim about project sustainability. What should the PM do BEST?",
+      "choices": [
+        "Verify sustainability claims with evidence, correct messaging, brief stakeholders transparently",
+        "Keep claims for marketing",
+        "Hide claim challenge",
+        "Blame marketing publicly"
+      ],
+      "answer": 0,
+      "explanation": "Verified sustainability claims protect reputation and ethics.",
+      "why": [
+        "Best: verifies claims, corrects messaging.",
+        "Keeping false claims is greenwashing.",
+        "Hiding challenge erodes trust.",
+        "Public blame skips correction."
+      ],
+      "source": "PMP ECO July 2026, Business: risk"
+    },
+    {
+      "id": "pm-b-385",
+      "q": "Process improvement reduces steps but increases error rate. What should the PM do NEXT?",
+      "choices": [
+        "Keep faster process despite errors",
+        "Revert all improvement",
+        "Blame staff for errors",
+        "Analyse error causes, restore critical checks selectively, measure net benefit"
+      ],
+      "answer": 3,
+      "explanation": "Net benefit analysis balances speed and error cost.",
+      "why": [
+        "Faster with errors may cost more.",
+        "Full revert loses gains.",
+        "Blame skips process cause.",
+        "Best: analyses errors, selective checks restored."
+      ],
+      "source": "PMP ECO July 2026, Business: continuous improvement"
+    },
+    {
+      "id": "pm-b-386",
+      "q": "Leaders announce change but behave old way; staff cynical. What should the PM do FIRST?",
+      "choices": [
+        "Announce change again louder",
+        "Hide leader behaviour gap",
+        "Coach leaders on visible behaviours, align incentives, measure adoption signals",
+        "Blame staff cynicism"
+      ],
+      "answer": 2,
+      "explanation": "Leader behaviour alignment is key change signal.",
+      "why": [
+        "Louder announcement deepens cynicism.",
+        "Hiding gap prevents fix.",
+        "Best: coaches leader behaviours, aligns incentives.",
+        "Blame ignores leader signal."
+      ],
+      "source": "PMP ECO July 2026, Business: organisational change"
     }
   ]
 }

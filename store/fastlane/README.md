@@ -3,12 +3,12 @@
 Two copies of the same text metadata, kept byte-identical per file:
 - Root: fastlane/metadata/android/<locale>/ and fastlane/metadata/ios/<locale>/
 - Here: store/fastlane/metadata/android/<locale>/ and store/fastlane/metadata/<locale>/
-Locales with text metadata: en-US and ar (Play) / ar-SA (Apple).
-Spanish UI ships in the app and Spanish screenshots exist under
-store/fastlane/screenshots/es-MX/, but there is no Spanish text
-metadata yet; do not upload a Spanish listing until it is written
-with the same PMI disclaimer and the note that questions are in
-English.
+Locales with text metadata: en-US, ar and es-ES (Play) / ar-SA and
+es-MX (Apple). Spanish metadata added 2026-12-17 with the same PMI
+disclaimer and the note that questions are in English; Spanish
+screenshots exist under store/fastlane/screenshots/es-MX/. Spanish
+feature graphic still needs Omar's board-style image before a Spanish
+Play listing upload.
 
 Identity: PMP Board: Exam Prep 2027 / لوحة PMP لاختبار 2027. Project
 board (Gantt timeline, kanban, exam-day milestone) in title, subtitle,

@@ -1,0 +1,44 @@
+PMP Board: Exam Prep 2027 - tu tablero de proyecto hasta el día del examen
+
+Estudía para el examen de certificación PMP como gestiónas un proyecto. La app convierte tu plan en un tablero: línea de tiempo Gantt por dominio, línea de hoy, hito del día del examen y columnas kanban por hacer, en curso y hecho.
+
+📌 UN TABLERO, NO SOLO UNA LISTA
+✅ Linea Gantt: una barra por dominio con tu progreso
+✅ Kanban: por hacer, en curso y hecho, con conteos gratis y bloqueados
+✅ Tarjetas de dominio con franja de color, como paquetes de trabajo
+✅ Estimaciones de preparacion según precisión y cobertura. Son guías de estudio, no una promesa ni una prediccion
+
+📌 2,000 PREGUNTAS SITUACIONALES ORIGINALES
+✅ Personas: 559 preguntas de liderazgo, conflicto, coaching y partes interesadas
+✅ Procesos: 681 preguntas de alcance, cronograma, costo, calidad, riesgo y adquisiciones
+✅ Entorno de negocio: 386 preguntas de cumplimiento, beneficios, gobernanza y cambio
+✅ Agile e híbrido: 374 preguntas de Scrum, liderazgo servicial, adaptación y flujo
+✅ Cada pregunta tiene explicación y referencia al dominio. Las 513 más nuevas explican por que cada opcion es la mejor o más débil
+
+📌 SIMULACROS COMPLETOS
+✅ Simulacro completo: 180 preguntas en 240 minutos, Personas 33%, Procesos 41% y Entorno de negocio 26%, con preguntas agile e híbridas
+✅ Prueba mixta: 50 preguntas con tiempo de todos los dominios
+✅ Pruebas por dominio: 20 preguntas con tiempo
+✅ Respuestás ocultas hasta el final, como el examen real, con historial de tendencia
+
+📌 PRACTICA QUE ENCUENTRA DEBILIDADES
+✅ Practica un dominio o mezcla todos
+✅ Las falladas vuelven hasta acertarlas dos veces seguidas
+✅ Modos desafío y díagnostico según tus errores (Pro)
+✅ Guia breve por dominio, búsqueda, guardadas y estádísticas
+✅ Meta díaria, racha y recordatorios
+
+📌 SIMPLE Y PRIVADO
+✅ Pantallas en español, inglés y árabe. Preguntas y explicaciónes en inglés, como el examen
+✅ Funciona sin conexión. Sin cuenta. Tu progreso queda en tu dispositivo
+✅ Contiene anuncios. Pro elimina todos los anuncios
+
+📌 GRATIS Y PRO
+Gratis: 400 de 2,000 preguntas abiertas (100 Personas, 100 Procesos, 100 Entorno de negocio y 100 Agile e híbrido), más 1 simulacro con tiempo al día desde las preguntas gratis. Mira un anuncio recompensado para abrir 10 más en un dominio. Pro abre las 2,000 preguntas, desafío y díagnostico, simulacros ilimitados, y elimina todos los anuncios.
+
+📌 AVISO IMPORTANTE
+Esta es una app de estudio independiente. No está afiliada, patrocinada ni respaldada por el Project Management Institute, Inc. (PMI). PMP y PMBOK son marcas registradas de PMI. Todas las preguntas son material de práctica original alíneado con el PMP Exam Content Outline público. No son preguntas oficiales ni reales del examen.
+
+Términos de uso (EULA): https://roidnet.com/links/app-terms.html
+Privacidad: https://roidnet.com/links/app-privacy.html
+Soporte: info@roidnet.com

@@ -117,6 +117,7 @@ class Strings {
       'correctAnswer': 'Correct',
       'wrongAnswer': 'Incorrect',
       'explanation': 'Explanation',
+      'whyEachOption': 'Why each option',
       'sourceLabel': 'Source',
       'bookmark': 'Bookmark',
       'bookmarked': 'Bookmarked',
@@ -268,7 +269,7 @@ class Strings {
       'cat_business': 'Business Environment',
       'cat_agile': 'Agile & Hybrid',
       'examFullMock': 'Full mock: 180 questions',
-      'examFullMockNote': 'Like the real paper: 180 questions, 230 minutes, weighted People 33%, Process 41%, Business Environment 26%.',
+      'examFullMockNote': 'Like the real paper: 180 questions, 240 minutes, weighted People 33%, Process 41%, Business Environment 26%.',
       'planRenewsYearly': 'Renews every year until cancelled',
       'plan_pro_yearly_discount': 'Yearly (discount)',
       'plan_pro_lifetime_discount': 'Lifetime (discount)',
@@ -284,11 +285,11 @@ class Strings {
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
-      'whatsNewBody': '''This release grows the question bank to 1,491 original practice questions across the four PMP domains: People, Process, Business Environment and Agile.
+      'whatsNewBody': '''This release grows the question bank to 2,000 original practice questions across the four PMP domains: People, Process, Business Environment and Agile.
 
-Every question carries its own explanation and a source reference to the exam content outline or PMBOK topic it aligns with.
+Every question carries its own explanation and a source reference. The newest 513 questions also explain why each option is best or weaker.
 
-New: a short study guide for each domain - find it under Settings > Study guides.''',
+The full mock now matches the current exam: 180 questions in 240 minutes.''',
       'settingsGuides': '''Study guides''',
       'guidesTitle': '''Study guides''',
       'guidesSub':
@@ -306,13 +307,13 @@ How to study: learn the earned-value formulas until they are instant - CPI, SPI,
 
 Watch for: the difference between crashing and fast-tracking, contingency vs management reserve, and validate scope (customer acceptance) vs control quality (internal checks).''',
       'guide_business_title': '''Business Environment''',
-      'guide_business_body': '''The Business Environment domain is the smallest but most strategic: business cases, benefits realization, governance, compliance and organizational change.
+      'guide_business_body': '''The Business Environment domain is now 26% of the exam and the most strategic: business cases, benefits realization, governance, compliance and organizational change.
 
 How to study: anchor every question to value. The right answer usually protects the business case, escalates outside the PM's authority or follows governance, rather than fixing things locally. These questions are quick wins once you adopt the 'project serves the business' frame.
 
 Watch for: who owns benefits after closing (not the PM), what a phase gate decides, and when a project should be stopped.''',
       'guide_agile_title': '''Agile''',
-      'guide_agile_body': '''Roughly half the modern PMP exam is agile or hybrid. This category covers Scrum events and roles, Kanban flow, estimation, metrics and lean thinking.
+      'guide_agile_body': '''About 60% of the current PMP exam is agile or hybrid, and 40% is predictive. This category covers Scrum events and roles, Kanban flow, estimation, metrics and lean thinking.
 
 How to study: internalize the agile mindset first - deliver value early, welcome change, let the team self-organize. Then learn the mechanics: what each Scrum event is for, what velocity and cycle time tell you, and how hybrid projects split predictive and agile parts.
 
@@ -408,6 +409,7 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'correctAnswer': 'Correcto',
       'wrongAnswer': 'Incorrecto',
       'explanation': 'Explicación',
+      'whyEachOption': 'Por qué cada opción',
       'sourceLabel': 'Fuente',
       'bookmark': 'Guardar',
       'bookmarked': 'Guardada',
@@ -539,7 +541,7 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'cat_business': 'Entorno de negocio',
       'cat_agile': 'Agile e híbrido',
       'examFullMock': 'Simulacro completo: 180 preguntas',
-      'examFullMockNote': 'Como el examen real: 180 preguntas, 230 minutos, Personas 33%, Procesos 41%, Entorno de negocio 26%.',
+      'examFullMockNote': 'Como el examen real: 180 preguntas, 240 minutos, Personas 33%, Procesos 41%, Entorno de negocio 26%.',
       'planRenewsYearly': 'Se renueva cada ano hasta que cancelas',
       'plan_pro_yearly_discount': 'Anual (descuento)',
       'plan_pro_lifetime_discount': 'De por vida (descuento)',
@@ -555,11 +557,11 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
       'settingsWhatsNew': '''Novedades''',
       'whatsNewTitle': '''Novedades''',
-      'whatsNewBody': '''Esta version amplia el banco a 1,491 preguntas de practica originales en los cuatro dominios PMP: Personas, Procesos, Entorno de Negocio y Agile.
+      'whatsNewBody': '''Esta version amplia el banco a 2,000 preguntas de practica originales en los cuatro dominios PMP: Personas, Procesos, Entorno de Negocio y Agile.
 
-Cada pregunta incluye su explicacion y una referencia al temario oficial o al tema del PMBOK con el que se alinea.
+Cada pregunta incluye su explicacion y una referencia. Las 513 preguntas mas nuevas explican tambien por que cada opcion es la mejor o mas debil.
 
-Nuevo: una guia de estudio breve por dominio, en Ajustes > Guias de estudio.''',
+El simulacro completo sigue el examen actual: 180 preguntas en 240 minutos.''',
       'settingsGuides': '''Guias de estudio''',
       'guidesTitle': '''Guias de estudio''',
       'guidesSub': '''Una orientacion breve para cada dominio antes de empezar a practicar.''',
@@ -678,6 +680,7 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'correctAnswer': 'صحيح',
       'wrongAnswer': 'خطأ',
       'explanation': 'الشرح',
+      'whyEachOption': 'لماذا كل خيار',
       'sourceLabel': 'المصدر',
       'bookmark': 'حفظ',
       'bookmarked': 'محفوظ',
@@ -807,7 +810,7 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'cat_business': 'بيئة الأعمال',
       'cat_agile': 'أجايل والهجين',
       'examFullMock': 'محاكاة كاملة: 180 سؤالًا',
-      'examFullMockNote': 'مثل الاختبار الحقيقي: 180 سؤالًا في 230 دقيقة، الأشخاص 33% والعمليات 41% وبيئة الأعمال 26%.',
+      'examFullMockNote': 'مثل الاختبار الحقيقي: 180 سؤالًا في 240 دقيقة، الأشخاص 33% والعمليات 41% وبيئة الأعمال 26%.',
       'planRenewsYearly': 'يتجدد كل سنة حتى تلغيه',
       'plan_pro_yearly_discount': 'سنوي (خصم)',
       'plan_pro_lifetime_discount': 'مدى الحياة (خصم)',
@@ -824,11 +827,11 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
           'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
-      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 1,491 سؤال تدريبي اصلي عبر مجالات PMP الاربعة: الاشخاص والعمليات وبيئة الاعمال واجايل.
+      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 2,000 سؤال تدريبي اصلي عبر مجالات PMP الاربعة: الاشخاص والعمليات وبيئة الاعمال واجايل.
 
-كل سؤال يحمل شرحه الخاص ومرجعا الى مخطط محتوى الامتحان او موضوع PMBOK الذي يتوافق معه.
+كل سؤال يحمل شرحه الخاص ومرجعا. والاسئلة الجديدة 513 تشرح ايضا لماذا كل خيار هو الافضل او الاضعف.
 
-جديد: دليل دراسة قصير لكل مجال، تجده في الاعدادات ثم ادلة الدراسة.''',
+المحاكاة الكاملة تطابق الامتحان الحالي: 180 سؤالا في 240 دقيقة.''',
       'settingsGuides': '''ادلة الدراسة''',
       'guidesTitle': '''ادلة الدراسة''',
       'guidesSub': '''توجيه قصير لكل مجال قبل بدء التدريب.''',

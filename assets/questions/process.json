@@ -703,17 +703,22 @@
     },
     {
       "id": "pm-r-051",
-      "q": "What is the primary purpose of a kickoff meeting?",
+      "q": "Execution is about to start, but stakeholders disagree on objectives, roles and communication. What should the PM do FIRST?",
       "choices": [
-        "Align stakeholders on objectives, roles, approach and communication before major execution starts",
-        "Celebrate project closure",
-        "Present the detailed Gantt chart task by task, so every stakeholder memorizes their dates before execution starts",
-        "Sign the contract"
+        "Hold a kickoff to align objectives, roles, approach and communication",
+        "Celebrate project closure with stakeholders",
+        "Present every Gantt task for memorisation",
+        "Sign the contract before alignment"
       ],
       "answer": 0,
-      "explanation": "Kickoff sets shared understanding of goals, roles and ways of working at the start of execution (or a phase).",
-      "source": "PMI ECO Process domain (meetings, initiation)",
-      "sh": "ok"
+      "explanation": "Kickoff aligns objectives, roles, approach and communication before major execution, preventing early divergence.",
+      "source": "PMP ECO July 2026, Process: integrated plan",
+      "why": [
+        "Best: aligns before execution starts.",
+        "Closure celebration is end, not start.",
+        "Task memorisation does not align purpose.",
+        "Contract signing does not align team."
+      ]
     },
     {
       "id": "pm-r-052",
@@ -4273,16 +4278,22 @@
     },
     {
       "id": "pm-r-321",
-      "q": "Choose the best definition of Inspection.",
+      "q": "Before customer acceptance, the team examines deliverables against documented standards. What is this activity?",
       "choices": [
-        "the total cost of prevention, appraisal and failure, including rework",
-        "a list of steps or attributes used to confirm work was done correctly",
-        "money spent checking work, such as testing and inspection",
-        "examining a deliverable to confirm it meets documented standards"
+        "Inspection: examining deliverables to confirm they meet standards",
+        "Appraisal cost: money spent on testing and checking",
+        "Checklist: list of steps confirming work was done",
+        "Cost of quality: prevention, appraisal and failure costs"
       ],
-      "answer": 3,
-      "explanation": "Inspection is examining a deliverable to confirm it meets documented standards. The other choices are different items: money spent checking work, such as testing and inspection describes Appraisal cost; a list of steps or attributes used to confirm work was done correctly describes Checklist; the total cost of prevention, appraisal and failure, including rework describes Cost of quality.",
-      "source": "PMBOK: control quality"
+      "answer": 0,
+      "explanation": "Inspection examines deliverables against documented standards. Checklists support it; appraisal and quality costs describe money, not the examination.",
+      "source": "PMP ECO July 2026, Process: quality",
+      "why": [
+        "Best: examination against standards.",
+        "That is cost category, not activity.",
+        "Checklist is a tool, not inspection itself.",
+        "That totals quality costs, not examination."
+      ]
     },
     {
       "id": "pm-r-322",
@@ -6311,6 +6322,3882 @@
       "answer": 0,
       "explanation": "Story mapping is arranging user stories by user journey to plan releases and spot gaps. The other choices are different items: adding detail to plans as more is known, rather than all at the start describes Progressive elaboration; adjusting processes and documents to fit the project's size, risk and method describes Tailoring; a picture of the product's boundaries and the external systems it exchanges with describes Context diagram.",
       "source": "Agile practice guide"
+    },
+    {
+      "id": "pm-r-478",
+      "q": "Scope keeps growing through small requests that bypass change control, and the date is now at risk. What should the PM do FIRST?",
+      "choices": [
+        "Accept small requests; each is tiny alone",
+        "Freeze all requests without review",
+        "Ask team to absorb growth with overtime",
+        "Log all requests, assess cumulative impact, and route decisions through agreed change control"
+      ],
+      "answer": 3,
+      "explanation": "Cumulative small changes are scope creep. Logging and impact assessment restore control before date failure.",
+      "why": [
+        "Tiny alone, fatal together.",
+        "Total freeze blocks value.",
+        "Overtime hides creep cost.",
+        "Best: cumulative impact, controlled decisions."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-479",
+      "q": "Requirements are written as solutions, so developers cannot see the underlying user need. What should the PM do NEXT?",
+      "choices": [
+        "Let developers guess user needs",
+        "Add more solution detail to each requirement",
+        "Remove requirements and rely on demos only",
+        "Rewrite key requirements as outcomes with acceptance criteria, keeping solution options open"
+      ],
+      "answer": 3,
+      "explanation": "Outcome requirements preserve design freedom and testability. Acceptance criteria define done without prescribing solution.",
+      "why": [
+        "Guessing misses user need.",
+        "More solution detail locks design.",
+        "Demos alone lack criteria.",
+        "Best: outcomes plus acceptance criteria."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-480",
+      "q": "A work package estimate ranges from 2 to 20 days because unknowns dominate. What should the PM do BEST?",
+      "choices": [
+        "Use midpoint 11 days as plan",
+        "Use 20 days and hide buffer",
+        "Use 2 days to motivate team",
+        "Split package, run a timeboxed spike on main unknown, then re-estimate with evidence"
+      ],
+      "answer": 3,
+      "explanation": "Wide ranges signal unknowns. Splitting and spiking converts uncertainty into estimable work.",
+      "why": [
+        "Midpoint is false precision.",
+        "Hidden buffer deceives planning.",
+        "Optimistic date sets failure.",
+        "Best: spike unknowns, re-estimate on evidence."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-481",
+      "q": "Critical path runs through a vendor deliverable with no float, and vendor reports vague progress. What should the PM do FIRST?",
+      "choices": [
+        "Add float by delaying launch silently",
+        "Replace vendor immediately",
+        "Trust vendor status until due date",
+        "Agree measurable milestones, evidence of progress and escalation triggers with vendor now"
+      ],
+      "answer": 3,
+      "explanation": "Zero-float vendor work needs measurable evidence and triggers, not vague assurance.",
+      "why": [
+        "Silent delay breaks commitments.",
+        "Replacement skips control first.",
+        "Trust without evidence risks date.",
+        "Best: measurable milestones and triggers."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-482",
+      "q": "Schedule compression is needed, but quality cannot drop and team is at capacity. What should the PM do NEXT?",
+      "choices": [
+        "Cut testing to save time",
+        "Order overtime until date recovers",
+        "Overlap all phases without analysis",
+        "Evaluate fast-tracking with rework risk, crashing cost, and scope options with sponsor"
+      ],
+      "answer": 3,
+      "explanation": "Compression options have different risks. Evaluating fast-track, crash and scope with sponsor makes trade-off explicit.",
+      "why": [
+        "Cutting testing drops quality.",
+        "Overtime burns capacity further.",
+        "Blind overlap creates rework.",
+        "Best: options with risks, sponsor decides."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-483",
+      "q": "Earned value shows CPI 0.8 and SPI 1.1. Sponsor asks what it means. What should the PM do BEST?",
+      "choices": [
+        "Report project is healthy because ahead",
+        "Hide CPI and show SPI only",
+        "Ask team to spend faster to balance",
+        "Explain over budget but ahead of schedule, then present cost recovery options and forecast"
+      ],
+      "answer": 3,
+      "explanation": "CPI below 1 means over budget; SPI above 1 ahead. Honest interpretation plus recovery forecast supports decisions.",
+      "why": [
+        "Ahead does not cancel over budget.",
+        "Hiding CPI misleads sponsor.",
+        "Spending faster worsens CPI.",
+        "Best: correct reading plus recovery forecast."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-484",
+      "q": "Budget contingency is being used for known scope that was underestimated. What should the PM do NEXT?",
+      "choices": [
+        "Cut quality to refill contingency",
+        "Rename scope as risk to justify use",
+        "Keep drawing contingency silently",
+        "Reforecast honestly, separate contingency for risks, and seek change decision for scope cost"
+      ],
+      "answer": 3,
+      "explanation": "Contingency is for identified risks, not estimating errors. Honest reforecast and change decision restore budget integrity.",
+      "why": [
+        "Quality cuts harm value.",
+        "Renaming deceives governance.",
+        "Silent draw empties risk cover.",
+        "Best: honest reforecast, proper change decision."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-485",
+      "q": "A supplier invoice exceeds purchase order by 15% with no approved change. What should the PM do FIRST?",
+      "choices": [
+        "Pay full to keep supplier happy",
+        "Ask team to absorb excess in budget quietly",
+        "Reject entire invoice without checking work",
+        "Hold payment of excess, verify work and approvals, and resolve through procurement process"
+      ],
+      "answer": 3,
+      "explanation": "Unapproved excess needs verification before payment. Holding excess while checking work protects funds and relationship.",
+      "why": [
+        "Paying rewards unapproved work.",
+        "Quiet absorption hides control failure.",
+        "Rejecting all may breach for valid work.",
+        "Best: verifies before paying excess."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-486",
+      "q": "Make-or-buy analysis shows buying is cheaper but creates lock-in risk. What should the PM do BEST?",
+      "choices": [
+        "Delay decision until lock-in irrelevant",
+        "Build everything to avoid vendors",
+        "Buy cheapest ignoring lock-in",
+        "Include exit costs, data portability and contract protections in decision with stakeholders"
+      ],
+      "answer": 3,
+      "explanation": "Total cost includes exit and portability. Contract protections can make buying safe or reveal building value.",
+      "why": [
+        "Delay loses both options.",
+        "Building all wastes resources.",
+        "Cheapest ignores lock-in cost.",
+        "Best: total cost with exit protections."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-487",
+      "q": "Quality checks happen only at end, and defects require expensive rework. What should the PM do NEXT?",
+      "choices": [
+        "Blame developers for defects",
+        "Add more end inspectors",
+        "Accept rework as normal cost",
+        "Move checks earlier: reviews, automated tests and acceptance criteria per increment"
+      ],
+      "answer": 3,
+      "explanation": "Early quality checks prevent defects cheaply. Increment-level criteria stop rework accumulation.",
+      "why": [
+        "Blame skips system fix.",
+        "End inspection finds late.",
+        "Rework acceptance wastes money.",
+        "Best: quality built in early."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-488",
+      "q": "Customer rejects deliverable that passed internal quality control. What should the PM do FIRST?",
+      "choices": [
+        "Tell customer QC passed so accept",
+        "Blame QC team publicly",
+        "Compare acceptance criteria with customer expectation, find gap, and agree corrective action",
+        "Rework everything customer mentions without analysis"
+      ],
+      "answer": 2,
+      "explanation": "QC verifies specification; validation checks customer need. Finding criteria gap fixes both deliverable and process.",
+      "why": [
+        "QC pass does not equal acceptance.",
+        "Blame skips analysis.",
+        "Best: finds criteria-expectation gap.",
+        "Blind rework may miss root gap."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-489",
+      "q": "Defect rate is stable but customer complaints rise about usability. What should the PM do BEST?",
+      "choices": [
+        "Tell users to read manual",
+        "Celebrate stable defect rate only",
+        "Measure usability with real users, prioritise friction fixes, and track complaint themes",
+        "Add more features to distract"
+      ],
+      "answer": 2,
+      "explanation": "Quality includes fitness for use. Usability measurement targets complaint causes defects metrics miss.",
+      "why": [
+        "Manual blame ignores design.",
+        "Defect rate misses usability.",
+        "Best: measures real user friction.",
+        "Features add complexity."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-490",
+      "q": "A risk with high impact and low probability has no response owner. What should the PM do NEXT?",
+      "choices": [
+        "Ignore low probability risks",
+        "Wait until risk occurs to assign",
+        "Insure everything regardless cost",
+        "Assign owner, agree trigger and contingency plan, and reserve review cadence"
+      ],
+      "answer": 3,
+      "explanation": "High-impact risks need owner, trigger and contingency even when probability is low.",
+      "why": [
+        "Low probability is not zero.",
+        "Waiting loses response time.",
+        "Blanket insurance wastes funds.",
+        "Best: owner, trigger, contingency ready."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-491",
+      "q": "Team lists risks but never reviews them; two occurred without warning. What should the PM do FIRST?",
+      "choices": [
+        "Remove risk register as useless",
+        "Create longer risk list",
+        "Assign all risks to PM",
+        "Institute regular risk review with triggers, owners and status changes in team cadence"
+      ],
+      "answer": 3,
+      "explanation": "Risk value comes from review and triggers, not list length. Cadence makes warnings actionable.",
+      "why": [
+        "Removing register loses memory.",
+        "Longer list, same neglect.",
+        "PM cannot own all responses.",
+        "Best: review cadence with triggers."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-492",
+      "q": "An opportunity could finish a module early if a specialist is borrowed. What should the PM do BEST?",
+      "choices": [
+        "Borrow specialist secretly",
+        "Ignore opportunity; plan is plan",
+        "Assess benefit, cost to donor project, and agree borrowing with both sponsors",
+        "Promise early finish before agreement"
+      ],
+      "answer": 2,
+      "explanation": "Positive risks deserve managed exploitation. Assessing donor cost and agreeing prevents robbing another project.",
+      "why": [
+        "Secret borrowing harms donor.",
+        "Ignoring wastes opportunity.",
+        "Best: benefit and donor cost agreed.",
+        "Promising before agreement misleads."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-493",
+      "q": "Resource histogram shows overload in month 3, but schedule assumes full availability. What should the PM do NEXT?",
+      "choices": [
+        "Cut scope without stakeholder decision",
+        "Keep schedule and hope overload resolves",
+        "Tell overloaded staff to prioritise secretly",
+        "Level resources by resequencing, splitting or adding capacity, and update schedule forecast"
+      ],
+      "answer": 3,
+      "explanation": "Overload must be levelled explicitly. Resequencing or capacity changes make schedule achievable.",
+      "why": [
+        "Silent scope cut breaks agreement.",
+        "Hope is not resource plan.",
+        "Secret priorities fragment work.",
+        "Best: levels load, updates forecast."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-494",
+      "q": "Key resource is shared 50% with operations, but plan assumes 100%. What should the PM do FIRST?",
+      "choices": [
+        "Plan at 100% and negotiate later",
+        "Hide allocation gap from sponsor",
+        "Confirm real allocation with operations, replan durations, and agree priority during incidents",
+        "Replace resource with contractor immediately"
+      ],
+      "answer": 2,
+      "explanation": "Real allocation drives realistic durations. Incident priority agreement prevents surprise pre-emption.",
+      "why": [
+        "False allocation falsifies schedule.",
+        "Hiding gap guarantees surprise.",
+        "Best: real allocation, replanned durations.",
+        "Replacement skips agreement."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-495",
+      "q": "Procurement lead time for equipment is 12 weeks, but schedule needs it in 6. What should the PM do BEST?",
+      "choices": [
+        "Delay whole project 6 weeks silently",
+        "Buy unapproved substitute",
+        "Order and hope supplier beats lead time",
+        "Explore expedite, substitute, rental or resequencing options with cost and risk comparison"
+      ],
+      "answer": 3,
+      "explanation": "Lead-time gaps need option comparison: expedite, substitute, rent or resequence with costs.",
+      "why": [
+        "Silent delay breaks commitments.",
+        "Unapproved substitute risks compliance.",
+        "Hope is not procurement plan.",
+        "Best: compares options with cost and risk."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-496",
+      "q": "Contract type is fixed price, but requirements are still volatile. What should the PM do NEXT?",
+      "choices": [
+        "Sign fixed price and force requirements freeze",
+        "Use time-and-materials with no cap",
+        "Discuss contract approach with procurement: phased or incentive structure fitting uncertainty",
+        "Avoid contract and start work"
+      ],
+      "answer": 2,
+      "explanation": "Contract type must fit uncertainty. Phased or incentive structures share risk appropriately.",
+      "why": [
+        "Forced freeze invites disputes.",
+        "Uncapped T&M risks budget.",
+        "Best: contract fits uncertainty.",
+        "No contract risks everything."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-497",
+      "q": "Deliverables are complete but benefits tracking has no baseline. What should the PM do FIRST?",
+      "choices": [
+        "Establish baseline measures now, agree benefit owner and review points after launch",
+        "Wait a year then estimate baseline",
+        "Claim benefits without baseline",
+        "Let finance invent baseline"
+      ],
+      "answer": 0,
+      "explanation": "Benefits need baseline before change. Agreeing owner and review points makes value measurable.",
+      "why": [
+        "Best: baseline, owner, review points.",
+        "Later estimates are unreliable.",
+        "Unbaselined claims are unverifiable.",
+        "Invented baseline deceives."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-498",
+      "q": "Features are delivered on time but adoption is near zero. What should the PM do BEST?",
+      "choices": [
+        "Investigate adoption barriers with users, adjust onboarding and workflow fit, measure usage",
+        "Declare success on delivery dates",
+        "Blame users for not adopting",
+        "Deliver more features faster"
+      ],
+      "answer": 0,
+      "explanation": "Value requires adoption. Investigating barriers and workflow fit turns delivery into outcome.",
+      "why": [
+        "Best: removes adoption barriers, measures usage.",
+        "Delivery is not value.",
+        "Blame ignores fit problems.",
+        "More features deepen unused pile."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-499",
+      "q": "Project artifacts are scattered across chats, drives and email; audits fail to find evidence. What should the PM do NEXT?",
+      "choices": [
+        "Delete old artifacts to reduce clutter",
+        "Store everything in PM inbox",
+        "Create single artifact index with owners, versions and retention, and migrate key evidence",
+        "Ask everyone to search harder"
+      ],
+      "answer": 2,
+      "explanation": "Artifact management needs index, ownership and versioning. Single source makes audit evidence findable.",
+      "why": [
+        "Deleting evidence risks compliance.",
+        "Inbox is not repository.",
+        "Best: indexed, owned, versioned artifacts.",
+        "Searching harder wastes time."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-500",
+      "q": "Status report shows percent complete by opinion, varying wildly by reporter. What should the PM do FIRST?",
+      "choices": [
+        "Average opinions for fairness",
+        "Let PM estimate all percentages",
+        "Report only milestones, hide progress",
+        "Define measurable completion rules per work type and report against evidence"
+      ],
+      "answer": 3,
+      "explanation": "Measurable completion rules remove opinion variance and make status trustworthy.",
+      "why": [
+        "Averaged opinions remain opinions.",
+        "PM guessing centralises error.",
+        "Hiding progress blinds governance.",
+        "Best: evidence-based completion rules."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-501",
+      "q": "Closure is rushed; lessons and handover are skipped as team disperses. What should the PM do BEST?",
+      "choices": [
+        "Skip lessons; team is busy",
+        "Let operations discover gaps",
+        "Close when budget ends regardless",
+        "Plan closure early: handover checklist, lessons session, archive and benefit review dates"
+      ],
+      "answer": 3,
+      "explanation": "Closure planned early protects handover and learning before team disperses.",
+      "why": [
+        "Skipped lessons repeat mistakes.",
+        "Discovery gaps cause incidents.",
+        "Budget-end closure abandons users.",
+        "Best: planned handover, lessons, archive."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-502",
+      "q": "Final acceptance is signed, but open defects remain with no owner. What should the PM do NEXT?",
+      "choices": [
+        "Agree defect disposition list with owners, dates and warranty route before closing",
+        "Close project; acceptance signed",
+        "Hide defects from operations",
+        "Assign all defects to customer"
+      ],
+      "answer": 0,
+      "explanation": "Acceptance does not erase defects. Disposition list with owners prevents orphan issues.",
+      "why": [
+        "Best: owned defect disposition before closure.",
+        "Signed acceptance hides open risk.",
+        "Hiding defects breaches trust.",
+        "Customer did not create defects."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-503",
+      "q": "Integrated plan exists, but subsidiary plans contradict each other on dates. What should the PM do FIRST?",
+      "choices": [
+        "Hide contradictions from sponsor",
+        "Pick newest plan as truth",
+        "Reconcile plans in integration review, align baselines, and communicate one coherent plan",
+        "Follow each plan in its silo"
+      ],
+      "answer": 2,
+      "explanation": "Integration means subsidiary plans cohere. Reconciling baselines prevents teams working to different dates.",
+      "why": [
+        "Hiding contradictions delays fix.",
+        "Newest is not automatically correct.",
+        "Best: reconciles into one coherent plan.",
+        "Silo plans guarantee conflict."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-504",
+      "q": "Approach choice is debated: predictive for regulated parts, agile for user features. What should the PM do BEST?",
+      "choices": [
+        "Tailor hybrid approach explicitly: predictive controls where required, agile discovery where uncertain",
+        "Force pure agile everywhere",
+        "Force pure predictive everywhere",
+        "Let each team choose without integration"
+      ],
+      "answer": 0,
+      "explanation": "Tailoring fits approach to uncertainty and regulation. Explicit hybrid design integrates both strengths.",
+      "why": [
+        "Best: tailored hybrid by uncertainty.",
+        "Pure agile risks compliance.",
+        "Pure predictive risks wrong product.",
+        "Unintegrated choice fragments."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-505",
+      "q": "Scope baseline approved, then stakeholder asks to swap a feature of equal size. What should the PM do NEXT?",
+      "choices": [
+        "Let developers swap quietly",
+        "Reject all swaps after baseline",
+        "Swap immediately; equal size means equal impact",
+        "Assess impact beyond size: risk, dependencies, value; route through change control"
+      ],
+      "answer": 3,
+      "explanation": "Equal size does not mean equal impact. Change control assesses risk, dependencies and value.",
+      "why": [
+        "Quiet swaps break baseline.",
+        "Total rejection blocks value.",
+        "Size ignores risk and dependencies.",
+        "Best: full impact through change control."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-506",
+      "q": "WBS packages are too large to estimate or assign clearly. What should the PM do FIRST?",
+      "choices": [
+        "Remove WBS and use task list only",
+        "Decompose into hourly tasks for all",
+        "Decompose until packages have owner, deliverable and estimable effort, stopping before micromanagement",
+        "Assign large packages to teams anyway"
+      ],
+      "answer": 2,
+      "explanation": "Right-sized packages are ownable and estimable. Over-decomposition creates micromanagement waste.",
+      "why": [
+        "Task list loses scope structure.",
+        "Hourly tasks micromanage.",
+        "Best: ownable, estimable packages.",
+        "Large packages hide progress."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-507",
+      "q": "Schedule network has many dangling activities with no successors. What should the PM do BEST?",
+      "choices": [
+        "Ignore dangling activities",
+        "Report float from broken network",
+        "Review logic ties, connect or remove dangling work, and validate critical path again",
+        "Add artificial successors to all"
+      ],
+      "answer": 2,
+      "explanation": "Dangling logic corrupts critical path. Reviewing ties restores schedule validity.",
+      "why": [
+        "Ignoring corrupts forecasts.",
+        "Broken float misleads decisions.",
+        "Best: fixes logic, revalidates path.",
+        "Artificial ties distort logic."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-508",
+      "q": "Float is consumed by early delays, but team still reports original finish date. What should the PM do NEXT?",
+      "choices": [
+        "Hide float consumption",
+        "Keep reporting original date",
+        "Add buffer secretly at end",
+        "Recalculate forecast with remaining float, show date risk, and agree recovery options"
+      ],
+      "answer": 3,
+      "explanation": "Consumed float changes forecast honesty. Recalculation plus recovery options supports timely decisions.",
+      "why": [
+        "Hiding float delays action.",
+        "Original date may be fiction.",
+        "Secret buffer deceives.",
+        "Best: honest forecast, recovery options."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-509",
+      "q": "Cost forecast at completion exceeds budget by 20% with half work remaining. What should the PM do FIRST?",
+      "choices": [
+        "Analyse cost drivers, present options: scope, funding, efficiency; seek sponsor decision",
+        "Rebaseline without approval",
+        "Spend remaining budget fast before review",
+        "Cut quality quietly to fit budget"
+      ],
+      "answer": 0,
+      "explanation": "Large forecast overrun needs sponsor decision on scope, funding or efficiency, not silent cuts.",
+      "why": [
+        "Best: drivers analysed, sponsor decides options.",
+        "Unapproved rebaseline hides variance.",
+        "Fast spending worsens overrun.",
+        "Silent quality cut harms value."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-510",
+      "q": "Invoices arrive without matching deliverable evidence, delaying payment and angering vendor. What should the PM do BEST?",
+      "choices": [
+        "Pay without evidence to keep peace",
+        "Reject all invoices until perfect",
+        "Agree invoice evidence checklist and matching process with vendor and finance",
+        "Let finance and vendor fight alone"
+      ],
+      "answer": 2,
+      "explanation": "Evidence checklist speeds matching and payment while keeping control.",
+      "why": [
+        "Paying blind risks loss.",
+        "Rejecting all stalls relationship.",
+        "Best: checklist speeds controlled payment.",
+        "Abandoning parties prolongs delay."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-511",
+      "q": "Quality audit finds process followed but product still fails users. What should the PM do NEXT?",
+      "choices": [
+        "Review whether process measures right outcomes, add user validation, and improve process",
+        "Ignore audit; process was followed",
+        "Punish team for audit result",
+        "Add more process steps"
+      ],
+      "answer": 0,
+      "explanation": "Process compliance without user outcome signals wrong measures. Adding validation improves system.",
+      "why": [
+        "Best: measures outcomes, adds validation.",
+        "Following process is not value.",
+        "Punishment skips system cause.",
+        "More steps may worsen fit."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-512",
+      "q": "Test environments differ from production, causing release surprises. What should the PM do FIRST?",
+      "choices": [
+        "Release and fix in production",
+        "Blame operations for differences",
+        "Test more in wrong environment",
+        "Align environment configuration, data and deployment steps, and verify with production-like test"
+      ],
+      "answer": 3,
+      "explanation": "Environment parity prevents release surprises. Configuration alignment plus realistic test verifies readiness.",
+      "why": [
+        "Production fixing risks users.",
+        "Blame skips alignment work.",
+        "More wrong-env testing misleads.",
+        "Best: parity plus realistic verification."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-513",
+      "q": "Risk responses are planned but no budget or time allocated. What should the PM do BEST?",
+      "choices": [
+        "Keep responses as paper plans",
+        "Use management reserve for all responses",
+        "Wait for risks to fund responses",
+        "Include response actions in plan and budget, assign owners, and track trigger dates"
+      ],
+      "answer": 3,
+      "explanation": "Unfunded responses are wishes. Planned actions with budget and owners make responses executable.",
+      "why": [
+        "Paper plans fail when needed.",
+        "Reserve misuse hides cost.",
+        "Waiting loses response window.",
+        "Best: funded, owned, tracked responses."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-514",
+      "q": "Secondary risk appears from a chosen mitigation: backup supplier lacks capacity. What should the PM do NEXT?",
+      "choices": [
+        "Hope backup capacity appears",
+        "Abandon mitigation entirely",
+        "Assess secondary risk, qualify additional supplier or adjust mitigation, update register",
+        "Ignore secondary risks"
+      ],
+      "answer": 2,
+      "explanation": "Mitigations create secondary risks needing assessment and adjustment, not abandonment or hope.",
+      "why": [
+        "Hope is not capacity.",
+        "Abandoning loses primary protection.",
+        "Best: assesses and adjusts mitigation.",
+        "Ignoring secondary risk invites failure."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-515",
+      "q": "Team capacity drops during holiday season, but plan assumes normal velocity. What should the PM do FIRST?",
+      "choices": [
+        "Adjust capacity forecast for leave, resequence work, and communicate date impact early",
+        "Cancel leave approvals",
+        "Demand velocity stay normal",
+        "Hide capacity drop"
+      ],
+      "answer": 0,
+      "explanation": "Capacity planning must reflect leave. Early resequencing and communication prevent surprise slip.",
+      "why": [
+        "Best: realistic capacity, early communication.",
+        "Cancelling leave harms retention.",
+        "Demanding normal velocity burns team.",
+        "Hiding drop guarantees surprise."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-516",
+      "q": "Skills matrix shows single point of failure for security review. What should the PM do BEST?",
+      "choices": [
+        "Train second reviewer, pair on reviews, and schedule security checks earlier",
+        "Skip security review when busy",
+        "Queue all reviews to one expert",
+        "Hire contractor without knowledge transfer"
+      ],
+      "answer": 0,
+      "explanation": "Second reviewer plus earlier checks remove bottleneck and single-point failure.",
+      "why": [
+        "Best: builds backup, earlier checks.",
+        "Skipping security risks breach.",
+        "Queueing delays everything.",
+        "Contractor without transfer repeats risk."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-517",
+      "q": "Vendor selection criteria weight price 90%, but service quality failures cost more later. What should the PM do NEXT?",
+      "choices": [
+        "Let lowest bidder win automatically",
+        "Keep price dominance",
+        "Rebalance criteria to total value: quality, support, risk and lifecycle cost with procurement",
+        "Pick known vendor without criteria"
+      ],
+      "answer": 2,
+      "explanation": "Selection criteria should reflect total value, not price alone, to avoid expensive failures.",
+      "why": [
+        "Lowest bid may cost most.",
+        "Price dominance invites failure cost.",
+        "Best: total value criteria.",
+        "Favouritism lacks fairness."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-518",
+      "q": "Contract milestones pay on dates, not deliverable acceptance. Vendor rushes poor work. What should the PM do FIRST?",
+      "choices": [
+        "Pay on dates as contracted forever",
+        "Accept poor work to meet dates",
+        "Withhold all payment unilaterally",
+        "Renegotiate payment tied to accepted deliverables and quality criteria with procurement"
+      ],
+      "answer": 3,
+      "explanation": "Payment should reward accepted value, not calendar. Renegotiating milestones aligns vendor incentive with quality.",
+      "why": [
+        "Date payment rewards rushing.",
+        "Poor work harms users.",
+        "Unilateral withholding breaches contract.",
+        "Best: pay for accepted deliverables."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-519",
+      "q": "Value stream mapping shows approvals wait 80% of lead time. What should the PM do BEST?",
+      "choices": [
+        "Add more approvers for control",
+        "Accept wait as governance cost",
+        "Redesign approval flow: delegate low-risk, parallelise reviews, measure wait reduction",
+        "Tell teams to work faster in active time"
+      ],
+      "answer": 2,
+      "explanation": "Wait time dominates lead time. Delegation and parallel review cut delay without losing control.",
+      "why": [
+        "More approvers increase wait.",
+        "Accepting waste loses value.",
+        "Best: delegates and parallelises approvals.",
+        "Faster active time barely helps."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-520",
+      "q": "Increment delivered but no user feedback loop exists. What should the PM do NEXT?",
+      "choices": [
+        "Wait for complaints",
+        "Build next increment on assumptions",
+        "Survey all users with long form",
+        "Release to pilot users, collect usage and feedback, and feed next increment priorities"
+      ],
+      "answer": 3,
+      "explanation": "Pilot feedback closes value loop. Usage evidence prioritises next increment.",
+      "why": [
+        "Complaints are late signal.",
+        "Assumptions compound error.",
+        "Long surveys get low response.",
+        "Best: pilot, feedback, reprioritise."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-521",
+      "q": "Decision log, risk register and change log contradict each other. What should the PM do FIRST?",
+      "choices": [
+        "Reconcile artifacts in review, establish single source per item, and assign update owners",
+        "Delete logs to avoid contradiction",
+        "Pick one log and ignore others",
+        "Let each artifact live separately"
+      ],
+      "answer": 0,
+      "explanation": "Contradicting artifacts destroy trust. Reconciliation and ownership restore single truth.",
+      "why": [
+        "Best: reconciles, assigns owners.",
+        "Deleting logs loses history.",
+        "Ignoring logs loses control.",
+        "Separate truths cause errors."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-522",
+      "q": "Project status is green, but milestone evidence is missing. What should the PM do BEST?",
+      "choices": [
+        "Downgrade status until evidence verified, agree proof needed and date to restore confidence",
+        "Remove milestone from report",
+        "Keep green to avoid alarm",
+        "Ask team to assert completion louder"
+      ],
+      "answer": 0,
+      "explanation": "Status must follow evidence. Downgrading until verified protects governance decisions.",
+      "why": [
+        "Best: evidence-based status.",
+        "Removing milestone hides risk.",
+        "False green misleads governance.",
+        "Assertion is not evidence."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-523",
+      "q": "Lessons learned repeat same issues project after project. What should the PM do NEXT?",
+      "choices": [
+        "Stop collecting lessons",
+        "Blame teams for not reading",
+        "Write longer lessons document",
+        "Convert lessons into checklist and process changes with owners, verify use next project"
+      ],
+      "answer": 3,
+      "explanation": "Lessons only matter when converted to changed practice with verification.",
+      "why": [
+        "Stopping loses learning.",
+        "Blame skips system change.",
+        "Longer docs get ignored.",
+        "Best: lessons become owned process change."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-524",
+      "q": "Handover to operations lacks runbooks, contacts and known issues. What should the PM do FIRST?",
+      "choices": [
+        "Delay launch indefinitely",
+        "Hand over and let operations learn",
+        "Create handover pack with operations, rehearse incident response, and agree support route",
+        "Give operations source code only"
+      ],
+      "answer": 2,
+      "explanation": "Handover pack plus rehearsal prepares operations for real incidents.",
+      "why": [
+        "Indefinite delay loses value.",
+        "Learning by incident harms users.",
+        "Best: pack plus rehearsed response.",
+        "Code alone is not operations."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-525",
+      "q": "Plan assumes dependencies deliver on time, but no dependency agreements exist. What should the PM do BEST?",
+      "choices": [
+        "Create dependency agreements with dates, owners, evidence and escalation for each critical dependency",
+        "Add huge buffer for all dependencies",
+        "Trust verbal assurances",
+        "Remove dependencies from plan"
+      ],
+      "answer": 0,
+      "explanation": "Critical dependencies need explicit agreements and escalation, not verbal trust.",
+      "why": [
+        "Best: explicit dependency agreements.",
+        "Huge buffers waste time.",
+        "Verbal trust fails silently.",
+        "Removing hides risk."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-526",
+      "q": "Delivery approach was chosen by habit, not project uncertainty. What should the PM do NEXT?",
+      "choices": [
+        "Copy another project's approach",
+        "Switch approach weekly",
+        "Keep habit approach",
+        "Assess uncertainty, regulation and feedback needs, tailor approach, and document rationale"
+      ],
+      "answer": 3,
+      "explanation": "Approach should fit uncertainty and regulation. Documented tailoring rationale guides team.",
+      "why": [
+        "Copying ignores context.",
+        "Weekly switching chaos.",
+        "Habit may misfit project.",
+        "Best: tailored approach, documented rationale."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-527",
+      "q": "Acceptance criteria are vague: system should be fast and user-friendly. What should the PM do FIRST?",
+      "choices": [
+        "Let developers define criteria alone",
+        "Leave vague; team knows quality",
+        "Define measurable criteria with users: response times, task success, error limits",
+        "Test only at final acceptance"
+      ],
+      "answer": 2,
+      "explanation": "Measurable criteria make acceptance objective and design guidance clear.",
+      "why": [
+        "Developer-only criteria miss users.",
+        "Vague criteria cause disputes.",
+        "Best: measurable user criteria.",
+        "Final testing discovers too late."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-528",
+      "q": "Schedule shows tasks starting before predecessors finish with no lead justification. What should the PM do BEST?",
+      "choices": [
+        "Keep leads to shorten schedule",
+        "Remove all dependencies",
+        "Report dates from flawed network",
+        "Review leads and lags, justify or remove them, and validate network logic"
+      ],
+      "answer": 3,
+      "explanation": "Unjustified leads falsify schedule. Reviewing logic restores credible dates.",
+      "why": [
+        "False shortening misleads.",
+        "No dependencies, no schedule.",
+        "Flawed dates harm decisions.",
+        "Best: justifies leads, validates logic."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-529",
+      "q": "Budget is allocated by department, but work packages cross departments causing disputes. What should the PM do NEXT?",
+      "choices": [
+        "Create control accounts by work package with single owner and clear cost collection rules",
+        "Hide cross-department costs",
+        "Split every cost equally",
+        "Let departments fight each invoice"
+      ],
+      "answer": 0,
+      "explanation": "Control accounts by work package give single ownership and clean cost tracking.",
+      "why": [
+        "Best: single-owner control accounts.",
+        "Hiding costs breaks budget.",
+        "Equal splits distort accountability.",
+        "Fighting invoices wastes time."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-530",
+      "q": "Forecast assumes productivity improves 30% with no evidence. What should the PM do FIRST?",
+      "choices": [
+        "Accept optimistic forecast",
+        "Blame team if improvement fails",
+        "Base forecast on demonstrated performance, show improvement as opportunity with actions",
+        "Pad forecast secretly"
+      ],
+      "answer": 2,
+      "explanation": "Forecasts need demonstrated performance. Improvement belongs as tracked opportunity, not assumption.",
+      "why": [
+        "Optimism misleads sponsor.",
+        "Blame skips evidence.",
+        "Best: evidence-based forecast.",
+        "Secret padding deceives."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-531",
+      "q": "Supplier performance reviews are skipped; service slowly degrades. What should the PM do BEST?",
+      "choices": [
+        "Wait for contract renewal to act",
+        "Threaten termination without metrics",
+        "Reinstate performance reviews with metrics, improvement actions and consequences per contract",
+        "Accept degradation as normal"
+      ],
+      "answer": 2,
+      "explanation": "Regular metric reviews catch degradation early and drive improvement per contract.",
+      "why": [
+        "Waiting lets degradation deepen.",
+        "Threats without metrics lack fairness.",
+        "Best: metric reviews, improvement actions.",
+        "Acceptance rewards poor service."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-532",
+      "q": "Procurement documents specify brand name without justification, limiting competition. What should the PM do NEXT?",
+      "choices": [
+        "Cancel procurement entirely",
+        "Keep brand specification",
+        "Let favoured vendor write specs",
+        "Rewrite specifications around performance needs, justify any brand constraint, widen competition"
+      ],
+      "answer": 3,
+      "explanation": "Performance specifications widen competition and value. Brand constraints need justification.",
+      "why": [
+        "Cancelling loses needed supply.",
+        "Brand lock raises price.",
+        "Vendor-written specs bias outcome.",
+        "Best: performance specs, wider competition."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-533",
+      "q": "Inspection finds defects, but root cause analysis never happens. What should the PM do FIRST?",
+      "choices": [
+        "Analyse defect patterns, fix process causes, and verify defect reduction over next increments",
+        "Blame inspectors for finding defects",
+        "Inspect harder at end",
+        "Hide defect data"
+      ],
+      "answer": 0,
+      "explanation": "Defect patterns point to process causes. Fixing causes reduces defects; inspection alone only sorts.",
+      "why": [
+        "Best: root cause fix, verified reduction.",
+        "Blaming finders hides defects.",
+        "Harder inspection finds, not prevents.",
+        "Hiding data prevents learning."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-534",
+      "q": "Cost of quality is mostly failure cost: rework, returns, support. What should the PM do BEST?",
+      "choices": [
+        "Shift investment to prevention and appraisal early, track failure cost reduction",
+        "Reduce support to hide failures",
+        "Cut prevention to save money",
+        "Accept failure cost as fixed"
+      ],
+      "answer": 0,
+      "explanation": "Prevention cheaper than failure. Shifting quality investment early reduces total cost.",
+      "why": [
+        "Best: prevention reduces failure cost.",
+        "Hiding failures harms users.",
+        "Cutting prevention raises failures.",
+        "Acceptance wastes money."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-535",
+      "q": "Risk register scores everything high, so priorities are meaningless. What should the PM do NEXT?",
+      "choices": [
+        "Delete low risks permanently",
+        "Add more high risks",
+        "Treat all risks equally",
+        "Recalibrate probability and impact scales with examples, re-score, focus top risks"
+      ],
+      "answer": 3,
+      "explanation": "Calibrated scales restore prioritisation. Focus on top risks makes response feasible.",
+      "why": [
+        "Deleting risks loses watch.",
+        "More highs worsen noise.",
+        "Equal treatment dilutes effort.",
+        "Best: calibrated scales, focused priorities."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-536",
+      "q": "Contingency plan exists but trigger is unclear, so team debates during incident. What should the PM do FIRST?",
+      "choices": [
+        "Remove contingency plan",
+        "Wait for incident to decide trigger",
+        "Define observable trigger, decision owner and first actions, rehearse contingency once",
+        "Add more contingency options"
+      ],
+      "answer": 2,
+      "explanation": "Clear triggers and rehearsal make contingency executable under pressure.",
+      "why": [
+        "Removing plan removes readiness.",
+        "Incident debate wastes time.",
+        "Best: trigger, owner, rehearsed actions.",
+        "More options increase confusion."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-537",
+      "q": "New team members ramp slowly because no pairing or documentation exists. What should the PM do BEST?",
+      "choices": [
+        "Hire only senior staff",
+        "Let them read codebase alone",
+        "Pair new members, create starter tasks and guides, measure time to first contribution",
+        "Assign critical work immediately"
+      ],
+      "answer": 2,
+      "explanation": "Pairing and starter tasks shorten ramp and measure improvement.",
+      "why": [
+        "Senior-only hiring is unrealistic.",
+        "Solo reading is slow.",
+        "Best: pairing, starter tasks, measured ramp.",
+        "Critical work risks failure."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-538",
+      "q": "Overtime is masking understaffing; errors and resignations rise. What should the PM do NEXT?",
+      "choices": [
+        "Quantify capacity gap, present staffing or scope options, stop normalising overtime",
+        "Add error checks only",
+        "Replace resigning staff quietly",
+        "Praise overtime culture"
+      ],
+      "answer": 0,
+      "explanation": "Overtime masking understaffing needs capacity decision: staff, scope or date. Checks alone treat symptoms.",
+      "why": [
+        "Best: capacity gap, explicit options.",
+        "Checks miss root cause.",
+        "Quiet replacement repeats cycle.",
+        "Praising overtime accelerates burnout."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-539",
+      "q": "Bidder questions reveal specification ambiguity; answers given privately to one bidder. What should the PM do FIRST?",
+      "choices": [
+        "Let ambiguity remain for negotiation",
+        "Keep private answers",
+        "Cancel questions process",
+        "Issue clarifications to all bidders equally and extend deadline if material"
+      ],
+      "answer": 3,
+      "explanation": "Equal information keeps procurement fair. Material clarifications may need deadline extension.",
+      "why": [
+        "Ambiguity invites disputes.",
+        "Private answers bias competition.",
+        "Cancelling questions hides ambiguity.",
+        "Best: equal clarifications, fair deadline."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-540",
+      "q": "Contract change is agreed verbally; vendor starts work, finance refuses payment. What should the PM do BEST?",
+      "choices": [
+        "Pay from contingency secretly",
+        "Blame finance publicly",
+        "Tell vendor to continue; payment will follow",
+        "Stop further unapproved work, document change, seek approval or rollback decision urgently"
+      ],
+      "answer": 3,
+      "explanation": "Verbal changes create payment risk. Documenting and seeking decision protects vendor and project.",
+      "why": [
+        "Secret payment breaches control.",
+        "Blame skips resolution.",
+        "Continuing deepens exposure.",
+        "Best: documents, seeks urgent decision."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-541",
+      "q": "Benefits are claimed at launch, but usage data shows no change. What should the PM do NEXT?",
+      "choices": [
+        "Investigate adoption and workflow, adjust change support, remeasure against baseline",
+        "Change baseline to fit claim",
+        "Stop measuring benefits",
+        "Repeat benefit claim louder"
+      ],
+      "answer": 0,
+      "explanation": "Unchanged usage means benefit not realised. Adoption investigation and remeasurement restore honesty.",
+      "why": [
+        "Best: investigates adoption, remeasures.",
+        "Moving baseline falsifies.",
+        "Stopping measurement hides failure.",
+        "Louder claims deceive."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-542",
+      "q": "Team delivers outputs, but outcome metrics are owned by nobody. What should the PM do FIRST?",
+      "choices": [
+        "Wait until closure to assign",
+        "Measure outputs only",
+        "Assign outcome owner, define metrics and review cadence with business stakeholders",
+        "Let delivery team own business outcome alone"
+      ],
+      "answer": 2,
+      "explanation": "Outcomes need business ownership and cadence beyond delivery team outputs.",
+      "why": [
+        "Closure assignment is too late.",
+        "Outputs are not outcomes.",
+        "Best: outcome owner, metrics, cadence.",
+        "Delivery team cannot own adoption alone."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-543",
+      "q": "Version control for documents is filenames like final_v9_real. What should the PM do BEST?",
+      "choices": [
+        "Let each author keep own version",
+        "Email latest version each time",
+        "Rename files more carefully",
+        "Move artifacts to managed repository with version history, approval status and links"
+      ],
+      "answer": 3,
+      "explanation": "Managed repository with history and status ends filename chaos and audit risk.",
+      "why": [
+        "Own versions diverge.",
+        "Email versions multiply.",
+        "Careful renaming still fails.",
+        "Best: managed versions and status."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-544",
+      "q": "Forecast completion date changes every week without explanation. What should the PM do NEXT?",
+      "choices": [
+        "Track forecast drivers, explain changes with evidence, and show confidence range",
+        "Freeze forecast date artificially",
+        "Hide forecast until stable",
+        "Report only original baseline"
+      ],
+      "answer": 0,
+      "explanation": "Explained forecast movement with drivers and confidence builds trust; freezing hides reality.",
+      "why": [
+        "Best: drivers explained, confidence shown.",
+        "Frozen forecast is fiction.",
+        "Hiding delays decisions.",
+        "Baseline only hides current truth."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-545",
+      "q": "Project closes but contracts remain open with unpaid invoices. What should the PM do FIRST?",
+      "choices": [
+        "Cancel contracts unilaterally",
+        "Ignore invoices",
+        "Reconcile contracts, verify deliverables, settle or transfer obligations before closure sign-off",
+        "Close project; finance will sort"
+      ],
+      "answer": 2,
+      "explanation": "Contract closure is part of project closure. Reconciliation prevents orphan obligations.",
+      "why": [
+        "Unilateral cancel breaches terms.",
+        "Ignoring invoices harms vendors.",
+        "Best: reconciles before closure sign-off.",
+        "Finance sorting alone lacks verification."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-546",
+      "q": "Team disperses before knowledge transfer to support team. What should the PM do BEST?",
+      "choices": [
+        "Let support learn from tickets",
+        "Keep one person indefinitely",
+        "Send documents after team leaves",
+        "Schedule transfer sessions, shadowing and recorded walkthroughs before dispersal dates"
+      ],
+      "answer": 3,
+      "explanation": "Transfer before dispersal with shadowing captures tacit knowledge documents miss.",
+      "why": [
+        "Ticket learning harms users.",
+        "Indefinite retention is fragile.",
+        "Late documents lack context.",
+        "Best: transfer before dispersal, shadowing."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-547",
+      "q": "Subsidiary plans were baselined at different times and now conflict. What should the PM do NEXT?",
+      "choices": [
+        "Follow oldest baseline",
+        "Let teams pick plan they like",
+        "Re-baseline integrated plan through change control with impact analysis",
+        "Hide conflicts in status"
+      ],
+      "answer": 2,
+      "explanation": "Conflicting baselines need integrated re-baseline through change control.",
+      "why": [
+        "Oldest may be obsolete.",
+        "Picking plans fragments work.",
+        "Best: integrated re-baseline, impact analysed.",
+        "Hiding conflicts delays fix."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-548",
+      "q": "Hybrid project has agile teams and predictive vendor; integration points undefined. What should the PM do FIRST?",
+      "choices": [
+        "Define integration cadence, interface deliverables and joint milestones across both approaches",
+        "Let each side work independently until end",
+        "Force teams into waterfall",
+        "Force vendor into sprints"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid success lives at integration points. Cadence and interface deliverables connect approaches.",
+      "why": [
+        "Best: integration cadence and interfaces.",
+        "Independence until end risks mismatch.",
+        "Forcing waterfall loses agility.",
+        "Forcing vendor may breach contract."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-549",
+      "q": "Scope verification is done by project team alone; customer sees product at launch. What should the PM do BEST?",
+      "choices": [
+        "Let sales validate scope",
+        "Keep customer away to avoid changes",
+        "Involve customer in incremental validation with acceptance criteria each release",
+        "Show customer final product only"
+      ],
+      "answer": 2,
+      "explanation": "Incremental customer validation prevents launch rejection and guides scope.",
+      "why": [
+        "Sales cannot accept for customer.",
+        "Avoidance guarantees surprise.",
+        "Best: incremental customer validation.",
+        "Final-only validation is late."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-550",
+      "q": "Requirements traceability is missing; testers cannot tell coverage. What should the PM do NEXT?",
+      "choices": [
+        "Test everything equally",
+        "Let testers guess coverage",
+        "Remove requirements document",
+        "Link requirements to design, build and tests, review uncovered items, prioritise gaps"
+      ],
+      "answer": 3,
+      "explanation": "Traceability shows coverage and impact. Reviewing uncovered items focuses testing.",
+      "why": [
+        "Equal testing wastes effort.",
+        "Guessing misses coverage.",
+        "Removing requirements loses basis.",
+        "Best: traceability links, gap review."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-551",
+      "q": "Milestone dates are set by executives without network analysis. What should the PM do FIRST?",
+      "choices": [
+        "Build network, show feasible dates and trade-offs, negotiate milestones with evidence",
+        "Accept dates and compress silently",
+        "Pad all tasks to meet dates",
+        "Refuse milestones entirely"
+      ],
+      "answer": 0,
+      "explanation": "Evidence-based milestone negotiation replaces imposed dates with feasible trade-offs.",
+      "why": [
+        "Best: network evidence, negotiated milestones.",
+        "Silent compression risks quality.",
+        "Padding hides feasibility.",
+        "Refusal blocks governance."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-552",
+      "q": "Near-critical paths are ignored; small delay creates new critical path weekly. What should the PM do BEST?",
+      "choices": [
+        "Monitor near-critical paths, protect float, and report path changes in status",
+        "Ignore path changes",
+        "Add buffer to every task",
+        "Watch only current critical path"
+      ],
+      "answer": 0,
+      "explanation": "Near-critical paths become critical with small delays. Monitoring protects forecast.",
+      "why": [
+        "Best: monitors near-critical, protects float.",
+        "Ignoring changes surprises.",
+        "Buffer everywhere wastes time.",
+        "Current path only is blind."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-553",
+      "q": "Actual costs are booked late, so earned value looks better than reality. What should the PM do NEXT?",
+      "choices": [
+        "Stop earned value reporting",
+        "Keep flattering status",
+        "Fix cost accrual timing with finance, restate status, and agree cut-off rules",
+        "Estimate costs by opinion"
+      ],
+      "answer": 2,
+      "explanation": "Late cost booking distorts earned value. Accrual fix and restatement restore truth.",
+      "why": [
+        "Stopping EV loses control.",
+        "Flattering status misleads.",
+        "Best: fixes accrual, restates honestly.",
+        "Opinion costs are unreliable."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-554",
+      "q": "Funding is released in tranches tied to stage gates, but team plans full spend upfront. What should the PM do FIRST?",
+      "choices": [
+        "Commit full spend before funding",
+        "Spend tranche fast to unlock next",
+        "Hide tranche limits from team",
+        "Align plan and commitments to tranche gates, prepare gate evidence, avoid over-commitment"
+      ],
+      "answer": 3,
+      "explanation": "Tranche funding requires gate-aligned commitments. Over-commitment risks unfunded work.",
+      "why": [
+        "Full commitment risks funding gap.",
+        "Fast spending wastes funds.",
+        "Hiding limits causes over-commit.",
+        "Best: gate-aligned plan and evidence."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-555",
+      "q": "Vendor claims delay caused by client approvals; records are incomplete. What should the PM do BEST?",
+      "choices": [
+        "Blame approvers publicly",
+        "Accept claim fully to avoid dispute",
+        "Reject claim without evidence review",
+        "Reconstruct timeline from evidence, agree approval turnaround rules, negotiate fair adjustment"
+      ],
+      "answer": 3,
+      "explanation": "Evidence timeline and future turnaround rules resolve claim fairly and prevent repeat.",
+      "why": [
+        "Blame skips resolution.",
+        "Accepting blind overpays.",
+        "Rejecting blind risks dispute.",
+        "Best: evidence timeline, fair adjustment."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-556",
+      "q": "Procurement audit finds sole-source justification copied from last year. What should the PM do NEXT?",
+      "choices": [
+        "Hide audit finding",
+        "Cancel supply immediately",
+        "Revalidate sole-source need with market check, document current justification or compete",
+        "Keep copied justification"
+      ],
+      "answer": 2,
+      "explanation": "Sole-source needs current market justification. Revalidation protects fairness and value.",
+      "why": [
+        "Hiding finding breaches ethics.",
+        "Cancelling supply harms project.",
+        "Best: revalidates with market check.",
+        "Copied justification is invalid."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-557",
+      "q": "Quality metrics improve, but customer satisfaction falls. What should the PM do FIRST?",
+      "choices": [
+        "Check metric relevance with customers, add satisfaction and outcome measures, investigate gap",
+        "Celebrate metrics and ignore satisfaction",
+        "Blame customers for inconsistency",
+        "Change metrics to hide fall"
+      ],
+      "answer": 0,
+      "explanation": "Diverging metrics signal measuring wrong things. Customer relevance check realigns quality.",
+      "why": [
+        "Best: checks relevance, adds outcome measures.",
+        "Celebrating blind misses users.",
+        "Blame skips investigation.",
+        "Hiding fall deceives."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-558",
+      "q": "Automated tests pass, but manual exploratory testing finds major usability flaws. What should the PM do BEST?",
+      "choices": [
+        "Drop manual testing; automation passed",
+        "Ship despite usability flaws",
+        "Keep both: automation for regression, exploratory for usability, feed flaws into backlog",
+        "Drop automation; manual finds more"
+      ],
+      "answer": 2,
+      "explanation": "Automation and exploratory testing find different defects. Keeping both balances coverage.",
+      "why": [
+        "Dropping manual loses usability insight.",
+        "Shipping flaws harms adoption.",
+        "Best: both test types, flaws prioritised.",
+        "Dropping automation loses regression safety."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-559",
+      "q": "Risk owner leaves project; risks become orphaned. What should the PM do NEXT?",
+      "choices": [
+        "Reassign risk owners, brief them on triggers and responses, update register immediately",
+        "Delete orphaned risks",
+        "Leave risks unowned until review",
+        "Assign all to PM"
+      ],
+      "answer": 0,
+      "explanation": "Orphaned risks need immediate reassignment and briefing to keep responses alive.",
+      "why": [
+        "Best: reassigns and briefs owners.",
+        "Deleting loses watch.",
+        "Unowned risks go unwatched.",
+        "PM cannot own all."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-560",
+      "q": "Monte Carlo analysis shows 40% chance of meeting date, sponsor wants commitment. What should the PM do FIRST?",
+      "choices": [
+        "Pad schedule secretly to 90%",
+        "Hide analysis from sponsor",
+        "Commit to date ignoring analysis",
+        "Present confidence levels, drivers and options to improve odds, commit to achievable confidence"
+      ],
+      "answer": 3,
+      "explanation": "Probabilistic forecasts support informed commitment at chosen confidence with options.",
+      "why": [
+        "Secret padding deceives.",
+        "Hiding analysis breaches trust.",
+        "Ignoring analysis misleads.",
+        "Best: confidence, drivers, options presented."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-561",
+      "q": "Resource levelling delays critical task; sponsor asks why. What should the PM do BEST?",
+      "choices": [
+        "Remove levelling and overload staff",
+        "Hide levelling effect",
+        "Blame resource manager",
+        "Show resource constraint evidence, options: add resource, resequence, accept delay with impact"
+      ],
+      "answer": 3,
+      "explanation": "Resource-constrained schedule needs transparent options and impact for sponsor decision.",
+      "why": [
+        "Overload burns staff.",
+        "Hiding effect confuses sponsor.",
+        "Blame skips decision.",
+        "Best: evidence and options shown."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-562",
+      "q": "Team skills are strong individually but no one can integrate components. What should the PM do NEXT?",
+      "choices": [
+        "Let components evolve separately",
+        "Hire integrator without team pairing",
+        "Assign integration role, pair across components, schedule integration increments early",
+        "Integrate at end with whole team"
+      ],
+      "answer": 2,
+      "explanation": "Integration capability must be built early with role and increments, not end-phase hope.",
+      "why": [
+        "Separate evolution diverges.",
+        "Hiring alone lacks context.",
+        "Best: integration role, early increments.",
+        "End integration discovers mismatch late."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-563",
+      "q": "Statement of work lacks acceptance criteria; vendor delivers minimal interpretation. What should the PM do FIRST?",
+      "choices": [
+        "Amend SOW with measurable acceptance criteria and examples, agree remediation with vendor",
+        "Withhold all payment",
+        "Rewrite SOW secretly",
+        "Accept minimal delivery"
+      ],
+      "answer": 0,
+      "explanation": "Measurable acceptance criteria in SOW prevent minimal-interpretation disputes.",
+      "why": [
+        "Best: measurable criteria, agreed remediation.",
+        "Withholding all may breach.",
+        "Secret rewrite lacks agreement.",
+        "Minimal delivery wastes value."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-564",
+      "q": "Vendor subcontractors are unknown to project; quality varies. What should the PM do BEST?",
+      "choices": [
+        "Require subcontractor disclosure, flow down quality terms, and audit critical work",
+        "Ignore subcontractor chain",
+        "Accept quality variation",
+        "Ban all subcontracting retroactively"
+      ],
+      "answer": 0,
+      "explanation": "Subcontractor transparency and flow-down terms protect quality across supply chain.",
+      "why": [
+        "Best: disclosure, flow-down, audit.",
+        "Ignoring chain hides risk.",
+        "Variation harms users.",
+        "Retroactive ban may breach."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-565",
+      "q": "Pilot succeeds with enthusiastic users, but wider rollout stalls. What should the PM do NEXT?",
+      "choices": [
+        "Blame mainstream users",
+        "Force rollout as pilot succeeded",
+        "Cancel rollout entirely",
+        "Analyse differences: support, workflow, incentives; adapt rollout plan for mainstream users"
+      ],
+      "answer": 3,
+      "explanation": "Pilot enthusiasts differ from mainstream. Adapting support and workflow bridges adoption gap.",
+      "why": [
+        "Blame skips adaptation.",
+        "Forcing ignores differences.",
+        "Cancelling wastes pilot value.",
+        "Best: adapts rollout for mainstream."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-566",
+      "q": "Feature usage is high but business outcome unchanged because process around it unchanged. What should the PM do FIRST?",
+      "choices": [
+        "Add more features",
+        "Remove feature",
+        "Redesign surrounding process with owners, align incentives, measure outcome again",
+        "Declare feature success on usage"
+      ],
+      "answer": 2,
+      "explanation": "Tools without process change rarely move outcomes. Process redesign with incentives unlocks value.",
+      "why": [
+        "More features compound waste.",
+        "Removing loses potential.",
+        "Best: process redesign, outcome remeasured.",
+        "Usage is not outcome."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-567",
+      "q": "Artifact approvals are verbal; later disputes about approved version. What should the PM do BEST?",
+      "choices": [
+        "Trust verbal approvals",
+        "Let authors declare approval",
+        "Re-approve everything weekly",
+        "Record approvals with version, approver and date in repository, link to baseline"
+      ],
+      "answer": 3,
+      "explanation": "Recorded approval with version prevents disputes and supports audit.",
+      "why": [
+        "Verbal approval disputes repeat.",
+        "Self-declared approval lacks authority.",
+        "Weekly re-approval wastes time.",
+        "Best: versioned approval record."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-568",
+      "q": "Status meetings spend hour reading report aloud. What should the PM do NEXT?",
+      "choices": [
+        "Pre-read report, focus meeting on variances, decisions and help needed",
+        "Add more report pages",
+        "Cancel status meetings",
+        "Lengthen meeting to finish reading"
+      ],
+      "answer": 0,
+      "explanation": "Pre-reads and variance focus make status meetings decision forums, not reading sessions.",
+      "why": [
+        "Best: pre-read, variance and decisions.",
+        "More pages worsen reading.",
+        "Cancelling loses governance.",
+        "Longer reading wastes time."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-569",
+      "q": "Closure report claims success, but benefits review date is missing. What should the PM do FIRST?",
+      "choices": [
+        "Close without review date",
+        "Claim benefits already proven",
+        "Add benefits review schedule with owner and baseline before closing report",
+        "Let sponsor remember review"
+      ],
+      "answer": 2,
+      "explanation": "Benefits review scheduled at closure ensures value verification after launch.",
+      "why": [
+        "No date means no review.",
+        "Unproven claims deceive.",
+        "Best: review scheduled with owner, baseline.",
+        "Memory is unreliable governance."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-570",
+      "q": "Archived project files cannot be opened due to obsolete format. What should the PM do BEST?",
+      "choices": [
+        "Delete archives to save space",
+        "Keep files on personal drives",
+        "Archive as-is; format is standard",
+        "Archive in durable formats with index and test retrieval before closure"
+      ],
+      "answer": 3,
+      "explanation": "Durable formats and retrieval testing make archives usable for audit and learning.",
+      "why": [
+        "Deleting loses evidence.",
+        "Personal drives vanish.",
+        "Obsolete format locks history.",
+        "Best: durable format, tested retrieval."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-571",
+      "q": "Change requests are approved but baselines not updated; team works to old plan. What should the PM do NEXT?",
+      "choices": [
+        "Keep old baseline for stability",
+        "Approve changes verbally only",
+        "Update baselines and communicate changes to all affected teams, verify work alignment",
+        "Let teams discover changes"
+      ],
+      "answer": 2,
+      "explanation": "Approved changes must update baselines and communication, else work diverges.",
+      "why": [
+        "Old baseline falsifies plan.",
+        "Verbal approval lacks record.",
+        "Best: baselines updated, alignment verified.",
+        "Discovery causes rework."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-572",
+      "q": "Tailoring decisions are undocumented; new members follow generic process blindly. What should the PM do FIRST?",
+      "choices": [
+        "Document tailoring rationale, communicate to team, review when context changes",
+        "Remove tailoring; follow generic",
+        "Let each member tailor alone",
+        "Hide tailoring from auditors"
+      ],
+      "answer": 0,
+      "explanation": "Documented tailoring rationale guides new members and satisfies governance.",
+      "why": [
+        "Best: rationale documented and communicated.",
+        "Generic process may misfit.",
+        "Individual tailoring fragments.",
+        "Hiding from auditors breaches trust."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-573",
+      "q": "Scope exclusions are unstated; stakeholders assume excluded items included. What should the PM do BEST?",
+      "choices": [
+        "Blame stakeholders for assuming",
+        "Leave exclusions implied",
+        "Add excluded items silently",
+        "Document explicit exclusions with stakeholders, confirm understanding, reference in change discussions"
+      ],
+      "answer": 3,
+      "explanation": "Explicit exclusions prevent assumption gaps and scope disputes.",
+      "why": [
+        "Blame skips clarity.",
+        "Implied exclusions get assumed in.",
+        "Silent addition breaks budget.",
+        "Best: explicit exclusions confirmed."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-574",
+      "q": "Dependencies on external approvals have no lead time in schedule. What should the PM do NEXT?",
+      "choices": [
+        "Remove approvals from schedule",
+        "Add approval activities with realistic lead times, owners and early submission plan",
+        "Assume instant approvals",
+        "Submit at last moment"
+      ],
+      "answer": 1,
+      "explanation": "Approval lead times belong in schedule with owners and early submission.",
+      "why": [
+        "Removing hides critical path.",
+        "Best: approval activities with lead times.",
+        "Instant assumption falsifies dates.",
+        "Last moment risks delay."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-575",
+      "q": "Cost baseline excludes internal labour; sponsor surprised by total cost. What should the PM do FIRST?",
+      "choices": [
+        "Remove labour from all reports",
+        "Keep labour hidden as sunk",
+        "Restate total cost including internal labour, explain baseline scope, agree reporting view",
+        "Blame finance for surprise"
+      ],
+      "answer": 2,
+      "explanation": "Total cost transparency prevents sponsor surprise and supports value decisions.",
+      "why": [
+        "Removing labour deceives.",
+        "Hidden labour understates cost.",
+        "Best: total cost restated transparently.",
+        "Blame skips restatement."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-576",
+      "q": "Procurement savings claimed, but quality failures erase them. What should the PM do BEST?",
+      "choices": [
+        "Measure total cost including failure and support, adjust sourcing criteria accordingly",
+        "Blame users for failures",
+        "Celebrate savings alone",
+        "Cut quality checks to protect savings"
+      ],
+      "answer": 0,
+      "explanation": "Total cost including failure reveals true sourcing value.",
+      "why": [
+        "Best: total cost measured, criteria adjusted.",
+        "Blame skips sourcing cause.",
+        "Savings alone mislead.",
+        "Cutting checks raises failures."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-577",
+      "q": "Defects escape because test data lacks edge cases from production. What should the PM do NEXT?",
+      "choices": [
+        "Copy production data without safeguards",
+        "Test with simple data only",
+        "Build representative test data with privacy safeguards, add edge cases from incidents",
+        "Blame testers for escapes"
+      ],
+      "answer": 2,
+      "explanation": "Representative safeguarded data catches edge defects before production.",
+      "why": [
+        "Unsafeguarded copy risks privacy.",
+        "Simple data misses edges.",
+        "Best: representative data, privacy safeguarded.",
+        "Blame skips data cause."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-578",
+      "q": "Risk appetite is undefined; team debates every risk response size. What should the PM do FIRST?",
+      "choices": [
+        "Agree risk thresholds with sponsor: tolerance for cost, date and quality impacts",
+        "Ignore risks below certainty",
+        "Respond maximally to all risks",
+        "Let team vote per risk"
+      ],
+      "answer": 0,
+      "explanation": "Defined thresholds make response sizing consistent and sponsor-aligned.",
+      "why": [
+        "Best: sponsor thresholds agreed.",
+        "Ignoring risks invites impact.",
+        "Maximal response wastes resources.",
+        "Voting per risk is inconsistent."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-579",
+      "q": "A change request has no impact analysis, but sponsor wants immediate approval. What should the PM do FIRST?",
+      "choices": [
+        "Reject because process incomplete",
+        "Approve without analysis as ordered",
+        "Implement first, analyse later",
+        "Provide rapid impact summary: scope, cost, date, risk; get informed decision recorded"
+      ],
+      "answer": 3,
+      "explanation": "Rapid impact summary enables informed fast decision without blind approval.",
+      "why": [
+        "Rejection ignores urgency.",
+        "Blind approval risks project.",
+        "Implement-first creates rework.",
+        "Best: rapid impact, informed recorded decision."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-580",
+      "q": "Configuration items change without version increment; testers test wrong build. What should the PM do NEXT?",
+      "choices": [
+        "Let developers announce builds in chat",
+        "Enforce configuration identification, build labelling and release notes per test cycle",
+        "Tell testers to check dates",
+        "Freeze all changes"
+      ],
+      "answer": 1,
+      "explanation": "Configuration identification ensures testers verify intended build.",
+      "why": [
+        "Chat announcements get lost.",
+        "Best: labelled builds, release notes.",
+        "Date checking is error-prone.",
+        "Freezing stops progress."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-581",
+      "q": "Requirements workshop produces 300 items with no grouping or priority. What should the PM do BEST?",
+      "choices": [
+        "Let developers prioritise alone",
+        "Store list and start coding",
+        "Group by outcome, remove duplicates, prioritise with stakeholders, define first release slice",
+        "Build in workshop order"
+      ],
+      "answer": 2,
+      "explanation": "Grouping and prioritisation turn wish list into release plan.",
+      "why": [
+        "Developer-only priority misses value.",
+        "Coding without priority wastes.",
+        "Best: grouped, prioritised, sliced.",
+        "Workshop order is arbitrary."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-582",
+      "q": "Schedule reserve is allocated to every task by team padding. What should the PM do FIRST?",
+      "choices": [
+        "Cut all estimates by 20%",
+        "Hide reserve from sponsor",
+        "Keep padding; it protects dates",
+        "Remove hidden padding, place explicit reserve at project level based on risk analysis"
+      ],
+      "answer": 3,
+      "explanation": "Explicit project reserve based on risk is transparent; hidden padding distorts control.",
+      "why": [
+        "Arbitrary cuts create failure.",
+        "Hidden reserve deceives sponsor.",
+        "Padding hides true status.",
+        "Best: explicit risk-based reserve."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-583",
+      "q": "Cash flow peaks exceed funding limit in one quarter. What should the PM do NEXT?",
+      "choices": [
+        "Spend and hope finance covers",
+        "Resequence spend, negotiate payment terms, or seek funding adjustment with forecast evidence",
+        "Delay all work that quarter",
+        "Hide peak in annual total"
+      ],
+      "answer": 1,
+      "explanation": "Cash flow peaks need resequencing or funding adjustment before breach.",
+      "why": [
+        "Hope risks payment failure.",
+        "Best: resequences spend, evidence-based funding.",
+        "Delaying all wastes quarter.",
+        "Annual hiding masks breach."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-584",
+      "q": "Vendor delivers early but storage and insurance costs were not planned. What should the PM do BEST?",
+      "choices": [
+        "Assess total cost options: delay delivery, storage, insurance; amend delivery schedule",
+        "Store equipment insecurely",
+        "Refuse delivery without discussion",
+        "Accept early delivery blindly"
+      ],
+      "answer": 0,
+      "explanation": "Early delivery has holding costs. Option assessment prevents unplanned expense and damage.",
+      "why": [
+        "Best: total cost options assessed.",
+        "Insecure storage risks loss.",
+        "Refusal may breach contract.",
+        "Blind acceptance adds cost."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-585",
+      "q": "Process audit recommendations sit unimplemented for months. What should the PM do NEXT?",
+      "choices": [
+        "Implement all recommendations blindly",
+        "Blame auditors for impractical advice",
+        "File audit report as complete",
+        "Assign owners and dates, track in governance, verify effectiveness after implementation"
+      ],
+      "answer": 3,
+      "explanation": "Audit value requires owned implementation and effectiveness verification.",
+      "why": [
+        "Blind implementation may harm.",
+        "Blame skips improvement.",
+        "Filing is not implementing.",
+        "Best: owned, tracked, verified implementation."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-586",
+      "q": "Risk review meetings become status reading; new risks never raised. What should the PM do FIRST?",
+      "choices": [
+        "Use triggers and changes to prompt new risks, rotate focus areas, reward raising",
+        "Cancel risk reviews",
+        "Lengthen meeting to read all risks",
+        "Assign risk raising to PM only"
+      ],
+      "answer": 0,
+      "explanation": "Trigger-based review prompts new risks; reading register does not.",
+      "why": [
+        "Best: trigger prompts, rewarded raising.",
+        "Cancelling loses watch.",
+        "Longer reading worsens theatre.",
+        "PM-only misses team insight."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-587",
+      "q": "Team allocation is 120% across projects; managers each assume priority. What should the PM do BEST?",
+      "choices": [
+        "Let team member choose silently",
+        "Escalate allocation conflict with impact evidence, get portfolio priority decision",
+        "Demand 120% effort",
+        "Hide overallocation"
+      ],
+      "answer": 1,
+      "explanation": "Overallocation across projects needs portfolio priority decision, not individual heroics.",
+      "why": [
+        "Silent choice harms one project.",
+        "Best: portfolio decision with impact evidence.",
+        "120% effort burns person.",
+        "Hiding guarantees slip."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-588",
+      "q": "Make decision assumed in-house skill exists; actually skill must be hired. What should the PM do NEXT?",
+      "choices": [
+        "Assign unskilled staff and hope",
+        "Hire without revisiting decision",
+        "Revisit make-or-buy with hiring time and cost, compare buy and partner options",
+        "Delay project until skill appears"
+      ],
+      "answer": 2,
+      "explanation": "Missing skill changes make-or-buy economics. Reanalysis includes hiring time and cost.",
+      "why": [
+        "Unskilled assignment risks quality.",
+        "Hiring blind may be slowest.",
+        "Best: reanalyses with real skill cost.",
+        "Waiting wastes window."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-589",
+      "q": "Increment scope is technically done but not releasable due to missing support readiness. What should the PM do FIRST?",
+      "choices": [
+        "Hide readiness gap",
+        "Delay release indefinitely",
+        "Add support readiness to definition of done, prepare runbooks and training before release",
+        "Release and let support improvise"
+      ],
+      "answer": 2,
+      "explanation": "Releasable includes support readiness. Definition of done must capture it.",
+      "why": [
+        "Hiding gap risks launch.",
+        "Indefinite delay loses value.",
+        "Best: readiness in done, prepared support.",
+        "Improvised support harms users."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-590",
+      "q": "Users need outcome in 4 weeks; full solution takes 6 months. What should the PM do BEST?",
+      "choices": [
+        "Refuse until full solution ready",
+        "Deliver thin valuable slice in 4 weeks, iterate toward full solution with feedback",
+        "Promise full solution in 4 weeks",
+        "Deliver half-built full solution"
+      ],
+      "answer": 1,
+      "explanation": "Thin slice delivers early value and learning while full solution evolves.",
+      "why": [
+        "Refusal misses urgent need.",
+        "Best: valuable slice, iterate with feedback.",
+        "False promise destroys trust.",
+        "Half-built solution is unusable."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-591",
+      "q": "Project documents use inconsistent terminology across plans. What should the PM do NEXT?",
+      "choices": [
+        "Create glossary, align key documents, and use terms consistently in governance",
+        "Ignore terminology differences",
+        "Rename everything at closure",
+        "Let each plan define own terms"
+      ],
+      "answer": 0,
+      "explanation": "Consistent terminology prevents misunderstanding across plans and governance.",
+      "why": [
+        "Best: glossary, aligned documents.",
+        "Ignoring repeats errors.",
+        "Closure renaming is late.",
+        "Own terms cause confusion."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-592",
+      "q": "Variance thresholds trigger escalation too late; problems are entrenched. What should the PM do FIRST?",
+      "choices": [
+        "Remove thresholds",
+        "Escalate everything immediately",
+        "Wait for larger variance to be sure",
+        "Set earlier warning thresholds with trend indicators and agreed response actions"
+      ],
+      "answer": 3,
+      "explanation": "Early warning thresholds with trends enable timely response before entrenchment.",
+      "why": [
+        "No thresholds, no warning.",
+        "Escalating everything creates noise.",
+        "Waiting entrenches problems.",
+        "Best: early thresholds, trend response."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-593",
+      "q": "Closure checklist is generic and misses regulatory archive duties. What should the PM do BEST?",
+      "choices": [
+        "Use generic checklist as is",
+        "Tailor closure checklist with compliance, verify archive retention and access before sign-off",
+        "Skip archive duties",
+        "Let compliance discover gaps later"
+      ],
+      "answer": 1,
+      "explanation": "Tailored closure with compliance prevents regulatory archive failures.",
+      "why": [
+        "Generic misses duties.",
+        "Best: tailored, verified archive duties.",
+        "Skipping risks penalty.",
+        "Late discovery costs more."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-594",
+      "q": "Post-project review is scheduled after team disperses to new projects. What should the PM do NEXT?",
+      "choices": [
+        "Hold review before dispersal, capture actions, assign owners who remain accountable",
+        "Cancel review; team dispersed",
+        "Let new projects absorb lessons",
+        "Survey dispersed team months later"
+      ],
+      "answer": 0,
+      "explanation": "Review before dispersal captures memory and accountable actions.",
+      "why": [
+        "Best: review before dispersal, owned actions.",
+        "Cancelling loses learning.",
+        "Absorption without actions fails.",
+        "Late survey memory faded."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-595",
+      "q": "Integration testing is planned as one big bang at end. What should the PM do FIRST?",
+      "choices": [
+        "Keep big bang; team is confident",
+        "Remove integration testing",
+        "Plan incremental integration with interface tests each increment, stubbing unavailable parts",
+        "Integrate only happy paths"
+      ],
+      "answer": 2,
+      "explanation": "Incremental integration finds interface defects early when cheap.",
+      "why": [
+        "Big bang discovers late.",
+        "No integration testing risks launch.",
+        "Best: incremental integration, interface tests.",
+        "Happy path misses failures."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-596",
+      "q": "Approach tailoring removed risk reviews to save time; risks now surprise team. What should the PM do BEST?",
+      "choices": [
+        "Blame team for surprises",
+        "Restore full heavy process",
+        "Keep removed reviews",
+        "Restore lightweight risk review fitted to project, evaluate tailoring effect"
+      ],
+      "answer": 3,
+      "explanation": "Tailoring must be evaluated by effect. Lightweight review restores warning without heaviness.",
+      "why": [
+        "Blame skips tailoring fix.",
+        "Heavy process wastes time.",
+        "Keeping removal repeats surprises.",
+        "Best: lightweight review, effect evaluated."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-597",
+      "q": "Product backlog items lack acceptance criteria; developers interpret freely. What should the PM do NEXT?",
+      "choices": [
+        "Let developers interpret; agility means freedom",
+        "Write criteria after build",
+        "Remove backlog refinement",
+        "Add acceptance criteria during refinement with product owner and testers before build"
+      ],
+      "answer": 3,
+      "explanation": "Acceptance criteria before build align interpretation and testability.",
+      "why": [
+        "Free interpretation diverges.",
+        "After-build criteria rationalise.",
+        "No refinement, no readiness.",
+        "Best: criteria in refinement before build."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-598",
+      "q": "Critical chain buffers are consumed by non-critical delays due to poor prioritisation. What should the PM do FIRST?",
+      "choices": [
+        "Prioritise by buffer penetration, protect critical chain resources, report buffer status",
+        "Ignore buffer consumption",
+        "Let tasks compete equally",
+        "Add more buffers everywhere"
+      ],
+      "answer": 0,
+      "explanation": "Buffer management prioritises work threatening project buffer.",
+      "why": [
+        "Best: buffer-based prioritisation.",
+        "Ignoring consumption loses control.",
+        "Equal competition starves critical chain.",
+        "More buffers hide priority."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-599",
+      "q": "Estimate accuracy is never reviewed; same biases repeat. What should the PM do BEST?",
+      "choices": [
+        "Pad all future estimates",
+        "Blame estimators for bias",
+        "Compare estimates to actuals by type, update estimating guidance, share lessons",
+        "Stop estimating"
+      ],
+      "answer": 2,
+      "explanation": "Estimate-versus-actual review improves future forecasting systematically.",
+      "why": [
+        "Blanket padding distorts.",
+        "Blame does not improve estimates.",
+        "Best: reviews accuracy, updates guidance.",
+        "No estimates, no plan."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-600",
+      "q": "Supplier capacity is assumed unlimited; orders queue at supplier. What should the PM do NEXT?",
+      "choices": [
+        "Blame supplier for queue",
+        "Confirm supplier capacity and lead times, schedule orders, agree priority and alternatives",
+        "Switch supplier without analysis",
+        "Order everything at once"
+      ],
+      "answer": 1,
+      "explanation": "Supplier capacity confirmation prevents order queue surprises.",
+      "why": [
+        "Blame skips planning.",
+        "Best: capacity confirmed, orders scheduled.",
+        "Switching blind risks quality.",
+        "Bulk ordering worsens queue."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-601",
+      "q": "Quality gate criteria are waived repeatedly to meet dates. What should the PM do FIRST?",
+      "choices": [
+        "Waive silently each time",
+        "Blame gatekeepers",
+        "Remove quality gates",
+        "Track waivers with risk acceptance by sponsor, analyse causes, restore gate discipline"
+      ],
+      "answer": 3,
+      "explanation": "Waivers need explicit risk acceptance and cause analysis, not silent erosion.",
+      "why": [
+        "Silent waivers erode quality.",
+        "Blame skips cause.",
+        "Removing gates removes protection.",
+        "Best: tracked waivers, sponsor risk acceptance."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-602",
+      "q": "User acceptance testing finds workflow mismatch, not defects. What should the PM do BEST?",
+      "choices": [
+        "Force acceptance sign-off",
+        "Treat as validation learning, adjust workflow design with users, retest acceptance",
+        "Fix only coded defects",
+        "Classify as user error"
+      ],
+      "answer": 1,
+      "explanation": "Workflow mismatch is validation failure requiring design adjustment with users.",
+      "why": [
+        "Forced sign-off breeds resistance.",
+        "Best: adjusts workflow with users.",
+        "Defect-only fix misses mismatch.",
+        "User-error label ignores design."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-603",
+      "q": "Risk responses depend on same scarce expert; simultaneous risks would overwhelm. What should the PM do NEXT?",
+      "choices": [
+        "Prioritise responses, develop backup expertise, sequence triggers in contingency plan",
+        "Remove responses needing expert",
+        "Assign expert to all responses",
+        "Assume risks occur one at a time"
+      ],
+      "answer": 0,
+      "explanation": "Response resource constraints need prioritisation and backup development.",
+      "why": [
+        "Best: prioritises, builds backup.",
+        "Removing responses leaves exposure.",
+        "Overassigning expert fails.",
+        "Simultaneous risks happen."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-604",
+      "q": "Opportunity risk is exploited but benefits not tracked. What should the PM do FIRST?",
+      "choices": [
+        "Credit benefit to project generally",
+        "Assume benefit happened",
+        "Define benefit measure, owner and review date for opportunity exploitation",
+        "Stop exploiting opportunities"
+      ],
+      "answer": 2,
+      "explanation": "Tracked benefits prove opportunity value and guide further exploitation.",
+      "why": [
+        "General credit hides learning.",
+        "Assumed benefit unverifiable.",
+        "Best: measured benefit, owner, review.",
+        "Stopping wastes upside."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-605",
+      "q": "Resource calendar ignores public holidays in vendor country. What should the PM do BEST?",
+      "choices": [
+        "Align calendars across locations, adjust schedule and communication expectations",
+        "Assume vendor works holidays",
+        "Remove vendor tasks from schedule",
+        "Blame vendor for holiday delay"
+      ],
+      "answer": 0,
+      "explanation": "Cross-location calendars prevent holiday surprise delays.",
+      "why": [
+        "Best: aligned calendars, adjusted schedule.",
+        "Assuming holiday work is unfair.",
+        "Removing tasks hides dependency.",
+        "Blame skips planning."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-606",
+      "q": "Team productivity falls after tool change; training was skipped. What should the PM do NEXT?",
+      "choices": [
+        "Revert tool immediately without analysis",
+        "Provide targeted training and support, measure recovery, adjust rollout pace",
+        "Demand old productivity instantly",
+        "Blame team for slow adoption"
+      ],
+      "answer": 1,
+      "explanation": "Tool change needs training and measured recovery, not blame.",
+      "why": [
+        "Blind revert wastes investment.",
+        "Best: training, support, measured recovery.",
+        "Instant demand unrealistic.",
+        "Blame ignores training gap."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-607",
+      "q": "Procurement evaluation scores are changed after seeing prices. What should the PM do FIRST?",
+      "choices": [
+        "Hide scoring change",
+        "Restart procurement secretly",
+        "Keep changed scores",
+        "Restore original criteria, document scoring, involve procurement governance to ensure fairness"
+      ],
+      "answer": 3,
+      "explanation": "Criteria changed after prices undermines fairness. Governance restoration protects integrity.",
+      "why": [
+        "Hiding change breaches ethics.",
+        "Secret restart lacks transparency.",
+        "Changed scores bias outcome.",
+        "Best: restores criteria, governance review."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-608",
+      "q": "Warranty terms are vague; defects after launch cause disputes. What should the PM do BEST?",
+      "choices": [
+        "Launch and dispute later",
+        "Remove warranty clause",
+        "Clarify warranty scope, response times and exclusions in contract amendment before launch",
+        "Assume vendor fixes everything"
+      ],
+      "answer": 2,
+      "explanation": "Clear warranty terms prevent post-launch disputes.",
+      "why": [
+        "Later disputes cost more.",
+        "Removing warranty loses protection.",
+        "Best: clarifies warranty before launch.",
+        "Assuming everything overexpects."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-609",
+      "q": "Value delivery is measured by story points completed. What should the PM do NEXT?",
+      "choices": [
+        "Increase story point targets",
+        "Stop measuring delivery",
+        "Compare points across teams",
+        "Measure user outcomes, adoption and benefit alongside output, review with stakeholders"
+      ],
+      "answer": 3,
+      "explanation": "Story points measure output, not value. Outcome measures guide real delivery.",
+      "why": [
+        "Higher targets inflate points.",
+        "No measurement blinds.",
+        "Cross-team points incomparable.",
+        "Best: outcomes alongside output."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-610",
+      "q": "Release notes are technical jargon; users cannot tell what changed for them. What should the PM do FIRST?",
+      "choices": [
+        "Send notes only to IT",
+        "Add more technical detail",
+        "Rewrite notes by user task and benefit, include known issues and support route",
+        "Skip release notes"
+      ],
+      "answer": 2,
+      "explanation": "User-centred release notes drive adoption and reduce support confusion.",
+      "why": [
+        "IT-only misses users.",
+        "Jargon worsens confusion.",
+        "Best: user task and benefit notes.",
+        "Skipping notes surprises users."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-611",
+      "q": "Baseline documents are edited in place; history lost. What should the PM do BEST?",
+      "choices": [
+        "Lock baselines, create new versions through change control, preserve history",
+        "Keep copies on desktops",
+        "Delete old baselines",
+        "Edit in place carefully"
+      ],
+      "answer": 0,
+      "explanation": "Locked baselines with version history preserve control and audit trail.",
+      "why": [
+        "Best: locked baselines, controlled versions.",
+        "Desktop copies diverge.",
+        "Deleting history breaks audit.",
+        "Careful editing still loses history."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-612",
+      "q": "Project dashboard shows only lagging indicators; problems appear after impact. What should the PM do NEXT?",
+      "choices": [
+        "Add more lagging charts",
+        "Add leading indicators: risk triggers, queue age, defect escape, forecast confidence",
+        "Report monthly instead",
+        "Remove dashboard"
+      ],
+      "answer": 1,
+      "explanation": "Leading indicators warn before impact, enabling preventive action.",
+      "why": [
+        "More lagging charts still late.",
+        "Best: leading indicators added.",
+        "Monthly reporting delays warning.",
+        "No dashboard blinds governance."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-613",
+      "q": "Final report is written by PM alone; team and customer views missing. What should the PM do FIRST?",
+      "choices": [
+        "Skip final report",
+        "Collect team, customer and operations input, balance report, agree follow-up actions",
+        "Submit PM-only report",
+        "Let customer write report alone"
+      ],
+      "answer": 1,
+      "explanation": "Balanced closure report needs multiple perspectives and follow-up ownership.",
+      "why": [
+        "Skipping loses learning.",
+        "Best: multi-perspective balanced report.",
+        "PM-only report is biased.",
+        "Customer-only misses delivery view."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-614",
+      "q": "Support transition period has no end criteria; project team remains on call indefinitely. What should the PM do BEST?",
+      "choices": [
+        "Cut support abruptly",
+        "Let operations decide alone",
+        "Define transition exit criteria, knowledge checks and date, transfer accountability to operations",
+        "Remain on call forever"
+      ],
+      "answer": 2,
+      "explanation": "Exit criteria end transition cleanly with accountability transfer.",
+      "why": [
+        "Abrupt cut risks incidents.",
+        "Operations alone may lack readiness.",
+        "Best: exit criteria, accountability transfer.",
+        "Forever on call burns team."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-615",
+      "q": "Plan integration review never happens; each plan optimises locally. What should the PM do NEXT?",
+      "choices": [
+        "Hold integration review aligning scope, schedule, cost, risk and resources trade-offs",
+        "Remove subsidiary plans",
+        "Centralise all planning in PM",
+        "Let local optimisation continue"
+      ],
+      "answer": 0,
+      "explanation": "Integration review balances trade-offs across constraints, preventing local optimisation harm.",
+      "why": [
+        "Best: aligns trade-offs across plans.",
+        "Removing plans loses detail.",
+        "Centralising bottlenecks planning.",
+        "Local optimisation harms whole."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-616",
+      "q": "Delivery approach conflicts with organisational governance gates. What should the PM do FIRST?",
+      "choices": [
+        "Abandon agile approach",
+        "Ignore governance gates",
+        "Create shadow governance",
+        "Map agile increments to governance gates, agree evidence per gate with PMO"
+      ],
+      "answer": 3,
+      "explanation": "Mapping increments to gates satisfies governance without killing agility.",
+      "why": [
+        "Abandoning agility loses feedback.",
+        "Ignoring gates risks shutdown.",
+        "Shadow governance deceives.",
+        "Best: maps increments to gate evidence."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-617",
+      "q": "Scope creep is disguised as defect fixes. What should the PM do BEST?",
+      "choices": [
+        "Let developers classify alone",
+        "Classify requests against baseline and acceptance criteria, route enhancements through change control",
+        "Accept all as defects",
+        "Reject all fixes"
+      ],
+      "answer": 1,
+      "explanation": "Classification against baseline separates defects from enhancements for proper control.",
+      "why": [
+        "Developer-only classification biases.",
+        "Best: classifies, routes enhancements properly.",
+        "All-defect label hides creep.",
+        "Rejecting fixes harms quality."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-618",
+      "q": "Schedule logic uses start-to-start everywhere to show early progress. What should the PM do NEXT?",
+      "choices": [
+        "Report progress from starts only",
+        "Keep start-to-start for optimism",
+        "Review dependency types, use finish-to-start unless justified, validate critical path",
+        "Remove dependencies"
+      ],
+      "answer": 2,
+      "explanation": "Dependency types must reflect real logic, not optimism.",
+      "why": [
+        "Starts are not progress.",
+        "Optimistic logic falsifies dates.",
+        "Best: justified logic, validated path.",
+        "No dependencies, no schedule."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-619",
+      "q": "Budget burn rate exceeds plan, but earned value is not tracked. What should the PM do FIRST?",
+      "choices": [
+        "Cut spend blindly",
+        "Increase budget to match burn",
+        "Track spend only",
+        "Implement earned value or milestone-based progress to compare spend with accomplishment"
+      ],
+      "answer": 3,
+      "explanation": "Spend without accomplishment is meaningless. Earned value compares cost to progress.",
+      "why": [
+        "Blind cuts harm value.",
+        "Matching burn rewards waste.",
+        "Spend-only hides progress.",
+        "Best: compares spend to accomplishment."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-620",
+      "q": "Supplier invoices bundle multiple projects; cost allocation disputes arise. What should the PM do BEST?",
+      "choices": [
+        "Require itemised invoices by project and work package, agree allocation rules with finance",
+        "Split bundles equally",
+        "Reject all bundled invoices",
+        "Pay bundles without allocation"
+      ],
+      "answer": 0,
+      "explanation": "Itemised invoicing enables accurate cost allocation and control.",
+      "why": [
+        "Best: itemised by work package.",
+        "Equal split distorts costs.",
+        "Rejecting all stalls supply.",
+        "Unallocated payment loses control."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-621",
+      "q": "Quality plan lists standards but no metrics or responsibilities. What should the PM do NEXT?",
+      "choices": [
+        "Add measurable quality metrics, owners, check frequency and escalation thresholds",
+        "Add more standards list",
+        "Remove quality plan",
+        "Let quality team own all metrics alone"
+      ],
+      "answer": 0,
+      "explanation": "Quality plan needs metrics, owners and thresholds to be executable.",
+      "why": [
+        "Best: metrics, owners, thresholds added.",
+        "More standards, still unmeasured.",
+        "Removing plan loses control.",
+        "Sole ownership silos quality."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-622",
+      "q": "Regression defects rise after each release. What should the PM do FIRST?",
+      "choices": [
+        "Blame testers for regressions",
+        "Expand automated regression around changed areas, analyse escape causes, gate release on results",
+        "Accept regressions as normal",
+        "Release less often only"
+      ],
+      "answer": 1,
+      "explanation": "Automated regression plus escape analysis prevents repeat defects.",
+      "why": [
+        "Blame skips system cause.",
+        "Best: automation plus escape analysis.",
+        "Acceptance erodes trust.",
+        "Less frequent releases batch risk."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-623",
+      "q": "Risk responses are generic: monitor closely. What should the PM do BEST?",
+      "choices": [
+        "Assign monitoring to everyone",
+        "Add more generic risks",
+        "Define specific actions, triggers, owners and dates for top risks, review progress",
+        "Keep generic responses"
+      ],
+      "answer": 2,
+      "explanation": "Specific responses with triggers are executable; generic monitoring is not.",
+      "why": [
+        "Everyone owning means nobody.",
+        "More generic adds noise.",
+        "Best: specific actions and triggers.",
+        "Generic responses fail."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-624",
+      "q": "Assumptions log is never validated; key assumption proves false late. What should the PM do NEXT?",
+      "choices": [
+        "Delete assumptions log",
+        "Assume assumptions stay true",
+        "Validate only at closure",
+        "Validate assumptions on cadence, assign owners, link false assumptions to risk and change"
+      ],
+      "answer": 3,
+      "explanation": "Assumption validation cadence catches false premises early.",
+      "why": [
+        "Deleting log loses track.",
+        "Assuming truth invites surprise.",
+        "Closure validation is late.",
+        "Best: cadence validation, linked response."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-625",
+      "q": "Team member allocation changes weekly without notice to PM. What should the PM do FIRST?",
+      "choices": [
+        "Agree allocation change notice and approval with resource managers, update plan impacts",
+        "Refuse all allocation changes",
+        "Hide changes from sponsor",
+        "Accept weekly surprises"
+      ],
+      "answer": 0,
+      "explanation": "Allocation change control protects plan stability and forecast honesty.",
+      "why": [
+        "Best: notice, approval, impact update.",
+        "Refusing all lacks flexibility.",
+        "Hiding changes misleads.",
+        "Surprises wreck schedule."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-626",
+      "q": "Onboarding takes month because access approvals queue. What should the PM do BEST?",
+      "choices": [
+        "Share credentials to speed access",
+        "Let joiners wait for access",
+        "Assign work without access",
+        "Pre-provision access checklist, start approvals before start date, track onboarding lead time"
+      ],
+      "answer": 3,
+      "explanation": "Pre-provisioning access removes onboarding queue waste securely.",
+      "why": [
+        "Sharing credentials breaches security.",
+        "Waiting wastes salary.",
+        "Work without access stalls.",
+        "Best: pre-provisioned access checklist."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-627",
+      "q": "Procurement strategy ignores market capacity during peak season. What should the PM do NEXT?",
+      "choices": [
+        "Stockpile everything early without analysis",
+        "Research market capacity and timing, adjust procurement schedule and sourcing strategy",
+        "Blame market for delays",
+        "Order at peak and hope"
+      ],
+      "answer": 1,
+      "explanation": "Market capacity research aligns procurement timing with supply reality.",
+      "why": [
+        "Blind stockpile ties cash.",
+        "Best: market research, adjusted strategy.",
+        "Blame skips planning.",
+        "Hope risks stockout."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-628",
+      "q": "Contract incentives reward early delivery but not quality; defects rise. What should the PM do FIRST?",
+      "choices": [
+        "Remove all incentives",
+        "Penalise defects without contract change",
+        "Rebalance incentives to include acceptance quality and defect thresholds with procurement",
+        "Keep early incentive only"
+      ],
+      "answer": 2,
+      "explanation": "Incentives must balance speed and quality to avoid defect trade-off.",
+      "why": [
+        "Removing incentives loses motivation.",
+        "Uncontracted penalties dispute.",
+        "Best: balanced speed-quality incentives.",
+        "Speed-only rewards defects."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-629",
+      "q": "Increment feedback is collected but backlog never changes. What should the PM do BEST?",
+      "choices": [
+        "Collect more feedback",
+        "Review feedback with product owner, update priorities visibly, communicate decisions to users",
+        "Let developers reorder backlog alone",
+        "Ignore feedback; plan is fixed"
+      ],
+      "answer": 1,
+      "explanation": "Feedback must visibly influence backlog or users stop giving it.",
+      "why": [
+        "More collection without action wastes.",
+        "Best: feedback updates priorities visibly.",
+        "Developer-only ordering misses value.",
+        "Fixed plan wastes learning."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-630",
+      "q": "Project success criteria are delivery date only; users unhappy at launch. What should the PM do NEXT?",
+      "choices": [
+        "Celebrate date success only",
+        "Blame users for unhappiness",
+        "Add outcome and satisfaction criteria, review with sponsor, adjust remaining scope",
+        "Extend date without criteria"
+      ],
+      "answer": 2,
+      "explanation": "Success criteria must include outcomes, not date alone.",
+      "why": [
+        "Date-only success misleads.",
+        "Blame ignores criteria gap.",
+        "Best: outcome criteria added, scope adjusted.",
+        "Extension without criteria wastes."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-631",
+      "q": "Work is 90% complete for three weeks; remaining 10% keeps growing. What should the PM do FIRST?",
+      "choices": [
+        "Break remaining work into measurable pieces, forecast finish from evidence, report true status",
+        "Keep reporting 90%",
+        "Add overtime without analysis",
+        "Declare complete and move on"
+      ],
+      "answer": 0,
+      "explanation": "Perpetual 90% signals hidden remaining work. Measurable pieces restore forecast honesty.",
+      "why": [
+        "Best: measurable remainder, honest forecast.",
+        "Repeated 90% misleads.",
+        "Overtime without analysis wastes.",
+        "Declaring complete abandons work."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-632",
+      "q": "Change board meets monthly; urgent changes wait and work stalls. What should the PM do NEXT?",
+      "choices": [
+        "Approve urgent changes verbally only",
+        "Bypass board for all changes",
+        "Let work stall until monthly board",
+        "Create expedited path for urgent low-risk changes with retrospective board review"
+      ],
+      "answer": 3,
+      "explanation": "Expedited path with retrospective review balances speed and governance.",
+      "why": [
+        "Verbal approval lacks record.",
+        "Bypassing all loses control.",
+        "Stalling wastes time.",
+        "Best: expedited path, retrospective review."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-633",
+      "q": "Requirements are stable, regulation strict, feedback limited. Which approach fits BEST?",
+      "choices": [
+        "No approach; improvise",
+        "Hybrid with daily scope change",
+        "Pure agile with emergent requirements",
+        "Predictive approach with staged gates, thorough upfront design and controlled changes"
+      ],
+      "answer": 3,
+      "explanation": "Stable regulated work fits predictive gates and controlled change.",
+      "why": [
+        "Improvisation lacks control.",
+        "Daily change destabilises regulation.",
+        "Emergent requirements risk compliance.",
+        "Best: predictive fits stability and regulation."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-634",
+      "q": "User needs are uncertain, feedback frequent, regulation light. Which approach fits BEST?",
+      "choices": [
+        "Predictive fixed scope upfront",
+        "Big bang delivery at end",
+        "Adaptive approach with short increments, user feedback and reprioritised backlog",
+        "No planning until needs clear"
+      ],
+      "answer": 2,
+      "explanation": "Uncertain needs fit adaptive increments and feedback-driven backlog.",
+      "why": [
+        "Fixed scope risks wrong product.",
+        "Big bang delays learning.",
+        "Best: adaptive increments, feedback backlog.",
+        "No planning wastes time."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-635",
+      "q": "Scope statement lacks acceptance criteria and exclusions. What should the PM do FIRST?",
+      "choices": [
+        "Complete scope statement with deliverables, criteria, exclusions and constraints with stakeholders",
+        "Start build; scope will emerge",
+        "Add criteria at closure",
+        "Let team infer exclusions"
+      ],
+      "answer": 0,
+      "explanation": "Complete scope statement prevents assumption disputes during delivery.",
+      "why": [
+        "Best: complete scope with criteria, exclusions.",
+        "Emergent scope without bounds creeps.",
+        "Closure criteria are late.",
+        "Inferred exclusions diverge."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-636",
+      "q": "Decomposition stops at department level; no work package owners. What should the PM do NEXT?",
+      "choices": [
+        "Skip WBS dictionary",
+        "Decompose to work packages with owner, budget and schedule, assign control accounts",
+        "Let finance assign owners",
+        "Assign departments as owners vaguely"
+      ],
+      "answer": 1,
+      "explanation": "Work packages need owners and control accounts for accountability.",
+      "why": [
+        "No dictionary, no clarity.",
+        "Best: owned packages, control accounts.",
+        "Finance cannot assign delivery owners.",
+        "Vague ownership diffuses accountability."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-637",
+      "q": "Activity durations are single-point guesses with no basis. What should the PM do BEST?",
+      "choices": [
+        "Let sponsor set durations",
+        "Use analogous or parametric estimates with basis, ranges and expert review",
+        "Pad guesses by half",
+        "Accept guesses as plan"
+      ],
+      "answer": 1,
+      "explanation": "Estimate basis and ranges make schedule defensible.",
+      "why": [
+        "Sponsor-set durations lack evidence.",
+        "Best: basis, ranges, expert review.",
+        "Blanket padding distorts.",
+        "Guesses falsify plan."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-638",
+      "q": "Resource constraints make critical path method dates impossible. What should the PM do FIRST?",
+      "choices": [
+        "Apply resource levelling, show constrained forecast, negotiate scope, date or resources",
+        "Overload resources silently",
+        "Remove resource limits from plan",
+        "Report unconstrained dates"
+      ],
+      "answer": 0,
+      "explanation": "Resource-constrained forecast is the real forecast for negotiation.",
+      "why": [
+        "Best: constrained forecast, negotiated options.",
+        "Overload burns staff.",
+        "Removing limits falsifies.",
+        "Unconstrained dates mislead."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-639",
+      "q": "Cost estimates exclude contingency and management reserve distinctions. What should the PM do NEXT?",
+      "choices": [
+        "Remove reserves entirely",
+        "Hide reserves in task estimates",
+        "Merge reserves into one pot",
+        "Separate contingency for known risks in baseline, management reserve above baseline with governance"
+      ],
+      "answer": 3,
+      "explanation": "Reserve separation clarifies baseline control and governance authority.",
+      "why": [
+        "No reserves, no risk cover.",
+        "Hidden reserves distort control.",
+        "Merged pot confuses authority.",
+        "Best: separated reserves, clear governance."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-640",
+      "q": "Earned value TCPI exceeds 1.2; team says budget still achievable. What should the PM do BEST?",
+      "choices": [
+        "Hide TCPI from sponsor",
+        "Accept team assurance",
+        "Challenge achievability, present recovery actions or budget change needed with evidence",
+        "Cut scope silently to meet TCPI"
+      ],
+      "answer": 2,
+      "explanation": "TCPI above 1.2 signals budget unlikely without major change. Evidence-based challenge protects sponsor.",
+      "why": [
+        "Hiding TCPI misleads.",
+        "Assurance ignores maths.",
+        "Best: challenges with recovery evidence.",
+        "Silent cuts break scope agreement."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-641",
+      "q": "Procurement plan lacks source selection criteria weights. What should the PM do FIRST?",
+      "choices": [
+        "Choose cheapest always",
+        "Weight criteria after proposals",
+        "Let bidders propose criteria",
+        "Define weighted criteria with stakeholders before proposals arrive, document evaluation method"
+      ],
+      "answer": 3,
+      "explanation": "Predefined weighted criteria ensure fair, value-based selection.",
+      "why": [
+        "Cheapest ignores value.",
+        "After-proposal weighting biases.",
+        "Bidders setting criteria conflicts.",
+        "Best: criteria weighted before proposals."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-642",
+      "q": "Bidder proposes alternate solution not in specifications. What should the PM do NEXT?",
+      "choices": [
+        "Evaluate alternate against needs and criteria fairly, document decision, inform other bidders if required",
+        "Accept alternate secretly",
+        "Reject alternate automatically",
+        "Restart procurement without analysis"
+      ],
+      "answer": 0,
+      "explanation": "Alternates deserve fair evaluation against needs with documented decision.",
+      "why": [
+        "Best: fair evaluation, documented decision.",
+        "Secret acceptance biases.",
+        "Automatic rejection may lose value.",
+        "Restart wastes time."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-643",
+      "q": "Quality control charts show process drifting toward control limit. What should the PM do BEST?",
+      "choices": [
+        "Wait for defects to act",
+        "Widen control limits",
+        "Investigate assignable causes, adjust process before defects occur, monitor chart trend",
+        "Stop charting process"
+      ],
+      "answer": 2,
+      "explanation": "Drift toward limit warns before defects. Cause investigation prevents failure.",
+      "why": [
+        "Waiting invites defects.",
+        "Widening limits hides drift.",
+        "Best: investigates drift, prevents defects.",
+        "Stopping chart blinds."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-644",
+      "q": "Pareto analysis shows 3 defect types cause 80% of failures. What should the PM do FIRST?",
+      "choices": [
+        "Ignore Pareto; fix easiest",
+        "Focus improvement on top defect types, verify reduction, then address next tier",
+        "Blame users for failures",
+        "Fix all defect types equally"
+      ],
+      "answer": 1,
+      "explanation": "Pareto focus maximises improvement return on top causes.",
+      "why": [
+        "Easiest may be trivial.",
+        "Best: focuses top causes first.",
+        "Blame skips causes.",
+        "Equal effort dilutes return."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-645",
+      "q": "Risk probability-impact matrix places regulatory shutdown as medium due to low probability. What should the PM do NEXT?",
+      "choices": [
+        "Remove from register",
+        "Treat as medium priority only",
+        "Escalate high-impact risks regardless of score, plan contingency and compliance assurance",
+        "Ignore until probability rises"
+      ],
+      "answer": 2,
+      "explanation": "Catastrophic impact deserves escalation beyond matrix score.",
+      "why": [
+        "Removing hides exposure.",
+        "Medium priority underprepares.",
+        "Best: escalates catastrophic impact.",
+        "Waiting risks shutdown."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-646",
+      "q": "Fallback plan differs from contingency plan but team confuses them. What should the PM do BEST?",
+      "choices": [
+        "Clarify contingency for identified risk, fallback if contingency fails, rehearse decision points",
+        "Remove fallback plan",
+        "Use terms interchangeably",
+        "Let team improvise fallback"
+      ],
+      "answer": 0,
+      "explanation": "Clear contingency versus fallback definitions enable decisive incident response.",
+      "why": [
+        "Best: clarifies both, rehearses decisions.",
+        "Removing fallback loses last resort.",
+        "Interchangeable terms confuse.",
+        "Improvisation under pressure fails."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-647",
+      "q": "Resource breakdown structure does not match organisation chart; assignments unclear. What should the PM do FIRST?",
+      "choices": [
+        "Let managers assign without PM input",
+        "Map resources to work packages and managers, clarify assignment authority and availability",
+        "Assign by organisation chart only",
+        "Skip resource structure"
+      ],
+      "answer": 1,
+      "explanation": "Mapping resources to packages and authority clarifies assignments.",
+      "why": [
+        "Manager-only assignment fragments.",
+        "Best: maps packages, authority, availability.",
+        "Org chart alone misses work.",
+        "Skipping structure confuses."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-648",
+      "q": "Team charter exists but roles overlap causing duplicated work. What should the PM do NEXT?",
+      "choices": [
+        "Add more roles to cover overlap",
+        "Let duplication continue as backup",
+        "Remove charter",
+        "Clarify role boundaries with RACI for key deliverables, review charter with team"
+      ],
+      "answer": 3,
+      "explanation": "RACI clarity eliminates duplication while keeping accountability.",
+      "why": [
+        "More roles worsen overlap.",
+        "Duplication wastes effort.",
+        "Removing charter loses agreements.",
+        "Best: RACI boundaries, charter reviewed."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-649",
+      "q": "Contract closure requires formal notice; team assumes delivery ends contract. What should the PM do BEST?",
+      "choices": [
+        "Assume contract ended at delivery",
+        "Let vendor close contract alone",
+        "Follow contract closure terms, verify obligations, issue formal completion notice",
+        "Ignore closure terms"
+      ],
+      "answer": 2,
+      "explanation": "Formal contract closure prevents lingering obligations and claims.",
+      "why": [
+        "Assumption risks claims.",
+        "Vendor-only closure biases.",
+        "Best: verifies obligations, formal notice.",
+        "Ignoring terms breaches process."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-650",
+      "q": "Procurement audit trail missing evaluation records. What should the PM do FIRST?",
+      "choices": [
+        "Cancel awarded contract immediately",
+        "Hide missing trail",
+        "Fabricate evaluation records",
+        "Reconstruct records from evidence, disclose gaps, strengthen evaluation documentation process"
+      ],
+      "answer": 3,
+      "explanation": "Honest reconstruction and process strengthening restore audit integrity without fabrication.",
+      "why": [
+        "Cancelling may harm project.",
+        "Hiding gaps breaches trust.",
+        "Fabrication is unethical.",
+        "Best: reconstructs honestly, strengthens process."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-651",
+      "q": "Minimum viable product scope keeps expanding before first release. What should the PM do NEXT?",
+      "choices": [
+        "Let MVP expand to full product",
+        "Reconfirm MVP outcome, cut to smallest testable value, defer extras to backlog visibly",
+        "Cancel MVP concept",
+        "Release unfinished expanded scope"
+      ],
+      "answer": 1,
+      "explanation": "MVP discipline protects early learning. Visible deferral keeps extras from bloating first release.",
+      "why": [
+        "Expansion delays learning.",
+        "Best: smallest testable value, visible deferral.",
+        "Cancelling loses early value.",
+        "Unfinished release harms users."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-652",
+      "q": "Outcome metrics improve but team burnout rises sharply. What should the PM do BEST?",
+      "choices": [
+        "Balance delivery pace, address workload causes, protect sustainable outcome delivery",
+        "Push harder while metrics rise",
+        "Celebrate outcomes, ignore burnout",
+        "Replace burned team members"
+      ],
+      "answer": 0,
+      "explanation": "Unsustainable pace destroys future outcomes. Balancing pace protects both people and value.",
+      "why": [
+        "Best: sustainable pace, workload causes fixed.",
+        "Pushing harder accelerates collapse.",
+        "Ignoring burnout loses team.",
+        "Replacement repeats cycle."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-653",
+      "q": "Meeting minutes are distributed but actions not tracked. What should the PM do FIRST?",
+      "choices": [
+        "Maintain action log with owner and date, review overdue actions each meeting",
+        "Stop taking minutes",
+        "Assume actions self-complete",
+        "Send longer minutes"
+      ],
+      "answer": 0,
+      "explanation": "Action log review converts minutes into execution.",
+      "why": [
+        "Best: tracked actions reviewed.",
+        "No minutes, no record.",
+        "Assumption loses actions.",
+        "Longer minutes bury actions."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-654",
+      "q": "Forecast at completion uses budget rate despite cost overrun trend. What should the PM do NEXT?",
+      "choices": [
+        "Keep budget-rate forecast",
+        "Forecast using actual cost performance, show range, present corrective options",
+        "Rebaseline to hide overrun",
+        "Hide forecast from sponsor"
+      ],
+      "answer": 1,
+      "explanation": "Performance-based forecast reflects reality and enables correction.",
+      "why": [
+        "Budget-rate forecast is fiction.",
+        "Best: performance-based forecast, options.",
+        "Rebaselining hides variance.",
+        "Hiding forecast misleads."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-655",
+      "q": "Project archive lacks index; retrieval for audit takes weeks. What should the PM do BEST?",
+      "choices": [
+        "Keep archive on PM laptop",
+        "Archive more files without index",
+        "Delete archive to avoid audit",
+        "Create archive index with retention, location and owner, test retrieval sample"
+      ],
+      "answer": 3,
+      "explanation": "Indexed archive with tested retrieval satisfies audit efficiently.",
+      "why": [
+        "Laptop archive vanishes.",
+        "More unindexed files worsen.",
+        "Deleting breaches retention.",
+        "Best: indexed, tested retrieval."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-656",
+      "q": "Benefits owner changed after closure; review is orphaned. What should the PM do FIRST?",
+      "choices": [
+        "Let PM own benefits forever",
+        "Cancel benefits review",
+        "Transfer benefit ownership formally, brief new owner on baseline and review schedule",
+        "Assume benefits realised"
+      ],
+      "answer": 2,
+      "explanation": "Formal ownership transfer keeps benefits review alive after closure.",
+      "why": [
+        "PM forever is unrealistic.",
+        "Cancelling loses verification.",
+        "Best: transfers ownership, briefs baseline.",
+        "Assuming benefits deceives."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-657",
+      "q": "Integrated change control board lacks customer representative. What should the PM do NEXT?",
+      "choices": [
+        "Remove change board",
+        "Add customer voice to change decisions affecting acceptance, define quorum and authority",
+        "Let customer decide all changes alone",
+        "Decide changes without customer"
+      ],
+      "answer": 1,
+      "explanation": "Customer representation in change control protects acceptance value.",
+      "why": [
+        "Removing board loses control.",
+        "Best: customer voice, defined authority.",
+        "Customer alone lacks impact view.",
+        "Without customer risks rejection."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-658",
+      "q": "Tailoring removed documentation needed for regulated audit. What should the PM do BEST?",
+      "choices": [
+        "Create documents retroactively falsely",
+        "Keep documentation removed",
+        "Hide gap from auditors",
+        "Restore required documentation, assess audit gap, document tailoring limits with compliance"
+      ],
+      "answer": 3,
+      "explanation": "Regulatory documentation is non-negotiable tailoring boundary.",
+      "why": [
+        "False retroactive docs unethical.",
+        "Keeping removal risks penalty.",
+        "Hiding gap breaches trust.",
+        "Best: restores docs, assesses gap honestly."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-659",
+      "q": "User stories are written as technical tasks with no user value. What should the PM do FIRST?",
+      "choices": [
+        "Accept technical stories",
+        "Let developers prioritise technical tasks",
+        "Rewrite stories around user outcome and acceptance criteria, keep technical tasks as subtasks",
+        "Remove user stories"
+      ],
+      "answer": 2,
+      "explanation": "User-outcome stories guide value prioritisation; technical tasks support them.",
+      "why": [
+        "Technical stories hide value.",
+        "Developer priority misses value.",
+        "Best: outcome stories, technical subtasks.",
+        "Removing stories loses user view."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
+    },
+    {
+      "id": "pm-r-660",
+      "q": "Schedule baseline is approved but resource calendar changes invalidate it. What should the PM do NEXT?",
+      "choices": [
+        "Assess schedule impact, route re-baseline through change control if needed, communicate forecast",
+        "Keep baseline and ignore calendar",
+        "Blame resource managers",
+        "Update baseline silently"
+      ],
+      "answer": 0,
+      "explanation": "Calendar changes affecting baseline need impact assessment and controlled re-baseline.",
+      "why": [
+        "Best: impact assessed, controlled re-baseline.",
+        "Ignoring calendar falsifies dates.",
+        "Blame skips assessment.",
+        "Silent update breaks control."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-661",
+      "q": "Analogous estimate from past project ignores size difference. What should the PM do BEST?",
+      "choices": [
+        "Ask sponsor for estimate",
+        "Average past projects blindly",
+        "Use past estimate unchanged",
+        "Adjust analogy for size, complexity and context, document basis and range"
+      ],
+      "answer": 3,
+      "explanation": "Adjusted analogy with documented basis improves estimate credibility.",
+      "why": [
+        "Sponsor guess lacks basis.",
+        "Blind averaging hides differences.",
+        "Unchanged analogy misleads.",
+        "Best: adjusted analogy, documented basis."
+      ],
+      "source": "PMP ECO July 2026, Process: finance"
+    },
+    {
+      "id": "pm-r-662",
+      "q": "Three-point estimate optimistic and pessimistic are same value. What should the PM do FIRST?",
+      "choices": [
+        "Challenge estimate range with experts, identify uncertainty drivers, revise three points",
+        "Pad pessimistic arbitrarily",
+        "Remove estimate from plan",
+        "Accept single-point as three-point"
+      ],
+      "answer": 0,
+      "explanation": "Real uncertainty needs genuine range from drivers, not identical points.",
+      "why": [
+        "Best: challenges range, finds drivers.",
+        "Arbitrary padding distorts.",
+        "Removing estimate blinds plan.",
+        "Identical points hide uncertainty."
+      ],
+      "source": "PMP ECO July 2026, Process: schedule"
+    },
+    {
+      "id": "pm-r-663",
+      "q": "Procurement risk: single supplier for critical component, no alternative qualified. What should the PM do NEXT?",
+      "choices": [
+        "Switch supplier without qualification",
+        "Qualify alternative, negotiate continuity clauses, consider buffer stock based on risk",
+        "Stockpile unlimited inventory",
+        "Accept single source silently"
+      ],
+      "answer": 1,
+      "explanation": "Single-source critical risk needs qualified alternative and continuity protection.",
+      "why": [
+        "Unqualified switch risks quality.",
+        "Best: qualifies alternative, continuity clauses.",
+        "Unlimited stockpile ties cash.",
+        "Silent acceptance risks stoppage."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-664",
+      "q": "Make-or-buy decision ignores maintenance cost over 5 years. What should the PM do BEST?",
+      "choices": [
+        "Compare purchase price only",
+        "Let finance decide alone",
+        "Include lifecycle maintenance, support and exit costs in comparison, revisit decision",
+        "Assume maintenance free"
+      ],
+      "answer": 2,
+      "explanation": "Lifecycle cost determines true make-or-buy value.",
+      "why": [
+        "Purchase price alone misleads.",
+        "Finance alone misses operations.",
+        "Best: lifecycle costs included.",
+        "Free maintenance is fiction."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-665",
+      "q": "Quality assurance focuses on process compliance, product defects still escape. What should the PM do FIRST?",
+      "choices": [
+        "Blame QC inspectors",
+        "Balance QA with quality control effectiveness, analyse escapes, improve both process and checks",
+        "Remove QA",
+        "Add more process audits only"
+      ],
+      "answer": 1,
+      "explanation": "QA and QC must work together; escape analysis improves both.",
+      "why": [
+        "Blame skips system.",
+        "Best: balances QA, QC, escape analysis.",
+        "Removing QA loses prevention.",
+        "More audits alone miss defects."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-666",
+      "q": "Customer satisfaction survey response is biased to happy users. What should the PM do NEXT?",
+      "choices": [
+        "Stop satisfaction measurement",
+        "Survey happy users more",
+        "Sample representative users including churned, triangulate with usage and support data",
+        "Report biased satisfaction as truth"
+      ],
+      "answer": 2,
+      "explanation": "Representative sampling and triangulation correct satisfaction bias.",
+      "why": [
+        "Stopping blinds improvement.",
+        "More happy surveys deepen bias.",
+        "Best: representative sample, triangulated data.",
+        "Biased truth misleads."
+      ],
+      "source": "PMP ECO July 2026, Process: quality"
+    },
+    {
+      "id": "pm-r-667",
+      "q": "Risk register is reviewed only by PM; team unaware of triggers. What should the PM do BEST?",
+      "choices": [
+        "Keep register private",
+        "Send register monthly unread",
+        "Let team discover risks by impact",
+        "Share top risks and triggers with team, assign watch duties, review in cadence"
+      ],
+      "answer": 3,
+      "explanation": "Shared triggers make whole team risk sensors.",
+      "why": [
+        "Private register blinds team.",
+        "Unread sending wastes.",
+        "Impact discovery is late.",
+        "Best: shared triggers, watch duties."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-668",
+      "q": "Residual risk after mitigation still exceeds tolerance. What should the PM do FIRST?",
+      "choices": [
+        "Escalate residual risk to sponsor with options: more mitigation, contingency, accept formally",
+        "Accept residual silently",
+        "Hide residual score",
+        "Remove risk from register"
+      ],
+      "answer": 0,
+      "explanation": "Residual risk above tolerance needs sponsor decision, not silent acceptance.",
+      "why": [
+        "Best: escalates residual with options.",
+        "Silent acceptance exceeds authority.",
+        "Hiding score deceives.",
+        "Removing hides exposure."
+      ],
+      "source": "PMP ECO July 2026, Process: risk"
+    },
+    {
+      "id": "pm-r-669",
+      "q": "Resource smoothing delays non-critical work but keeps date; team confused. What should the PM do NEXT?",
+      "choices": [
+        "Use levelling and delay date unnecessarily",
+        "Let overload remain",
+        "Hide smoothing changes",
+        "Explain smoothing within float, update assignments, confirm critical path unchanged"
+      ],
+      "answer": 3,
+      "explanation": "Smoothing within float balances load without delaying project; explanation prevents confusion.",
+      "why": [
+        "Levelling delays unnecessarily.",
+        "Overload burns staff.",
+        "Hiding changes confuses.",
+        "Best: smoothing explained, path confirmed."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-670",
+      "q": "Critical resource is also approver for own work. What should the PM do BEST?",
+      "choices": [
+        "Separate approval duty to independent reviewer, document quality gate authority",
+        "Let PM approve technical work blindly",
+        "Allow self-approval for speed",
+        "Remove approval step"
+      ],
+      "answer": 0,
+      "explanation": "Independent approval prevents self-certification quality risk.",
+      "why": [
+        "Best: independent reviewer, clear authority.",
+        "Blind PM approval is weak.",
+        "Self-approval lacks objectivity.",
+        "Removing gate loses control."
+      ],
+      "source": "PMP ECO July 2026, Process: resources"
+    },
+    {
+      "id": "pm-r-671",
+      "q": "Vendor onboarding lacks security review; vendor accesses customer data. What should the PM do FIRST?",
+      "choices": [
+        "Let vendor self-certify security",
+        "Pause data access, complete security review, agree data handling terms before resuming",
+        "Grant access to avoid delay",
+        "Hide vendor access from compliance"
+      ],
+      "answer": 1,
+      "explanation": "Customer data access requires security review before exposure.",
+      "why": [
+        "Self-certification insufficient.",
+        "Best: pauses access, reviews security.",
+        "Granting risks breach.",
+        "Hiding breaches compliance."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-672",
+      "q": "Contract lacks exit assistance; switching vendor would strand data. What should the PM do NEXT?",
+      "choices": [
+        "Plan switch without data",
+        "Accept lock-in silently",
+        "Negotiate exit assistance, data return format and transition period into contract",
+        "Threaten vendor to add clause"
+      ],
+      "answer": 2,
+      "explanation": "Exit assistance clauses protect continuity and data portability.",
+      "why": [
+        "Switch without data fails.",
+        "Silent lock-in risks stranding.",
+        "Best: negotiates exit and data return.",
+        "Threats damage negotiation."
+      ],
+      "source": "PMP ECO July 2026, Process: procurement"
+    },
+    {
+      "id": "pm-r-673",
+      "q": "Increment is released but feature flags hide it from all users. What should the PM do BEST?",
+      "choices": [
+        "Remove flag without testing",
+        "Plan staged flag rollout with metrics, support readiness and rollback criteria",
+        "Turn flag on for all instantly",
+        "Leave flag off indefinitely"
+      ],
+      "answer": 1,
+      "explanation": "Staged rollout with metrics and rollback safely exposes value.",
+      "why": [
+        "Untested removal risks break.",
+        "Best: staged rollout, metrics, rollback.",
+        "Instant all-user risks incident.",
+        "Flag off delivers no value."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-674",
+      "q": "Value hypothesis for feature is untested after release. What should the PM do FIRST?",
+      "choices": [
+        "Measure hypothesis metric, compare to target, decide persevere, pivot or remove feature",
+        "Assume hypothesis proven",
+        "Hide metric results",
+        "Add features on top untested"
+      ],
+      "answer": 0,
+      "explanation": "Hypothesis measurement drives persevere or pivot decisions.",
+      "why": [
+        "Best: measures, decides persevere or pivot.",
+        "Assumption wastes investment.",
+        "Hiding results deceives.",
+        "Building on untested compounds."
+      ],
+      "source": "PMP ECO July 2026, Process: value delivery"
+    },
+    {
+      "id": "pm-r-675",
+      "q": "Project artifacts include personal data beyond retention need. What should the PM do NEXT?",
+      "choices": [
+        "Keep all data forever",
+        "Delete everything immediately without review",
+        "Apply retention and privacy review, minimise data, secure or delete per policy",
+        "Share artifacts widely"
+      ],
+      "answer": 2,
+      "explanation": "Privacy retention review minimises personal data risk while preserving needed evidence.",
+      "why": [
+        "Forever keeping risks breach.",
+        "Blind deletion may breach retention.",
+        "Best: retention review, data minimised.",
+        "Wide sharing spreads exposure."
+      ],
+      "source": "PMP ECO July 2026, Process: artifacts"
+    },
+    {
+      "id": "pm-r-676",
+      "q": "Status report RAG is green while forecast date slips monthly. What should the PM do BEST?",
+      "choices": [
+        "Blame team for slip in report",
+        "Remove RAG reporting",
+        "Keep green to avoid attention",
+        "Align RAG criteria to forecast variance, report amber or red with recovery plan"
+      ],
+      "answer": 3,
+      "explanation": "RAG must reflect forecast variance honestly with recovery plan.",
+      "why": [
+        "Blame skips recovery.",
+        "Removing RAG hides status.",
+        "False green misleads governance.",
+        "Best: honest RAG, recovery plan."
+      ],
+      "source": "PMP ECO July 2026, Process: status"
+    },
+    {
+      "id": "pm-r-677",
+      "q": "Closure acceptance criteria were never defined; sponsor hesitates to sign. What should the PM do FIRST?",
+      "choices": [
+        "Agree acceptance evidence against original objectives, list gaps, negotiate closure conditions",
+        "Demand signature as project done",
+        "Hide gaps from sponsor",
+        "Close without sponsor sign-off"
+      ],
+      "answer": 0,
+      "explanation": "Acceptance evidence against objectives enables fair closure decision.",
+      "why": [
+        "Best: evidence, gaps, negotiated conditions.",
+        "Demanding signature breeds dispute.",
+        "Hiding gaps breaches trust.",
+        "Unsigned closure lacks authority."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-678",
+      "q": "Lessons learned session becomes blame session. What should the PM do NEXT?",
+      "choices": [
+        "Name culprits in report",
+        "Let blame continue for honesty",
+        "Cancel lessons learned",
+        "Facilitate blameless review focused on system, timeline facts and improvement actions"
+      ],
+      "answer": 3,
+      "explanation": "Blameless system focus produces usable lessons.",
+      "why": [
+        "Naming culprits silences future.",
+        "Blame is not honesty.",
+        "Cancelling loses learning.",
+        "Best: blameless, system-focused actions."
+      ],
+      "source": "PMP ECO July 2026, Process: closure"
+    },
+    {
+      "id": "pm-r-679",
+      "q": "Change request impacts benefits case, but board reviews only cost and date. What should the PM do BEST?",
+      "choices": [
+        "Reject changes affecting benefits automatically",
+        "Hide benefit impact",
+        "Include benefit impact in change analysis, involve benefit owner in decision",
+        "Approve on cost and date only"
+      ],
+      "answer": 2,
+      "explanation": "Change decisions need benefit impact, not only cost and date.",
+      "why": [
+        "Automatic rejection blocks adaptation.",
+        "Hiding impact deceives board.",
+        "Best: benefit impact, owner involved.",
+        "Cost-date only misses value."
+      ],
+      "source": "PMP ECO July 2026, Process: integrated plan"
+    },
+    {
+      "id": "pm-r-680",
+      "q": "Hybrid governance duplicates agile and predictive reporting; team reports twice. What should the PM do FIRST?",
+      "choices": [
+        "Keep duplicate reporting",
+        "Create single reporting source mapping agile metrics to governance needs, eliminate duplication",
+        "Drop governance reporting",
+        "Drop agile metrics"
+      ],
+      "answer": 1,
+      "explanation": "Single source mapping satisfies both without duplicate burden.",
+      "why": [
+        "Duplication wastes team time.",
+        "Best: single source, mapped metrics.",
+        "Dropping governance risks shutdown.",
+        "Dropping agile metrics blinds delivery."
+      ],
+      "source": "PMP ECO July 2026, Process: delivery approach"
+    },
+    {
+      "id": "pm-r-681",
+      "q": "Definition of ready is ignored; sprint items start without clarity. What should the PM do NEXT?",
+      "choices": [
+        "Remove definition of ready",
+        "Enforce ready criteria in refinement, pull only ready items, track blocked starts",
+        "Blame developers for confusion",
+        "Start unclear items to fill sprint"
+      ],
+      "answer": 1,
+      "explanation": "Ready criteria prevent blocked sprint work and confusion.",
+      "why": [
+        "Removing ready worsens clarity.",
+        "Best: enforces ready, pulls ready only.",
+        "Blame skips process fix.",
+        "Unclear starts stall sprint."
+      ],
+      "source": "PMP ECO July 2026, Process: scope"
     }
   ]
 }

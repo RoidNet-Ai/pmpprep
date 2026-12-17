@@ -8,9 +8,10 @@ Done), and domain task cards with a colour stripe. Tabs are Board /
 Tasks / Exam / Review / Stats. The icon is the same Gantt chart with
 the amber critical path and milestone diamond, and the first
 screenshot shows the board. Content is PMP-specific and original:
-1,491 situational questions (People 404, Process 477, Business
-Environment 266, Agile and Hybrid 344), each with an explanation and
-an Exam Content Outline reference, plus a full 180-question mock
+2,000 situational questions (People 559, Process 681, Business
+Environment 386, Agile and Hybrid 374), each with an explanation and
+an Exam Content Outline reference; the newest 513 also explain why
+each of the four options is best or weaker, plus a full 180-question mock
 weighted People 33% / Process 41% / Business Environment 26%.
 
 Purpose and audience: offline practice for adults preparing for the
@@ -27,14 +28,14 @@ onboarding, in Settings, and in the store description in every locale.
 Access: no account, no login, no demo credentials. First launch:
 onboarding (study track, focus domains, daily goal), disclaimer, then
 one paywall (close with the X to reach the discount offer, close again
-to reach the Board home). Free tier: 394 questions open (35% per
-domain, cap 100: People 100, Process 100, Business Environment 94,
+to reach the Board home). Free tier: 400 questions open (35% per
+domain, cap 100: People 100, Process 100, Business Environment 100,
 Agile and Hybrid 100), 1 timed mock a day from the free pool, and the
 full 180-question mock shape. Locked questions show a lock sheet with
 two ways through: Pro, or a rewarded ad unlocking 10 more in that
 domain.
 
-Paid content: Pro unlocks all 1,491 questions, challenge and
+Paid content: Pro unlocks all 2,000 questions, challenge and
 diagnostic modes, unlimited mocks, and removes all ads.
 - pro_weekly / pro_monthly / pro_yearly: auto-renewing subscriptions,
   unlock Pro while active.
