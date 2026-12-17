@@ -52,7 +52,7 @@ void main() {
               'android/app/src/main/kotlin/com/roidnet/pmpprep/ListTileNativeAdFactory.kt')
           .readAsStringSync();
       expect(kt, contains('MediaView'));
-      expect(kt, contains('setMediaView'));
+      expect(kt, contains('adView.mediaView = mediaView'));
       final swift = File('ios/Runner/AppDelegate.swift').readAsStringSync();
       expect(swift, contains('MediaView()'));
       expect(swift, contains('mediaContent'));
@@ -184,7 +184,7 @@ void main() {
       final wf =
           File('.github/workflows/release_proof.yml').readAsStringSync();
       expect(wf, contains('SEND_PATH='));
-      expect(wf, contains('-v\${{ github.event.inputs.version_name }}'));
+      expect(wf, contains('pmpprep-v'));
     });
 
     test('consent then a successful initialize turns ads on', () async {

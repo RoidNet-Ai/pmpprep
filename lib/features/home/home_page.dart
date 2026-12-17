@@ -125,6 +125,8 @@ class HomePage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
+          const _RewardedCard(),
+          const SizedBox(height: 12),
           _WeakestCard(icons: _icons),
           const SizedBox(height: 12),
           Row(
@@ -457,6 +459,45 @@ class _AccuracyBadge extends StatelessWidget {
         ),
         const Icon(Icons.chevron_right),
       ],
+    );
+  }
+}
+
+
+/// Rewarded entry on Home, visible before the free quota ends: watch an
+/// ad, unlock 10 more questions in a category (the locked sheet picks).
+class _RewardedCard extends ConsumerWidget {
+  const _RewardedCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
+    final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
+    final gate = ref.watch(freeTierGateProvider);
+    final lockedCat = cats
+        .where((c) => (gate?.lockedCount(c.id) ?? 0) > 0)
+        .firstOrNull;
+    if (lockedCat == null) return const SizedBox.shrink();
+    return Card(
+      child: ListTile(
+        leading: Icon(
+          Icons.ondemand_video_outlined,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        title: Text(
+          context.tr('watchAdUnlock', {
+            'n': '${AppConfig.rewardedUnlockCount}',
+          }),
+        ),
+        subtitle: Text(
+          context.tr('freeLockedCounts', {
+            'free': '${gate?.unlockedCount(lockedCat.id) ?? 0}',
+            'locked': '${gate?.lockedCount(lockedCat.id) ?? 0}',
+          }),
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => showLockedSheet(context, domainId: lockedCat.id),
+      ),
     );
   }
 }

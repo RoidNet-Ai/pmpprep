@@ -246,7 +246,7 @@ class Strings {
       'legalSub': 'Weekly, monthly and yearly plans renew automatically at the price shown until you cancel. Payment is charged to your store account. If it includes a free trial, you are charged when the trial ends unless you cancel before. The store shows the trial length and the charge date before you confirm. Manage or cancel any time in your store account settings.',
       'legalOneOff':
           'One-time payment charged to your store account. It does not renew.',
-      'welcomeOffer': 'One-time welcome offer',
+      'welcomeOffer': 'Special discount offer',
       'proUpgrade': 'Upgrade to Pro',
       'proActive': 'Pro is active',
       'examSuffix': 'exam',
