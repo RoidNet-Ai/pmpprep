@@ -1,6 +1,1 @@
-🗂️ PMP Board: Exam Prep 2027
-✅ Study on a project board: Gantt timeline, kanban columns and an exam-day milestone
-✅ 1,491 original situational questions with explanations
-✅ Full mock: 180 questions in 230 minutes
-✅ 394 free questions and 1 free timed mock a day
-⭐ If the board helps your plan, a rating helps other candidates find it.
+Initial release.
