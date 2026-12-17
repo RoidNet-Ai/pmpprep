@@ -134,7 +134,7 @@ grep -oE 'text="(Board|Tasks|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-
 # to the rewarded task card, open the locked sheet, tap watch-ad.
 timeout 20 adb shell input swipe 540 1700 540 700 400; sleep 2
 shot 06b_board_scrolled
-tap_xy 540 1080
+tap_xy 540 610
 sleep 2
 shot 06c_locked_sheet
 tap_text "Watch an ad" || tap_xy 540 1700
