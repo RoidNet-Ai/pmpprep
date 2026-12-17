@@ -91,7 +91,8 @@ class _PracticeTile extends ConsumerWidget {
     final missed = open
         .where((q) => progress.missed.contains(q.id))
         .toList();
-    final answered = questions.length - unseen.length;
+    final answered =
+        questions.where((q) => progress.attempts.containsKey(q.id)).length;
 
     return Card(
       child: ExpansionTile(
