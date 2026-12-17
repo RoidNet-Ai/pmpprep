@@ -252,12 +252,14 @@ class KanbanColumn extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: theme.colorScheme.outlineVariant),
               ),
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      width: 4,
+              child: Stack(
+                children: [
+                  PositionedDirectional(
+                    start: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: 4,
+                    child: Container(
                       decoration: BoxDecoration(
                         color: color,
                         borderRadius: const BorderRadiusDirectional.only(
@@ -266,14 +268,12 @@ class KanbanColumn extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-                        child: Text(line, style: theme.textTheme.bodyMedium),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+                    child: Text(line, style: theme.textTheme.bodyMedium),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 8),
@@ -331,12 +331,14 @@ class TaskCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: theme.colorScheme.outlineVariant),
           ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  width: 6,
+          child: Stack(
+            children: [
+              PositionedDirectional(
+                start: 0,
+                top: 0,
+                bottom: 0,
+                width: 6,
+                child: Container(
                   decoration: BoxDecoration(
                     color: accent,
                     borderRadius: const BorderRadiusDirectional.only(
@@ -345,9 +347,12 @@ class TaskCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(child: content),
-              ],
-            ),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 6),
+                child: content,
+              ),
+            ],
           ),
         ),
       ),
