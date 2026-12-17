@@ -9,7 +9,6 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
 import '../../core/monetization/gate_provider.dart';
 import '../../core/l10n/explanation_text.dart';

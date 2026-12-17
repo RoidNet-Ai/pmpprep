@@ -6,7 +6,6 @@ import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/monetization/gate_provider.dart';
-import '../paywall/locked_sheet.dart';
 import '../quiz/session.dart';
 
 class SearchPage extends ConsumerStatefulWidget {
