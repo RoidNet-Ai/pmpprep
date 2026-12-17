@@ -95,7 +95,15 @@ timeout 180 adb install "$APK" || { echo "::error::install failed"; exit 1; }
 timeout 20 adb logcat -c || true
 timeout 30 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
-if ! timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then echo "::error::emulator device disappeared after launch"; exit 1; fi
+if ! timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then
+  echo "device check failed; restarting adb server and retrying"
+  adb kill-server >/dev/null 2>&1 || true
+  timeout 60 adb wait-for-device || true
+  timeout 20 adb devices || true
+  if ! timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then echo "::error::emulator device disappeared after launch"; exit 1; fi
+  timeout 30 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+  sleep 8
+fi
 shot 01_onboarding
 # Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
 for i in 1 2 3 4; do tap_xy 885 2250; done
