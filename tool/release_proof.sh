@@ -99,7 +99,8 @@ timeout 30 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
 echo "after launch wait; devices:"; timeout 20 adb devices || true
 tail -n 60 "$OUT/logcat_live.txt" 2>/dev/null || true
-if ! timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then
+alive=0; for i in 1 2 3; do if timeout 20 adb shell getprop sys.boot_completed >/dev/null 2>&1; then alive=1; break; fi; echo "device check $i failed"; sleep 5; done
+if [ "$alive" -ne 1 ]; then
   echo "device check failed; restarting adb server and retrying"
   adb kill-server >/dev/null 2>&1 || true
   timeout 60 adb wait-for-device || true
