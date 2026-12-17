@@ -9,6 +9,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/project_board.dart';
 import '../../core/billing/billing.dart';
 import '../../core/monetization/gate_provider.dart';
 import '../../core/l10n/explanation_text.dart';
@@ -206,29 +207,42 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         ),
         body: Column(
           children: [
-            LinearProgressIndicator(
-              value: (_index + 1) / config.questions.length,
-              minHeight: 4,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+              child: TaskCard(
+                accent: AppColors.amber,
+                progress: (_index + 1) / config.questions.length,
+                child: Row(
+                  children: [
+                    const Icon(Icons.flag_outlined, color: AppColors.indigo),
+                    const SizedBox(width: 8),
+                    Text(
+                      context.tr('questionOf', {
+                        'current': '${_index + 1}',
+                        'total': '${config.questions.length}',
+                      }),
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                    const Spacer(),
+                    const Icon(Icons.diamond, size: 16, color: AppColors.amber),
+                  ],
+                ),
+              ),
             ),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  Text(
-                    context.tr('questionOf', {
-                      'current': '${_index + 1}',
-                      'total': '${config.questions.length}',
-                    }),
-                    style: Theme.of(context).textTheme.labelMedium,
-                  ),
-                  const SizedBox(height: 8),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         child: Text(
                           q.question,
-                          style: Theme.of(context).textTheme.titleLarge,
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.35),
                           textDirection: TextDirection.ltr,
                         ),
                       ),
@@ -347,14 +361,14 @@ class _ChoiceTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: fill ?? Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: border ?? Theme.of(context).colorScheme.outlineVariant,
                 width: border != null ? 1.6 : 1,
@@ -362,7 +376,32 @@ class _ChoiceTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Expanded(child: Text(text, textDirection: TextDirection.ltr)),
+                Container(
+                  width: 34,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: (border ?? AppColors.indigo)
+                        .withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    String.fromCharCode(65 + index),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      color: border ?? AppColors.indigo,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    text,
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontSize: 17, height: 1.35),
+                  ),
+                ),
                 if (icon != null) ...[
                   const SizedBox(width: 8),
                   Icon(

@@ -11,6 +11,8 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/config/app_config.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/project_board.dart';
 import '../quiz/session.dart';
 
 /// Category list with per-category mode choice (all / unseen / missed).
@@ -21,7 +23,18 @@ class PracticePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('practiceTitle'))),
+      appBar: AppBar(
+        title: Row(
+          children: [
+            const Icon(Icons.assignment_outlined, color: AppColors.indigo),
+            const SizedBox(width: 8),
+            Text(
+              context.tr('practiceTitle'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -73,8 +86,10 @@ class _PracticeTile extends ConsumerWidget {
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     final progress = ref.watch(progressProvider);
     if (questions.isEmpty) {
-      return Card(
+      return TaskCard(
+        accent: AppColors.accentFor(category.id),
         child: ListTile(
+          contentPadding: EdgeInsets.zero,
           title: Text(context.cat(category.id, category.title)),
           subtitle: Text(context.tr('comingSoon')),
           enabled: false,
@@ -94,8 +109,13 @@ class _PracticeTile extends ConsumerWidget {
     final answered =
         questions.where((q) => progress.attempts.containsKey(q.id)).length;
 
-    return Card(
+    return TaskCard(
+      accent: AppColors.accentFor(category.id),
+      progress: questions.isEmpty ? null : answered / questions.length,
       child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        shape: const Border(),
+        collapsedShape: const Border(),
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
           context.tr('practiceTileSub', {
@@ -106,18 +126,6 @@ class _PracticeTile extends ConsumerWidget {
         ),
         childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: LinearProgressIndicator(
-                  value: questions.isEmpty ? 0 : answered / questions.length,
-                  minHeight: 6,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -267,13 +275,30 @@ class _SmartModes extends ConsumerWidget {
         2;
 
     Widget tile(IconData icon, String title, String sub, VoidCallback onTap) {
-      return Card(
-        child: ListTile(
-          leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-          title: Text(title),
-          subtitle: Text(sub),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: onTap,
+      return TaskCard(
+        accent: AppColors.violet,
+        onTap: onTap,
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.violet, size: 28),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  Text(sub, style: Theme.of(context).textTheme.bodyLarge),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
         ),
       );
     }

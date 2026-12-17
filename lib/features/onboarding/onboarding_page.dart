@@ -7,6 +7,8 @@ import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/project_board.dart';
 
 /// Four short steps: welcome and language, license class, test date, daily
 /// goal with a plan preview. The paywall follows right after the disclaimer.
@@ -55,7 +57,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: LinearProgressIndicator(value: (_step + 1) / _steps),
+              child: MilestoneSteps(step: _step, total: _steps),
             ),
             Expanded(
               child: ListView(
@@ -103,9 +105,90 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        Icon(Icons.view_kanban, size: 56, color: theme.colorScheme.primary),
-        const SizedBox(height: 16),
-        Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineSmall),
+        // The plan, drawn like a project schedule from the first screen.
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                AppColors.indigoDeep,
+                AppColors.indigo,
+                AppColors.violet,
+              ],
+            ),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.view_kanban, color: Colors.white),
+                  const SizedBox(width: 8),
+                  Text(
+                    context.tr('boardTimeline'),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              GanttChart(
+                today: 0.18,
+                height: 118,
+                rows: const [
+                  GanttRow(
+                    start: 0,
+                    end: 0.55,
+                    progress: 0.45,
+                    color: Color(0xFFA5B4FC),
+                  ),
+                  GanttRow(
+                    start: 0.14,
+                    end: 0.69,
+                    progress: 0.25,
+                    color: Color(0xFFC4B5FD),
+                  ),
+                  GanttRow(
+                    start: 0.28,
+                    end: 0.83,
+                    progress: 0.1,
+                    color: AppColors.amber,
+                  ),
+                  GanttRow(
+                    start: 0.42,
+                    end: 0.97,
+                    progress: 0,
+                    color: Color(0xFF5EEAD4),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  const Icon(Icons.diamond, size: 16, color: AppColors.amber),
+                  const SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      context.tr('boardMilestone'),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),
         Text(context.tr('welcomeSub'), style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),

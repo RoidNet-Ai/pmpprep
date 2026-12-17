@@ -1,7 +1,7 @@
 name: pmpprep
 description: "PMP exam prep: original situational questions with rationales across People, Process and Business Environment, agile/hybrid focus, timed mocks."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.14.0
@@ -45,5 +45,5 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/icon.png"
   remove_alpha_ios: true
-  adaptive_icon_background: "#0D1436"
+  adaptive_icon_background: "#1E1B4B"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"

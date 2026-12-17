@@ -6,46 +6,70 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/native_ad_tile.dart';
 import '../../core/billing/billing.dart';
-import '../../core/monetization/gate_provider.dart';
-import '../paywall/locked_sheet.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
+import '../../core/monetization/gate_provider.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/project_board.dart';
+import '../paywall/locked_sheet.dart';
 import '../quiz/session.dart';
 
+/// The home screen is a project board, not a question menu: a dark
+/// indigo Gantt panel (one bar per work package, amber today line,
+/// milestone diamond for exam day), a kanban strip (To do / Doing /
+/// Done), then the work packages as task cards with a side stripe and
+/// a mini timeline. That structure is this app's identity.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   static const Map<String, IconData> _icons = {
-    'school': Icons.school,
-    'air': Icons.air,
-    'link': Icons.link,
-    'checklist': Icons.checklist,
-    'inventory_2': Icons.inventory_2,
-    'warning': Icons.warning_amber,
-    'oil_barrel': Icons.oil_barrel,
-    'alt_route': Icons.alt_route,
-    'airline_seat_recline_normal': Icons.airline_seat_recline_normal,
-    'directions_bus': Icons.directions_bus,
     'groups': Icons.groups,
     'account_tree': Icons.account_tree,
     'domain': Icons.domain,
     'autorenew': Icons.autorenew,
+    'school': Icons.school,
   };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
-    final allAsync = ref.watch(allQuestionsProvider);
-    final total = allAsync.value?.length ?? 0;
+    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final gate = ref.watch(freeTierGateProvider);
+    final pro = ref.watch(billingProvider).pro;
+
+    final answeredByCat = <String, int>{};
+    final totalByCat = <String, int>{};
+    for (final q in all) {
+      totalByCat[q.categoryId] = (totalByCat[q.categoryId] ?? 0) + 1;
+      if (progress.attempts.containsKey(q.id)) {
+        answeredByCat[q.categoryId] = (answeredByCat[q.categoryId] ?? 0) + 1;
+      }
+    }
+    final freeOpen = pro
+        ? all.length
+        : cats.fold(0, (sum, c) => sum + (gate?.unlockedCount(c.id) ?? 0));
+    final locked = pro
+        ? 0
+        : cats.fold(0, (sum, c) => sum + (gate?.lockedCount(c.id) ?? 0));
+    final readiness =
+        all.isEmpty ? 0 : (progress.answeredCount / all.length * 100).round();
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('appName')),
+        title: Row(
+          children: [
+            const Icon(Icons.view_kanban, color: AppColors.indigo),
+            const SizedBox(width: 8),
+            Text(
+              context.tr('appName'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
@@ -58,112 +82,113 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         children: [
           Text(
             context.tr('homeGreeting'),
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          context.tr('homeReadiness'),
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                      Text(
-                        total == 0
-                            ? '0%'
-                            : '${(progress.answeredCount / total * 100).round()}%',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: total == 0 ? 0 : progress.answeredCount / total,
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
+          _BoardPanel(
+            cats: cats,
+            answeredByCat: answeredByCat,
+            totalByCat: totalByCat,
+            readiness: readiness,
+            progress: progress,
+            total: all.length,
+          ),
+          const SizedBox(height: 16),
+          // Kanban strip: the same numbers a board would show.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                KanbanColumn(
+                  title: context.tr('boardTodo'),
+                  count: math.max(0, freeOpen - progress.answeredCount),
+                  color: AppColors.indigo,
+                  lines: [
+                    context.tr('boardFreeOpen', {'n': '$freeOpen'}),
+                    if (!pro && locked > 0)
+                      context.tr('boardLockedN', {'n': '$locked'}),
+                  ],
+                ),
+                const SizedBox(width: 10),
+                KanbanColumn(
+                  title: context.tr('boardDoing'),
+                  count: progress.todayCount,
+                  color: AppColors.violet,
+                  lines: [
+                    context.tr('homeDailyProgress', {
+                      'done': '${progress.todayCount}',
+                      'goal': '${progress.dailyGoal}',
+                    }),
+                    context.tr(
+                      progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
+                      {'n': '${progress.streak}'},
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 10),
+                KanbanColumn(
+                  title: context.tr('boardDone'),
+                  count: progress.answeredCount,
+                  color: AppColors.amberDeep,
+                  lines: [
+                    context.tr(
+                      'boardAnswered',
+                      {'n': '${progress.answeredCount}'},
+                    ),
                     context.tr('homeOfBank', {
                       'done': '${progress.answeredCount}',
-                      'total': '$total',
+                      'total': '${all.length}',
                     }),
-                  ),
-                  const SizedBox(height: 8),
-                  _PassChance(progress: progress, total: total),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 16,
-                    children: [
-                      Text(
-                        context.tr('homeDailyProgress', {
-                          'done': '${progress.todayCount}',
-                          'goal': '${progress.dailyGoal}',
-                        }),
-                      ),
-                      Text(
-                        context.tr(
-                          progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
-                          {'n': '${progress.streak}'},
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           const _RewardedCard(),
-          const SizedBox(height: 12),
-          _WeakestCard(icons: _icons),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _QuickAction(
+          const _WeakestCard(),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _QuickAction(
                   icon: Icons.timer_outlined,
                   label: context.tr('homeQuickExam'),
+                  accent: AppColors.violet,
                   onTap: () => context.push('/exam'),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _QuickAction(
-                  icon: Icons.replay_outlined,
+                  icon: Icons.fact_check_outlined,
                   label: context.tr('homeQuickMissed'),
+                  accent: AppColors.amberDeep,
                   onTap: () => context.push('/review'),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _QuickAction(
-                  icon: Icons.wb_sunny_outlined,
+                  icon: Icons.flag_outlined,
                   label: context.tr('homeQuickDaily'),
+                  accent: AppColors.indigo,
                   onTap: () {
-                    final all = allAsync.value ?? const <Question>[];
                     if (all.isEmpty) return;
                     // Same question all day: index from the calendar date.
                     final now = DateTime.now();
-                    final day =
-                        DateTime(
-                          now.year,
-                          now.month,
-                          now.day,
-                        ).millisecondsSinceEpoch ~/
+                    final day = DateTime(now.year, now.month, now.day)
+                            .millisecondsSinceEpoch ~/
                         86400000;
-                    final gate = ref.read(freeTierGateProvider);
                     final open = gate?.unlockedOnly(all) ?? all;
                     if (open.isEmpty) return;
                     final q = open[(day * 7919) % open.length];
@@ -178,18 +203,28 @@ class HomePage extends ConsumerWidget {
                     );
                   },
                 ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              const Icon(Icons.assignment_outlined, color: AppColors.indigo),
+              const SizedBox(width: 8),
+              Text(
+                context.tr('homeCategories'),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          Text(
-            context.tr('homeCategories'),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           for (final c in cats) ...[
             _CategoryTile(category: c, icons: _icons),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
           ],
           const NativeAdTile(),
         ],
@@ -198,11 +233,167 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-/// Weakest-area card: highlights the category with the lowest accuracy
-/// (among those with enough answers) and jumps straight into practicing it.
+/// Dark indigo board panel: the study plan as a Gantt chart. One bar
+/// per work package, staggered like a real schedule, amber today line
+/// at the readiness point, milestone diamond = exam day.
+class _BoardPanel extends StatelessWidget {
+  const _BoardPanel({
+    required this.cats,
+    required this.answeredByCat,
+    required this.totalByCat,
+    required this.readiness,
+    required this.progress,
+    required this.total,
+  });
+  final List<QuizCategory> cats;
+  final Map<String, int> answeredByCat;
+  final Map<String, int> totalByCat;
+  final int readiness;
+  final ProgressData progress;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <GanttRow>[
+      for (var i = 0; i < cats.length; i++)
+        GanttRow(
+          start: i * 0.14,
+          end: math.min(0.97, 0.55 + i * 0.14),
+          progress: (totalByCat[cats[i].id] ?? 0) == 0
+              ? 0
+              : (answeredByCat[cats[i].id] ?? 0) /
+                  (totalByCat[cats[i].id] ?? 1),
+          color: AppColors.accentFor(cats[i].id) == AppColors.amberDeep
+              ? AppColors.amber
+              : Color.lerp(
+                  AppColors.accentFor(cats[i].id),
+                  Colors.white,
+                  0.25,
+                )!,
+        ),
+    ];
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.indigoDeep, AppColors.indigo, AppColors.violet],
+        ),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.tr('boardTimeline'),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              Text(
+                context.tr('homeReadiness'),
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.85),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '$readiness%',
+                style: const TextStyle(
+                  color: AppColors.amber,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          for (var i = 0; i < cats.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Row(
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: rows[i].color,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Text(
+                    context.cat(cats[i].id, cats[i].title),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${answeredByCat[cats[i].id] ?? 0}/${totalByCat[cats[i].id] ?? 0}',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 8),
+          GanttChart(
+            rows: rows,
+            today: total == 0
+                ? 0.04
+                : (0.04 + 0.9 * progress.answeredCount / total)
+                    .clamp(0.04, 0.96),
+            height: 118,
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Container(width: 14, height: 3, color: AppColors.amber),
+              const SizedBox(width: 6),
+              Text(
+                context.tr('boardToday'),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const Spacer(),
+              const Icon(Icons.diamond, size: 16, color: AppColors.amber),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  context.tr('boardMilestone'),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          _PassChance(progress: progress, total: total),
+        ],
+      ),
+    );
+  }
+}
+
+/// Weakest work package, flagged like a task at risk on the board.
 class _WeakestCard extends ConsumerWidget {
-  const _WeakestCard({required this.icons});
-  final Map<String, IconData> icons;
+  const _WeakestCard();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -220,20 +411,10 @@ class _WeakestCard extends ConsumerWidget {
     final questions =
         ref.watch(categoryQuestionsProvider(weak)).value ?? const <Question>[];
 
-    return Card(
-      child: ListTile(
-        leading: Icon(
-          Icons.trending_down,
-          color: Theme.of(context).colorScheme.error,
-        ),
-        title: Text(context.tr('weakestTitle')),
-        subtitle: Text(
-          '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}',
-        ),
-        trailing: Icon(
-          icons[cat?.icon ?? 'school'] ?? Icons.school,
-          color: Theme.of(context).colorScheme.primary,
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TaskCard(
+        accent: Theme.of(context).colorScheme.error,
         onTap: questions.isEmpty
             ? null
             : () {
@@ -242,12 +423,44 @@ class _WeakestCard extends ConsumerWidget {
                   '/quiz',
                   extra: QuizConfig(
                     title: title,
-                    questions: List.of(ref.read(freeTierGateProvider)?.unlockedOnly(questions) ?? questions)..shuffle(),
+                    questions: List.of(
+                      ref.read(freeTierGateProvider)?.unlockedOnly(questions) ??
+                          questions,
+                    )..shuffle(),
                     mode: QuizMode.practice,
                     categoryId: weak,
                   ),
                 );
               },
+        child: Row(
+          children: [
+            Icon(
+              Icons.warning_amber,
+              color: Theme.of(context).colorScheme.error,
+              size: 28,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr('weakestTitle'),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  Text(
+                    '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}',
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
       ),
     );
   }
@@ -257,37 +470,39 @@ class _QuickAction extends StatelessWidget {
   const _QuickAction({
     required this.icon,
     required this.label,
+    required this.accent,
     required this.onTap,
   });
   final IconData icon;
   final String label;
+  final Color accent;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-          child: Column(
-            children: [
-              Icon(icon, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ],
+    return TaskCard(
+      accent: accent,
+      onTap: onTap,
+      child: Column(
+        children: [
+          Icon(icon, color: accent, size: 28),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
+/// One work package as a kanban task card: side stripe in the package
+/// colour, status chips (open/locked), mini Gantt bar of progress.
 class _CategoryTile extends ConsumerWidget {
   const _CategoryTile({required this.category, required this.icons});
   final QuizCategory category;
@@ -306,78 +521,100 @@ class _CategoryTile extends ConsumerWidget {
     final free = gate?.unlockedCount(category.id) ?? questions.length;
     final locked = gate?.lockedCount(category.id) ?? 0;
     final empty = questions.isEmpty;
-    final allSample = questions.isNotEmpty && questions.every((q) => q.sample);
+    final accent = AppColors.accentFor(category.id);
 
-    return Card(
-      child: ListTile(
-        leading: Icon(
-          icons[category.icon] ?? Icons.school,
-          color: empty
-              ? Theme.of(context).disabledColor
-              : Theme.of(context).colorScheme.primary,
-        ),
-        title: Row(
-          children: [
-            Flexible(child: Text(context.cat(category.id, category.title))),
-            if (allSample) ...[
-              const SizedBox(width: 6),
-              Chip(
-                label: Text(context.tr('sampleTag')),
-                visualDensity: VisualDensity.compact,
-              ),
-            ],
-          ],
-        ),
-        subtitle: Text(
-          empty
-              ? context.tr('comingSoon')
-              : context.tr('questionsCount', {'n': '${questions.length}'}) +
-                    (answered > 0
-                        ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
-                        : '') +
-                    (!pro && locked > 0
-                        ? '\n${context.tr('freeLockedCounts', {'free': '$free', 'locked': '$locked'})}'
-                        : ''),
-        ),
-        trailing: empty
-            ? null
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (!pro && locked > 0)
-                    IconButton(
-                      icon: const Icon(Icons.lock_outline),
-                      tooltip: context.tr('lockedCount', {'locked': '$locked'}),
-                      onPressed: () => showLockedSheet(context, domainId: category.id),
-                    ),
-                  _AccuracyBadge(questions: questions, progress: progress),
-                ],
-              ),
-        onTap: empty
-            ? () => ScaffoldMessenger.of(context).showSnackBar(
+    return TaskCard(
+      accent: accent,
+      progress: empty ? null : answered / questions.length,
+      onTap: empty
+          ? () => ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(context.tr('emptyCategoryBody'))),
               )
-            : () {
-                ref
-                    .read(progressProvider.notifier)
-                    .setLastCategory(category.id);
-                context.push(
-                  '/quiz',
-                  extra: QuizConfig(
-                    title: context.cat(category.id, category.title),
-                    questions: List.of(gate?.unlockedOnly(questions) ?? questions)..shuffle(),
-                    mode: QuizMode.practice,
-                    categoryId: category.id,
+          : () {
+              ref.read(progressProvider.notifier).setLastCategory(category.id);
+              context.push(
+                '/quiz',
+                extra: QuizConfig(
+                  title: context.cat(category.id, category.title),
+                  questions:
+                      List.of(gate?.unlockedOnly(questions) ?? questions)
+                        ..shuffle(),
+                  mode: QuizMode.practice,
+                  categoryId: category.id,
+                ),
+              );
+            },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(
+                  icons[category.icon] ?? Icons.assignment_outlined,
+                  color: accent,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  context.cat(category.id, category.title),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              _AccuracyBadge(questions: questions, progress: progress),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            empty
+                ? context.tr('comingSoon')
+                : context.tr('questionsCount', {'n': '${questions.length}'}) +
+                    (answered > 0
+                        ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
+                        : ''),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          if (!empty && !pro && locked > 0) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatusChip(
+                  label: '${context.tr('taskOpen')}: $free',
+                  color: AppColors.indigo,
+                  icon: Icons.lock_open,
+                ),
+                InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: () => showLockedSheet(context, domainId: category.id),
+                  child: StatusChip(
+                    label: '${context.tr('taskLocked')}: $locked',
+                    color: AppColors.amberDeep,
+                    icon: Icons.lock_outline,
                   ),
-                );
-              },
+                ),
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }
 }
 
-/// Estimated chance of passing: logistic on accuracy around the 80% pass
-/// mark, scaled by how much of the bank was covered. Shown as an estimate.
+/// Estimated chance of passing: logistic on accuracy around the pass
+/// mark, scaled by coverage. Shown as an estimate, on the board panel.
 class _PassChance extends StatelessWidget {
   const _PassChance({required this.progress, required this.total});
   final ProgressData progress;
@@ -385,11 +622,9 @@ class _PassChance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final style = TextStyle(color: Colors.white.withValues(alpha: 0.9));
     if (progress.answeredCount < 20 || total == 0) {
-      return Text(
-        context.tr('homePassChanceNeed'),
-        style: Theme.of(context).textTheme.bodyMedium,
-      );
+      return Text(context.tr('homePassChanceNeed'), style: style);
     }
     final acc = progress.accuracy;
     final p = 1 / (1 + math.exp(-(acc - AppConfig.passScore) * 12));
@@ -403,24 +638,27 @@ class _PassChance extends StatelessWidget {
             Expanded(
               child: Text(
                 context.tr('homePassChance'),
-                style: Theme.of(context).textTheme.titleSmall,
+                style: style.copyWith(fontWeight: FontWeight.w700),
               ),
             ),
-            Text('$pct%', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              '$pct%',
+              style: const TextStyle(
+                color: AppColors.amber,
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 2),
-        Text(
-          context.tr('homePassChanceNote'),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+        Text(context.tr('homePassChanceNote'), style: style),
       ],
     );
   }
 }
 
-/// Per-category accuracy chip: icon + percent, so colour is never the only
-/// signal. Hidden until at least one question was answered.
+/// Per-package accuracy chip: icon + percent, so colour is never the
+/// only signal. Hidden until at least one question was answered.
 class _AccuracyBadge extends StatelessWidget {
   const _AccuracyBadge({required this.questions, required this.progress});
   final List<Question> questions;
@@ -463,9 +701,8 @@ class _AccuracyBadge extends StatelessWidget {
   }
 }
 
-
-/// Rewarded entry on Home, visible before the free quota ends: watch an
-/// ad, unlock 10 more questions in a category (the locked sheet picks).
+/// Rewarded entry on the board, visible before the free quota ends:
+/// watch an ad, unlock 10 more questions in a work package.
 class _RewardedCard extends ConsumerWidget {
   const _RewardedCard();
 
@@ -474,29 +711,48 @@ class _RewardedCard extends ConsumerWidget {
     if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final gate = ref.watch(freeTierGateProvider);
-    final lockedCat = cats
-        .where((c) => (gate?.lockedCount(c.id) ?? 0) > 0)
-        .firstOrNull;
+    final lockedCat =
+        cats.where((c) => (gate?.lockedCount(c.id) ?? 0) > 0).firstOrNull;
     if (lockedCat == null) return const SizedBox.shrink();
-    return Card(
-      child: ListTile(
-        leading: Icon(
-          Icons.ondemand_video_outlined,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        title: Text(
-          context.tr('watchAdUnlock', {
-            'n': '${AppConfig.rewardedUnlockCount}',
-          }),
-        ),
-        subtitle: Text(
-          context.tr('freeLockedCounts', {
-            'free': '${gate?.unlockedCount(lockedCat.id) ?? 0}',
-            'locked': '${gate?.lockedCount(lockedCat.id) ?? 0}',
-          }),
-        ),
-        trailing: const Icon(Icons.chevron_right),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TaskCard(
+        accent: AppColors.amber,
         onTap: () => showLockedSheet(context, domainId: lockedCat.id),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.ondemand_video_outlined,
+              color: AppColors.amberDeep,
+              size: 30,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr('watchAdUnlock', {
+                      'n': '${AppConfig.rewardedUnlockCount}',
+                    }),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  Text(
+                    context.tr('freeLockedCounts', {
+                      'free': '${gate?.unlockedCount(lockedCat.id) ?? 0}',
+                      'locked': '${gate?.lockedCount(lockedCat.id) ?? 0}',
+                    }),
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
       ),
     );
   }
