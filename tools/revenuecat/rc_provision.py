@@ -145,6 +145,19 @@ def dump_state(tag):
 
 if MODE != "apply":
     dump_state("INSPECT")
+    # Probe whether API v2 exposes public SDK keys (field names only,
+    # never values) so RC_ANDROID_KEY/RC_IOS_KEY can be wired by CI.
+    for a in list_all(f"/projects/{PID}/apps"):
+        if a.get("type") == "test_store":
+            continue
+        st, d = call("GET", f"/projects/{PID}/apps/{a['id']}")
+        print("APP_DETAIL", a.get("type"), st, sorted(d.keys()))
+        for suffix in ("public_api_keys", "api_keys"):
+            st, d = call("GET", f"/projects/{PID}/apps/{a['id']}/{suffix}")
+            items = d.get("items", []) if isinstance(d, dict) else []
+            print("APP_KEYS_PROBE", a.get("type"), suffix, st,
+                  "items", len(items),
+                  [sorted(i.keys()) for i in items[:1]])
     sys.exit(0)
 
 # Store credentials from CI secrets (flags only in output)
