@@ -53,11 +53,11 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
             ad.dispose();
             // No-fill is transient: retry a few times instead of leaving
             // the session bannerless (emulator proof hit exactly this).
-            if (mounted && _retries < 5) {
+            if (mounted && _retries < 20) {
               _retries++;
               _requested = false;
               Future.delayed(
-                  Duration(seconds: 10 * _retries), () {
+                  Duration(seconds: _retries >= 6 ? 60 : 10 * _retries), () {
                 if (mounted) _load();
               });
             }

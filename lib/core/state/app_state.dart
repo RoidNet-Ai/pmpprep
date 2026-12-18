@@ -267,9 +267,9 @@ class ProgressNotifier extends Notifier<ProgressData> {
   @override
   ProgressData build() {
     final prefs = ref.watch(prefsProvider);
-    final raw = prefs.getString(_key);
-    if (raw == null) return const ProgressData();
     try {
+      final raw = prefs.getString(_key);
+      if (raw == null) return const ProgressData();
       final j = jsonDecode(raw) as Map<String, dynamic>;
       Map<String, int> mapOf(String k) =>
           ((j[k] as Map<String, dynamic>?) ?? {}).map(
@@ -300,7 +300,10 @@ class ProgressNotifier extends Notifier<ProgressData> {
         welcomeShown: j['welcomeShown'] as bool? ?? false,
         rewardedUnlocks: mapOf('rewardedUnlocks'),
       );
-    } on Exception {
+    } catch (_) {
+      // Any corrupt or mistyped stored value (TypeError included, which
+      // 'on Exception' misses) falls back to a fresh state instead of
+      // crashing every launch after the first.
       return const ProgressData();
     }
   }
