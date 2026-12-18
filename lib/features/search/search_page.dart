@@ -81,6 +81,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     child: ListTile(
                       title: Text(
                         q.question,
+                        textDirection: TextDirection.ltr,
+                        textAlign: TextAlign.left,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
