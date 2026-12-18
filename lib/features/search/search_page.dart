@@ -40,15 +40,39 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: colors.outline),
+    );
     return Scaffold(
       appBar: AppBar(
-        title: TextField(
-          autofocus: true,
-          decoration: InputDecoration(
-            hintText: context.tr('searchHint'),
-            border: InputBorder.none,
+        toolbarHeight: 64,
+        title: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: TextField(
+              autofocus: true,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: context.tr('searchHint'),
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: colors.surfaceContainerLow,
+                isDense: true,
+                contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                  12,
+                  9,
+                  16,
+                  9,
+                ),
+                border: border,
+                enabledBorder: border,
+              ),
+              onChanged: _run,
+            ),
           ),
-          onChanged: _run,
         ),
       ),
       body: _searching
@@ -81,6 +105,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     child: ListTile(
                       title: Text(
                         q.question,
+                        textDirection: TextDirection.ltr,
+                        textAlign: TextAlign.left,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),

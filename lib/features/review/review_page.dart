@@ -98,6 +98,8 @@ class _QuestionList extends ConsumerWidget {
             child: ListTile(
               title: Text(
                 q.question,
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.left,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
