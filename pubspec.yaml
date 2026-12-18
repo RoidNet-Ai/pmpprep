@@ -38,7 +38,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/questions/
+    - assets/fonts/NOTICE.txt
+    - assets/fonts/Almarai-OFL.txt
+    - assets/fonts/BalooBhaijaan2-OFL.txt
     - assets/questions/i18n/
+    - assets/fonts/NOTICE.txt
+    - assets/fonts/Almarai-OFL.txt
+    - assets/fonts/BalooBhaijaan2-OFL.txt
 
 flutter_launcher_icons:
   android: true
@@ -47,3 +53,20 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   adaptive_icon_background: "#1E1B4B"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  fonts:
+    # The app shipped no font at all, so every Arabic string drew in the
+    # platform default, which has no Arabic on many devices. Almarai is the
+    # fleet's Arabic family and Baloo Bhaijaan 2 the fallback that carries the
+    # Turkish letters and the maths symbols Almarai has no glyph for.
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-400.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-700.ttf
+          weight: 700

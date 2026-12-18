@@ -74,6 +74,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: 'Almarai',
+      fontFamilyFallback: const ['BalooBhaijaan2'],
       // Task-card shape: medium corners and a visible outline, like a
       // card pinned on a board — not the soft 16px generic tile.
       cardTheme: CardThemeData(
