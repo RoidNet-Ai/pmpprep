@@ -4,8 +4,11 @@ on:
     inputs:
       mode:
         type: choice
-        options: [inspect, apply]
+        options: [inspect, apply, keys]
         default: inspect
+      gh_public_key:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -14,6 +17,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: pip install --quiet pynacl
       - name: Provision RevenueCat project/apps/products/entitlement/offerings
         env:
           REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
@@ -26,4 +30,5 @@ jobs:
           ASC_SUBSCRIPTION_ISSUER_ID: ${{ secrets.ASC_SUBSCRIPTION_ISSUER_ID }}
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+          GH_SECRETS_PUBLIC_KEY: ${{ inputs.gh_public_key }}
         run: python3 tools/revenuecat/rc_provision.py "${{ inputs.mode }}"
