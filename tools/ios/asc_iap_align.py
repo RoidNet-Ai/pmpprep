@@ -193,6 +193,7 @@ def main():
         detail = d.get('data') or {}
         attrs = detail.get('attributes') or {}
         live_notes = (attrs.get('notes') or '').strip()
+        print('LIVE_NOTES_BEGIN'); print(live_notes); print('LIVE_NOTES_END')
         print('REVIEW_DETAIL id=', detail.get('id'),
               'notes_chars=', len(live_notes),
               'notes_match_file=', live_notes == notes,
