@@ -32,11 +32,22 @@ Future<void> main() async {
   // Debug builds can be launched with intent extras for emulator screenshots.
   await applyShotExtras(prefs);
 
-  // Smart review prompt: on the 2nd open, 3 seconds after launch.
-  final opens = (prefs.getInt('open_count') ?? 0) + 1;
-  await prefs.setInt('open_count', opens);
+  // Launch count, guarded: a stored value of the wrong type must never
+  // stop the app opening (second-launch failure reported 2026-12-18).
+  var opens = 1;
+  try {
+    opens = (prefs.getInt('open_count') ?? 0) + 1;
+    await prefs.setInt('open_count', opens);
+  } catch (_) {
+    opens = 1;
+  }
+  debugPrint('Launch: open=$opens');
+
+  // Smart review prompt: on the 2nd open, well after the first frame and
+  // after any cold-start app-open ad, so the two never stack or fight.
+  // Best effort only; it can never block or crash a launch.
   if (opens == 2) {
-    Future.delayed(const Duration(seconds: 3), () async {
+    Future.delayed(const Duration(seconds: 20), () async {
       try {
         final r = InAppReview.instance;
         if (await r.isAvailable()) await r.requestReview();
@@ -46,14 +57,14 @@ Future<void> main() async {
     });
   }
 
-  // Re-apply the opt-in study reminder (follows time-zone changes). Best effort.
-  try {
-    await Reminders.refresh(prefs);
-  } catch (_) {}
-
-  // Consent and the ads SDK run beside the first frame, never in front of it.
-  // start() awaits every step and does not throw: a build that cannot
-  // initialise ads runs with them off instead of taking the app down.
+  // Nothing below may stand in front of the first frame. The reminder
+  // refresh and the ads SDK run beside the UI: a hang or failure in
+  // either leaves a working app, never a black second launch.
+  unawaited(() async {
+    try {
+      await Reminders.refresh(prefs).timeout(const Duration(seconds: 10));
+    } catch (_) {}
+  }());
   if (AppConfig.adsEnabled) {
     unawaited(AdsInit.start());
     FullScreenAds.start();

@@ -20,10 +20,22 @@ class Reminders {
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS);
 
-  static bool isOn(SharedPreferences p) => p.getBool(_kOn) ?? false;
+  static bool isOn(SharedPreferences p) {
+    try {
+      return p.getBool(_kOn) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Minutes after midnight, local time. Default 19:00.
-  static int minutes(SharedPreferences p) => p.getInt(_kMinutes) ?? 19 * 60;
+  static int minutes(SharedPreferences p) {
+    try {
+      return p.getInt(_kMinutes) ?? 19 * 60;
+    } catch (_) {
+      return 19 * 60;
+    }
+  }
 
   static Future<void> _init() async {
     if (_ready) return;

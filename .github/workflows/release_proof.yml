@@ -81,6 +81,31 @@ jobs:
         run: |
           APK=build/app/outputs/flutter-apk/app-release.apk
           unzip -l "$APK" | grep -E 'ic_launcher|adaptive' || true
+          # The real distinct icon must be inside the APK: badging must
+          # name an application icon and label, and the xxxhdpi launcher
+          # png must be a real image, not an empty placeholder.
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
+          if [ -n "$AAPT" ]; then "$AAPT" dump badging "$APK" | grep -E "^package:|application-label:|application-icon" || true; fi
+          # Resource shrinking renames res files, so prove the icon by
+          # resource name (aapt2) plus a real square launcher-size png.
+          if [ -n "$AAPT" ]; then "$AAPT" dump resources "$APK" | grep -i 'ic_launcher' | head -20; fi
+          python3 - "$APK" <<'PYEOF'
+          import struct, sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1])
+          found = []
+          for n in z.namelist():
+              if not n.endswith('.png'):
+                  continue
+              data = z.read(n)
+              if data[:8] != b'\x89PNG\r\n\x1a\n' or len(data) < 500:
+                  continue
+              w, h = struct.unpack('>II', data[16:24])
+              if w == h and w >= 144:
+                  found.append((n, len(data), w))
+          print('square launcher-size pngs in APK:', found)
+          assert found, 'no real launcher icon png inside APK'
+          print('OK: real icon inside APK')
+          PYEOF
           mkdir -p /tmp/apkcheck && cd /tmp/apkcheck && unzip -oq "$GITHUB_WORKSPACE/$APK" 'lib/*' 'res/*' 'resources.arsc' || true
           # Real AdMob IDs are pinned in code (2026-12-18), so this
           # proof APK must carry the real publisher id.

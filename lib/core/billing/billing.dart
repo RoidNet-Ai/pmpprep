@@ -40,10 +40,9 @@ class BillingConfig {
   static const String lifetime = 'pro_lifetime';
 
   /// Discount plans, shown only on the offer that follows closing the
-  /// first paywall: pro_yearly_discount ($44.99, was $59.99) and
-  /// pro_lifetime_discount ($74.99, was $99.99), in the RevenueCat
-  /// 'welcome' (and 'discount') offering. Prices per
-  /// docs/store/competitor-study.md.
+  /// first paywall. Real store products created 2026-12-16:
+  /// pro_yearly_discount ($44.99, was $59.99) and pro_lifetime_discount
+  /// ($64.99, was $89.99), in the RevenueCat 'welcome' offering.
   static const String discountYearly = 'pro_yearly_discount';
   static const String discountLifetime = 'pro_lifetime_discount';
 
@@ -126,7 +125,13 @@ class BillingNotifier extends Notifier<BillingState> {
   BillingState build() {
     final prefs = ref.watch(prefsProvider);
     Future.microtask(_init);
-    return BillingState(pro: prefs.getBool(_proKey) ?? false);
+    var cachedPro = false;
+    try {
+      cachedPro = prefs.getBool(_proKey) ?? false;
+    } catch (_) {
+      cachedPro = false;
+    }
+    return BillingState(pro: cachedPro);
   }
 
   StoreGateway get _store => ref.read(storeGatewayProvider);
@@ -221,4 +226,3 @@ final storeGatewayProvider =
 
 final billingProvider =
     NotifierProvider<BillingNotifier, BillingState>(BillingNotifier.new);
-
