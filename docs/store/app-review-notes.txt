@@ -64,9 +64,9 @@ In-app purchases in this version:
 - com.roidnet.pmpprep.pro_weekly - auto-renewing subscription.
 - com.roidnet.pmpprep.pro_monthly - auto-renewing subscription.
 - com.roidnet.pmpprep.pro_yearly - auto-renewing subscription.
-- com.roidnet.pmpprep.pro_yearly_discount - discounted yearly
+- com.roidnet.pmpprep.pro_yearly_discount_offer - discounted yearly
   subscription, shown only after the first paywall is closed.
 - com.roidnet.pmpprep.pro_lifetime - non-consumable, Pro forever.
-- com.roidnet.pmpprep.pro_lifetime_discount - discounted lifetime
+- com.roidnet.pmpprep.pro_lifetime_discount_offer - discounted lifetime
   non-consumable, shown only on that discount offer.
 Prices are shown in the app from the store before purchase.
