@@ -155,8 +155,7 @@ jobs:
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
-          ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
-        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID"
+        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"
 
 
       # --- Build APKs ---
@@ -165,8 +164,7 @@ jobs:
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
-          ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID"
+        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"
 
 
       # --- Create GitHub Release ---

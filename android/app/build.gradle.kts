@@ -13,9 +13,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 // Use the same resolved ID for the release manifest and its build guard.
+// Pinned real pmpprep ID is the fallback; ADMOB_APP_ID_ANDROID may override.
 val releaseAdmobAppId = providers.environmentVariable("ADMOB_APP_ID_ANDROID")
-    .map { it.trim() }
-    .orElse("")
+    .map { it.trim().ifEmpty { "ca-app-pub-1953373847953177~1231133561" } }
+    .orElse("ca-app-pub-1953373847953177~1231133561")
 
 android {
     namespace = "com.roidnet.pmpprep"
@@ -33,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-1953373847953177~1231133561"
         applicationId = "com.roidnet.pmpprep"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -60,14 +61,12 @@ android {
 
     buildTypes {
         debug {
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-1953373847953177~1231133561"
         }
         release {
-            // Test APKs (assembleRelease) may carry Google's test app id
-            // while the real AdMob app does not exist yet; the store
-            // bundle gate below still refuses anything but a real id.
-            manifestPlaceholders["admobAppId"] =
-                releaseAdmobAppId.get().ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
+            // Pinned real ID (env may override); the store bundle gate
+            // below still refuses anything but a real id.
+            manifestPlaceholders["admobAppId"] = releaseAdmobAppId.get()
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -93,7 +92,7 @@ val requireAdmobAppIdForRelease by tasks.registering {
             id.startsWith("ca-app-pub-3940256099942544~")
         ) {
             throw GradleException(
-                "Release build requires a real AdMob app ID via ADMOB_APP_ID_ANDROID."
+                "Release build requires a real AdMob app ID (pinned fallback or ADMOB_APP_ID_ANDROID)."
             )
         }
     }

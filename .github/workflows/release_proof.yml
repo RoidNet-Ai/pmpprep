@@ -82,10 +82,9 @@ jobs:
           APK=build/app/outputs/flutter-apk/app-release.apk
           unzip -l "$APK" | grep -E 'ic_launcher|adaptive' || true
           mkdir -p /tmp/apkcheck && cd /tmp/apkcheck && unzip -oq "$GITHUB_WORKSPACE/$APK" 'lib/*' 'res/*' 'resources.arsc' || true
-          # Until the AdMob app exists (API creation permission-denied,
-          # verified 2026-12-17) the owner test APK carries Google test
-          # unit ids so every format renders; bundleRelease refuses them.
-          if grep -rqa 'ca-app-pub-1953373847953177' /tmp/apkcheck; then echo "OK: real publisher id present"; else echo "::warning::test ad ids in this APK (no AdMob app yet)"; fi
+          # Real AdMob IDs are pinned in code (2026-12-18), so this
+          # proof APK must carry the real publisher id.
+          if grep -rqa 'ca-app-pub-1953373847953177' /tmp/apkcheck; then echo "OK: real publisher id present"; else echo "::error::real publisher id missing from APK"; exit 1; fi
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -127,4 +126,4 @@ jobs:
           pip install --quiet telethon
           SEND_PATH="pmpprep-v${{ inputs.version_name }}+${{ inputs.version_code }}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$SEND_PATH"
-          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 pmpprep v${{ inputs.version_name }}+${{ inputs.version_code }} — 2000 سؤال، 400 مجاني، محاكاة 180، هوية لوحة مشروع جديدة (كانبان + خط زمني Gantt + أيقونة مسار)، كل الإعلانات (تجريبية لين ينشأ AdMob)، نافذة شراء + خصم. جرّبها."
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 pmpprep v${{ inputs.version_name }}+${{ inputs.version_code }} — 2000 سؤال، 400 مجاني، محاكاة 180، هوية لوحة مشروع جديدة (كانبان + خط زمني Gantt + أيقونة مسار)، كل الإعلانات الحقيقية (AdMob مثبّت)، نافذة شراء + خصم. جرّبها."
