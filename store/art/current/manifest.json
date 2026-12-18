@@ -1,0 +1,1010 @@
+[
+  {
+    "path": "store/art/current/phone/en/01_home.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "2,000 questions. 400 free."
+  },
+  {
+    "path": "store/art/current/phone/en/02_quiz.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "See why an answer works"
+  },
+  {
+    "path": "store/art/current/phone/en/03_exam.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "180-question mock exam"
+  },
+  {
+    "path": "store/art/current/phone/en/04_practice.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Practise 4 domains"
+  },
+  {
+    "path": "store/art/current/phone/en/05_weak.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Find your weakest area"
+  },
+  {
+    "path": "store/art/current/phone/en/06_stats.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "See progress by domain"
+  },
+  {
+    "path": "store/art/current/phone/en/07_search.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Find questions quickly"
+  },
+  {
+    "path": "store/art/current/phone/en/08_daily.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Set your daily study goal"
+  },
+  {
+    "path": "store/art/current/phone/en/09_dark.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Study in dark mode"
+  },
+  {
+    "path": "store/art/current/phone/en/10_bookmarks.png",
+    "locale": "en",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Keep key questions handy"
+  },
+  {
+    "path": "store/art/current/small/en/01_home.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "2,000 questions. 400 free."
+  },
+  {
+    "path": "store/art/current/small/en/02_quiz.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "See why an answer works"
+  },
+  {
+    "path": "store/art/current/small/en/03_exam.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "180-question mock exam"
+  },
+  {
+    "path": "store/art/current/small/en/04_practice.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Practise 4 domains"
+  },
+  {
+    "path": "store/art/current/small/en/05_weak.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Find your weakest area"
+  },
+  {
+    "path": "store/art/current/small/en/06_stats.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "See progress by domain"
+  },
+  {
+    "path": "store/art/current/small/en/07_search.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Find questions quickly"
+  },
+  {
+    "path": "store/art/current/small/en/08_daily.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Set your daily study goal"
+  },
+  {
+    "path": "store/art/current/small/en/09_dark.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Study in dark mode"
+  },
+  {
+    "path": "store/art/current/small/en/10_bookmarks.png",
+    "locale": "en",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Keep key questions handy"
+  },
+  {
+    "path": "store/art/current/tablet/en/01_home.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "2,000 questions. 400 free."
+  },
+  {
+    "path": "store/art/current/tablet/en/02_quiz.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "See why an answer works"
+  },
+  {
+    "path": "store/art/current/tablet/en/03_exam.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "180-question mock exam"
+  },
+  {
+    "path": "store/art/current/tablet/en/04_practice.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Practise 4 domains"
+  },
+  {
+    "path": "store/art/current/tablet/en/05_weak.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Find your weakest area"
+  },
+  {
+    "path": "store/art/current/tablet/en/06_stats.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "See progress by domain"
+  },
+  {
+    "path": "store/art/current/tablet/en/07_search.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Find questions quickly"
+  },
+  {
+    "path": "store/art/current/tablet/en/08_daily.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Set your daily study goal"
+  },
+  {
+    "path": "store/art/current/tablet/en/09_dark.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Study in dark mode"
+  },
+  {
+    "path": "store/art/current/tablet/en/10_bookmarks.png",
+    "locale": "en",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Keep key questions handy"
+  },
+  {
+    "path": "store/art/current/play/en/01_home.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "2,000 questions. 400 free."
+  },
+  {
+    "path": "store/art/current/play/en/02_quiz.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "See why an answer works"
+  },
+  {
+    "path": "store/art/current/play/en/03_exam.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "180-question mock exam"
+  },
+  {
+    "path": "store/art/current/play/en/04_practice.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Practise 4 domains"
+  },
+  {
+    "path": "store/art/current/play/en/05_weak.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Find your weakest area"
+  },
+  {
+    "path": "store/art/current/play/en/06_stats.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "See progress by domain"
+  },
+  {
+    "path": "store/art/current/play/en/07_search.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Find questions quickly"
+  },
+  {
+    "path": "store/art/current/play/en/08_daily.png",
+    "locale": "en",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Set your daily study goal"
+  },
+  {
+    "path": "store/art/current/play/en/feature.png",
+    "locale": "en",
+    "format": "feature",
+    "width": 1024,
+    "height": 500,
+    "alt": "2,000 practice questions. 400 free · 180-question mock exam"
+  },
+  {
+    "path": "store/art/current/promotional/en/header.png",
+    "locale": "en",
+    "format": "header",
+    "width": 3840,
+    "height": 1646,
+    "alt": "2,000 practice questions. 400 free · 180-question mock exam"
+  },
+  {
+    "path": "store/art/current/promotional/en/search.png",
+    "locale": "en",
+    "format": "search",
+    "width": 3840,
+    "height": 2560,
+    "alt": "2,000 practice questions. 400 free · 180-question mock exam"
+  },
+  {
+    "path": "store/art/current/play/en/icon.png",
+    "locale": "en",
+    "format": "icon",
+    "width": 512,
+    "height": 512,
+    "alt": "PMP Board"
+  },
+  {
+    "path": "store/art/current/phone/ar/01_home.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "2000 سؤال، منها 400 مجاني"
+  },
+  {
+    "path": "store/art/current/phone/ar/02_quiz.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "افهم سبب الإجابة"
+  },
+  {
+    "path": "store/art/current/phone/ar/03_exam.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "اختبار تجريبي من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/phone/ar/04_practice.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "تدرّب في 4 مجالات"
+  },
+  {
+    "path": "store/art/current/phone/ar/05_weak.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "اعرف أضعف مجال لديك"
+  },
+  {
+    "path": "store/art/current/phone/ar/06_stats.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "تابع تقدّمك في كل مجال"
+  },
+  {
+    "path": "store/art/current/phone/ar/07_search.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "ابحث عن الأسئلة بسرعة"
+  },
+  {
+    "path": "store/art/current/phone/ar/08_daily.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "حدّد هدفك الدراسي اليومي"
+  },
+  {
+    "path": "store/art/current/phone/ar/09_dark.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "ذاكر بالوضع الداكن"
+  },
+  {
+    "path": "store/art/current/phone/ar/10_bookmarks.png",
+    "locale": "ar",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "راجع أسئلة الامتحان المحفوظة"
+  },
+  {
+    "path": "store/art/current/small/ar/01_home.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "2000 سؤال، منها 400 مجاني"
+  },
+  {
+    "path": "store/art/current/small/ar/02_quiz.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "افهم سبب الإجابة"
+  },
+  {
+    "path": "store/art/current/small/ar/03_exam.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "اختبار تجريبي من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/small/ar/04_practice.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "تدرّب في 4 مجالات"
+  },
+  {
+    "path": "store/art/current/small/ar/05_weak.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "اعرف أضعف مجال لديك"
+  },
+  {
+    "path": "store/art/current/small/ar/06_stats.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "تابع تقدّمك في كل مجال"
+  },
+  {
+    "path": "store/art/current/small/ar/07_search.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "ابحث عن الأسئلة بسرعة"
+  },
+  {
+    "path": "store/art/current/small/ar/08_daily.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "حدّد هدفك الدراسي اليومي"
+  },
+  {
+    "path": "store/art/current/small/ar/09_dark.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "ذاكر بالوضع الداكن"
+  },
+  {
+    "path": "store/art/current/small/ar/10_bookmarks.png",
+    "locale": "ar",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "راجع أسئلة الامتحان المحفوظة"
+  },
+  {
+    "path": "store/art/current/tablet/ar/01_home.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "2000 سؤال، منها 400 مجاني"
+  },
+  {
+    "path": "store/art/current/tablet/ar/02_quiz.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "افهم سبب الإجابة"
+  },
+  {
+    "path": "store/art/current/tablet/ar/03_exam.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "اختبار تجريبي من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/tablet/ar/04_practice.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "تدرّب في 4 مجالات"
+  },
+  {
+    "path": "store/art/current/tablet/ar/05_weak.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "اعرف أضعف مجال لديك"
+  },
+  {
+    "path": "store/art/current/tablet/ar/06_stats.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "تابع تقدّمك في كل مجال"
+  },
+  {
+    "path": "store/art/current/tablet/ar/07_search.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "ابحث عن الأسئلة بسرعة"
+  },
+  {
+    "path": "store/art/current/tablet/ar/08_daily.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "حدّد هدفك الدراسي اليومي"
+  },
+  {
+    "path": "store/art/current/tablet/ar/09_dark.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "ذاكر بالوضع الداكن"
+  },
+  {
+    "path": "store/art/current/tablet/ar/10_bookmarks.png",
+    "locale": "ar",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "راجع أسئلة الامتحان المحفوظة"
+  },
+  {
+    "path": "store/art/current/play/ar/01_home.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "2000 سؤال، منها 400 مجاني"
+  },
+  {
+    "path": "store/art/current/play/ar/02_quiz.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "افهم سبب الإجابة"
+  },
+  {
+    "path": "store/art/current/play/ar/03_exam.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "اختبار تجريبي من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/play/ar/04_practice.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "تدرّب في 4 مجالات"
+  },
+  {
+    "path": "store/art/current/play/ar/05_weak.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "اعرف أضعف مجال لديك"
+  },
+  {
+    "path": "store/art/current/play/ar/06_stats.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "تابع تقدّمك في كل مجال"
+  },
+  {
+    "path": "store/art/current/play/ar/07_search.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "ابحث عن الأسئلة بسرعة"
+  },
+  {
+    "path": "store/art/current/play/ar/08_daily.png",
+    "locale": "ar",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "حدّد هدفك الدراسي اليومي"
+  },
+  {
+    "path": "store/art/current/play/ar/feature.png",
+    "locale": "ar",
+    "format": "feature",
+    "width": 1024,
+    "height": 500,
+    "alt": "2000 سؤال للتدريب. 400 سؤال مجاني · اختبار من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/promotional/ar/header.png",
+    "locale": "ar",
+    "format": "header",
+    "width": 3840,
+    "height": 1646,
+    "alt": "2000 سؤال للتدريب. 400 سؤال مجاني · اختبار من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/promotional/ar/search.png",
+    "locale": "ar",
+    "format": "search",
+    "width": 3840,
+    "height": 2560,
+    "alt": "2000 سؤال للتدريب. 400 سؤال مجاني · اختبار من 180 سؤالًا"
+  },
+  {
+    "path": "store/art/current/play/ar/icon.png",
+    "locale": "ar",
+    "format": "icon",
+    "width": 512,
+    "height": 512,
+    "alt": "PMP Board"
+  },
+  {
+    "path": "store/art/current/phone/es/01_home.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "2.000 preguntas, 400 gratis"
+  },
+  {
+    "path": "store/art/current/phone/es/02_quiz.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Entiende cada respuesta"
+  },
+  {
+    "path": "store/art/current/phone/es/03_exam.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/phone/es/04_practice.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Practica 4 áreas"
+  },
+  {
+    "path": "store/art/current/phone/es/05_weak.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Detecta tu área más débil"
+  },
+  {
+    "path": "store/art/current/phone/es/06_stats.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Mide tu avance por área"
+  },
+  {
+    "path": "store/art/current/phone/es/07_search.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Busca preguntas rápidamente"
+  },
+  {
+    "path": "store/art/current/phone/es/08_daily.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Define tu meta diaria"
+  },
+  {
+    "path": "store/art/current/phone/es/09_dark.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Estudia en modo oscuro"
+  },
+  {
+    "path": "store/art/current/phone/es/10_bookmarks.png",
+    "locale": "es",
+    "format": "phone",
+    "width": 1290,
+    "height": 2796,
+    "alt": "Repasa las preguntas guardadas"
+  },
+  {
+    "path": "store/art/current/small/es/01_home.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "2.000 preguntas, 400 gratis"
+  },
+  {
+    "path": "store/art/current/small/es/02_quiz.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Entiende cada respuesta"
+  },
+  {
+    "path": "store/art/current/small/es/03_exam.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/small/es/04_practice.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Practica 4 áreas"
+  },
+  {
+    "path": "store/art/current/small/es/05_weak.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Detecta tu área más débil"
+  },
+  {
+    "path": "store/art/current/small/es/06_stats.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Mide tu avance por área"
+  },
+  {
+    "path": "store/art/current/small/es/07_search.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Busca preguntas rápidamente"
+  },
+  {
+    "path": "store/art/current/small/es/08_daily.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Define tu meta diaria"
+  },
+  {
+    "path": "store/art/current/small/es/09_dark.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Estudia en modo oscuro"
+  },
+  {
+    "path": "store/art/current/small/es/10_bookmarks.png",
+    "locale": "es",
+    "format": "small",
+    "width": 1179,
+    "height": 2556,
+    "alt": "Repasa las preguntas guardadas"
+  },
+  {
+    "path": "store/art/current/tablet/es/01_home.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "2.000 preguntas, 400 gratis"
+  },
+  {
+    "path": "store/art/current/tablet/es/02_quiz.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Entiende cada respuesta"
+  },
+  {
+    "path": "store/art/current/tablet/es/03_exam.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/tablet/es/04_practice.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Practica 4 áreas"
+  },
+  {
+    "path": "store/art/current/tablet/es/05_weak.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Detecta tu área más débil"
+  },
+  {
+    "path": "store/art/current/tablet/es/06_stats.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Mide tu avance por área"
+  },
+  {
+    "path": "store/art/current/tablet/es/07_search.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Busca preguntas rápidamente"
+  },
+  {
+    "path": "store/art/current/tablet/es/08_daily.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Define tu meta diaria"
+  },
+  {
+    "path": "store/art/current/tablet/es/09_dark.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Estudia en modo oscuro"
+  },
+  {
+    "path": "store/art/current/tablet/es/10_bookmarks.png",
+    "locale": "es",
+    "format": "tablet",
+    "width": 2048,
+    "height": 2732,
+    "alt": "Repasa las preguntas guardadas"
+  },
+  {
+    "path": "store/art/current/play/es/01_home.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "2.000 preguntas, 400 gratis"
+  },
+  {
+    "path": "store/art/current/play/es/02_quiz.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Entiende cada respuesta"
+  },
+  {
+    "path": "store/art/current/play/es/03_exam.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/play/es/04_practice.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Practica 4 áreas"
+  },
+  {
+    "path": "store/art/current/play/es/05_weak.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Detecta tu área más débil"
+  },
+  {
+    "path": "store/art/current/play/es/06_stats.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Mide tu avance por área"
+  },
+  {
+    "path": "store/art/current/play/es/07_search.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Busca preguntas rápidamente"
+  },
+  {
+    "path": "store/art/current/play/es/08_daily.png",
+    "locale": "es",
+    "format": "play",
+    "width": 1080,
+    "height": 1920,
+    "alt": "Define tu meta diaria"
+  },
+  {
+    "path": "store/art/current/play/es/feature.png",
+    "locale": "es",
+    "format": "feature",
+    "width": 1024,
+    "height": 500,
+    "alt": "2.000 preguntas de práctica. 400 gratis · simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/promotional/es/header.png",
+    "locale": "es",
+    "format": "header",
+    "width": 3840,
+    "height": 1646,
+    "alt": "2.000 preguntas de práctica. 400 gratis · simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/promotional/es/search.png",
+    "locale": "es",
+    "format": "search",
+    "width": 3840,
+    "height": 2560,
+    "alt": "2.000 preguntas de práctica. 400 gratis · simulacro de 180 preguntas"
+  },
+  {
+    "path": "store/art/current/play/es/icon.png",
+    "locale": "es",
+    "format": "icon",
+    "width": 512,
+    "height": 512,
+    "alt": "PMP Board"
+  }
+]
