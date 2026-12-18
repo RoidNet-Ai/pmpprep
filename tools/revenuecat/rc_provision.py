@@ -143,6 +143,29 @@ def dump_state(tag):
                 f"{prod_by_id[i].get('store_identifier')}"
                 for i in attached if i in prod_by_id))
 
+if MODE == "keys":
+    # Print GitHub-secrets sealed-box ciphertexts of the public SDK
+    # keys (safe in logs); the caller PUTs them as repo secrets
+    # RC_ANDROID_KEY / RC_IOS_KEY. Key values never print.
+    import base64
+    from nacl import encoding, public
+    pub = public.PublicKey(os.environ["GH_SECRETS_PUBLIC_KEY"],
+                           encoding.Base64Encoder())
+    box = public.SealedBox(pub)
+    for a in list_all(f"/projects/{PID}/apps"):
+        if a.get("type") not in ("play_store", "app_store"):
+            continue
+        st, d = call("GET", f"/projects/{PID}/apps/{a['id']}/public_api_keys")
+        items = d.get("items", [])
+        prod = [i for i in items if i.get("environment") == "production"] or items
+        if not prod:
+            print("KEY_MISSING", a.get("type")); continue
+        key = prod[0]["key"]
+        label = "ANDROID" if a["type"] == "play_store" else "IOS"
+        print(f"KEY_PREFIX_{label}", key[:5], "len", len(key))
+        print(f"ENCRYPTED_{label}",
+              base64.b64encode(box.encrypt(key.encode())).decode())
+    sys.exit(0)
 if MODE != "apply":
     dump_state("INSPECT")
     # Probe whether API v2 exposes public SDK keys (field names only,
