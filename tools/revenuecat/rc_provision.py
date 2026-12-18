@@ -129,8 +129,15 @@ def dump_state(tag):
         print(" OFFERING", o.get("lookup_key"), o["id"],
               "current=", o.get("is_current"))
         for pkg2 in list_all(f"/projects/{PID}/offerings/{o['id']}/packages"):
-            attached = [x["id"] for x in list_all(
-                f"/projects/{PID}/packages/{pkg2['id']}/products")]
+            raw = list_all(f"/projects/{PID}/packages/{pkg2['id']}/products")
+            attached = []
+            for x in raw:
+                pid2 = x.get("id") or x.get("product_id") or \
+                    (x.get("product") or {}).get("id")
+                if pid2:
+                    attached.append(pid2)
+                else:
+                    print("   PKG_PRODUCT_SHAPE", sorted(x.keys()))
             print("   PKG", pkg2.get("lookup_key"), pkg2["id"], sorted(
                 f"{app_type.get(prod_by_id[i].get('app_id'))}:"
                 f"{prod_by_id[i].get('store_identifier')}"
