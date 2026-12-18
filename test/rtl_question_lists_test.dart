@@ -65,6 +65,9 @@ void main() {
     checkQuestions();
 
     await mount(const SearchPage());
+    final searchField = tester.widget<TextField>(find.byType(TextField));
+    expect(searchField.decoration!.enabledBorder, isA<OutlineInputBorder>());
+    expect(searchField.decoration!.prefixIcon, isA<Icon>());
     await tester.enterText(find.byType(TextField), 'project');
     await tester.runAsync(repository.allQuestions);
     await tester.pumpAndSettle();
