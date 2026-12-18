@@ -37,13 +37,16 @@ domain.
 
 Paid content: Pro unlocks all 2,000 questions, challenge and
 diagnostic modes, unlimited mocks, and removes all ads.
-- pro_weekly / pro_monthly / pro_yearly: auto-renewing subscriptions,
-  unlock Pro while active.
-- pro_yearly_discount: discounted yearly subscription shown after the
-  first paywall is closed.
-- pro_lifetime: one-time non-consumable, Pro forever.
-- pro_lifetime_discount: discounted lifetime shown on the discount
-  offer.
+- pro_weekly ($6.99/week) / pro_monthly ($14.99/month) / pro_yearly
+  ($59.99/year): auto-renewing subscriptions, unlock Pro while active.
+- pro_yearly_discount ($44.99/year): discounted yearly subscription
+  shown only on the offer after the first paywall is closed.
+- pro_lifetime ($99.99): one-time non-consumable, Pro forever.
+- pro_lifetime_discount ($74.99): discounted lifetime shown only on
+  that same discount offer.
+US prices above; other territories are store-localized. Every plan
+unlocks the same Pro entitlement (all 2,000 questions, unlimited
+mocks, no ads).
 Restore Purchases is on the paywall and in Settings.
 
 External services: RevenueCat (purchases/entitlement), Google AdMob
@@ -56,3 +59,4 @@ with the developer; no phone number is displayed.
 Regional differences: none in content. UI in English, Arabic (RTL) and
 Spanish; questions and explanations are in English in every locale,
 and the listings say so. Prices are localized by the store.
+
