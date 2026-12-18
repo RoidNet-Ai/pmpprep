@@ -474,11 +474,25 @@ class _ExplanationCard extends StatelessWidget {
               for (var i = 0; i < question.choices.length; i++)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    '${i == question.answerIndex ? '✓' : '✗'} '
-                    '${String.fromCharCode(65 + i)}. ${question.why[i]}',
-                    textDirection: TextDirection.ltr,
-                    style: Theme.of(context).textTheme.bodySmall,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        i == question.answerIndex ? Icons.check : Icons.close,
+                        size: 16,
+                        color: i == question.answerIndex
+                            ? AppColors.correct(context)
+                            : AppColors.wrong(context),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          '${String.fromCharCode(65 + i)}. ${question.why[i]}',
+                          textDirection: TextDirection.ltr,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
             ],

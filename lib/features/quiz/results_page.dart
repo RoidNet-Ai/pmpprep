@@ -99,14 +99,24 @@ class ResultsPage extends ConsumerWidget {
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        '✗ ${outcome.config.questions[i].choices[outcome.answers[i] ?? 0]}',
-                        style: TextStyle(color: AppColors.wrong(context)),
-                      ),
-                      Text(
-                        '✓ ${outcome.config.questions[i].choices[outcome.config.questions[i].answerIndex]}',
-                        style: TextStyle(color: AppColors.correct(context)),
-                      ),
+                      Row(
+                          children: [
+                            Icon(Icons.close, size: 18, color: AppColors.wrong(context)),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(outcome.config.questions[i].choices[outcome.answers[i] ?? 0], style: TextStyle(color: AppColors.wrong(context))),
+                            ),
+                          ],
+                        ),
+                      Row(
+                          children: [
+                            Icon(Icons.check, size: 18, color: AppColors.correct(context)),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(outcome.config.questions[i].choices[outcome.config.questions[i].answerIndex], style: TextStyle(color: AppColors.correct(context))),
+                            ),
+                          ],
+                        ),
                       const SizedBox(height: 6),
                       ExplanationText(
                         outcome.config.questions[i],
@@ -117,12 +127,29 @@ class ResultsPage extends ConsumerWidget {
                         for (var j = 0;
                             j < outcome.config.questions[i].choices.length;
                             j++)
-                          Text(
-                            '${j == outcome.config.questions[i].answerIndex ? '✓' : '✗'} '
-                            '${String.fromCharCode(65 + j)}. '
-                            '${outcome.config.questions[i].why[j]}',
-                            textDirection: TextDirection.ltr,
-                            style: Theme.of(context).textTheme.bodySmall,
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                j == outcome.config.questions[i].answerIndex
+                                    ? Icons.check
+                                    : Icons.close,
+                                size: 16,
+                                color: j ==
+                                        outcome.config.questions[i].answerIndex
+                                    ? AppColors.correct(context)
+                                    : AppColors.wrong(context),
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  '${String.fromCharCode(65 + j)}. '
+                                  '${outcome.config.questions[i].why[j]}',
+                                  textDirection: TextDirection.ltr,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ),
+                            ],
                           ),
                       const SizedBox(height: 6),
                       Text(
