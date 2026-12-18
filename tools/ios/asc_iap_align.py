@@ -14,8 +14,15 @@ WEEKLY_ID = BUNDLE + '.pro_weekly'
 MONTHLY_ID = BUNDLE + '.pro_monthly'
 YEARLY_ID = BUNDLE + '.pro_yearly'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
-YEARLY_DISC_ID = BUNDLE + '.pro_yearly_discount'
-LIFETIME_DISC_ID = BUNDLE + '.pro_lifetime_discount'
+# Canonical discount ids are burned on Apple for this app (409
+# ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE on create, not present in
+# any group/IAP list - created and deleted earlier). The _offer ids
+# still contain the code kinds pro_yearly_discount /
+# pro_lifetime_discount, so paywall contains-matching works unchanged.
+YEARLY_DISC_ID = BUNDLE + '.pro_yearly_discount_offer'
+LIFETIME_DISC_ID = BUNDLE + '.pro_lifetime_discount_offer'
+BURNED_IDS = [BUNDLE + '.pro_yearly_discount',
+              BUNDLE + '.pro_lifetime_discount']
 SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR', YEARLY_DISC_ID: 'ONE_YEAR'}
 # Pricing (docs/store/competitor-study.md 2026-12-17): one USA base
 # price point per product; Apple equalizations for all territories.
@@ -233,6 +240,13 @@ def main():
             print('VERIFY_NOTES chars=', len((attrs2.get('notes') or '').strip()),
                   'match_file=', (attrs2.get('notes') or '').strip() == notes)
 
+    for burned in BURNED_IDS:
+        s, d = call('GET', '/v1/inAppPurchasesV2',
+                    **{'filter[productId]': burned})
+        print('PROBE_IAP', burned, s, len(d.get('data', [])))
+        s, d = call('GET', '/v1/subscriptions',
+                    **{'filter[productId]': burned})
+        print('PROBE_SUB', burned, s, len(d.get('data', [])))
     groups = getall(f"/v1/apps/{app['id']}/subscriptionGroups")
     subs = {}
     for g in groups:
@@ -374,12 +388,16 @@ def main():
         if s < 300 and d.get('data'):
             av = getall(f"/v1/subscriptionAvailabilities/{d['data']['id']}/availableTerritories")
             if len(av) < len(territories):
-                s2, _ = call('PATCH', f"/v1/subscriptionAvailabilities/{d['data']['id']}", {'data': {
-                    'type': 'subscriptionAvailabilities', 'id': d['data']['id'],
+                # UPDATE is forbidden on subscriptionAvailabilities;
+                # CREATE replaces the availability resource.
+                s2, _ = call('POST', '/v1/subscriptionAvailabilities', {'data': {
+                    'type': 'subscriptionAvailabilities',
                     'attributes': {'availableInNewTerritories': True},
-                    'relationships': {'availableTerritories':
-                        {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
-                print(' ', pid, 'patch availability', len(av), '->', len(territories), s2)
+                    'relationships': {
+                        'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
+                        'availableTerritories':
+                            {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
+                print(' ', pid, 'replace availability', len(av), '->', len(territories), s2)
         if s >= 300 or not d.get('data'):
             s, d = call('POST', '/v1/subscriptionAvailabilities', {'data': {
                 'type': 'subscriptionAvailabilities',

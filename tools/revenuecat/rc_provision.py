@@ -172,6 +172,11 @@ for app in (play, ios):
             store_id = ("pro_yearly_discount:yearly-discount"
                         if suf == "pro_yearly_discount"
                         else f"{PKG}.{suf}:{suf[4:]}")
+        elif app.get("type") == "app_store" and suf.endswith("_discount"):
+            # Apple canonical discount ids are burned for pmpprep;
+            # live Apple ids carry the _offer suffix (contains-match
+            # in code still resolves the discount kinds).
+            store_id = f"{PKG}.{suf}_offer"
         else:
             store_id = f"{PKG}.{suf}"
         existing = by_key.get((app["id"], store_id))
