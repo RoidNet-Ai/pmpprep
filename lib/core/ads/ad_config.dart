@@ -2,19 +2,15 @@ import 'package:flutter/foundation.dart';
 
 /// AdMob identifiers for pmpprep.
 ///
-/// BLOCKER (verified 2026-12-17): no AdMob app exists for pmpprep yet and
-/// creating one through the AdMob API/MCP returns permission denied, so the
-/// real ids below are empty and a release build runs with ads off
-/// ([isConfigured] is false) instead of silently serving test ads. Once the
-/// owner creates the Android and iOS apps with the five units each in the
-/// AdMob console, paste the twelve ids here (or pass them as --dart-define
-/// ADMOB_* values) and every format starts serving; nothing else changes.
+/// The real pmpprep AdMob IDs are pinned below as --dart-define
+/// default values (2026-12-18), so a plain release build serves real
+/// ads with no defines; a define may still override a single ID.
 ///
-/// Until then every build falls back to Google's public test ids so the
-/// owner test APK and the emulator proof show every format actually
-/// rendering (labelled test ads, no revenue). This cannot reach a store:
-/// the Gradle gate refuses bundleRelease without a real application id,
-/// and [hasRealIds] is the check the release proof reports.
+/// The Google test fallback below is now unreachable in the release
+/// path (every default is a real ID and no workflow passes an empty
+/// ADMOB_* define); it only applies if a build explicitly passes an
+/// empty define. The Gradle gate still refuses bundleRelease with a
+/// test application id, and [hasRealIds] reports the real-ID state.
 class AdConfig {
   AdConfig._();
 
@@ -22,39 +18,57 @@ class AdConfig {
   static final String testPublisher =
       ['ca-app-pub', '3940256099942544'].join('-');
 
-  // Real ids: fill in after the AdMob console creation (see class doc).
+  // Real ids pinned as defaults (see class doc).
   static const String _androidAppId = String.fromEnvironment(
     'ADMOB_APP_ID_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177~1231133561',
   );
-  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
+  static const String _iosAppId = String.fromEnvironment(
+    'ADMOB_APP_ID_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177~8423227874',
+  );
   static const String _androidBanner = String.fromEnvironment(
     'ADMOB_BANNER_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/5964585494',
   );
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+  static const String _iosBanner = String.fromEnvironment(
+    'ADMOB_BANNER_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/2383241162',
+  );
   static const String _androidRewarded = String.fromEnvironment(
     'ADMOB_REWARDED_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/7635567848',
   );
   static const String _iosRewarded = String.fromEnvironment(
     'ADMOB_REWARDED_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/8726480201',
   );
   static const String _androidInterstitial = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/7604970222',
   );
   static const String _iosInterstitial = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/9719997678',
   );
   static const String _androidAppOpen = String.fromEnvironment(
     'ADMOB_APP_OPEN_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/2049391214',
   );
   static const String _iosAppOpen = String.fromEnvironment(
     'ADMOB_APP_OPEN_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/8757077823',
   );
   static const String _androidNative = String.fromEnvironment(
     'ADMOB_NATIVE_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/6322486177',
   );
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
+  static const String _iosNative = String.fromEnvironment(
+    'ADMOB_NATIVE_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/3799430469',
+  );
 
-  /// Google's public test ids, debug builds only.
+  /// Google's public test ids (unreachable fallback, see class doc).
   static String get _testAppId => '$testPublisher~3347511713';
   static String get _testBanner => '$testPublisher/6300978111';
   static String get _testRewarded => '$testPublisher/5224354917';
@@ -85,7 +99,7 @@ class AdConfig {
   static String get nativeUnitId =>
       _pick(isIos ? _iosNative : _androidNative, _testNative);
 
-  /// True when ads may start: real ids in release, test ids in debug.
+  /// True when ads may start (pinned real ids in release).
   static bool get isConfigured =>
       bannerUnitId.isNotEmpty &&
       rewardedUnitId.isNotEmpty &&
