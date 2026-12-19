@@ -102,7 +102,7 @@ class FullScreenAds with WidgetsBindingObserver {
   }
 
   AdRequest get _request =>
-      AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized);
+      AdRequest(nonPersonalizedAds: true);
 
   void _loadInterstitial() {
     if (!_eligible || _interstitial != null || _loadingInterstitial) return;

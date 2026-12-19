@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -121,12 +120,7 @@ class AdsInit {
   /// The ATT prompt. True only when the user authorised tracking; every
   /// other status (denied, restricted, not determined) is non-personalised.
   static Future<bool> _askTracking() async {
-    var status =
-        await AppTrackingTransparency.trackingAuthorizationStatus;
-    if (status == TrackingStatus.notDetermined) {
-      status = await AppTrackingTransparency.requestTrackingAuthorization();
-    }
-    return status == TrackingStatus.authorized;
+    // App Tracking Transparency is not requested: this app never tracks.
   }
 
   /// Consent where it is required (EEA/UK), awaited, and whether the SDK may

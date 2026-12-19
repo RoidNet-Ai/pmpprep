@@ -1,3 +1,5 @@
+import '../ads/ad_config.dart';
+
 /// Central app configuration. All app-wide values flow through here;
 /// nothing is hardcoded in widgets.
 class AppConfig {
@@ -22,7 +24,7 @@ class AppConfig {
 
   /// Free tier: full mock exams per day, drawn from the unlocked pool.
   static const int freeMocksPerDay = 1;
-  static const bool adsEnabled = true; // ids in core/ads/ad_config.dart
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true;
 
   /// Full mock: the real paper shape, 180 questions. Domain weights of
