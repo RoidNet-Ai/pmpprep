@@ -121,6 +121,7 @@ class AdsInit {
   /// other status (denied, restricted, not determined) is non-personalised.
   static Future<bool> _askTracking() async {
     // App Tracking Transparency is not requested: this app never tracks.
+    return false;
   }
 
   /// Consent where it is required (EEA/UK), awaited, and whether the SDK may
