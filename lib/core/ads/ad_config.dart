@@ -70,7 +70,6 @@ class AdConfig {
 
   /// Google's public test ids (unreachable fallback, see class doc).
   static String get _testAppId => '$testPublisher~3347511713';
-  static String get '' => '$testPublisher/6300978111';
   static String get _testRewarded => '$testPublisher/5224354917';
   static String get _testInterstitial => '$testPublisher/1033173712';
   static String get _testAppOpen => '$testPublisher/9257395921';
