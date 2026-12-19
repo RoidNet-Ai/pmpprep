@@ -70,7 +70,7 @@ class AdConfig {
 
   /// Google's public test ids (unreachable fallback, see class doc).
   static String get _testAppId => '$testPublisher~3347511713';
-  static String get _testBanner => '$testPublisher/6300978111';
+  static String get '' => '$testPublisher/6300978111';
   static String get _testRewarded => '$testPublisher/5224354917';
   static String get _testInterstitial => '$testPublisher/1033173712';
   static String get _testAppOpen => '$testPublisher/9257395921';
@@ -87,7 +87,7 @@ class AdConfig {
   static String get appId =>
       _pick(isIos ? _iosAppId : _androidAppId, _testAppId);
   static String get bannerUnitId =>
-      _pick(isIos ? _iosBanner : _androidBanner, _testBanner);
+      _pick(isIos ? _iosBanner : _androidBanner, '');
   static String get rewardedUnitId =>
       _pick(isIos ? _iosRewarded : _androidRewarded, _testRewarded);
   static String get interstitialUnitId => _pick(
