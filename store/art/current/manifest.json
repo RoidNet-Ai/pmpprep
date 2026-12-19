@@ -5,7 +5,7 @@
     "format": "phone",
     "width": 1290,
     "height": 2796,
-    "alt": "2,000 questions. 400 free."
+    "alt": "2,000 questions, 4 domains."
   },
   {
     "path": "store/art/current/phone/en/02_quiz.png",
@@ -85,7 +85,7 @@
     "format": "small",
     "width": 1179,
     "height": 2556,
-    "alt": "2,000 questions. 400 free."
+    "alt": "2,000 questions, 4 domains."
   },
   {
     "path": "store/art/current/small/en/02_quiz.png",
@@ -165,7 +165,7 @@
     "format": "tablet",
     "width": 2048,
     "height": 2732,
-    "alt": "2,000 questions. 400 free."
+    "alt": "2,000 questions, 4 domains."
   },
   {
     "path": "store/art/current/tablet/en/02_quiz.png",
@@ -245,7 +245,7 @@
     "format": "play",
     "width": 1080,
     "height": 1920,
-    "alt": "2,000 questions. 400 free."
+    "alt": "2,000 questions, 4 domains."
   },
   {
     "path": "store/art/current/play/en/02_quiz.png",
@@ -341,7 +341,7 @@
     "format": "phone",
     "width": 1290,
     "height": 2796,
-    "alt": "2000 سؤال، منها 400 مجاني"
+    "alt": "2000 سؤال في 4 مجالات"
   },
   {
     "path": "store/art/current/phone/ar/02_quiz.png",
@@ -421,7 +421,7 @@
     "format": "small",
     "width": 1179,
     "height": 2556,
-    "alt": "2000 سؤال، منها 400 مجاني"
+    "alt": "2000 سؤال في 4 مجالات"
   },
   {
     "path": "store/art/current/small/ar/02_quiz.png",
@@ -501,7 +501,7 @@
     "format": "tablet",
     "width": 2048,
     "height": 2732,
-    "alt": "2000 سؤال، منها 400 مجاني"
+    "alt": "2000 سؤال في 4 مجالات"
   },
   {
     "path": "store/art/current/tablet/ar/02_quiz.png",
@@ -581,7 +581,7 @@
     "format": "play",
     "width": 1080,
     "height": 1920,
-    "alt": "2000 سؤال، منها 400 مجاني"
+    "alt": "2000 سؤال في 4 مجالات"
   },
   {
     "path": "store/art/current/play/ar/02_quiz.png",
@@ -677,7 +677,7 @@
     "format": "phone",
     "width": 1290,
     "height": 2796,
-    "alt": "2.000 preguntas, 400 gratis"
+    "alt": "2.000 preguntas, 4 dominios."
   },
   {
     "path": "store/art/current/phone/es/02_quiz.png",
@@ -757,7 +757,7 @@
     "format": "small",
     "width": 1179,
     "height": 2556,
-    "alt": "2.000 preguntas, 400 gratis"
+    "alt": "2.000 preguntas, 4 dominios."
   },
   {
     "path": "store/art/current/small/es/02_quiz.png",
@@ -837,7 +837,7 @@
     "format": "tablet",
     "width": 2048,
     "height": 2732,
-    "alt": "2.000 preguntas, 400 gratis"
+    "alt": "2.000 preguntas, 4 dominios."
   },
   {
     "path": "store/art/current/tablet/es/02_quiz.png",
@@ -917,7 +917,7 @@
     "format": "play",
     "width": 1080,
     "height": 1920,
-    "alt": "2.000 preguntas, 400 gratis"
+    "alt": "2.000 preguntas, 4 dominios."
   },
   {
     "path": "store/art/current/play/es/02_quiz.png",
