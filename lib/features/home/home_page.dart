@@ -126,10 +126,11 @@ class HomePage extends ConsumerWidget {
                       'done': '${progress.todayCount}',
                       'goal': '${progress.dailyGoal}',
                     }),
-                    context.tr(
-                      progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
-                      {'n': '${progress.streak}'},
-                    ),
+                    if (progress.streak > 0)
+                      context.tr(
+                        progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
+                        {'n': '${progress.streak}'},
+                      ),
                   ],
                 ),
                 const SizedBox(width: 10),
@@ -137,15 +138,17 @@ class HomePage extends ConsumerWidget {
                   title: context.tr('boardDone'),
                   count: progress.answeredCount,
                   color: AppColors.amberDeep,
-                  lines: [
-                    context.tr('boardAnswered', {
-                      'n': '${progress.answeredCount}',
-                    }),
-                    context.tr('homeOfBank', {
-                      'done': '${progress.answeredCount}',
-                      'total': '${all.length}',
-                    }),
-                  ],
+                  lines: progress.answeredCount == 0
+                      ? [context.tr('homeOfBankNone')]
+                      : [
+                          context.tr('boardAnswered', {
+                            'n': '${progress.answeredCount}',
+                          }),
+                          context.tr('homeOfBank', {
+                            'done': '${progress.answeredCount}',
+                            'total': '${all.length}',
+                          }),
+                        ],
                 ),
               ],
             ),

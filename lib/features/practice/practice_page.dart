@@ -117,11 +117,13 @@ class _PracticeTile extends ConsumerWidget {
         collapsedShape: const Border(),
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
-          context.tr('practiceTileSub', {
-            'n': '${questions.length}',
-            'a': '$answered',
-            'm': '${missed.length}',
-          }),
+          answered == 0
+              ? context.tr('questionsCount', {'n': '${questions.length}'})
+              : context.tr('practiceTileSub', {
+                  'n': '${questions.length}',
+                  'a': '$answered',
+                  'm': '${missed.length}',
+                }),
         ),
         childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
         children: [
