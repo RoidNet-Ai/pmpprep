@@ -44,20 +44,17 @@ FONT_ES_R = FONT_EN_R
 # search, the daily plan, dark mode, settings.
 SCREENS = [
     ("01_board", ["01_board"]),
-    ("02_question", ["02_question"]),
-    ("03_explanation", ["04_explanation"]),
-    ("04_mock", ["05_mock"]),
-    ("05_practice", ["06_practice"]),
-    ("06_weak", ["07_weak"]),
-    ("07_stats", ["08_stats"]),
-    ("08_search", ["09_search"]),
-    ("09_daily", ["10_daily"]),
-    ("10_dark", ["11_dark"]),
+    ("02_question", ["02_question", "04_explanation"]),
+    ("03_mock", ["05_mock"]),
+    ("04_practice", ["06_practice"]),
+    ("05_weak", ["07_weak"]),
+    ("06_stats", ["08_stats"]),
+    ("07_search", ["09_search"]),
+    ("08_daily", ["10_daily"]),
+    ("09_dark", ["11_dark"]),
+    ("10_settings", ["12_settings"]),
 ]
 
-# Copy is per screen and per language. No counts are written here: the numbers a
-# reader checks - questions answered, the domain tallies, the free allowance -
-# are in the capture, where the app computed them.
 COPY = {
     "en": [
         ("Your exam, as a board", "Every domain on one timeline"),
