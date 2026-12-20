@@ -28,19 +28,19 @@ import 'package:pmpprep/features/quiz/session.dart';
 import 'support/fake_store.dart';
 
 Question _q(String domain, int i) => Question(
-      id: '$domain-$i',
-      categoryId: domain,
-      question: 'Question $i?',
-      choices: const ['a', 'b'],
-      answerIndex: 0,
-      explanation: 'x',
-      source: 'test',
-    );
+  id: '$domain-$i',
+  categoryId: domain,
+  question: 'Question $i?',
+  choices: const ['a', 'b'],
+  answerIndex: 0,
+  explanation: 'x',
+  source: 'test',
+);
 
 List<Question> _bank(Map<String, int> sizes) => [
-      for (final e in sizes.entries)
-        for (var i = 0; i < e.value; i++) _q(e.key, i),
-    ];
+  for (final e in sizes.entries)
+    for (var i = 0; i < e.value; i++) _q(e.key, i),
+];
 
 class _ProStore extends FakeStore {
   const _ProStore();
@@ -64,11 +64,19 @@ void main() {
     });
 
     test('shipped domain sizes give 400 free and 1,600 locked', () {
-      final bank = _bank({'people': 559, 'process': 681, 'business': 386, 'agile': 374});
+      final bank = _bank({
+        'people': 559,
+        'process': 681,
+        'business': 386,
+        'agile': 374,
+      });
       final gate = FreeTierGate(bank: bank, pro: false);
       expect(gate.unlockedCount('people'), 100);
       expect(gate.unlockedCount('process'), 100);
-      expect(gate.unlockedCount('business'), 100); // cap: ceil(386 * 0.35) > 100
+      expect(
+        gate.unlockedCount('business'),
+        100,
+      ); // cap: ceil(386 * 0.35) > 100
       expect(gate.unlockedCount('agile'), 100);
       expect(gate.totalUnlocked, 400);
       expect(gate.totalLocked, 1600);
@@ -83,10 +91,10 @@ void main() {
       final bank = <Question>[];
       for (final d in ['people', 'process', 'business', 'agile']) {
         final doc = jsonDecode(
-            File('assets/questions/$d.json').readAsStringSync()) as Map;
+          File('assets/questions/$d.json').readAsStringSync(),
+        ) as Map;
         for (final raw in doc['questions'] as List) {
-          bank.add(Question.fromJson(
-              d, Map<String, dynamic>.from(raw as Map)));
+          bank.add(Question.fromJson(d, Map<String, dynamic>.from(raw as Map)));
         }
       }
       expect(bank.length, 2000);
@@ -100,16 +108,25 @@ void main() {
     test('+10 in one domain, stackable, capped at the domain size', () {
       final bank = _bank({'d1': 422, 'd5': 337});
       var gate = FreeTierGate(
-          bank: bank, pro: false, rewardedUnlocks: const {'d1': 10});
+        bank: bank,
+        pro: false,
+        rewardedUnlocks: const {'d1': 10},
+      );
       expect(gate.unlockedCount('d1'), 110);
       expect(gate.unlockedCount('d5'), 100);
       expect(gate.isUnlocked(_q('d1', 109)), isTrue);
       expect(gate.isKnownLocked(_q('d1', 110)), isTrue);
       gate = FreeTierGate(
-          bank: bank, pro: false, rewardedUnlocks: const {'d1': 20});
+        bank: bank,
+        pro: false,
+        rewardedUnlocks: const {'d1': 20},
+      );
       expect(gate.unlockedCount('d1'), 120);
       gate = FreeTierGate(
-          bank: bank, pro: false, rewardedUnlocks: const {'d5': 10000});
+        bank: bank,
+        pro: false,
+        rewardedUnlocks: const {'d5': 10000},
+      );
       expect(gate.unlockedCount('d5'), 337);
       expect(gate.lockedCount('d5'), 0);
     });
@@ -124,26 +141,34 @@ void main() {
 
   group('fail-closed billing', () {
     test('no key, unconfigured and offline all keep paid locked', () {
-      expect(const BillingState().gating, isTrue,
-          reason: 'no RevenueCat key must not unlock paid content');
+      expect(
+        const BillingState().gating,
+        isTrue,
+        reason: 'no RevenueCat key must not unlock paid content',
+      );
       expect(const BillingState(configured: false).gating, isTrue);
-      expect(const BillingState(configured: true, error: 'init').gating,
-          isTrue);
-      expect(const BillingState(pro: true).gating, isFalse,
-          reason: 'a cached Pro entitlement still unlocks');
-      expect(const BillingState(configured: true, pro: true).gating,
-          isFalse);
+      expect(
+        const BillingState(configured: true, error: 'init').gating,
+        isTrue,
+      );
+      expect(
+        const BillingState(pro: true).gating,
+        isFalse,
+        reason: 'a cached Pro entitlement still unlocks',
+      );
+      expect(const BillingState(configured: true, pro: true).gating, isFalse);
     });
 
     test('challenge and diagnostic never consume the free mock', () {
       final today = DateTime.now().toIso8601String();
       ExamResult r(String c) => ExamResult(
-          categoryId: c,
-          correct: 1,
-          total: 1,
-          passed: true,
-          secondsUsed: 1,
-          dateIso: today);
+        categoryId: c,
+        correct: 1,
+        total: 1,
+        passed: true,
+        secondsUsed: 1,
+        dateIso: today,
+      );
       final p = ProgressData(exams: [r('challenge'), r('diagnostic')]);
       expect(p.mocksToday, 0);
       final p2 = ProgressData(exams: [r('fullmock'), r('challenge')]);
@@ -153,8 +178,10 @@ void main() {
 
   group('paywall shows at most once after onboarding', () {
     Future<SharedPreferences> boot(
-        WidgetTester tester, StoreGateway store,
-        {bool proCached = false}) async {
+      WidgetTester tester,
+      StoreGateway store, {
+      bool proCached = false,
+    }) async {
       tester.view.physicalSize = const Size(900, 3600);
       tester.view.devicePixelRatio = 2;
       addTearDown(tester.view.reset);
@@ -168,19 +195,22 @@ void main() {
         'pro_cached': proCached,
       });
       final prefs = await SharedPreferences.getInstance();
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          prefsProvider.overrideWithValue(prefs),
-          storeGatewayProvider.overrideWithValue(store),
-        ],
-        child: const CdlPrepApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            storeGatewayProvider.overrideWithValue(store),
+          ],
+          child: const CdlPrepApp(),
+        ),
+      );
       await tester.pumpAndSettle();
       return prefs;
     }
 
-    testWidgets('free user sees it once; closing chains the discount offer',
-        (tester) async {
+    testWidgets('free user sees it once; closing chains the discount offer', (
+      tester,
+    ) async {
       final prefs = await boot(tester, const FakeStore());
       await tester.tap(find.text('I understand'));
       await tester.pumpAndSettle();
@@ -218,23 +248,24 @@ void main() {
           mode: QuizMode.practice,
           categoryId: 'd1',
         ),
-        answers: const {
-          0: 0
-        },
+        answers: const {0: 0},
         secondsUsed: 5,
       );
-      await tester.pumpWidget(ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
-        child: MaterialApp(home: ResultsPage(outcome: outcome)),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [prefsProvider.overrideWithValue(prefs)],
+          child: MaterialApp(home: ResultsPage(outcome: outcome)),
+        ),
+      );
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('Unlock everything for your test'), findsNothing);
       expect(find.text('Ready for the next mock exam?'), findsNothing);
     });
   });
 
-  testWidgets('locked sheet: rewarded ad unlocks 10 in the domain',
-      (tester) async {
+  testWidgets('locked sheet: rewarded ad unlocks 10 in the domain', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(900, 3600);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
@@ -242,28 +273,31 @@ void main() {
       'progress_v1': jsonEncode({'localeCode': 'en'}),
     });
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        prefsProvider.overrideWithValue(prefs),
-        rewardedAdRunnerProvider.overrideWithValue(() async => true),
-        // A synthetic 422-question domain in bank order: the sheet reads
-        // its counts from this, without waiting on the asset bundle.
-        categoryQuestionsProvider.overrideWith(
-            (ref, id) async => [for (var i = 0; i < 422; i++) _q('d1', i)]),
-      ],
-      child: MaterialApp(
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: Center(
-              child: FilledButton(
-                onPressed: () => showLockedSheet(context, domainId: 'd1'),
-                child: const Text('open'),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          rewardedAdRunnerProvider.overrideWithValue(() async => true),
+          // A synthetic 422-question domain in bank order: the sheet reads
+          // its counts from this, without waiting on the asset bundle.
+          categoryQuestionsProvider.overrideWith(
+            (ref, id) async => [for (var i = 0; i < 422; i++) _q('d1', i)],
+          ),
+        ],
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: FilledButton(
+                  onPressed: () => showLockedSheet(context, domainId: 'd1'),
+                  child: const Text('open'),
+                ),
               ),
             ),
           ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     // 422-question domain: 100 open, 322 locked.

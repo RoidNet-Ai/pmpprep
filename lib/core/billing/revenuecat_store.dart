@@ -33,8 +33,11 @@ class RevenueCatStore implements StoreGateway {
   @override
   void onEntitlementChanged(void Function(bool pro) listener) {
     if (!_configured) return;
-    Purchases.addCustomerInfoUpdateListener((info) => listener(
-        info.entitlements.active.containsKey(BillingConfig.entitlement)));
+    Purchases.addCustomerInfoUpdateListener(
+      (info) => listener(
+        info.entitlements.active.containsKey(BillingConfig.entitlement),
+      ),
+    );
   }
 
   StorePlan _plan(Package p) {
@@ -69,15 +72,18 @@ class RevenueCatStore implements StoreGateway {
     if (!_configured) return null;
     final all = await Purchases.getOfferings();
     final current = _offerings(all.current);
-    final discount = _offerings(all.all[welcomeOffering]) ??
+    final discount =
+        _offerings(all.all[welcomeOffering]) ??
         _offerings(all.all[BillingConfig.discountOffering]);
     // Device-proof evidence: how many priced plans each offering gave.
     // Zero here with a configured key means the store returned no
     // products for this install (for example a sideloaded build while
     // no Play track carries it), not a missing key or offering.
-    debugPrint('Billing: offerings current=${current?.plans.length ?? -1} '
-        'discount=${discount?.plans.length ?? -1} '
-        'ids=${current?.plans.map((p) => p.id).join(',')}');
+    debugPrint(
+      'Billing: offerings current=${current?.plans.length ?? -1} '
+      'discount=${discount?.plans.length ?? -1} '
+      'ids=${current?.plans.map((p) => p.id).join(',')}',
+    );
     if (current == null) {
       return StoreOfferings(plans: const [], welcome: discount?.plans);
     }
@@ -105,9 +111,9 @@ class RevenueCatStore implements StoreGateway {
       }
       if (chosen == null) return PurchaseOutcome.failed;
       final result = await Purchases.purchase(PurchaseParams.package(chosen));
-      final pro =
-          result.customerInfo.entitlements.active.containsKey(
-              BillingConfig.entitlement);
+      final pro = result.customerInfo.entitlements.active.containsKey(
+        BillingConfig.entitlement,
+      );
       return pro ? PurchaseOutcome.success : PurchaseOutcome.failed;
     } on PlatformException catch (e) {
       final code = PurchasesErrorHelper.getErrorCode(e);

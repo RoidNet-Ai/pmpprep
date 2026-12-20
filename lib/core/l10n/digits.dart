@@ -32,7 +32,8 @@ String toArabicDigits(String s) => toLatinDigits(s);
 String localizeDigits(String s, String languageCode) => toLatinDigits(s);
 
 final _latinRun = RegExp(
-    r'[A-Za-z0-9][A-Za-z0-9\-._/+]*([ \t]+[A-Za-z0-9][A-Za-z0-9\-._/+]*)*');
+  r'[A-Za-z0-9][A-Za-z0-9\-._/+]*([ \t]+[A-Za-z0-9][A-Za-z0-9\-._/+]*)*',
+);
 final _hasLetter = RegExp(r'[A-Za-z]');
 final _technicalLiteral = RegExp(r'\d{1,3}(\.\d{1,3}){3}(/\d{1,2})?');
 
@@ -42,4 +43,6 @@ bool _isProtected(String run) =>
 /// [s] with every Latin name (SHA-256, TLS 1.2, an IP address) removed, so
 /// a test can look at the prose numerals on their own.
 String withoutLatinNames(String s) => s.replaceAllMapped(
-    _latinRun, (m) => _isProtected(m.group(0)!) ? '' : m.group(0)!);
+  _latinRun,
+  (m) => _isProtected(m.group(0)!) ? '' : m.group(0)!,
+);

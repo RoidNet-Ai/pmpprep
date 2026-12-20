@@ -15,8 +15,10 @@ class AdConfig {
   AdConfig._();
 
   /// Google's test publisher. Nothing in a release build may point at it.
-  static final String testPublisher =
-      ['ca-app-pub', '3940256099942544'].join('-');
+  static final String testPublisher = [
+    'ca-app-pub',
+    '3940256099942544',
+  ].join('-');
 
   // Real ids pinned as defaults (see class doc).
   static const String _androidAppId = String.fromEnvironment(
@@ -89,10 +91,8 @@ class AdConfig {
       _pick(isIos ? _iosBanner : _androidBanner, '');
   static String get rewardedUnitId =>
       _pick(isIos ? _iosRewarded : _androidRewarded, _testRewarded);
-  static String get interstitialUnitId => _pick(
-    isIos ? _iosInterstitial : _androidInterstitial,
-    _testInterstitial,
-  );
+  static String get interstitialUnitId =>
+      _pick(isIos ? _iosInterstitial : _androidInterstitial, _testInterstitial);
   static String get appOpenUnitId =>
       _pick(isIos ? _iosAppOpen : _androidAppOpen, _testAppOpen);
   static String get nativeUnitId =>

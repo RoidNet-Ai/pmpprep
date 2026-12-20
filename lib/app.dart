@@ -156,8 +156,13 @@ class _FirstRunGate extends ConsumerWidget {
           progress.disclaimerAccepted &&
           !progress.firstPaywallShown &&
           !_fallbackTried &&
-          const {'/home', '/practice', '/exam', '/review', '/settings'}
-              .contains(loc)) {
+          const {
+            '/home',
+            '/practice',
+            '/exam',
+            '/review',
+            '/settings',
+          }.contains(loc)) {
         _fallbackTried = true;
         final container = ProviderScope.containerOf(context);
         () async {
@@ -168,9 +173,10 @@ class _FirstRunGate extends ConsumerWidget {
                 .timeout(const Duration(seconds: 10));
           } catch (_) {}
           if (!container.read(billingProvider).gating) return;
-          router.push('/paywall',
-              extra:
-                  const PaywallArgs(source: PaywallSource.onboarding));
+          router.push(
+            '/paywall',
+            extra: const PaywallArgs(source: PaywallSource.onboarding),
+          );
           await container
               .read(progressProvider.notifier)
               .markPaywall(first: true);

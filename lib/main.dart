@@ -99,8 +99,10 @@ Future<void> main() async {
     }
   }
 
-  runApp(ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
-    child: const CdlPrepApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+      child: const CdlPrepApp(),
+    ),
+  );
 }

@@ -188,7 +188,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ),
         ),
         const SizedBox(height: 20),
-        Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+        Text(
+          context.tr('welcomeTitle'),
+          style: theme.textTheme.headlineMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         const SizedBox(height: 8),
         Text(context.tr('welcomeSub'), style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),

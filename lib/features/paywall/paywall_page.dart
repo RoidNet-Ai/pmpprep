@@ -76,7 +76,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   String _defaultKind(Map<String, StorePlan> pk) {
     final w = ref.read(progressProvider).testWindow;
-    if ((w == 'soon' || w == 'month') && pk.containsKey(BillingConfig.monthly)) {
+    if ((w == 'soon' || w == 'month') &&
+        pk.containsKey(BillingConfig.monthly)) {
       return BillingConfig.monthly;
     }
     if (pk.containsKey(BillingConfig.yearly)) return BillingConfig.yearly;
@@ -95,15 +96,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     }
     final billing = ref.read(billingProvider);
     final discount = billing.welcome;
-    final hasDiscount = discount != null &&
-        discount.plans
-            .any((p) => BillingConfig.discountKinds.contains(p.kind));
+    final hasDiscount =
+        discount != null &&
+        discount.plans.any((p) => BillingConfig.discountKinds.contains(p.kind));
     if (hasDiscount && !billing.pro) {
-      context.pushReplacement('/paywall',
-          extra: PaywallArgs(
-              source: widget.args.source,
-              welcome: true,
-              domainId: widget.args.domainId));
+      context.pushReplacement(
+        '/paywall',
+        extra: PaywallArgs(
+          source: widget.args.source,
+          welcome: true,
+          domainId: widget.args.domainId,
+        ),
+      );
       return;
     }
     if (context.canPop()) {
@@ -131,8 +135,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       SnackBar(
         content: Text(
           earned
-              ? context.tr('adRewardEarned',
-                  {'n': '${AppConfig.rewardedUnlockCount}'})
+              ? context.tr('adRewardEarned', {
+                  'n': '${AppConfig.rewardedUnlockCount}',
+                })
               : context.tr('adUnavailable'),
         ),
       ),
@@ -146,7 +151,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   /// price the buyer is charged.
   String _derived(BuildContext context, StorePlan p, int periods) {
     final locale = Localizations.localeOf(context).toString();
-    return formatMoney(p.price / periods, p.currency, locale, approximate: true);
+    return formatMoney(
+      p.price / periods,
+      p.currency,
+      locale,
+      approximate: true,
+    );
   }
 
   String _perWeek(BuildContext context, StorePlan p) =>
@@ -316,8 +326,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
                     children: [
-                      Icon(Icons.check_circle,
-                          color: theme.colorScheme.primary, size: 20),
+                      Icon(
+                        Icons.check_circle,
+                        color: theme.colorScheme.primary,
+                        size: 20,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(child: Text(context.tr(k))),
                     ],
@@ -332,8 +345,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         ? const CircularProgressIndicator()
                         : Column(
                             children: [
-                              Text(context.tr('plansUnavailable'),
-                                  textAlign: TextAlign.center),
+                              Text(
+                                context.tr('plansUnavailable'),
+                                textAlign: TextAlign.center,
+                              ),
                               const SizedBox(height: 8),
                               OutlinedButton(
                                 onPressed: () => ref
@@ -356,12 +371,16 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       note: switch (k) {
                         BillingConfig.yearly =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
-                        BillingConfig.lifetime => context.tr('planLifetimeNote'),
+                        BillingConfig.lifetime => context.tr(
+                          'planLifetimeNote',
+                        ),
                         BillingConfig.weekly => context.tr('planRenewsWeekly'),
-                        BillingConfig.discountYearly =>
-                          context.tr('planRenewsYearly'),
-                        BillingConfig.discountLifetime =>
-                          context.tr('planLifetimeNote'),
+                        BillingConfig.discountYearly => context.tr(
+                          'planRenewsYearly',
+                        ),
+                        BillingConfig.discountLifetime => context.tr(
+                          'planLifetimeNote',
+                        ),
                         _ => context.tr('planRenewsMonthly'),
                       },
                       badge: k == BillingConfig.yearly
@@ -391,8 +410,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.ondemand_video_outlined),
-                  label: Text(context.tr('watchAdUnlock',
-                      {'n': '${AppConfig.rewardedUnlockCount}'})),
+                  label: Text(
+                    context.tr('watchAdUnlock', {
+                      'n': '${AppConfig.rewardedUnlockCount}',
+                    }),
+                  ),
                   onPressed: _watchingAd
                       ? null
                       : () => _watchAd(widget.args.domainId!),
@@ -401,8 +423,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               if (billing.error == 'purchase' || billing.error == 'restore')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(context.tr('purchaseFailed'),
-                      style: TextStyle(color: theme.colorScheme.error)),
+                  child: Text(
+                    context.tr('purchaseFailed'),
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
                 ),
               // With no store there is nothing to restore, so the button would
               // do nothing at all: leave it out instead of leaving it dead.
@@ -463,7 +487,9 @@ class _PlanCard extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-              color: selected ? cs.primary : Colors.transparent, width: 2),
+            color: selected ? cs.primary : Colors.transparent,
+            width: 2,
+          ),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -473,56 +499,66 @@ class _PlanCard extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                    selected
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_off,
-                    color: selected ? cs.onPrimaryContainer : cs.primary),
+                  selected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: selected ? cs.onPrimaryContainer : cs.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(children: [
-                        Flexible(
-                            child: Text(title,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
-                                    ?.copyWith(color: fg))),
-                        if (badge != null) ...[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              title,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(color: fg),
+                            ),
+                          ),
+                          if (badge != null) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
                                 color: selected
                                     ? cs.onPrimaryContainer
                                     : cs.primary,
-                                borderRadius: BorderRadius.circular(8)),
-                            child: Text(badge!,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                badge!,
                                 style: TextStyle(
-                                    color: selected
-                                        ? cs.primaryContainer
-                                        : cs.onPrimary,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold)),
-                          ),
+                                  color: selected
+                                      ? cs.primaryContainer
+                                      : cs.onPrimary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
-                      ]),
+                      ),
                       const SizedBox(height: 2),
-                      Text(note,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(color: fgSoft)),
+                      Text(
+                        note,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: fgSoft),
+                      ),
                     ],
                   ),
                 ),
-                Text(price,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(color: fg)),
+                Text(
+                  price,
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: fg),
+                ),
               ],
             ),
           ),

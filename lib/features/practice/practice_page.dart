@@ -103,11 +103,10 @@ class _PracticeTile extends ConsumerWidget {
     final unseen = open
         .where((q) => !progress.attempts.containsKey(q.id))
         .toList();
-    final missed = open
-        .where((q) => progress.missed.contains(q.id))
-        .toList();
-    final answered =
-        questions.where((q) => progress.attempts.containsKey(q.id)).length;
+    final missed = open.where((q) => progress.missed.contains(q.id)).toList();
+    final answered = questions
+        .where((q) => progress.attempts.containsKey(q.id))
+        .length;
 
     return TaskCard(
       accent: AppColors.accentFor(category.id),
@@ -164,18 +163,24 @@ class _PracticeTile extends ConsumerWidget {
           ),
           if (!pro && locked > 0) ...[
             const SizedBox(height: 8),
-            Text(context.tr('freeLockedCounts', {
-              'free': '${open.length}',
-              'locked': '$locked',
-            })),
+            Text(
+              context.tr('freeLockedCounts', {
+                'free': '${open.length}',
+                'locked': '$locked',
+              }),
+            ),
             const SizedBox(height: 4),
-            Wrap(spacing: 8, children: [
-              OutlinedButton.icon(
-                icon: const Icon(Icons.lock_open_outlined),
-                label: Text(context.tr('watchAdUnlock', {'n': '10'})),
-                onPressed: () => showLockedSheet(context, domainId: category.id),
-              ),
-            ]),
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.lock_open_outlined),
+                  label: Text(context.tr('watchAdUnlock', {'n': '10'})),
+                  onPressed: () =>
+                      showLockedSheet(context, domainId: category.id),
+                ),
+              ],
+            ),
           ],
         ],
       ),
@@ -288,9 +293,7 @@ class _SmartModes extends ConsumerWidget {
                 children: [
                   Text(
                     title,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
+                    style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   Text(sub, style: Theme.of(context).textTheme.bodyLarge),

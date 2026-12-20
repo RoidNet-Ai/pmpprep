@@ -57,9 +57,11 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
               _retries++;
               _requested = false;
               Future.delayed(
-                  Duration(seconds: _retries >= 6 ? 60 : 10 * _retries), () {
-                if (mounted) _load();
-              });
+                Duration(seconds: _retries >= 6 ? 60 : 10 * _retries),
+                () {
+                  if (mounted) _load();
+                },
+              );
             }
           },
         ),

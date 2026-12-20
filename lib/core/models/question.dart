@@ -47,9 +47,7 @@ class Question {
       categoryId: categoryId,
       question: question,
       choices: [for (final i in order) choices[i]],
-      why: why.length == choices.length
-          ? [for (final i in order) why[i]]
-          : why,
+      why: why.length == choices.length ? [for (final i in order) why[i]] : why,
       answerIndex: order.indexOf(answerIndex),
       explanation: explanation,
       source: source,

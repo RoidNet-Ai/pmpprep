@@ -36,8 +36,10 @@ class ExamPage extends ConsumerWidget {
     if (paper.length < total) {
       final used = paper.map((q) => q.id).toSet();
       paper.addAll(
-        _pick(open.where((q) => !used.contains(q.id)).toList(),
-            total - paper.length),
+        _pick(
+          open.where((q) => !used.contains(q.id)).toList(),
+          total - paper.length,
+        ),
       );
     }
     return paper;
@@ -48,8 +50,7 @@ class ExamPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
-    final bank =
-        ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
     final gate = ref.watch(freeTierGateProvider);
     final all = gate?.unlockedOnly(bank) ?? bank;
 
@@ -79,7 +80,8 @@ class ExamPage extends ConsumerWidget {
                   questions: _fullMock(all),
                   mode: QuizMode.exam,
                   categoryId: 'fullmock',
-                  timeLimitSec: AppConfig.debugExamClockSec ??
+                  timeLimitSec:
+                      AppConfig.debugExamClockSec ??
                       AppConfig.fullMockDurationSec,
                 ),
               ),
@@ -182,7 +184,9 @@ class _ExamTile extends StatelessWidget {
         leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
         title: Text(title),
         subtitle: Text(
-          subtitle == null ? '$countStr  ·  $minStr' : '$subtitle\n$countStr  ·  $minStr',
+          subtitle == null
+              ? '$countStr  ·  $minStr'
+              : '$subtitle\n$countStr  ·  $minStr',
         ),
         isThreeLine: subtitle != null,
         trailing: const Icon(Icons.chevron_right),

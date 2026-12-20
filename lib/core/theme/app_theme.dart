@@ -22,12 +22,12 @@ class AppColors {
     Color(0xFF0F766E), // agile: teal
   ];
   static Color accentFor(String categoryId) => switch (categoryId) {
-        'people' => domainAccents[0],
-        'process' => domainAccents[1],
-        'business' => domainAccents[2],
-        'agile' => domainAccents[3],
-        _ => indigo,
-      };
+    'people' => domainAccents[0],
+    'process' => domainAccents[1],
+    'business' => domainAccents[2],
+    'agile' => domainAccents[3],
+    _ => indigo,
+  };
 
   // Light-theme shades: AA on surface (#F7F9FE) and cards.
   static const Color _correctLight = Color(0xFF1B7340); // 5.6:1 / 5.0:1
@@ -59,18 +59,19 @@ class AppColors {
 
 class AppTheme {
   static ThemeData build(Brightness brightness) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.seed,
-      brightness: brightness,
-    ).copyWith(
-      primary: brightness == Brightness.light
-          ? AppColors.indigo
-          : const Color(0xFFA5B4FC),
-      secondary: brightness == Brightness.light
-          ? AppColors.violet
-          : const Color(0xFFC4B5FD),
-      tertiary: AppColors.amber,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.seed,
+          brightness: brightness,
+        ).copyWith(
+          primary: brightness == Brightness.light
+              ? AppColors.indigo
+              : const Color(0xFFA5B4FC),
+          secondary: brightness == Brightness.light
+              ? AppColors.violet
+              : const Color(0xFFC4B5FD),
+          tertiary: AppColors.amber,
+        );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
@@ -124,8 +125,6 @@ class AppTheme {
   /// Locale pass: Arabic gets a touch more line height for readability.
   static ThemeData forLocale(ThemeData base, Locale locale) {
     if (locale.languageCode != 'ar') return base;
-    return base.copyWith(
-      textTheme: base.textTheme.apply(heightFactor: 1.15),
-    );
+    return base.copyWith(textTheme: base.textTheme.apply(heightFactor: 1.15));
   }
 }

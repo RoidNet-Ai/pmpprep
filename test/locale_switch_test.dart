@@ -29,7 +29,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Board'), findsWidgets, reason: 'initial en label visible');
+    expect(
+      find.text('Board'),
+      findsWidgets,
+      reason: 'initial en label visible',
+    );
     expect(find.text('Tablero'), findsNothing);
 
     final element = tester.element(find.byType(CdlPrepApp));
