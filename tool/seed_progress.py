@@ -20,7 +20,10 @@ theme = sys.argv[2] if len(sys.argv) > 2 else 'light'
 # numbers are a person three weeks into studying, not a demo: they put the
 # board at roughly 6% of the bank, readiness in the sixties, and leave People
 # the weakest section so that card has something to say.
-PER_CATEGORY = {'people': 34, 'process': 41, 'business': 23, 'agile': 19}
+# About 700 of the 2000-question bank, which is a candidate a month from the
+# exam rather than a first-week user: readiness reads in the thirties and the
+# pass estimate is not a warning, while the board still has plenty left to do.
+PER_CATEGORY = {'people': 198, 'process': 246, 'business': 138, 'agile': 118}
 WRONG_EVERY = {'people': 4, 'process': 6, 'business': 5, 'agile': 5}
 
 attempts, correct, bookmarks = {}, {}, []

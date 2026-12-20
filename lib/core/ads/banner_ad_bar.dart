@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../billing/billing.dart';
+import '../debug/shot_mode.dart';
 import 'ad_config.dart';
 import 'ads_init.dart';
 
@@ -27,6 +28,9 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
 
   Future<void> _load() async {
     if (_requested || !mounted || kIsWeb) return;
+    // A screenshot run draws no ad: a store frame with a Test Ad banner in it is
+    // not a picture of the app a person installs.
+    if (debugShotActive) return;
     _requested = true;
     try {
       // A fixed 320x50 banner, not an anchored adaptive one. The adaptive size

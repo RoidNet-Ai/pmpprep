@@ -13,6 +13,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Null in every normal launch, and null in release builds even if something
 /// managed to set the backing field: the getter is the only way to read it.
 String? _shotRoute;
+
+/// True when this launch carried the screenshot extras. Debug builds only: a
+/// store frame may not carry an ad, and an emulator has no store to fill one.
+bool _shotActive = false;
+bool get debugShotActive => kDebugMode && _shotActive;
 String? get debugShotRoute => kDebugMode ? _shotRoute : null;
 
 /// True when this launch is a debug screenshot run that opens the paywall, so
@@ -38,6 +43,7 @@ Future<void> applyShotExtras(SharedPreferences prefs) async {
     const channel = MethodChannel('roidnet/launch');
     final extras = await channel.invokeMapMethod<String, Object?>('extras');
     if (extras == null || extras['shot'] != true) return;
+    _shotActive = true;
     final locale = (extras['shot_locale'] as String?) ?? 'en';
     setShotRoute(extras['shot_route'] as String?);
     // Merge into any progress already on the device instead of replacing it.
