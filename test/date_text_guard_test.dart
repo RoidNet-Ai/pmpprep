@@ -21,12 +21,16 @@ void main() {
       for (var i = 0; i < lines.length; i++) {
         final line = lines[i];
         if (line.trimLeft().startsWith('//')) continue;
-        final slices = RegExp(r'[dD]ate\w*\.substring\(0,\s*10\)').hasMatch(line) ||
+        final slices =
+            RegExp(r'[dD]ate\w*\.substring\(0,\s*10\)').hasMatch(line) ||
             RegExp(r'[dD]ate\w*\.split\(\.T\.\)').hasMatch(line);
         if (slices) offenders.add('${f.path}:${i + 1}  ${line.trim()}');
       }
     }
-    expect(offenders, isEmpty,
-        reason: 'use readableIsoDate:\n${offenders.join('\n')}');
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'use readableIsoDate:\n${offenders.join('\n')}',
+    );
   });
 }
