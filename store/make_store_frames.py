@@ -97,11 +97,14 @@ COPY = {
     ],
 }
 
+# The width a size is composed from. An iPad frame is built from a capture shot
+# on a device reporting 800dp wide, never from a phone capture in a bigger
+# canvas: that substitution is what the review refused for another app.
 SIZES = [
-    ("iphone", (1290, 2796), 10),
-    ("iphone-small", (1179, 2556), 10),
-    ("ipad", (2048, 2732), 10),
-    ("play", (1080, 1920), 8),
+    ("iphone", (1290, 2796), 10, "phone"),
+    ("iphone-small", (1179, 2556), 10, "phone"),
+    ("ipad", (2048, 2732), 10, "tablet"),
+    ("play", (1080, 1920), 8, "phone"),
 ]
 
 
@@ -202,15 +205,16 @@ def frame(W, H, headline, sub, screen, lang):
 SYSTEM_BAR_PX = int(os.environ.get("SYSTEM_BAR_PX", "126"))
 
 
-def capture(lang, names):
-    """The capture for this language only.
+def capture(lang, names, width="phone"):
+    """The capture for this language and this width only.
 
     There is deliberately no fallback to another language: an English capture in
     a Spanish frame is the same lie as a phone capture in a tablet frame, and it
     is exactly the kind of substitution that looks right at a glance.
     """
     for name in names:
-        hits = sorted(glob.glob(os.path.join(CAPTURES, f"{lang}_{name}.png")))
+        hits = sorted(glob.glob(
+            os.path.join(CAPTURES, f"{width}_{lang}_{name}.png")))
         if hits:
             im = Image.open(hits[0])
             if im.height > SYSTEM_BAR_PX * 4:
@@ -221,17 +225,20 @@ def capture(lang, names):
 
 def main():
     made = {}
-    for lang in ("en", "ar", "es"):
-        for key, names in SCREENS:
-            img = capture(lang, names)
-            if img is None:
-                print(f"missing capture: {lang} {key}", file=sys.stderr)
-                continue
-            made[(lang, key)] = img
-
-    for label, (W, H), count in SIZES:
+    for width in ("phone", "tablet"):
         for lang in ("en", "ar", "es"):
-            pairs = [(k, made[(lang, k)]) for k, _ in SCREENS if (lang, k) in made]
+            for key, names in SCREENS:
+                img = capture(lang, names, width)
+                if img is None:
+                    print(f"missing capture: {width} {lang} {key}",
+                          file=sys.stderr)
+                    continue
+                made[(width, lang, key)] = img
+
+    for label, (W, H), count, width in SIZES:
+        for lang in ("en", "ar", "es"):
+            pairs = [(k, made[(width, lang, k)]) for k, _ in SCREENS
+                     if (width, lang, k) in made]
             pairs = pairs[:count]
             if not pairs:
                 continue
