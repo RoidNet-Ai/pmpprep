@@ -8,6 +8,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "ios/**"
+      - "android/**"
       - "lib/**"
       - "test/**"
       - "pubspec.yaml"
@@ -16,6 +18,8 @@ on:
       - ".github/workflows/**"
   pull_request:
     paths:
+      - "ios/**"
+      - "android/**"
       - "lib/**"
       - "test/**"
       - "pubspec.yaml"
