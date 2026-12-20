@@ -85,6 +85,9 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Resolve packages before format gate
+        run: flutter pub get
+
       - name: Fail on dart format drift
         # Drift is invisible in a review and cheap to fix, so it fails the release build
         # before the licenses and the compile, not after them. The pushes in this repo
