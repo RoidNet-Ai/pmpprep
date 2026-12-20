@@ -1,0 +1,28 @@
+name: Dart format fix (branch)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Format and push branch
+        run: |
+          dart format lib test
+          git config user.name "RoidNet CI"
+          git config user.email "ci@roidnet.com"
+          git checkout -b format/dart-2026-12-20
+          git add lib test
+          git diff --cached --stat
+          git commit -m "style: dart format lib and test"
+          git push origin format/dart-2026-12-20
