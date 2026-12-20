@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "PMP Board: Exam Prep 2027",
+    "ar": "PMP Board: Exam Prep 2027"
+  },
+  "tagline": {
+    "en": "Practice across the four PMP domains, with the reasoning",
+    "ar": "تدريب على المجالات الأربعة مع التفسير"
+  },
+  "claims": {
+    "en": [
+      "2,000 practice questions",
+      "Four domains",
+      "Mock exams"
+    ],
+    "ar": [
+      "2,000 سؤال تدريب",
+      "أربعة مجالات",
+      "اختبارات تجريبية"
+    ]
+  },
+  "langs": [
+    "en",
+    "ar"
+  ],
+  "bg": [
+    "#3730A3",
+    "#1E1B4B"
+  ],
+  "arc": "#A5B4FC",
+  "accent": "#F59E0B",
+  "tagline_colour": "#DDD9FF",
+  "icon": "assets/icon/icon.png",
+  "fonts": {
+    "bold": {
+      "en": "test/fonts/Roboto-Bold.ttf",
+      "ar": "test/fonts/NotoNaskhArabic-Bold.ttf"
+    },
+    "regular": {
+      "en": "test/fonts/Roboto-Regular.ttf",
+      "ar": "test/fonts/NotoNaskhArabic-Regular.ttf"
+    }
+  },
+  "shot": {
+    "en": "store/art/current/phone/en/02_quiz.png",
+    "ar": "store/art/current/phone/ar/02_quiz.png"
+  }
+}
