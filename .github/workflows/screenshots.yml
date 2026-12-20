@@ -65,6 +65,16 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Gradle dependency resolution fails on this runner often enough that the
+      # Arabic phone job has failed twice on kotlin-stdlib alone. A cache lets a
+      # retry resolve from disk instead of asking the same mirror again.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Build capture APK (${{ matrix.locale }})
         run: |
           flutter build apk --debug --target-platform android-x64 \
