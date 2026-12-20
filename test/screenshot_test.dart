@@ -105,19 +105,40 @@ void main() {
     for (final q in all) {
       if (!catIds.contains(q.categoryId)) catIds.add(q.categoryId);
     }
-    final catA = all.where((q) => q.categoryId == catIds.first).toList();
-    final catB = catIds.length > 1
-        ? all.where((q) => q.categoryId == catIds[1]).toList()
-        : <Question>[];
-    final demoAttempts = <String, int>{
-      for (final q in catA.take(14)) q.id: 1,
-      for (final q in catB.take(12)) q.id: 1,
-    };
-    final demoCorrect = <String, int>{
-      for (final q in catA.take(11)) q.id: 1,
-      for (final q in catB.take(4)) q.id: 1,
-    };
-    final demoMissed = {for (final q in catB.skip(4).take(2)) q.id: 0};
+    // The exam below says 42 of 50, and the app writes an attempt for every
+    // question an exam asked before it writes the result. So 50 questions are
+    // answered and 42 are right, spread across every category so the accuracy
+    // table is a real table rather than two rows and two dashes.
+    final demoAttempts = <String, int>{};
+    final demoCorrect = <String, int>{};
+    final demoMissed = <String, int>{};
+    const answeredTotal = 50;
+    const rightTotal = 42;
+    final perCat = catIds.isEmpty ? 1 : (answeredTotal / catIds.length).floor();
+    var answeredLeft = answeredTotal;
+    var rightLeft = rightTotal;
+    for (var c = 0; c < catIds.length; c++) {
+      final qs = all.where((q) => q.categoryId == catIds[c]).toList();
+      final take = c == catIds.length - 1
+          ? answeredLeft
+          : (perCat < answeredLeft ? perCat : answeredLeft);
+      final right = c == catIds.length - 1
+          ? rightLeft
+          : (take < rightLeft ? take : rightLeft);
+      for (var i = 0; i < take && i < qs.length; i++) {
+        demoAttempts[qs[i].id] = 1;
+        if (i < right) {
+          demoCorrect[qs[i].id] = 1;
+        } else {
+          demoMissed[qs[i].id] = 0;
+        }
+      }
+      answeredLeft -= take;
+      rightLeft -= right;
+      if (answeredLeft <= 0) break;
+    }
+    // The exam in the history row was taken on a past date, so it carries one.
+    const examTaken = '2026-12-18';
     SharedPreferences.setMockInitialValues({
       'progress_v1': jsonEncode({
         'attempts': demoAttempts,
@@ -131,7 +152,7 @@ void main() {
             'total': 50,
             'passed': true,
             'secondsUsed': 1500,
-            'dateIso': today,
+            'dateIso': examTaken,
           },
         ],
         'daily': {today: 14},
