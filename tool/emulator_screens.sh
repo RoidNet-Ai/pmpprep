@@ -62,13 +62,22 @@ wait_focus() {
   echo "focus never reached; continuing"
 }
 
-# Seed a returning user in the listing's language. One write on purpose: a
-# second <map> block after the closing tag leaves the file unparseable and the
-# app then starts on defaults with the onboarding flags gone.
+# Seed a returning user in the listing's language.
+#
+# A store frame drawn from a first-run user says the app has never been used:
+# 0 of 2000 answered, 0% readiness, a 0-day streak. This seeds a few weeks of
+# work instead - real question ids from the app's own bank (assets/questions),
+# a steady mix of right and wrong, a daily count for the last fortnight, a few
+# bookmarks and one finished mock - so readiness, the streak, the weakest area
+# and the section tallies are states a person can be in.
+#
+# The ids come from the bank rather than being invented, because the app maps
+# question id to category: an invented id counts as answered but belongs to no
+# category, and the weakest-area card would then come out empty.
 seed_progress() {
   local locale="$1" theme="${2:-light}"
   local json esc xml b64
-  json=$(printf '{"onboarded":true,"disclaimerAccepted":true,"welcomeShown":true,"firstPaywallShown":true,"themeCode":"%s","localeCode":"%s","dailyGoal":20}' "$theme" "$locale")
+  json=$(python3 tool/seed_progress.py "$locale" "$theme")
   esc=$(printf '%s' "$json" | sed 's/&/\&amp;/g; s/"/\&quot;/g')
   xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <string name="flutter.progress_v1">%s</string>\n</map>\n' "$esc")
   b64=$(printf '%s' "$xml" | base64 -w0)
@@ -156,6 +165,19 @@ PY
   sleep 2
 }
 
+# The home board is a long page: the two quick-action labels sit below the fold,
+# and a tap that searches only the visible window finds nothing. Scroll the board
+# up before looking, rather than tapping a guessed coordinate.
+scroll_down() {
+  local i=0
+  while [ $i -lt ${1:-2} ]; do
+    adb shell input swipe 540 1600 540 800 300 >/dev/null 2>&1 || true
+    sleep 1
+    i=$((i + 1))
+  done
+  sleep 1
+}
+
 ui_has() {
   local needle="$1"
   adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1 || true
@@ -193,6 +215,7 @@ walk() { # locale
 
   launch_with "$loc" light /home;        shot "${loc}_01_board"
   launch_with "$loc" light /home
+  scroll_down 2
   tap_retry "$L_DAILY" /home light "$loc" && shot "${loc}_02_question"
   tap_first_option && shot "${loc}_03_answered"
   tap_text "$L_CHECK" && shot "${loc}_04_explanation"
@@ -203,6 +226,7 @@ walk() { # locale
   launch_with "$loc" light /practice;    shot "${loc}_06_practice"
 
   launch_with "$loc" light /home
+  scroll_down 2
   tap_retry "$L_WEAK" /home light "$loc" && shot "${loc}_07_weak"
 
   launch_with "$loc" light /stats;       shot "${loc}_08_stats"
@@ -212,8 +236,13 @@ walk() { # locale
   sleep 3
   shot "${loc}_09_search"
 
-  launch_with "$loc" light /home;        shot "${loc}_10_daily"
-  launch_with "$loc" dark /home;         shot "${loc}_11_dark"
+  # The daily plan lives on the board, so this frame is the board scrolled to
+  # the plan column rather than a screen of its own; the dark frame is a
+  # different screen in dark, so the set does not show the board twice.
+  launch_with "$loc" light /home
+  scroll_down 3
+  shot "${loc}_10_daily"
+  launch_with "$loc" dark /practice;     shot "${loc}_11_dark"
   launch_with "$loc" light /settings;    shot "${loc}_12_settings"
 }
 
@@ -226,3 +255,9 @@ done
 
 echo "--- screens ---"
 ls -l "$OUT"
+for loc in ${LOCALES:-en}; do
+  got=$(ls "$OUT" 2>/dev/null | grep -c "^${loc}_")
+  distinct=$(ls "$OUT" 2>/dev/null | grep "^${loc}_" | sed 's/^[a-z][a-z]_[0-9][0-9]_//; s/\.png$//' | sort -u | wc -l)
+  echo "SUMMARY $loc: $got frames, $distinct distinct screens"
+  ls "$OUT" 2>/dev/null | grep "^${loc}_" | sed 's/^/  landed /'
+done
