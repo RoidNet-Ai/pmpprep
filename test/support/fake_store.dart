@@ -15,29 +15,33 @@ class FakeStore implements StoreGateway {
   /// The four plans the fake hands to any screen that needs them.
   static const List<StorePlan> plans = [
     StorePlan(
-        id: 'pro_weekly',
-        kind: BillingConfig.weekly,
-        priceString: r'$7.99',
-        price: 7.99,
-        currency: 'USD'),
+      id: 'pro_weekly',
+      kind: BillingConfig.weekly,
+      priceString: r'$7.99',
+      price: 7.99,
+      currency: 'USD',
+    ),
     StorePlan(
-        id: 'pro_monthly',
-        kind: BillingConfig.monthly,
-        priceString: r'$14.99',
-        price: 14.99,
-        currency: 'USD'),
+      id: 'pro_monthly',
+      kind: BillingConfig.monthly,
+      priceString: r'$14.99',
+      price: 14.99,
+      currency: 'USD',
+    ),
     StorePlan(
-        id: 'pro_yearly',
-        kind: BillingConfig.yearly,
-        priceString: r'$59.99',
-        price: 59.99,
-        currency: 'USD'),
+      id: 'pro_yearly',
+      kind: BillingConfig.yearly,
+      priceString: r'$59.99',
+      price: 59.99,
+      currency: 'USD',
+    ),
     StorePlan(
-        id: 'pro_lifetime',
-        kind: BillingConfig.lifetime,
-        priceString: r'$89.99',
-        price: 89.99,
-        currency: 'USD'),
+      id: 'pro_lifetime',
+      kind: BillingConfig.lifetime,
+      priceString: r'$89.99',
+      price: 89.99,
+      currency: 'USD',
+    ),
   ];
 
   @override
@@ -50,45 +54,54 @@ class FakeStore implements StoreGateway {
   Future<bool> hasEntitlement() async => false;
 
   @override
-  Future<StoreOfferings?> loadOfferings() async => const StoreOfferings(plans: [
-        StorePlan(
-            id: 'pro_weekly',
-            kind: BillingConfig.weekly,
-            priceString: r'$7.99',
-            price: 7.99,
-            currency: 'USD'),
-        StorePlan(
-            id: 'pro_monthly',
-            kind: BillingConfig.monthly,
-            priceString: r'$14.99',
-            price: 14.99,
-            currency: 'USD'),
-        StorePlan(
-            id: 'pro_yearly',
-            kind: BillingConfig.yearly,
-            priceString: r'$59.99',
-            price: 59.99,
-            currency: 'USD'),
-        StorePlan(
-            id: 'pro_lifetime',
-            kind: BillingConfig.lifetime,
-            priceString: r'$89.99',
-            price: 89.99,
-            currency: 'USD'),
-      ], welcome: [
-        StorePlan(
-            id: 'pro_yearly_discount:yearly',
-            kind: BillingConfig.discountYearly,
-            priceString: r'$44.99',
-            price: 44.99,
-            currency: 'USD'),
-        StorePlan(
-            id: 'pro_lifetime_discount',
-            kind: BillingConfig.discountLifetime,
-            priceString: r'$64.99',
-            price: 64.99,
-            currency: 'USD'),
-      ]);
+  Future<StoreOfferings?> loadOfferings() async => const StoreOfferings(
+    plans: [
+      StorePlan(
+        id: 'pro_weekly',
+        kind: BillingConfig.weekly,
+        priceString: r'$7.99',
+        price: 7.99,
+        currency: 'USD',
+      ),
+      StorePlan(
+        id: 'pro_monthly',
+        kind: BillingConfig.monthly,
+        priceString: r'$14.99',
+        price: 14.99,
+        currency: 'USD',
+      ),
+      StorePlan(
+        id: 'pro_yearly',
+        kind: BillingConfig.yearly,
+        priceString: r'$59.99',
+        price: 59.99,
+        currency: 'USD',
+      ),
+      StorePlan(
+        id: 'pro_lifetime',
+        kind: BillingConfig.lifetime,
+        priceString: r'$89.99',
+        price: 89.99,
+        currency: 'USD',
+      ),
+    ],
+    welcome: [
+      StorePlan(
+        id: 'pro_yearly_discount:yearly',
+        kind: BillingConfig.discountYearly,
+        priceString: r'$44.99',
+        price: 44.99,
+        currency: 'USD',
+      ),
+      StorePlan(
+        id: 'pro_lifetime_discount',
+        kind: BillingConfig.discountLifetime,
+        priceString: r'$64.99',
+        price: 64.99,
+        currency: 'USD',
+      ),
+    ],
+  );
 
   @override
   Future<PurchaseOutcome> buy(StorePlan plan) async => PurchaseOutcome.success;
@@ -142,4 +155,3 @@ class FakeBilling extends BillingNotifier {
   @override
   BillingState build() => initial;
 }
-

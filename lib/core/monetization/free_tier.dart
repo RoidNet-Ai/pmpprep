@@ -44,12 +44,11 @@ class FreeTierGate {
     required List<Question> domainQuestions,
     required bool pro,
     Map<String, int> rewardedUnlocks = const {},
-  }) =>
-      FreeTierGate(
-        bank: domainQuestions,
-        pro: pro,
-        rewardedUnlocks: rewardedUnlocks,
-      );
+  }) => FreeTierGate(
+    bank: domainQuestions,
+    pro: pro,
+    rewardedUnlocks: rewardedUnlocks,
+  );
 
   final bool pro;
 
@@ -63,8 +62,7 @@ class FreeTierGate {
   /// 35% of the domain, capped at 100, never more than the domain.
   static int freeCountFor(int domainSize) {
     if (domainSize <= 0) return 0;
-    final share =
-        (domainSize * AppConfig.freeFractionPerDomain).ceil();
+    final share = (domainSize * AppConfig.freeFractionPerDomain).ceil();
     return min(domainSize, min(AppConfig.freeCapPerDomain, share));
   }
 
@@ -103,9 +101,13 @@ class FreeTierGate {
       _indexInDomain.containsKey(q.id) &&
       _indexInDomain[q.id]! >= unlockedCount(q.categoryId);
 
-  List<Question> unlockedOnly(Iterable<Question> pool) =>
-      [for (final q in pool) if (isUnlocked(q)) q];
+  List<Question> unlockedOnly(Iterable<Question> pool) => [
+    for (final q in pool)
+      if (isUnlocked(q)) q,
+  ];
 
-  List<Question> lockedOnly(Iterable<Question> pool) =>
-      [for (final q in pool) if (isKnownLocked(q)) q];
+  List<Question> lockedOnly(Iterable<Question> pool) => [
+    for (final q in pool)
+      if (isKnownLocked(q)) q,
+  ];
 }

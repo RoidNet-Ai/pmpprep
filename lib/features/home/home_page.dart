@@ -55,8 +55,9 @@ class HomePage extends ConsumerWidget {
     final locked = pro
         ? 0
         : cats.fold(0, (sum, c) => sum + (gate?.lockedCount(c.id) ?? 0));
-    final readiness =
-        all.isEmpty ? 0 : (progress.answeredCount / all.length * 100).round();
+    final readiness = all.isEmpty
+        ? 0
+        : (progress.answeredCount / all.length * 100).round();
 
     return Scaffold(
       appBar: AppBar(
@@ -86,9 +87,7 @@ class HomePage extends ConsumerWidget {
         children: [
           Text(
             context.tr('homeGreeting'),
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
+            style: Theme.of(context).textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
@@ -139,10 +138,9 @@ class HomePage extends ConsumerWidget {
                   count: progress.answeredCount,
                   color: AppColors.amberDeep,
                   lines: [
-                    context.tr(
-                      'boardAnswered',
-                      {'n': '${progress.answeredCount}'},
-                    ),
+                    context.tr('boardAnswered', {
+                      'n': '${progress.answeredCount}',
+                    }),
                     context.tr('homeOfBank', {
                       'done': '${progress.answeredCount}',
                       'total': '${all.length}',
@@ -161,48 +159,52 @@ class HomePage extends ConsumerWidget {
               children: [
                 Expanded(
                   child: _QuickAction(
-                  icon: Icons.timer_outlined,
-                  label: context.tr('homeQuickExam'),
-                  accent: AppColors.violet,
-                  onTap: () => context.push('/exam'),
+                    icon: Icons.timer_outlined,
+                    label: context.tr('homeQuickExam'),
+                    accent: AppColors.violet,
+                    onTap: () => context.push('/exam'),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _QuickAction(
-                  icon: Icons.fact_check_outlined,
-                  label: context.tr('homeQuickMissed'),
-                  accent: AppColors.amberDeep,
-                  onTap: () => context.push('/review'),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.fact_check_outlined,
+                    label: context.tr('homeQuickMissed'),
+                    accent: AppColors.amberDeep,
+                    onTap: () => context.push('/review'),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _QuickAction(
-                  icon: Icons.flag_outlined,
-                  label: context.tr('homeQuickDaily'),
-                  accent: AppColors.indigo,
-                  onTap: () {
-                    if (all.isEmpty) return;
-                    // Same question all day: index from the calendar date.
-                    final now = DateTime.now();
-                    final day = DateTime(now.year, now.month, now.day)
-                            .millisecondsSinceEpoch ~/
-                        86400000;
-                    final open = gate?.unlockedOnly(all) ?? all;
-                    if (open.isEmpty) return;
-                    final q = open[(day * 7919) % open.length];
-                    context.push(
-                      '/quiz',
-                      extra: QuizConfig(
-                        title: context.tr('homeQuickDaily'),
-                        questions: [q],
-                        mode: QuizMode.practice,
-                        categoryId: 'daily',
-                      ),
-                    );
-                  },
-                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.flag_outlined,
+                    label: context.tr('homeQuickDaily'),
+                    accent: AppColors.indigo,
+                    onTap: () {
+                      if (all.isEmpty) return;
+                      // Same question all day: index from the calendar date.
+                      final now = DateTime.now();
+                      final day =
+                          DateTime(
+                            now.year,
+                            now.month,
+                            now.day,
+                          ).millisecondsSinceEpoch ~/
+                          86400000;
+                      final open = gate?.unlockedOnly(all) ?? all;
+                      if (open.isEmpty) return;
+                      final q = open[(day * 7919) % open.length];
+                      context.push(
+                        '/quiz',
+                        extra: QuizConfig(
+                          title: context.tr('homeQuickDaily'),
+                          questions: [q],
+                          mode: QuizMode.practice,
+                          categoryId: 'daily',
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),
@@ -214,9 +216,7 @@ class HomePage extends ConsumerWidget {
               const SizedBox(width: 8),
               Text(
                 context.tr('homeCategories'),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
+                style: Theme.of(context).textTheme.titleLarge
                     ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ],
@@ -262,7 +262,7 @@ class _BoardPanel extends StatelessWidget {
           progress: (totalByCat[cats[i].id] ?? 0) == 0
               ? 0
               : (answeredByCat[cats[i].id] ?? 0) /
-                  (totalByCat[cats[i].id] ?? 1),
+                    (totalByCat[cats[i].id] ?? 1),
           color: AppColors.accentFor(cats[i].id) == AppColors.amberDeep
               ? AppColors.amber
               : Color.lerp(
@@ -353,8 +353,10 @@ class _BoardPanel extends StatelessWidget {
             rows: rows,
             today: total == 0
                 ? 0.04
-                : (0.04 + 0.9 * progress.answeredCount / total)
-                    .clamp(0.04, 0.96),
+                : (0.04 + 0.9 * progress.answeredCount / total).clamp(
+                    0.04,
+                    0.96,
+                  ),
             height: 118,
           ),
           const SizedBox(height: 6),
@@ -446,9 +448,7 @@ class _WeakestCard extends ConsumerWidget {
                 children: [
                   Text(
                     context.tr('weakestTitle'),
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
+                    style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   Text(
@@ -490,9 +490,7 @@ class _QuickAction extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
+            style: Theme.of(context).textTheme.labelLarge
                 ?.copyWith(fontWeight: FontWeight.w700),
           ),
         ],
@@ -528,17 +526,16 @@ class _CategoryTile extends ConsumerWidget {
       progress: empty ? null : answered / questions.length,
       onTap: empty
           ? () => ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(context.tr('emptyCategoryBody'))),
-              )
+              SnackBar(content: Text(context.tr('emptyCategoryBody'))),
+            )
           : () {
               ref.read(progressProvider.notifier).setLastCategory(category.id);
               context.push(
                 '/quiz',
                 extra: QuizConfig(
                   title: context.cat(category.id, category.title),
-                  questions:
-                      List.of(gate?.unlockedOnly(questions) ?? questions)
-                        ..shuffle(),
+                  questions: List.of(gate?.unlockedOnly(questions) ?? questions)
+                    ..shuffle(),
                   mode: QuizMode.practice,
                   categoryId: category.id,
                 ),
@@ -565,9 +562,7 @@ class _CategoryTile extends ConsumerWidget {
               Expanded(
                 child: Text(
                   context.cat(category.id, category.title),
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
+                  style: Theme.of(context).textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ),
@@ -579,9 +574,9 @@ class _CategoryTile extends ConsumerWidget {
             empty
                 ? context.tr('comingSoon')
                 : context.tr('questionsCount', {'n': '${questions.length}'}) +
-                    (answered > 0
-                        ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
-                        : ''),
+                      (answered > 0
+                          ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
+                          : ''),
             style: Theme.of(context).textTheme.bodyLarge,
           ),
           if (!empty && !pro && locked > 0) ...[
@@ -711,8 +706,9 @@ class _RewardedCard extends ConsumerWidget {
     if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final gate = ref.watch(freeTierGateProvider);
-    final lockedCat =
-        cats.where((c) => (gate?.lockedCount(c.id) ?? 0) > 0).firstOrNull;
+    final lockedCat = cats
+        .where((c) => (gate?.lockedCount(c.id) ?? 0) > 0)
+        .firstOrNull;
     if (lockedCat == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -735,9 +731,7 @@ class _RewardedCard extends ConsumerWidget {
                     context.tr('watchAdUnlock', {
                       'n': '${AppConfig.rewardedUnlockCount}',
                     }),
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
+                    style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   Text(

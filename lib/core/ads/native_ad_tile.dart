@@ -42,14 +42,18 @@ class _NativeAdTileState extends ConsumerState<NativeAdTile> {
         },
         onAdFailedToLoad: (ad, error) {
           debugPrint(
-              '${AdsInit.logTag}: native ${error.code} ${error.message}');
+            '${AdsInit.logTag}: native ${error.code} ${error.message}',
+          );
           ad.dispose();
           if (mounted && _retries < 20) {
             _retries++;
             _requested = false;
-            Future.delayed(Duration(seconds: _retries >= 6 ? 60 : 10 * _retries), () {
-              if (mounted) _load();
-            });
+            Future.delayed(
+              Duration(seconds: _retries >= 6 ? 60 : 10 * _retries),
+              () {
+                if (mounted) _load();
+              },
+            );
           }
         },
       ),

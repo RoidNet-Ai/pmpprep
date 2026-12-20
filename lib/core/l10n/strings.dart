@@ -552,7 +552,8 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'lockedCount': '{locked} bloqueadas',
       'unlockWithPro': 'Desbloquea todo con Pro',
       'watchAdUnlock': 'Mira un anuncio y desbloquea {n} más en esta categoría',
-      'adUnavailable': 'No hay ningún anuncio disponible ahora. No se desbloqueó nada.',
+      'adUnavailable':
+          'No hay ningún anuncio disponible ahora. No se desbloqueó nada.',
       'adRewardEarned': '{n} preguntas más desbloqueadas en esta categoría.',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
       'settingsWhatsNew': '''Novedades''',
@@ -815,7 +816,8 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'plan_pro_yearly_discount': 'سنوي (خصم)',
       'plan_pro_lifetime_discount': 'مدى الحياة (خصم)',
       'lockedTitle': 'هذا مقفل في المستوى المجاني',
-      'lockedBody': '{free} من {total} سؤال في هذا القسم مفتوحة، و{locked} مقفلة.',
+      'lockedBody':
+          '{free} من {total} سؤال في هذا القسم مفتوحة، و{locked} مقفلة.',
       'lockedProBody': 'هذا الوضع جزء من «برو». المجاني يشمل نحو 100 سؤال في كل قسم ومحاكاة واحدة يوميًا.',
       'freeLockedCounts': '{free} مجاني · {locked} مقفل',
       'lockedCount': '{locked} مقفل',

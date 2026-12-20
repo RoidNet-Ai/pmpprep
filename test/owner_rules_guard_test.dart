@@ -21,8 +21,11 @@ void main() {
         final text = f.readAsStringSync();
         // digits.dart holds the conversion table itself.
         if (f.path.endsWith('digits.dart')) continue;
-        expect(RegExp(r'[٠-٩]').hasMatch(text), isFalse,
-            reason: '${f.path} contains Arabic-Indic digits');
+        expect(
+          RegExp(r'[٠-٩]').hasMatch(text),
+          isFalse,
+          reason: '${f.path} contains Arabic-Indic digits',
+        );
       }
     }
   });
@@ -31,14 +34,23 @@ void main() {
     expect(AppConfig.whatsappNumber, '+963933025098');
     final url = AppConfig.getWhatsappUrl('ar');
     expect(url, contains('wa.me/963933025098'));
-    expect(Uri.decodeComponent(url), contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات'));
+    expect(
+      Uri.decodeComponent(url),
+      contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات'),
+    );
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is File && f.path.endsWith('.dart')) {
         final text = f.readAsStringSync();
-        expect(text.contains('905510185488'), isFalse,
-            reason: '${f.path} contains the Turkish number');
-        expect(text.contains('contactPhone'), isFalse,
-            reason: '${f.path} shows a phone number as text');
+        expect(
+          text.contains('905510185488'),
+          isFalse,
+          reason: '${f.path} contains the Turkish number',
+        );
+        expect(
+          text.contains('contactPhone'),
+          isFalse,
+          reason: '${f.path} shows a phone number as text',
+        );
       }
     }
   });
@@ -53,10 +65,13 @@ void main() {
 
   test('native ad factory with real MediaView on Android and iOS', () {
     final android = read(
-        'android/app/src/main/kotlin/com/roidnet/pmpprep/ListTileNativeAdFactory.kt');
+      'android/app/src/main/kotlin/com/roidnet/pmpprep/ListTileNativeAdFactory.kt',
+    );
     expect(android, contains('MediaView'));
     expect(android, contains('mediaContent'));
-    final layout = read('android/app/src/main/res/layout/native_ad_list_tile.xml');
+    final layout = read(
+      'android/app/src/main/res/layout/native_ad_list_tile.xml',
+    );
     expect(layout, contains('com.google.android.gms.ads.nativead.MediaView'));
     expect(layout, contains('android:text="Ad"'));
     final ios = read('ios/Runner/AppDelegate.swift');
@@ -65,8 +80,10 @@ void main() {
     expect(ios, contains('registerNativeAdFactory'));
     final tile = read('lib/core/ads/native_ad_tile.dart');
     expect(tile, contains("factoryId: 'listTile'"));
-    expect(read('lib/features/practice/practice_page.dart'),
-        contains('NativeAdTile'));
+    expect(
+      read('lib/features/practice/practice_page.dart'),
+      contains('NativeAdTile'),
+    );
   });
 
   test('closing first paywall shows discount, closing that goes home', () {
@@ -85,10 +102,14 @@ void main() {
     expect(home, contains('TaskCard'));
     final board = read('lib/core/widgets/project_board.dart');
     expect(board, contains('MilestoneSteps'));
-    expect(read('lib/features/onboarding/onboarding_page.dart'),
-        contains('MilestoneSteps'));
-    expect(read('lib/features/paywall/paywall_page.dart'),
-        contains('GanttChart'));
+    expect(
+      read('lib/features/onboarding/onboarding_page.dart'),
+      contains('MilestoneSteps'),
+    );
+    expect(
+      read('lib/features/paywall/paywall_page.dart'),
+      contains('GanttChart'),
+    );
   });
 
   test('rewarded entry visible on Home before free quota ends', () {
@@ -104,18 +125,20 @@ void main() {
 
   test('adaptive icon exists with the purple shield foreground', () {
     expect(
-        File('android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml')
-            .existsSync(),
-        isTrue);
+      File('android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml')
+          .existsSync(),
+      isTrue,
+    );
     for (final d in ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
       expect(
-          File('android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png')
-              .existsSync(),
-          isTrue);
+        File('android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png')
+            .existsSync(),
+        isTrue,
+      );
       expect(
-          File('android/app/src/main/res/mipmap-$d/ic_launcher.png')
-              .existsSync(),
-          isTrue);
+        File('android/app/src/main/res/mipmap-$d/ic_launcher.png').existsSync(),
+        isTrue,
+      );
     }
   });
 }

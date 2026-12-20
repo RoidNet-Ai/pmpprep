@@ -59,8 +59,7 @@ class FullScreenAds with WidgetsBindingObserver {
 
   static bool get _cooldownOver =>
       _lastDismissed == null ||
-      DateTime.now().difference(_lastDismissed!) >
-          const Duration(seconds: 30);
+      DateTime.now().difference(_lastDismissed!) > const Duration(seconds: 30);
 
   /// Starts preloading and the resume listener. Safe to call repeatedly;
   /// waits for consent/SDK readiness instead of racing it.
@@ -101,8 +100,7 @@ class FullScreenAds with WidgetsBindingObserver {
     }
   }
 
-  AdRequest get _request =>
-      AdRequest(nonPersonalizedAds: true);
+  AdRequest get _request => AdRequest(nonPersonalizedAds: true);
 
   void _loadInterstitial() {
     if (!_eligible || _interstitial != null || _loadingInterstitial) return;
@@ -121,10 +119,13 @@ class FullScreenAds with WidgetsBindingObserver {
           onAdFailedToLoad: (error) {
             _loadingInterstitial = false;
             debugPrint(
-                '${AdsInit.logTag}: interstitial load failed ${error.code} ${error.message}');
+              '${AdsInit.logTag}: interstitial load failed ${error.code} ${error.message}',
+            );
             final wait = _interstitialBackoffSec;
-            _interstitialBackoffSec =
-                (_interstitialBackoffSec * 2).clamp(2, 64);
+            _interstitialBackoffSec = (_interstitialBackoffSec * 2).clamp(
+              2,
+              64,
+            );
             Future.delayed(Duration(seconds: wait), _loadInterstitial);
           },
         ),
@@ -153,7 +154,8 @@ class FullScreenAds with WidgetsBindingObserver {
           onAdFailedToLoad: (error) {
             _loadingAppOpen = false;
             debugPrint(
-                '${AdsInit.logTag}: appopen load failed ${error.code} ${error.message}');
+              '${AdsInit.logTag}: appopen load failed ${error.code} ${error.message}',
+            );
             final wait = _appOpenBackoffSec;
             _appOpenBackoffSec = (_appOpenBackoffSec * 2).clamp(2, 64);
             Future.delayed(Duration(seconds: wait), _loadAppOpen);
@@ -175,8 +177,7 @@ class FullScreenAds with WidgetsBindingObserver {
       return;
     }
     if (!force) {
-      if (DateTime.now().difference(_runStart) <
-          const Duration(seconds: 60)) {
+      if (DateTime.now().difference(_runStart) < const Duration(seconds: 60)) {
         debugPrint('${AdsInit.logTag}: interstitial skipped (first minute)');
         return;
       }
@@ -207,7 +208,8 @@ class FullScreenAds with WidgetsBindingObserver {
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         debugPrint(
-            '${AdsInit.logTag}: interstitial show failed ${error.code} ${error.message}');
+          '${AdsInit.logTag}: interstitial show failed ${error.code} ${error.message}',
+        );
         ad.dispose();
         noteFullscreen(showing: false);
         self._loadInterstitial();
@@ -256,7 +258,8 @@ class FullScreenAds with WidgetsBindingObserver {
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         debugPrint(
-            '${AdsInit.logTag}: appopen show failed ${error.code} ${error.message}');
+          '${AdsInit.logTag}: appopen show failed ${error.code} ${error.message}',
+        );
         ad.dispose();
         noteFullscreen(showing: false);
         _loadAppOpen();

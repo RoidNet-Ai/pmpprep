@@ -44,7 +44,6 @@ Future<void> _boot(WidgetTester tester, String locale) async {
   await tester.pumpAndSettle();
 }
 
-
 void main() {
   tearDown(() {
     setShotRoute(null);
@@ -56,22 +55,33 @@ void main() {
     expect(find.text('Yearly'), findsOneWidget);
     expect(find.text('Lifetime'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
-    expect(find.text('\$59.99'), findsOneWidget,
-        reason: 'yearly card shows a price');
     expect(
-        find.text(
-            'Plans could not be loaded. Check your connection and try again.'),
-        findsNothing,
-        reason: 'the empty state must not show when cards are rendered');
-    expect(find.text('Restore purchases'), findsOneWidget,
-        reason: 'the store is configured here, so restoring is a real action');
-    expect(find.textContaining('renew automatically at the price'),
-        findsOneWidget,
-        reason: 'the terms describe the plan actually selected');
+      find.text('\$59.99'),
+      findsOneWidget,
+      reason: 'yearly card shows a price',
+    );
+    expect(
+      find.text(
+        'Plans could not be loaded. Check your connection and try again.',
+      ),
+      findsNothing,
+      reason: 'the empty state must not show when cards are rendered',
+    );
+    expect(
+      find.text('Restore purchases'),
+      findsOneWidget,
+      reason: 'the store is configured here, so restoring is a real action',
+    );
+    expect(
+      find.textContaining('renew automatically at the price'),
+      findsOneWidget,
+      reason: 'the terms describe the plan actually selected',
+    );
   });
 
-  testWidgets('closing the first paywall shows the discount offer',
-      (tester) async {
+  testWidgets('closing the first paywall shows the discount offer', (
+    tester,
+  ) async {
     await _boot(tester, 'en');
     expect(find.text(r'$7.99'), findsOneWidget);
     expect(find.text(r'$14.99'), findsOneWidget);
@@ -83,10 +93,12 @@ void main() {
     expect(find.text(r'$64.99'), findsOneWidget);
   });
 
-  testWidgets('paywall prices use Latin digits in Arabic',
-      (tester) async {
+  testWidgets('paywall prices use Latin digits in Arabic', (tester) async {
     await _boot(tester, 'ar');
-    expect(find.text('\$59.99'), findsOneWidget,
-        reason: 'yearly price in Latin digits');
+    expect(
+      find.text('\$59.99'),
+      findsOneWidget,
+      reason: 'yearly price in Latin digits',
+    );
   });
 }

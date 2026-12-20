@@ -221,9 +221,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                         'current': '${_index + 1}',
                         'total': '${config.questions.length}',
                       }),
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
+                      style: Theme.of(context).textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const Spacer(),
@@ -242,7 +240,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       Expanded(
                         child: Text(
                           q.question,
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.35),
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                height: 1.35,
+                              ),
                           textDirection: TextDirection.ltr,
                         ),
                       ),
@@ -381,8 +383,7 @@ class _ChoiceTile extends StatelessWidget {
                   height: 34,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: (border ?? AppColors.indigo)
-                        .withValues(alpha: 0.14),
+                    color: (border ?? AppColors.indigo).withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(

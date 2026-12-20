@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'revenuecat_store.dart';
 import 'store.dart';
 
@@ -98,16 +99,15 @@ class BillingState {
     bool? loading,
     String? error,
     bool clearError = false,
-  }) =>
-      BillingState(
-        configured: configured ?? this.configured,
-        pro: pro ?? this.pro,
-        ready: ready ?? this.ready,
-        current: current ?? this.current,
-        welcome: welcome ?? this.welcome,
-        loading: loading ?? this.loading,
-        error: clearError ? null : (error ?? this.error),
-      );
+  }) => BillingState(
+    configured: configured ?? this.configured,
+    pro: pro ?? this.pro,
+    ready: ready ?? this.ready,
+    current: current ?? this.current,
+    welcome: welcome ?? this.welcome,
+    loading: loading ?? this.loading,
+    error: clearError ? null : (error ?? this.error),
+  );
 }
 
 class BillingNotifier extends Notifier<BillingState> {
@@ -221,8 +221,8 @@ class BillingNotifier extends Notifier<BillingState> {
 
 /// Overridden with a fake in tests so the whole purchase path can run without
 /// a store, a device or an account.
-final storeGatewayProvider =
-    Provider<StoreGateway>((ref) => RevenueCatStore());
+final storeGatewayProvider = Provider<StoreGateway>((ref) => RevenueCatStore());
 
-final billingProvider =
-    NotifierProvider<BillingNotifier, BillingState>(BillingNotifier.new);
+final billingProvider = NotifierProvider<BillingNotifier, BillingState>(
+  BillingNotifier.new,
+);

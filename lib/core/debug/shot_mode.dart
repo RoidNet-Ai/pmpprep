@@ -32,6 +32,7 @@ void setShotRoute(String? route) {
 void clearShotRoute() {
   _shotRoute = null;
 }
+
 Future<void> applyShotExtras(SharedPreferences prefs) async {
   if (!kDebugMode) return;
   try {

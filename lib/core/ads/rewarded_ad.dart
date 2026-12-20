@@ -15,8 +15,9 @@ typedef RewardedAdRunner = Future<bool> Function();
 
 /// Overridden with a fake in tests so the unlock path can run without
 /// the ads SDK.
-final rewardedAdRunnerProvider =
-    Provider<RewardedAdRunner>((ref) => RewardedAds.show);
+final rewardedAdRunnerProvider = Provider<RewardedAdRunner>(
+  (ref) => RewardedAds.show,
+);
 
 class RewardedAds {
   RewardedAds._();
@@ -54,12 +55,14 @@ class RewardedAds {
                 ad.dispose();
                 FullScreenAds.noteFullscreen(showing: false);
                 debugPrint(
-                    '${AdsInit.logTag}: rewarded dismissed earned=$earned');
+                  '${AdsInit.logTag}: rewarded dismissed earned=$earned',
+                );
                 finish(earned);
               },
               onAdFailedToShowFullScreenContent: (ad, error) {
                 debugPrint(
-                    '${AdsInit.logTag}: rewarded show failed ${error.code} ${error.message}');
+                  '${AdsInit.logTag}: rewarded show failed ${error.code} ${error.message}',
+                );
                 ad.dispose();
                 FullScreenAds.noteFullscreen(showing: false);
                 finish(false);
@@ -74,7 +77,8 @@ class RewardedAds {
           },
           onAdFailedToLoad: (error) {
             debugPrint(
-                '${AdsInit.logTag}: rewarded load failed ${error.code} ${error.message}');
+              '${AdsInit.logTag}: rewarded load failed ${error.code} ${error.message}',
+            );
             finish(false);
           },
         ),

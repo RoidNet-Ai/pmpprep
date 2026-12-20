@@ -21,8 +21,7 @@ void main() {
       final doc = jsonDecode(
         File('assets/questions/${entry.key}.json').readAsStringSync(),
       ) as Map<String, dynamic>;
-      final questions = (doc['questions'] as List)
-          .cast<Map<String, dynamic>>();
+      final questions = (doc['questions'] as List).cast<Map<String, dynamic>>();
       expect(questions.length, entry.value, reason: entry.key);
       final slots = <int, int>{};
       for (final q in questions) {
@@ -36,25 +35,37 @@ void main() {
         final answer = q['answer'] as int;
         expect(answer, inInclusiveRange(0, 3), reason: q['id'] as String);
         slots[answer] = (slots[answer] ?? 0) + 1;
-        expect((q['explanation'] as String).length, greaterThan(30),
-            reason: q['id'] as String);
+        expect(
+          (q['explanation'] as String).length,
+          greaterThan(30),
+          reason: q['id'] as String,
+        );
         expect((q['source'] as String), isNotEmpty, reason: q['id'] as String);
         final why = q['why'] as List<dynamic>?;
         if (why != null) {
           withWhy++;
           expect(why.length, 4, reason: q['id'] as String);
           for (final reason in why) {
-            expect((reason as String).length, greaterThan(10),
-                reason: q['id'] as String);
+            expect(
+              (reason as String).length,
+              greaterThan(10),
+              reason: q['id'] as String,
+            );
           }
-          expect((why[answer] as String).startsWith('Best:'), isTrue,
-              reason: 'why must mark best option ${q['id']}');
+          expect(
+            (why[answer] as String).startsWith('Best:'),
+            isTrue,
+            reason: 'why must mark best option ${q['id']}',
+          );
         }
       }
       // No answer slot may dominate a domain.
       for (final count in slots.values) {
-        expect(count / questions.length, lessThan(0.35),
-            reason: '${entry.key} slot balance $slots');
+        expect(
+          count / questions.length,
+          lessThan(0.35),
+          reason: '${entry.key} slot balance $slots',
+        );
       }
     }
     expect(total, 2000);

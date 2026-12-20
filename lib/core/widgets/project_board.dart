@@ -57,7 +57,11 @@ class GanttChart extends StatelessWidget {
 }
 
 class _GanttPainter extends CustomPainter {
-  _GanttPainter({required this.rows, required this.today, required this.onDark});
+  _GanttPainter({
+    required this.rows,
+    required this.today,
+    required this.onDark,
+  });
   final List<GanttRow> rows;
   final double today;
   final bool onDark;
@@ -65,8 +69,9 @@ class _GanttPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final grid = Paint()
-      ..color = (onDark ? Colors.white : AppColors.indigo)
-          .withValues(alpha: 0.14)
+      ..color = (onDark ? Colors.white : AppColors.indigo).withValues(
+        alpha: 0.14,
+      )
       ..strokeWidth = 1;
     // Week gridlines.
     for (var i = 0; i <= 6; i++) {
@@ -144,11 +149,7 @@ class _GanttPainter extends CustomPainter {
         ..color = AppColors.amber
         ..strokeWidth = 2,
     );
-    canvas.drawCircle(
-      Offset(tx, 4),
-      4,
-      Paint()..color = AppColors.amber,
-    );
+    canvas.drawCircle(Offset(tx, 4), 4, Paint()..color = AppColors.amber);
     // Milestone diamond at the end of the last (critical) task.
     final m = centers.last;
     const d = 11.0;
@@ -202,8 +203,9 @@ class KanbanColumn extends StatelessWidget {
       width: 168,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest
-            .withValues(alpha: 0.55),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(
+          alpha: 0.55,
+        ),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
@@ -224,21 +226,22 @@ class KanbanColumn extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   '$count',
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],
@@ -426,7 +429,9 @@ class _MiniGanttPainter extends CustomPainter {
         ..lineTo(cx - d, cy)
         ..close(),
       Paint()
-        ..color = progress >= 1 ? AppColors.amber : color.withValues(alpha: 0.45),
+        ..color = progress >= 1
+            ? AppColors.amber
+            : color.withValues(alpha: 0.45),
     );
   }
 
@@ -437,7 +442,12 @@ class _MiniGanttPainter extends CustomPainter {
 
 /// Status chip used on task cards (Open / Locked / counts).
 class StatusChip extends StatelessWidget {
-  const StatusChip({super.key, required this.label, required this.color, this.icon});
+  const StatusChip({
+    super.key,
+    required this.label,
+    required this.color,
+    this.icon,
+  });
   final String label;
   final Color color;
   final IconData? icon;

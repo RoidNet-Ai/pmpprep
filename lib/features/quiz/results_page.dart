@@ -114,9 +114,11 @@ class ResultsPage extends ConsumerWidget {
                       ),
                       if (outcome.config.questions[i].why.length ==
                           outcome.config.questions[i].choices.length)
-                        for (var j = 0;
-                            j < outcome.config.questions[i].choices.length;
-                            j++)
+                        for (
+                          var j = 0;
+                          j < outcome.config.questions[i].choices.length;
+                          j++
+                        )
                           Text(
                             '${j == outcome.config.questions[i].answerIndex ? '✓' : '✗'} '
                             '${String.fromCharCode(65 + j)}. '
@@ -164,7 +166,6 @@ class ResultsPage extends ConsumerWidget {
     );
   }
 }
-
 
 /// Interstitial at the natural break after a finished session. The
 /// fullscreen manager enforces its own spacing and never shows to Pro.

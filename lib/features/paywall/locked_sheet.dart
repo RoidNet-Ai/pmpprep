@@ -54,8 +54,9 @@ class _LockedSheetState extends ConsumerState<_LockedSheet> {
       SnackBar(
         content: Text(
           earned
-              ? context.tr('adRewardEarned',
-                  {'n': '${AppConfig.rewardedUnlockCount}'})
+              ? context.tr('adRewardEarned', {
+                  'n': '${AppConfig.rewardedUnlockCount}',
+                })
               : context.tr('adUnavailable'),
         ),
       ),
@@ -106,8 +107,10 @@ class _LockedSheetState extends ConsumerState<_LockedSheet> {
                 Icon(Icons.lock_outline, color: theme.colorScheme.primary),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(context.tr('lockedTitle'),
-                      style: theme.textTheme.titleMedium),
+                  child: Text(
+                    context.tr('lockedTitle'),
+                    style: theme.textTheme.titleMedium,
+                  ),
                 ),
               ],
             ),
@@ -120,17 +123,24 @@ class _LockedSheetState extends ConsumerState<_LockedSheet> {
               onPressed: () {
                 final router = GoRouter.of(context);
                 Navigator.of(context).pop();
-                router.push('/paywall',
-                    extra: PaywallArgs(
-                        source: PaywallSource.limit, domainId: domainId));
+                router.push(
+                  '/paywall',
+                  extra: PaywallArgs(
+                    source: PaywallSource.limit,
+                    domainId: domainId,
+                  ),
+                );
               },
             ),
             if (domainId != null && canWatchAd) ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 icon: const Icon(Icons.ondemand_video_outlined),
-                label: Text(context.tr('watchAdUnlock',
-                    {'n': '${AppConfig.rewardedUnlockCount}'})),
+                label: Text(
+                  context.tr('watchAdUnlock', {
+                    'n': '${AppConfig.rewardedUnlockCount}',
+                  }),
+                ),
                 onPressed: _watching ? null : () => _watchAd(domainId),
               ),
             ],
