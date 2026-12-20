@@ -187,10 +187,17 @@ scroll_down() {
 tap_scrolling() {
   local label="$1" tries="${2:-4}" i=0
   while [ $i -lt "$tries" ]; do
-    tap_text "$label" && return 0
+    if tap_text "$label"; then
+      # Needing many scrolls is itself information: the frame is probably not
+      # the one worth capturing, and the run should say so rather than scroll to
+      # the bottom of the page chasing a label.
+      [ "$i" -ge 3 ] && echo "NOTE $label needed $i scrolls"
+      return 0
+    fi
     scroll_down 1
     i=$((i + 1))
   done
+  echo "NOT FOUND $label after $tries scrolls; frame skipped"
   return 1
 }
 
