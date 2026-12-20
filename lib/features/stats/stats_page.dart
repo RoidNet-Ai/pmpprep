@@ -41,9 +41,9 @@ class StatsPage extends ConsumerWidget {
               Expanded(
                 child: _StatCard(
                   label: context.tr('statsAccuracy'),
-                  value: progress.totalAttempts == 0
+                  value: progress.answeredCount == 0
                       ? '-'
-                      : '${(progress.accuracy * 100).round()}%',
+                      : '${(progress.accuracyOverAnswered * 100).round()}%',
                 ),
               ),
             ],

@@ -114,6 +114,10 @@ void main() {
     final demoMissed = <String, int>{};
     const answeredTotal = 50;
     const rightTotal = 42;
+    // A learner who is perfect in three of four domains after fifty questions
+    // is a fabricated profile. The same 42 of 50 spread unevenly: strong, then
+    // weaker, which is what a stats screen is for.
+    const rightPattern = [10, 11, 12, 9];
     final perCat = catIds.isEmpty ? 1 : (answeredTotal / catIds.length).floor();
     var answeredLeft = answeredTotal;
     var rightLeft = rightTotal;
@@ -122,9 +126,10 @@ void main() {
       final take = c == catIds.length - 1
           ? answeredLeft
           : (perCat < answeredLeft ? perCat : answeredLeft);
+      final planned = c < rightPattern.length ? rightPattern[c] : take;
       final right = c == catIds.length - 1
           ? rightLeft
-          : (take < rightLeft ? take : rightLeft);
+          : (planned < rightLeft ? planned : rightLeft);
       for (var i = 0; i < take && i < qs.length; i++) {
         demoAttempts[qs[i].id] = 1;
         if (i < right) {
