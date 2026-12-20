@@ -181,6 +181,19 @@ scroll_down() {
   sleep 1
 }
 
+# A label below the fold is not a label that is missing: scroll until it turns up
+# or the page runs out. The Arabic phone board is taller than the tablet one, so
+# two fixed scrolls found the daily card on a tablet and not on a phone.
+tap_scrolling() {
+  local label="$1" tries="${2:-4}" i=0
+  while [ $i -lt "$tries" ]; do
+    tap_text "$label" && return 0
+    scroll_down 1
+    i=$((i + 1))
+  done
+  return 1
+}
+
 ui_has() {
   local needle="$1"
   adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1 || true
@@ -218,8 +231,7 @@ walk() { # locale
 
   launch_with "$loc" light /home;        shot "${WIDTH_TAG}${loc}_01_board"
   launch_with "$loc" light /home
-  scroll_down 2
-  tap_retry "$L_DAILY" /home light "$loc" && shot "${WIDTH_TAG}${loc}_02_question"
+  tap_scrolling "$L_DAILY" 5 && shot "${WIDTH_TAG}${loc}_02_question"
   tap_first_option && shot "${WIDTH_TAG}${loc}_03_answered"
   tap_text "$L_CHECK" && shot "${WIDTH_TAG}${loc}_04_explanation"
 
@@ -229,8 +241,7 @@ walk() { # locale
   launch_with "$loc" light /practice;    shot "${WIDTH_TAG}${loc}_06_practice"
 
   launch_with "$loc" light /home
-  scroll_down 4
-  tap_retry "$L_WEAK" /home light "$loc" && shot "${WIDTH_TAG}${loc}_07_weak"
+  tap_scrolling "$L_WEAK" 6 && shot "${WIDTH_TAG}${loc}_07_weak"
 
   launch_with "$loc" light /stats;       shot "${WIDTH_TAG}${loc}_08_stats"
 
