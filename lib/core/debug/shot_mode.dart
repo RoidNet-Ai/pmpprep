@@ -40,18 +40,31 @@ Future<void> applyShotExtras(SharedPreferences prefs) async {
     if (extras == null || extras['shot'] != true) return;
     final locale = (extras['shot_locale'] as String?) ?? 'en';
     setShotRoute(extras['shot_route'] as String?);
-    await prefs.setString(
-      'progress_v1',
-      jsonEncode({
-        'onboarded': true,
-        'disclaimerAccepted': true,
-        'welcomeShown': true,
-        'firstPaywallShown': true,
-        'themeCode': (extras['shot_theme'] as String?) ?? 'dark',
-        'localeCode': locale,
-        'dailyGoal': 20,
-      }),
-    );
+    // Merge into any progress already on the device instead of replacing it.
+    // A screenshot run seeds a returning user before launch - answers, a daily
+    // history, a finished mock - and overwriting the document here threw all of
+    // that away, so every frame showed a first-run state: 0 of 2000 answered,
+    // 0% readiness, a 0-day streak. The launch extras own only these keys.
+    final existing = <String, Object?>{};
+    final raw = prefs.getString('progress_v1');
+    if (raw != null) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) existing.addAll(decoded.cast<String, Object?>());
+      } on FormatException {
+        // A corrupt document is replaced, which is what this did before.
+      }
+    }
+    existing.addAll({
+      'onboarded': true,
+      'disclaimerAccepted': true,
+      'welcomeShown': true,
+      'firstPaywallShown': true,
+      'themeCode': (extras['shot_theme'] as String?) ?? 'dark',
+      'localeCode': locale,
+      'dailyGoal': 20,
+    });
+    await prefs.setString('progress_v1', jsonEncode(existing));
   } on Exception {
     // No host channel (tests, release): nothing to seed.
   }

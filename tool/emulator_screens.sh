@@ -226,7 +226,7 @@ walk() { # locale
   launch_with "$loc" light /practice;    shot "${loc}_06_practice"
 
   launch_with "$loc" light /home
-  scroll_down 2
+  scroll_down 4
   tap_retry "$L_WEAK" /home light "$loc" && shot "${loc}_07_weak"
 
   launch_with "$loc" light /stats;       shot "${loc}_08_stats"
