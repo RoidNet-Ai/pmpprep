@@ -1,11 +1,13 @@
 {
   "name": {
     "en": "PMP Board: Exam Prep 2027",
-    "ar": "PMP Board: Exam Prep 2027"
+    "ar": "لوحة PMP لاختبار 2027",
+    "es": "PMP Board: Exam Prep 2027"
   },
   "tagline": {
     "en": "Practice across the four PMP domains, with the reasoning",
-    "ar": "تدريب على المجالات الأربعة مع التفسير"
+    "ar": "تدريب على المجالات الأربعة مع التفسير",
+    "es": "Práctica en los cuatro dominios PMP, con el razonamiento"
   },
   "claims": {
     "en": [
@@ -17,11 +19,17 @@
       "2,000 سؤال تدريب",
       "أربعة مجالات",
       "اختبارات تجريبية"
+    ],
+    "es": [
+      "2,000 preguntas de práctica",
+      "Cuatro dominios",
+      "Simulacros"
     ]
   },
   "langs": [
     "en",
-    "ar"
+    "ar",
+    "es"
   ],
   "bg": [
     "#3730A3",
@@ -41,8 +49,19 @@
       "ar": "test/fonts/NotoNaskhArabic-Regular.ttf"
     }
   },
-  "shot": {
-    "en": "store/art/current/phone/en/02_quiz.png",
-    "ar": "store/art/current/phone/ar/02_quiz.png"
-  }
+  "captures": {
+    "en": {
+      "path": "store/frames/google/en/02_quiz.png",
+      "raw": true
+    },
+    "ar": {
+      "path": "store/frames/google/ar/02_quiz.png",
+      "raw": true
+    },
+    "es": {
+      "path": "store/frames/google/es/02_quiz.png",
+      "raw": true
+    }
+  },
+  "capture_note": "store/frames/google holds the raw captures (no bezel, no headline)."
 }
