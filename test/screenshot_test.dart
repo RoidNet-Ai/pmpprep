@@ -37,14 +37,19 @@ Future<void> _loadFonts() async {
     ..addFont(b('test/fonts/NotoNaskhArabic-Regular.ttf'))
     ..addFont(b('test/fonts/NotoNaskhArabic-Bold.ttf'));
   await naskh.load();
-  final icons = File(
-    '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-  );
-  if (icons.existsSync()) {
-    final l = FontLoader('MaterialIcons')
-      ..addFont(Future.value(icons.readAsBytesSync().buffer.asByteData()));
-    await l.load();
+  // A missing icon font is fatal, not skipped: without it every icon in every
+  // frame is an empty box and the capture still passes. A set that ships boxes
+  // is worse than a red run.
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final icons = root == null || root.isEmpty
+      ? null
+      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons == null || !icons.existsSync()) {
+    throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
   }
+  final l = FontLoader('MaterialIcons')
+    ..addFont(Future.value(icons.readAsBytesSync().buffer.asByteData()));
+  await l.load();
 }
 
 ThemeData _withArabic(ThemeData t) => t.copyWith(
