@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/debug/shot_mode.dart';
 import '../../core/ads/native_ad_tile.dart';
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
@@ -708,6 +709,10 @@ class _RewardedCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // A screenshot run draws no rewarded-ad promo. It is an invitation to watch
+    // an ad, and a store frame that advertises ads - or shows one sliced by the
+    // fold - is not the picture the listing wants.
+    if (debugShotActive) return const SizedBox.shrink();
     if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final gate = ref.watch(freeTierGateProvider);
