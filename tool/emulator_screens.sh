@@ -242,8 +242,10 @@ walk() { # locale
   # The daily plan lives on the board, so this frame is the board scrolled to
   # the plan column rather than a screen of its own; the dark frame is a
   # different screen in dark, so the set does not show the board twice.
+  # One scroll, not three: three landed on the work-package list, which is not a
+  # daily plan and does not carry the goal or the streak the caption names.
   launch_with "$loc" light /home
-  scroll_down 3
+  scroll_down 1
   shot "${WIDTH_TAG}${loc}_10_daily"
   launch_with "$loc" dark /practice;     shot "${WIDTH_TAG}${loc}_11_dark"
   launch_with "$loc" light /settings;    shot "${WIDTH_TAG}${loc}_12_settings"
