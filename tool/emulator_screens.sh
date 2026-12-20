@@ -1,0 +1,228 @@
+#!/usr/bin/env bash
+# Drives the installed app on a booted emulator and captures real screenshots.
+#
+# Why this lane exists: the store set came from test/screenshot_test.dart, which
+# is a widget-test renderer. Its pictures were never of the app running, and the
+# review refused them for that. Every frame here comes from the installed app on
+# a device.
+#
+# Screens are reached two ways. A pushed route is a launch extra the app itself
+# reads (lib/core/debug/shot_mode.dart, MainActivity's roidnet/launch channel):
+# /home, /exam, /practice, /stats, /search, /settings, /review. A screen with no
+# route - a quiz, the weakest-area drill, the daily plan on the board - is
+# reached by tapping a label the app renders in the listing's language, and a
+# tap that misses is reported as MISS rather than shipped as the wrong screen.
+set -uo pipefail
+
+PKG=com.roidnet.pmpprep
+OUT=${OUT:-emulator-shots}
+mkdir -p "$OUT"
+
+# A capture that comes back empty is not a frame: retry once, then fail loudly
+# so a set with a hole in it never reaches the renderer looking like a set.
+shot() {
+  local name="$1" try=0
+  while [ $try -lt 2 ]; do
+    adb exec-out screencap -p > "$OUT/$name.png" 2>/dev/null || true
+    if [ -s "$OUT/$name.png" ]; then
+      echo "captured $name at $(adb shell wm size | sed 's/.*: //')"
+      return 0
+    fi
+    try=$((try + 1))
+    echo "empty capture for $name (try $try); retrying"
+    sleep 3
+  done
+  echo "FAILED to capture $name"
+  return 1
+}
+
+dismiss_system_dialogs() {
+  for _ in 1 2 3; do
+    top=$(adb shell dumpsys window 2>/dev/null | sed -n 's/.*mCurrentFocus=Window{[^ ]* [^ ]* \([^}]*\)}.*/\1/p' | head -1)
+    case "$top" in
+      *"$PKG"*) return 0 ;;
+      *"Application Not Responding"*|*"isn't responding"*|*"is not responding"*)
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+        sleep 2 ;;
+      "") return 0 ;;
+      *) adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+         sleep 1 ;;
+    esac
+  done
+}
+
+wait_focus() {
+  for _ in $(seq 1 30); do
+    if adb shell dumpsys window 2>/dev/null | grep -q "mCurrentFocus.*$PKG"; then
+      return 0
+    fi
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 1
+  done
+  echo "focus never reached; continuing"
+}
+
+# Seed a returning user in the listing's language. One write on purpose: a
+# second <map> block after the closing tag leaves the file unparseable and the
+# app then starts on defaults with the onboarding flags gone.
+seed_progress() {
+  local locale="$1" theme="${2:-light}"
+  local json esc xml b64
+  json=$(printf '{"onboarded":true,"disclaimerAccepted":true,"welcomeShown":true,"firstPaywallShown":true,"themeCode":"%s","localeCode":"%s","dailyGoal":20}' "$theme" "$locale")
+  esc=$(printf '%s' "$json" | sed 's/&/\&amp;/g; s/"/\&quot;/g')
+  xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <string name="flutter.progress_v1">%s</string>\n</map>\n' "$esc")
+  b64=$(printf '%s' "$xml" | base64 -w0)
+  adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && echo $b64 | base64 -d > shared_prefs/FlutterSharedPreferences.xml'" || true
+  adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+}
+
+launch_with() {
+  local locale="$1" theme="$2" route="${3:-}"
+  seed_progress "$locale" "$theme"
+  adb shell am start -S -W -n "$PKG/.MainActivity" --ez shot true \
+    --es shot_locale "$locale" --es shot_theme "$theme" \
+    ${route:+--es shot_route "$route"} >/dev/null 2>&1 || true
+  sleep 9
+  wait_focus
+  sleep 3
+}
+
+# The centre of the first node whose text or content description contains $1.
+tap_text() {
+  local needle="$1"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+  python3 - "$needle" <<'PY' > /tmp/tap.txt
+import re, sys
+needle = sys.argv[1].lower()
+try:
+    xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+except OSError:
+    sys.exit(0)
+for m in re.finditer(r'<node[^>]*>', xml):
+    tag = m.group(0)
+    labels = re.findall(r'(?:text|content-desc)="([^"]*)"', tag)
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+    if not b:
+        continue
+    if any(needle in l.lower() for l in labels if l):
+        print((int(b.group(1)) + int(b.group(3))) // 2,
+              (int(b.group(2)) + int(b.group(4))) // 2)
+        break
+PY
+  local x y
+  read -r x y < /tmp/tap.txt || true
+  if [ -z "${x:-}" ]; then echo "not found: $needle"; return 1; fi
+  adb shell input tap "$x" "$y"
+  sleep 2
+}
+
+# The first answer option on a quiz screen: the first clickable node with real
+# text below the app bar. The options are question content, so there is no fixed
+# label to match, and a fixed coordinate would break the moment the copy wraps.
+tap_first_option() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+  python3 - <<'PY' > /tmp/tap.txt
+import re
+try:
+    xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+except OSError:
+    raise SystemExit(0)
+best = None
+for m in re.finditer(r'<node[^>]*>', xml):
+    tag = m.group(0)
+    if 'clickable="true"' not in tag:
+        continue
+    labels = re.findall(r'text="([^"]*)"', tag)
+    text = max(labels, key=len) if labels else ''
+    if len(text) < 20:
+        continue
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+    if not b:
+        continue
+    y = (int(b.group(2)) + int(b.group(4))) // 2
+    if y < 400:
+        continue
+    if best is None or y < best[0]:
+        best = (y, (int(b.group(1)) + int(b.group(3))) // 2)
+if best:
+    print(best[1], best[0])
+PY
+  local x y
+  read -r x y < /tmp/tap.txt || true
+  if [ -z "${x:-}" ]; then echo "not found: first option"; return 1; fi
+  adb shell input tap "$x" "$y"
+  sleep 2
+}
+
+ui_has() {
+  local needle="$1"
+  adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui_has.xml /tmp/ui_has.xml >/dev/null 2>&1 || true
+  grep -q "$needle" /tmp/ui_has.xml
+}
+
+# A miss leaves the walk on the wrong screen, so relaunch and try once more, and
+# still say so.
+tap_retry() {
+  local label="$1" route="$2" theme="$3" loc="$4"
+  tap_text "$label" && return 0
+  echo "MISS $label; relaunching and trying once more"
+  launch_with "$loc" "$theme" "$route"
+  tap_text "$label"
+}
+
+adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
+adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
+adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
+
+labels() { # locale -> L_DAILY L_EXAM L_WEAK L_CHECK
+  case "$1" in
+    ar) L_DAILY='سؤال اليوم'; L_EXAM='محاكاة كاملة'; L_WEAK='أضعف مجال'; L_CHECK='تحقق' ;;
+    es) L_DAILY='Pregunta del día'; L_EXAM='Simulacro completo'; L_WEAK='Área más débil'; L_CHECK='Comprobar' ;;
+    *)  L_DAILY='Question of the day'; L_EXAM='Full mock'; L_WEAK='Weakest area'; L_CHECK='Check answer' ;;
+  esac
+}
+
+# Every screen is launched from the seed, never from the screen before it: a
+# walk built on a chain of taps changes when the screens are reordered.
+walk() { # locale
+  local loc="$1"
+  labels "$loc"
+
+  launch_with "$loc" light /home;        shot "${loc}_01_board"
+  launch_with "$loc" light /home
+  tap_retry "$L_DAILY" /home light "$loc" && shot "${loc}_02_question"
+  tap_first_option && shot "${loc}_03_answered"
+  tap_text "$L_CHECK" && shot "${loc}_04_explanation"
+
+  launch_with "$loc" light /exam
+  tap_retry "$L_EXAM" /exam light "$loc" && shot "${loc}_05_mock"
+
+  launch_with "$loc" light /practice;    shot "${loc}_06_practice"
+
+  launch_with "$loc" light /home
+  tap_retry "$L_WEAK" /home light "$loc" && shot "${loc}_07_weak"
+
+  launch_with "$loc" light /stats;       shot "${loc}_08_stats"
+
+  launch_with "$loc" light /search
+  adb shell input text "risk" >/dev/null 2>&1 || true
+  sleep 3
+  shot "${loc}_09_search"
+
+  launch_with "$loc" light /home;        shot "${loc}_10_daily"
+  launch_with "$loc" dark /home;         shot "${loc}_11_dark"
+  launch_with "$loc" light /settings;    shot "${loc}_12_settings"
+}
+
+for loc in ${LOCALES:-en}; do
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; then
+    echo "emulator is gone before the $loc pass"; exit 1
+  fi
+  walk "$loc"
+done
+
+echo "--- screens ---"
+ls -l "$OUT"
