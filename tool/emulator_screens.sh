@@ -15,6 +15,9 @@
 set -uo pipefail
 
 PKG=com.roidnet.pmpprep
+# A phone run and a tablet run write to the same folder, so the width is part of
+# the file name: a tablet frame must never be filled by a phone capture.
+WIDTH_TAG="${SIZE:-phone}_"
 OUT=${OUT:-emulator-shots}
 mkdir -p "$OUT"
 
@@ -213,51 +216,66 @@ walk() { # locale
   local loc="$1"
   labels "$loc"
 
-  launch_with "$loc" light /home;        shot "${loc}_01_board"
+  launch_with "$loc" light /home;        shot "${WIDTH_TAG}${loc}_01_board"
   launch_with "$loc" light /home
   scroll_down 2
-  tap_retry "$L_DAILY" /home light "$loc" && shot "${loc}_02_question"
-  tap_first_option && shot "${loc}_03_answered"
-  tap_text "$L_CHECK" && shot "${loc}_04_explanation"
+  tap_retry "$L_DAILY" /home light "$loc" && shot "${WIDTH_TAG}${loc}_02_question"
+  tap_first_option && shot "${WIDTH_TAG}${loc}_03_answered"
+  tap_text "$L_CHECK" && shot "${WIDTH_TAG}${loc}_04_explanation"
 
   launch_with "$loc" light /exam
-  tap_retry "$L_EXAM" /exam light "$loc" && shot "${loc}_05_mock"
+  tap_retry "$L_EXAM" /exam light "$loc" && shot "${WIDTH_TAG}${loc}_05_mock"
 
-  launch_with "$loc" light /practice;    shot "${loc}_06_practice"
+  launch_with "$loc" light /practice;    shot "${WIDTH_TAG}${loc}_06_practice"
 
   launch_with "$loc" light /home
   scroll_down 4
-  tap_retry "$L_WEAK" /home light "$loc" && shot "${loc}_07_weak"
+  tap_retry "$L_WEAK" /home light "$loc" && shot "${WIDTH_TAG}${loc}_07_weak"
 
-  launch_with "$loc" light /stats;       shot "${loc}_08_stats"
+  launch_with "$loc" light /stats;       shot "${WIDTH_TAG}${loc}_08_stats"
 
   launch_with "$loc" light /search
   adb shell input text "risk" >/dev/null 2>&1 || true
   sleep 3
-  shot "${loc}_09_search"
+  shot "${WIDTH_TAG}${loc}_09_search"
 
   # The daily plan lives on the board, so this frame is the board scrolled to
   # the plan column rather than a screen of its own; the dark frame is a
   # different screen in dark, so the set does not show the board twice.
   launch_with "$loc" light /home
   scroll_down 3
-  shot "${loc}_10_daily"
-  launch_with "$loc" dark /practice;     shot "${loc}_11_dark"
-  launch_with "$loc" light /settings;    shot "${loc}_12_settings"
+  shot "${WIDTH_TAG}${loc}_10_daily"
+  launch_with "$loc" dark /practice;     shot "${WIDTH_TAG}${loc}_11_dark"
+  launch_with "$loc" light /settings;    shot "${WIDTH_TAG}${loc}_12_settings"
+}
+
+# A tablet capture has to be shot on a device that reports a tablet width. The
+# app lays out from the width the platform reports, so wm size and wm density set
+# the logical width and the pixel size the store wants falls out of it:
+#   1600x2200 px at 320 dpi = 800dp wide, the shape an iPad frame wants.
+# Phone is the default so nothing about the existing lane changes.
+set_width() {
+  case "${SIZE:-phone}" in
+    tablet) adb shell wm size 1600x2200; adb shell wm density 320 ;;
+    *)      adb shell wm size 1080x2400; adb shell wm density 420 ;;
+  esac
+  sleep 3
+  echo "screen: $(adb shell wm size | sed 's/.*: //') at $(adb shell wm density | sed 's/.*: //')"
 }
 
 for loc in ${LOCALES:-en}; do
   if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; then
     echo "emulator is gone before the $loc pass"; exit 1
   fi
+  set_width
   walk "$loc"
 done
 
 echo "--- screens ---"
 ls -l "$OUT"
 for loc in ${LOCALES:-en}; do
-  got=$(ls "$OUT" 2>/dev/null | grep -c "^${loc}_")
-  distinct=$(ls "$OUT" 2>/dev/null | grep "^${loc}_" | sed 's/^[a-z][a-z]_[0-9][0-9]_//; s/\.png$//' | sort -u | wc -l)
+  got=$(ls "$OUT" 2>/dev/null | grep -c "^${WIDTH_TAG}${loc}_")
+  distinct=$(ls "$OUT" 2>/dev/null | grep "^${WIDTH_TAG}${loc}_" | sed 's/^[a-z][a-z]_[0-9][0-9]_//; s/\.png$//' | sort -u | wc -l)
   echo "SUMMARY $loc: $got frames, $distinct distinct screens"
-  ls "$OUT" 2>/dev/null | grep "^${loc}_" | sed 's/^/  landed /'
+  ls "$OUT" 2>/dev/null | grep "^${WIDTH_TAG}${loc}_" | sed 's/^/  landed /'
 done
