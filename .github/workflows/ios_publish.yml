@@ -1,0 +1,316 @@
+name: iOS publish (build + upload to ASC/TestFlight, no submission)
+
+# Builds the iOS release on a macOS runner and uploads it to App Store
+# Connect / TestFlight, attached to version 1.0 with releaseType AFTER_APPROVAL (automatic).
+# It NEVER submits for review; submission is a separate decision after
+# Muhammad's test.
+#
+# Signing (Muhammad, 2026-12-16, "لا تعيدها تاني مرة"): MANUAL only,
+# pinned to the one existing distribution certificate ZJCMV85R8V.
+# No automatic/cloud signing, no allowProvisioningUpdates, never create
+# or revoke a certificate; fail closed if the pinned certificate or the
+# IOS_KEY_A/B secrets are absent. The "<bundle> appstore ci" profile is
+# reused, created once only if missing. Certificate inventory is
+# snapshotted before the build and verified unchanged after it.
+#
+# Adapted from freelancecontracts/ref/sec_ios_build.yml (pinned signing)
+# + travel-packinglist sibling asc_publish build upload. RevenueCat iOS
+# key is built into lib/core/billing/billing.dart (this app's own
+# project), so no RC secret/define is needed; AdMob app id is committed
+# in ios/Flutter/AdMob.xcconfig.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_name:
+        description: 'CFBundleShortVersionString (ASC version)'
+        required: false
+        default: '1.0'
+      build_number:
+        description: 'CFBundleVersion (build number; exam app first iOS upload)'
+        required: false
+        default: '4'
+      upload:
+        description: 'Upload to ASC/TestFlight after building (false: build + verify only)'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-publish
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    runs-on: macos-26  # iOS 26 SDK / Xcode 26 (Apple 90725 lesson)
+    timeout-minutes: 90
+    env:
+      BUNDLE_ID: com.roidnet.pmpprep
+      PROFILE_NAME: com.roidnet.pmpprep appstore ci
+      TEAM_ID: SPCFH8PB8L
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+      BUILD_NAME: ${{ inputs.build_name }}
+      BUILD_NUMBER: ${{ inputs.build_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify signing secrets reach this repo
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_A: ${{ secrets.IOS_KEY_A }}
+          KEY_B: ${{ secrets.IOS_KEY_B }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 secret is empty for this repo"; exit 1; }
+          test -n "$KEY_A" && test -n "$KEY_B" || { echo "::error::IOS_KEY_A/B secrets do not reach this repo; stopping, no certificate will be created"; exit 1; }
+          echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}), IOS_KEY_A/B present"
+          pip3 install --quiet --break-system-packages cryptography pyjwt requests
+
+      - name: Certificate inventory BEFORE (pinned must exist)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_cert_snapshot.py snapshot "$RUNNER_TEMP/certs-before.json"
+
+      - name: Install pinned distribution certificate and profile (never create/revoke)
+        env:
+          KEY_A: ${{ secrets.IOS_KEY_A }}
+          KEY_B: ${{ secrets.IOS_KEY_B }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 - <<'PY'
+          import os,base64,time
+          import jwt,requests
+          from cryptography import x509
+          # Pinned signing (Muhammad, 2026-12-16): reuse the one existing
+          # distribution certificate. Never create a certificate, never
+          # revoke one, no automatic/cloud signing (each ephemeral runner
+          # created a new development certificate and revocations
+          # followed). Fail closed if the pinned certificate is absent.
+          PINNED_CERT_ID = "ZJCMV85R8V"
+          now=int(time.time())
+          key=os.environ["ASC_KEY_P8"].strip()
+          if "BEGIN PRIVATE KEY" not in key:
+              try: key=base64.b64decode(key).decode()
+              except Exception: key=key.replace("\\n","\n")
+          tok=jwt.encode({"iss":os.environ["ASC_ISSUER_ID"],"iat":now,"exp":now+900,"aud":"appstoreconnect-v1"},key,algorithm="ES256",headers={"kid":os.environ["ASC_KEY_ID"],"typ":"JWT"})
+          H={"Authorization":"Bearer "+tok,"Content-Type":"application/json"}
+          API="https://api.appstoreconnect.apple.com"
+          r=requests.get(API+"/v1/certificates/"+PINNED_CERT_ID,headers=H,timeout=60)
+          assert r.status_code==200, ("pinned certificate read failed",r.status_code,r.text[:300])
+          cert=r.json()["data"]
+          attrs=cert["attributes"]
+          assert attrs.get("certificateType") in ("DISTRIBUTION","IOS_DISTRIBUTION"), attrs.get("certificateType")
+          content=attrs.get("certificateContent")
+          assert content, "pinned certificate content missing"
+          der=base64.b64decode(content)
+          cert_obj=x509.load_der_x509_certificate(der)
+          a=(os.environ["KEY_A"]+os.environ["KEY_B"]).strip()
+          p=int.from_bytes(base64.urlsafe_b64decode(a+"="*(-len(a)%4)),"big")
+          assert cert_obj.public_key().public_numbers().n % p == 0, "IOS_KEY_A/B do not belong to the pinned certificate"
+          open(os.environ["RUNNER_TEMP"]+"/cert.der","wb").write(der)
+          print("pinned certificate reused:",cert["id"],attrs.get("certificateType"),"expires",attrs.get("expirationDate"))
+          bids=requests.get(API+"/v1/bundleIds",headers=H,params={"filter[identifier]":os.environ["BUNDLE_ID"],"limit":10},timeout=60).json()["data"]
+          assert bids, "bundle id not registered"
+          bid=bids[0]["id"]
+          profs=requests.get(API+"/v1/profiles",headers=H,params={"filter[profileType]":"IOS_APP_STORE","filter[profileState]":"ACTIVE","limit":200,"include":"bundleId"},timeout=60).json()
+          prof=None
+          for pr in profs.get("data",[]):
+              rel=((pr.get("relationships") or {}).get("bundleId") or {}).get("data") or {}
+              if rel.get("id")==bid and pr["attributes"].get("name")==os.environ["PROFILE_NAME"]:
+                  prof=pr;break
+          if not prof:
+              body={"data":{"type":"profiles","attributes":{"name":os.environ["PROFILE_NAME"],"profileType":"IOS_APP_STORE"},"relationships":{"bundleId":{"data":{"type":"bundleIds","id":bid}},"certificates":{"data":[{"type":"certificates","id":cert["id"]}]}}}}
+              rr=requests.post(API+"/v1/profiles",headers=H,json=body,timeout=60)
+              print("create profile (once, reused after):",rr.status_code)
+              assert rr.status_code in (200,201), rr.text[:300]
+              prof=rr.json()["data"]
+          open(os.environ["RUNNER_TEMP"]+"/p.mobileprovision","wb").write(base64.b64decode(prof["attributes"]["profileContent"]))
+          print("profile reused/ready:",prof["id"],os.environ["PROFILE_NAME"])
+          PY
+          P12_PASSWORD="$(uuidgen)"
+          echo "::add-mask::$P12_PASSWORD"
+          python3 - <<'PY'
+          import os,base64
+          from cryptography import x509
+          from cryptography.hazmat.primitives import serialization as S
+          from cryptography.hazmat.primitives.asymmetric import rsa
+          t=os.environ["RUNNER_TEMP"]
+          der=open(t+"/cert.der","rb").read()
+          cert_obj=x509.load_der_x509_certificate(der)
+          open(t+"/cert.pem","wb").write(cert_obj.public_bytes(S.Encoding.PEM))
+          N=cert_obj.public_key().public_numbers().n
+          a=(os.environ["KEY_A"]+os.environ["KEY_B"]).strip()
+          p=int.from_bytes(base64.urlsafe_b64decode(a+"="*(-len(a)%4)),"big")
+          assert N%p==0
+          q=N//p; e=65537
+          d=pow(e,-1,(p-1)*(q-1))
+          k=rsa.RSAPrivateNumbers(p,q,d,d%(p-1),d%(q-1),pow(q,-1,p),rsa.RSAPublicNumbers(e,N)).private_key()
+          open(t+"/key.pem","wb").write(k.private_bytes(S.Encoding.PEM,S.PrivateFormat.TraditionalOpenSSL,S.NoEncryption()))
+          PY
+          /usr/bin/openssl pkcs12 -export -inkey "$RUNNER_TEMP/key.pem" -in "$RUNNER_TEMP/cert.pem" -out "$RUNNER_TEMP/dist.p12" -passout pass:"$P12_PASSWORD"
+          rm -f "$RUNNER_TEMP/key.pem"
+          KC="$RUNNER_TEMP/build.keychain-db"
+          security create-keychain -p ci "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p ci "$KC"
+          security import "$RUNNER_TEMP/dist.p12" -k "$KC" -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci "$KC"
+          security list-keychains -d user -s "$KC" login.keychain-db
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          UUID=$(security cms -D -i "$RUNNER_TEMP/p.mobileprovision" | plutil -extract UUID raw -)
+          cp "$RUNNER_TEMP/p.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          security find-identity -v -p codesigning "$KC"
+
+      - name: Manual signing settings (pinned certificate)
+        run: |
+          python3 - <<'PY'
+          import re,os
+          p="ios/Runner.xcodeproj/project.pbxproj"
+          s=open(p).read()
+          b=os.environ["BUNDLE_ID"]; t=os.environ["TEAM_ID"]; n=os.environ["PROFILE_NAME"]
+          def fix(m):
+              blk=m.group(0)
+              if "PRODUCT_BUNDLE_IDENTIFIER = %s;"%b not in blk: return blk
+              blk=re.sub(r'\n\s*(CODE_SIGN_STYLE|DEVELOPMENT_TEAM|PROVISIONING_PROFILE_SPECIFIER|"?CODE_SIGN_IDENTITY(\[sdk=iphoneos\*\])?"?) = [^;]*;','',blk)
+              add='\n\t\t\t\tCODE_SIGN_STYLE = Manual;\n\t\t\t\tDEVELOPMENT_TEAM = %s;\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "%s";\n\t\t\t\t"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";'%(t,n)
+              return blk.replace("buildSettings = {","buildSettings = {"+add,1)
+          s2=re.sub(r'buildSettings = \{.*?\n\t\t\t\};',fix,s,flags=re.S)
+          assert s2.count("CODE_SIGN_STYLE = Manual;")>=3, "manual signing patch did not apply"
+          assert "Automatic" not in s2.split(b)[0][-2000:], "automatic signing remains near Runner config"
+          open(p,"w").write(s2)
+          print("manual signing set on Runner configs")
+          PY
+          cat > ExportOptions.plist <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>teamID</key><string>$TEAM_ID</string>
+          <key>signingStyle</key><string>manual</string>
+          <key>signingCertificate</key><string>iPhone Distribution</string>
+          <key>provisioningProfiles</key><dict><key>$BUNDLE_ID</key><string>$PROFILE_NAME</string></dict>
+          <key>uploadSymbols</key><true/>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          <key>destination</key><string>export</string>
+          </dict></plist>
+          PL
+
+      - run: flutter pub get
+
+      - name: Build iOS app (unsigned; Xcode archives and signs next)
+        run: |
+          flutter build ios --release --no-codesign \
+            --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"
+          # Flutter pads --build-name=1.0 to 1.0.0 in Generated.xcconfig,
+          # but the ASC version is 1.0 and the upload matches the build's
+          # pre-release version against it. Pin the exact string.
+          sed -i '' "s|^FLUTTER_BUILD_NAME=.*|FLUTTER_BUILD_NAME=$BUILD_NAME|" ios/Flutter/Generated.xcconfig
+          sed -i '' "s|^FLUTTER_BUILD_NUMBER=.*|FLUTTER_BUILD_NUMBER=$BUILD_NUMBER|" ios/Flutter/Generated.xcconfig
+          grep -E '^FLUTTER_BUILD_(NAME|NUMBER)=' ios/Flutter/Generated.xcconfig
+
+      - name: Archive with pinned manual signing (no provisioning updates)
+        run: |
+          xcodebuild \
+            -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            archive
+
+      - name: Export IPA
+        run: |
+          mkdir -p build/ios/ipa
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportPath build/ios/ipa \
+            -exportOptionsPlist ExportOptions.plist
+          ls -la build/ios/ipa
+
+      - name: Verify IPA identity, version, AdMob and RevenueCat key
+        run: |
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          test -n "$IPA" || { echo "::error::no .ipa exported"; exit 1; }
+          rm -rf "$RUNNER_TEMP/ipa_check" && mkdir -p "$RUNNER_TEMP/ipa_check"
+          unzip -q "$IPA" -d "$RUNNER_TEMP/ipa_check"
+          APP=$(ls -d "$RUNNER_TEMP"/ipa_check/Payload/*.app | head -1)
+          echo "app: $APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE_ID"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "$BUILD_NAME"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "ca-app-pub-1953373847953177~8423227874"
+          codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
+          # No-tracking proof on the exact IPA (build 8 defect: a leftover
+          # NSUserTrackingUsageDescription made ASC demand tracking types).
+          python3 - "$APP" <<'PY'
+          import glob, os, plistlib, sys
+          app = sys.argv[1]
+          with open(os.path.join(app, 'Info.plist'), 'rb') as f:
+              info = plistlib.load(f)
+          assert 'NSUserTrackingUsageDescription' not in info, 'tracking usage description in built Info.plist'
+          for strings_file in glob.glob(os.path.join(app, '*.lproj', 'InfoPlist.strings')):
+              raw = open(strings_file, 'rb').read()
+              assert b'NSUserTrackingUsageDescription' not in raw, strings_file
+              try:
+                  parsed = plistlib.loads(raw)
+                  assert 'NSUserTrackingUsageDescription' not in parsed, strings_file
+              except Exception:
+                  pass
+          manifest_path = os.path.join(app, 'PrivacyInfo.xcprivacy')
+          assert os.path.exists(manifest_path), 'PrivacyInfo.xcprivacy missing from IPA'
+          with open(manifest_path, 'rb') as f:
+              manifest = plistlib.load(f)
+          assert manifest.get('NSPrivacyTracking') is False, manifest.get('NSPrivacyTracking')
+          types = manifest.get('NSPrivacyCollectedDataTypes') or []
+          names = sorted(t['NSPrivacyCollectedDataType'] for t in types)
+          expected = sorted([
+              'NSPrivacyCollectedDataTypeDeviceID',
+              'NSPrivacyCollectedDataTypeAdvertisingData',
+              'NSPrivacyCollectedDataTypeProductInteraction',
+              'NSPrivacyCollectedDataTypeCoarseLocation',
+              'NSPrivacyCollectedDataTypePerformanceData',
+              'NSPrivacyCollectedDataTypeCrashData',
+              'NSPrivacyCollectedDataTypeOtherDiagnosticData',
+              'NSPrivacyCollectedDataTypeUserID',
+              'NSPrivacyCollectedDataTypePurchaseHistory',
+          ])
+          assert names == expected, names
+          for t in types:
+              assert t.get('NSPrivacyCollectedDataTypeLinked') is False, t
+              assert t.get('NSPrivacyCollectedDataTypeTracking') is False, t
+          print('IPA no-tracking proof OK: no NSUserTrackingUsageDescription, NSPrivacyTracking=false, 9 types not linked, tracking no')
+          PY
+          COUNT=$(strings "$APP/Frameworks/App.framework/App" | grep -c 'appl_' || true)
+          echo "appl_ occurrences in App binary: $COUNT"
+          test "$COUNT" -ge 1 || { echo "::error::RevenueCat iOS key not in binary"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: build/ios/ipa/*.ipa
+          retention-days: 3
+
+      - name: Upload build to ASC/TestFlight and attach to version (no submission)
+        if: inputs.upload == true
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          python3 tools/ios/asc_upload_build.py --ipa "$IPA" --short-version "$BUILD_NAME"
+
+      - name: Certificate inventory AFTER (must be unchanged)
+        if: always()
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_cert_snapshot.py verify "$RUNNER_TEMP/certs-before.json"
