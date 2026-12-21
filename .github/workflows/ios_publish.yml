@@ -67,7 +67,9 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           KEY_A: ${{ secrets.IOS_KEY_A }}
           KEY_B: ${{ secrets.IOS_KEY_B }}
+          RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: |
+          test -n "$RC_IOS_KEY" || { echo "::error::RC_IOS_KEY secret is empty for this repo; RevenueCat would fail closed"; exit 1; }
           test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 secret is empty for this repo"; exit 1; }
           test -n "$KEY_A" && test -n "$KEY_B" || { echo "::error::IOS_KEY_A/B secrets do not reach this repo; stopping, no certificate will be created"; exit 1; }
           echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}), IOS_KEY_A/B present"
@@ -205,8 +207,11 @@ jobs:
       - run: flutter pub get
 
       - name: Build iOS app (unsigned; Xcode archives and signs next)
+        env:
+          RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: |
           flutter build ios --release --no-codesign \
+            --dart-define=RC_IOS_KEY="$RC_IOS_KEY" \
             --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"
           # Flutter pads --build-name=1.0 to 1.0.0 in Generated.xcconfig,
           # but the ASC version is 1.0 and the upload matches the build's
