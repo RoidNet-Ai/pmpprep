@@ -1,1010 +1,920 @@
 [
-  {
-    "path": "store/art/current/phone/en/01_home.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "2,000 questions, 4 domains."
-  },
-  {
-    "path": "store/art/current/phone/en/02_quiz.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "See why an answer works"
-  },
-  {
-    "path": "store/art/current/phone/en/03_exam.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "180-question mock exam"
-  },
-  {
-    "path": "store/art/current/phone/en/04_practice.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Practise 4 domains"
-  },
-  {
-    "path": "store/art/current/phone/en/05_weak.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Find your weakest area"
-  },
-  {
-    "path": "store/art/current/phone/en/06_stats.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "See progress by domain"
-  },
-  {
-    "path": "store/art/current/phone/en/07_search.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Find questions quickly"
-  },
-  {
-    "path": "store/art/current/phone/en/08_daily.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Set your daily study goal"
-  },
-  {
-    "path": "store/art/current/phone/en/09_dark.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Study in dark mode"
-  },
-  {
-    "path": "store/art/current/phone/en/10_bookmarks.png",
-    "locale": "en",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Keep key questions handy"
-  },
-  {
-    "path": "store/art/current/small/en/01_home.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "2,000 questions, 4 domains."
-  },
-  {
-    "path": "store/art/current/small/en/02_quiz.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "See why an answer works"
-  },
-  {
-    "path": "store/art/current/small/en/03_exam.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "180-question mock exam"
-  },
-  {
-    "path": "store/art/current/small/en/04_practice.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Practise 4 domains"
-  },
-  {
-    "path": "store/art/current/small/en/05_weak.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Find your weakest area"
-  },
-  {
-    "path": "store/art/current/small/en/06_stats.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "See progress by domain"
-  },
-  {
-    "path": "store/art/current/small/en/07_search.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Find questions quickly"
-  },
-  {
-    "path": "store/art/current/small/en/08_daily.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Set your daily study goal"
-  },
-  {
-    "path": "store/art/current/small/en/09_dark.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Study in dark mode"
-  },
-  {
-    "path": "store/art/current/small/en/10_bookmarks.png",
-    "locale": "en",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Keep key questions handy"
-  },
-  {
-    "path": "store/art/current/tablet/en/01_home.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "2,000 questions, 4 domains."
-  },
-  {
-    "path": "store/art/current/tablet/en/02_quiz.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "See why an answer works"
-  },
-  {
-    "path": "store/art/current/tablet/en/03_exam.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "180-question mock exam"
-  },
-  {
-    "path": "store/art/current/tablet/en/04_practice.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Practise 4 domains"
-  },
-  {
-    "path": "store/art/current/tablet/en/05_weak.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Find your weakest area"
-  },
-  {
-    "path": "store/art/current/tablet/en/06_stats.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "See progress by domain"
-  },
-  {
-    "path": "store/art/current/tablet/en/07_search.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Find questions quickly"
-  },
-  {
-    "path": "store/art/current/tablet/en/08_daily.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Set your daily study goal"
-  },
-  {
-    "path": "store/art/current/tablet/en/09_dark.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Study in dark mode"
-  },
-  {
-    "path": "store/art/current/tablet/en/10_bookmarks.png",
-    "locale": "en",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Keep key questions handy"
-  },
-  {
-    "path": "store/art/current/play/en/01_home.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "2,000 questions, 4 domains."
-  },
-  {
-    "path": "store/art/current/play/en/02_quiz.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "See why an answer works"
-  },
-  {
-    "path": "store/art/current/play/en/03_exam.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "180-question mock exam"
-  },
-  {
-    "path": "store/art/current/play/en/04_practice.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Practise 4 domains"
-  },
-  {
-    "path": "store/art/current/play/en/05_weak.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Find your weakest area"
-  },
-  {
-    "path": "store/art/current/play/en/06_stats.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "See progress by domain"
-  },
-  {
-    "path": "store/art/current/play/en/07_search.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Find questions quickly"
-  },
-  {
-    "path": "store/art/current/play/en/08_daily.png",
-    "locale": "en",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Set your daily study goal"
-  },
-  {
-    "path": "store/art/current/play/en/feature.png",
-    "locale": "en",
-    "format": "feature",
-    "width": 1024,
-    "height": 500,
-    "alt": "2,000 practice questions. 400 free · 180-question mock exam"
-  },
-  {
-    "path": "store/art/current/promotional/en/header.png",
-    "locale": "en",
-    "format": "header",
-    "width": 3840,
-    "height": 1646,
-    "alt": "2,000 practice questions. 400 free · 180-question mock exam"
-  },
-  {
-    "path": "store/art/current/promotional/en/search.png",
-    "locale": "en",
-    "format": "search",
-    "width": 3840,
-    "height": 2560,
-    "alt": "2,000 practice questions. 400 free · 180-question mock exam"
-  },
-  {
-    "path": "store/art/current/play/en/icon.png",
-    "locale": "en",
-    "format": "icon",
-    "width": 512,
-    "height": 512,
-    "alt": "PMP Board"
-  },
-  {
-    "path": "store/art/current/phone/ar/01_home.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "2000 سؤال في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/phone/ar/02_quiz.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "افهم سبب الإجابة"
-  },
-  {
-    "path": "store/art/current/phone/ar/03_exam.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "اختبار تجريبي من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/phone/ar/04_practice.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "تدرّب في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/phone/ar/05_weak.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "اعرف أضعف مجال لديك"
-  },
-  {
-    "path": "store/art/current/phone/ar/06_stats.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "تابع تقدّمك في كل مجال"
-  },
-  {
-    "path": "store/art/current/phone/ar/07_search.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "ابحث عن الأسئلة بسرعة"
-  },
-  {
-    "path": "store/art/current/phone/ar/08_daily.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "حدّد هدفك الدراسي اليومي"
-  },
-  {
-    "path": "store/art/current/phone/ar/09_dark.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "ذاكر بالوضع الداكن"
-  },
-  {
-    "path": "store/art/current/phone/ar/10_bookmarks.png",
-    "locale": "ar",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "راجع أسئلة الامتحان المحفوظة"
-  },
-  {
-    "path": "store/art/current/small/ar/01_home.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "2000 سؤال في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/small/ar/02_quiz.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "افهم سبب الإجابة"
-  },
-  {
-    "path": "store/art/current/small/ar/03_exam.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "اختبار تجريبي من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/small/ar/04_practice.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "تدرّب في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/small/ar/05_weak.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "اعرف أضعف مجال لديك"
-  },
-  {
-    "path": "store/art/current/small/ar/06_stats.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "تابع تقدّمك في كل مجال"
-  },
-  {
-    "path": "store/art/current/small/ar/07_search.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "ابحث عن الأسئلة بسرعة"
-  },
-  {
-    "path": "store/art/current/small/ar/08_daily.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "حدّد هدفك الدراسي اليومي"
-  },
-  {
-    "path": "store/art/current/small/ar/09_dark.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "ذاكر بالوضع الداكن"
-  },
-  {
-    "path": "store/art/current/small/ar/10_bookmarks.png",
-    "locale": "ar",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "راجع أسئلة الامتحان المحفوظة"
-  },
-  {
-    "path": "store/art/current/tablet/ar/01_home.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "2000 سؤال في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/tablet/ar/02_quiz.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "افهم سبب الإجابة"
-  },
-  {
-    "path": "store/art/current/tablet/ar/03_exam.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "اختبار تجريبي من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/tablet/ar/04_practice.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "تدرّب في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/tablet/ar/05_weak.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "اعرف أضعف مجال لديك"
-  },
-  {
-    "path": "store/art/current/tablet/ar/06_stats.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "تابع تقدّمك في كل مجال"
-  },
-  {
-    "path": "store/art/current/tablet/ar/07_search.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "ابحث عن الأسئلة بسرعة"
-  },
-  {
-    "path": "store/art/current/tablet/ar/08_daily.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "حدّد هدفك الدراسي اليومي"
-  },
-  {
-    "path": "store/art/current/tablet/ar/09_dark.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "ذاكر بالوضع الداكن"
-  },
-  {
-    "path": "store/art/current/tablet/ar/10_bookmarks.png",
-    "locale": "ar",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "راجع أسئلة الامتحان المحفوظة"
-  },
-  {
-    "path": "store/art/current/play/ar/01_home.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "2000 سؤال في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/play/ar/02_quiz.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "افهم سبب الإجابة"
-  },
-  {
-    "path": "store/art/current/play/ar/03_exam.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "اختبار تجريبي من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/play/ar/04_practice.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "تدرّب في 4 مجالات"
-  },
-  {
-    "path": "store/art/current/play/ar/05_weak.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "اعرف أضعف مجال لديك"
-  },
-  {
-    "path": "store/art/current/play/ar/06_stats.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "تابع تقدّمك في كل مجال"
-  },
-  {
-    "path": "store/art/current/play/ar/07_search.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "ابحث عن الأسئلة بسرعة"
-  },
-  {
-    "path": "store/art/current/play/ar/08_daily.png",
-    "locale": "ar",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "حدّد هدفك الدراسي اليومي"
-  },
-  {
-    "path": "store/art/current/play/ar/feature.png",
-    "locale": "ar",
-    "format": "feature",
-    "width": 1024,
-    "height": 500,
-    "alt": "2000 سؤال للتدريب. 400 سؤال مجاني · اختبار من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/promotional/ar/header.png",
-    "locale": "ar",
-    "format": "header",
-    "width": 3840,
-    "height": 1646,
-    "alt": "2000 سؤال للتدريب. 400 سؤال مجاني · اختبار من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/promotional/ar/search.png",
-    "locale": "ar",
-    "format": "search",
-    "width": 3840,
-    "height": 2560,
-    "alt": "2000 سؤال للتدريب. 400 سؤال مجاني · اختبار من 180 سؤالًا"
-  },
-  {
-    "path": "store/art/current/play/ar/icon.png",
-    "locale": "ar",
-    "format": "icon",
-    "width": 512,
-    "height": 512,
-    "alt": "PMP Board"
-  },
-  {
-    "path": "store/art/current/phone/es/01_home.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "2.000 preguntas, 4 dominios."
-  },
-  {
-    "path": "store/art/current/phone/es/02_quiz.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Entiende cada respuesta"
-  },
-  {
-    "path": "store/art/current/phone/es/03_exam.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/phone/es/04_practice.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Practica 4 áreas"
-  },
-  {
-    "path": "store/art/current/phone/es/05_weak.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Detecta tu área más débil"
-  },
-  {
-    "path": "store/art/current/phone/es/06_stats.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Mide tu avance por área"
-  },
-  {
-    "path": "store/art/current/phone/es/07_search.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Busca preguntas rápidamente"
-  },
-  {
-    "path": "store/art/current/phone/es/08_daily.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Define tu meta diaria"
-  },
-  {
-    "path": "store/art/current/phone/es/09_dark.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Estudia en modo oscuro"
-  },
-  {
-    "path": "store/art/current/phone/es/10_bookmarks.png",
-    "locale": "es",
-    "format": "phone",
-    "width": 1290,
-    "height": 2796,
-    "alt": "Repasa las preguntas guardadas"
-  },
-  {
-    "path": "store/art/current/small/es/01_home.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "2.000 preguntas, 4 dominios."
-  },
-  {
-    "path": "store/art/current/small/es/02_quiz.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Entiende cada respuesta"
-  },
-  {
-    "path": "store/art/current/small/es/03_exam.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/small/es/04_practice.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Practica 4 áreas"
-  },
-  {
-    "path": "store/art/current/small/es/05_weak.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Detecta tu área más débil"
-  },
-  {
-    "path": "store/art/current/small/es/06_stats.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Mide tu avance por área"
-  },
-  {
-    "path": "store/art/current/small/es/07_search.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Busca preguntas rápidamente"
-  },
-  {
-    "path": "store/art/current/small/es/08_daily.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Define tu meta diaria"
-  },
-  {
-    "path": "store/art/current/small/es/09_dark.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Estudia en modo oscuro"
-  },
-  {
-    "path": "store/art/current/small/es/10_bookmarks.png",
-    "locale": "es",
-    "format": "small",
-    "width": 1179,
-    "height": 2556,
-    "alt": "Repasa las preguntas guardadas"
-  },
-  {
-    "path": "store/art/current/tablet/es/01_home.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "2.000 preguntas, 4 dominios."
-  },
-  {
-    "path": "store/art/current/tablet/es/02_quiz.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Entiende cada respuesta"
-  },
-  {
-    "path": "store/art/current/tablet/es/03_exam.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/tablet/es/04_practice.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Practica 4 áreas"
-  },
-  {
-    "path": "store/art/current/tablet/es/05_weak.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Detecta tu área más débil"
-  },
-  {
-    "path": "store/art/current/tablet/es/06_stats.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Mide tu avance por área"
-  },
-  {
-    "path": "store/art/current/tablet/es/07_search.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Busca preguntas rápidamente"
-  },
-  {
-    "path": "store/art/current/tablet/es/08_daily.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Define tu meta diaria"
-  },
-  {
-    "path": "store/art/current/tablet/es/09_dark.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Estudia en modo oscuro"
-  },
-  {
-    "path": "store/art/current/tablet/es/10_bookmarks.png",
-    "locale": "es",
-    "format": "tablet",
-    "width": 2048,
-    "height": 2732,
-    "alt": "Repasa las preguntas guardadas"
-  },
-  {
-    "path": "store/art/current/play/es/01_home.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "2.000 preguntas, 4 dominios."
-  },
-  {
-    "path": "store/art/current/play/es/02_quiz.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Entiende cada respuesta"
-  },
-  {
-    "path": "store/art/current/play/es/03_exam.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/play/es/04_practice.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Practica 4 áreas"
-  },
-  {
-    "path": "store/art/current/play/es/05_weak.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Detecta tu área más débil"
-  },
-  {
-    "path": "store/art/current/play/es/06_stats.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Mide tu avance por área"
-  },
-  {
-    "path": "store/art/current/play/es/07_search.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Busca preguntas rápidamente"
-  },
-  {
-    "path": "store/art/current/play/es/08_daily.png",
-    "locale": "es",
-    "format": "play",
-    "width": 1080,
-    "height": 1920,
-    "alt": "Define tu meta diaria"
-  },
-  {
-    "path": "store/art/current/play/es/feature.png",
-    "locale": "es",
-    "format": "feature",
-    "width": 1024,
-    "height": 500,
-    "alt": "2.000 preguntas de práctica. 400 gratis · simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/promotional/es/header.png",
-    "locale": "es",
-    "format": "header",
-    "width": 3840,
-    "height": 1646,
-    "alt": "2.000 preguntas de práctica. 400 gratis · simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/promotional/es/search.png",
-    "locale": "es",
-    "format": "search",
-    "width": 3840,
-    "height": 2560,
-    "alt": "2.000 preguntas de práctica. 400 gratis · simulacro de 180 preguntas"
-  },
-  {
-    "path": "store/art/current/play/es/icon.png",
-    "locale": "es",
-    "format": "icon",
-    "width": 512,
-    "height": 512,
-    "alt": "PMP Board"
-  }
+ {
+  "path": "store/art/current/apple/ar/01_02_quiz.png",
+  "surface": "apple",
+  "locale": "ar",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 438749,
+  "sha256": "18d6d1bf53845c259e14c88cd2ec898841bbdeda0d1561994cc099b833ef0d0d"
+ },
+ {
+  "path": "store/art/current/apple/ar/02_04_exam.png",
+  "surface": "apple",
+  "locale": "ar",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 359993,
+  "sha256": "cc29c6bffdf78c968024cc017fceea27371dcc6dbdf01e0bb3e7133a6c41ac99"
+ },
+ {
+  "path": "store/art/current/apple/ar/03_05_stats.png",
+  "surface": "apple",
+  "locale": "ar",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 230376,
+  "sha256": "0bdc310d4e7fd90318472103f20eb8d78952ba0405db69fcfbf2afb36683d934"
+ },
+ {
+  "path": "store/art/current/apple/ar/04_06_practice.png",
+  "surface": "apple",
+  "locale": "ar",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 337256,
+  "sha256": "dfbe5a0e11fc78c910728003b3e278bb9f084c8158f5badbcc4484ed6db62d46"
+ },
+ {
+  "path": "store/art/current/apple/ar/05_11_daily.png",
+  "surface": "apple",
+  "locale": "ar",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 383240,
+  "sha256": "f3ee3dc69a48ec613212db0e70e70482353680320ee3af704978742b050b2bc0"
+ },
+ {
+  "path": "store/art/current/apple/ar/06_07_dark_quiz.png",
+  "surface": "apple",
+  "locale": "ar",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 379932,
+  "sha256": "ec50cc1b95a7d389ee9fa4f1162caa1d78e57e871a9c1120e9f0fcb2458f6a3a"
+ },
+ {
+  "path": "store/art/current/apple/en/01_02_quiz.png",
+  "surface": "apple",
+  "locale": "en",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 471132,
+  "sha256": "d274d7c13050bde47bb673d161d4f1134b85a6b37eb7c05fdf4d8350458370b2"
+ },
+ {
+  "path": "store/art/current/apple/en/02_04_exam.png",
+  "surface": "apple",
+  "locale": "en",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 362174,
+  "sha256": "6a6a59adc66cd17d4ec7be9ea73921109cd7fdeef2d31db10201eb60ede1e4a3"
+ },
+ {
+  "path": "store/art/current/apple/en/03_05_stats.png",
+  "surface": "apple",
+  "locale": "en",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 254049,
+  "sha256": "9ad19d6bbb31e16381c122ee4ca62c2ec980f17d863125184ee50ddac8541f7d"
+ },
+ {
+  "path": "store/art/current/apple/en/04_06_practice.png",
+  "surface": "apple",
+  "locale": "en",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 362813,
+  "sha256": "4b111e9ddc401855c108e27af49a1e107bf4cc935ab5dbbf65ce6302079a8622"
+ },
+ {
+  "path": "store/art/current/apple/en/05_11_daily.png",
+  "surface": "apple",
+  "locale": "en",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 410213,
+  "sha256": "b722a5fb09df3c09dafd9883aa32e7162301119d4a99d7dbd44acda1509e3f11"
+ },
+ {
+  "path": "store/art/current/apple/en/06_07_dark_quiz.png",
+  "surface": "apple",
+  "locale": "en",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 390173,
+  "sha256": "63427408eee60bca16ebd5e72065c24459a514b7b29bbbcf793f4d0631d82265"
+ },
+ {
+  "path": "store/art/current/apple/es/01_02_quiz.png",
+  "surface": "apple",
+  "locale": "es",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 479261,
+  "sha256": "ffc6df618a1be3522f5a5e454bd3a2e78182d5df66f982def4184d9391d6c556"
+ },
+ {
+  "path": "store/art/current/apple/es/02_04_exam.png",
+  "surface": "apple",
+  "locale": "es",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 411773,
+  "sha256": "75aab2c3a24d18685f3730a9106f7341936b50f438ce5976016c8e56ad3b0ac0"
+ },
+ {
+  "path": "store/art/current/apple/es/03_05_stats.png",
+  "surface": "apple",
+  "locale": "es",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 260267,
+  "sha256": "6848a92c4a5bb391d37b46fb56c4a90260dea39f160bf7e5f54746aadecc9898"
+ },
+ {
+  "path": "store/art/current/apple/es/04_06_practice.png",
+  "surface": "apple",
+  "locale": "es",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 374109,
+  "sha256": "370c6fa2986302c5eb4931245ad413ecd32871167cc71a1c8b428c928dce5914"
+ },
+ {
+  "path": "store/art/current/apple/es/05_11_daily.png",
+  "surface": "apple",
+  "locale": "es",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 411522,
+  "sha256": "52934a461f5b63335a87e1fc4adc507c9179b0d9c40606d2801ade0f7d5bb325"
+ },
+ {
+  "path": "store/art/current/apple/es/06_07_dark_quiz.png",
+  "surface": "apple",
+  "locale": "es",
+  "width": 1290,
+  "height": 2796,
+  "bytes": 407881,
+  "sha256": "e53d935a4ee6c53439359b8e874f7483695923c6e9a01647a253292a10326508"
+ },
+ {
+  "path": "store/art/current/play/ar/01_02_quiz.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 287850,
+  "sha256": "6956931933ae47acdd514a6651e3c9476fd780c9a2a849e3662d128666a08cd5"
+ },
+ {
+  "path": "store/art/current/play/ar/02_04_exam.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 225953,
+  "sha256": "87e54ee0b76c25c22f5fa899421075c27f4ae94abd30ec7648e26af81baf2697"
+ },
+ {
+  "path": "store/art/current/play/ar/03_05_stats.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 147270,
+  "sha256": "afb7c38f0bcebae81d4781ed0f05500377b7b03d37c6ad847824542a7fc99f7b"
+ },
+ {
+  "path": "store/art/current/play/ar/04_06_practice.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 215484,
+  "sha256": "e88ae82d716489fe4f56cc692ee4cf7af14ba1500bd1fcfe0d8265ee15b5bb21"
+ },
+ {
+  "path": "store/art/current/play/ar/05_11_daily.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 253170,
+  "sha256": "d929f31d6983e583fd5c4853787f9fe5a2a830327c19f1e1d05d6cefcebc7ff0"
+ },
+ {
+  "path": "store/art/current/play/ar/06_07_dark_quiz.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 249982,
+  "sha256": "77e69810cbef7a0bcb7deb59040c0249c8b94b9a00c40db5a90e459cff712aca"
+ },
+ {
+  "path": "store/art/current/play/ar/feature.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 1024,
+  "height": 500,
+  "bytes": 85474,
+  "sha256": "fc37252e942c6ebe4d1d85deaec4b5c4ad7e61dc49e42001e1760e89ea59ecd8"
+ },
+ {
+  "path": "store/art/current/play/ar/icon-512x512.png",
+  "surface": "play",
+  "locale": "ar",
+  "width": 512,
+  "height": 512,
+  "bytes": 20119,
+  "sha256": "7395e41b32bcdee8c56d51bc79a8bf1778d251bfe842991f0d49e6aaec1ba7ca"
+ },
+ {
+  "path": "store/art/current/play/en/01_02_quiz.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 313326,
+  "sha256": "2d8d811c9415044a1c0ed7b4e56e700658e0d95b04128acce7674ddc140b0e4b"
+ },
+ {
+  "path": "store/art/current/play/en/02_04_exam.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 238367,
+  "sha256": "c4df65aaea8d6a875f15f1ed0f077ae41b4109ea3a9d0879323b18fa65ad2331"
+ },
+ {
+  "path": "store/art/current/play/en/03_05_stats.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 166559,
+  "sha256": "653c9e76e7fdc6f8c110e933c0351706e4d834fdf20bfedfda4b5c3ff3cc7858"
+ },
+ {
+  "path": "store/art/current/play/en/04_06_practice.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 237542,
+  "sha256": "dc6aa1763d4643e7dccfb76f86084608e975016eb02fbf553f0be2d9176a857c"
+ },
+ {
+  "path": "store/art/current/play/en/05_11_daily.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 269787,
+  "sha256": "c70ba92be430b29ed7bbd5a8270dd614ca2017538b49558a7d9e9c1becb3896c"
+ },
+ {
+  "path": "store/art/current/play/en/06_07_dark_quiz.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 260686,
+  "sha256": "68aa4ca92cde9c122e79ecd4fdc9c3e1955cb710823250c53ec9967058365437"
+ },
+ {
+  "path": "store/art/current/play/en/feature.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 1024,
+  "height": 500,
+  "bytes": 91402,
+  "sha256": "f0388f3b2f893217fe69d6e2d1a8e8a89c84c9471418933f3d7ed350028ca315"
+ },
+ {
+  "path": "store/art/current/play/en/icon-512x512.png",
+  "surface": "play",
+  "locale": "en",
+  "width": 512,
+  "height": 512,
+  "bytes": 20119,
+  "sha256": "7395e41b32bcdee8c56d51bc79a8bf1778d251bfe842991f0d49e6aaec1ba7ca"
+ },
+ {
+  "path": "store/art/current/play/es/01_02_quiz.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 322906,
+  "sha256": "e196963386099614f559c6826e88601bd737d3ab00a273802bccf55da9424e88"
+ },
+ {
+  "path": "store/art/current/play/es/02_04_exam.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 272606,
+  "sha256": "bb3f58e5217f36495a449779fa9c372867417b4d4efd269a7b95f71fc42c2e21"
+ },
+ {
+  "path": "store/art/current/play/es/03_05_stats.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 171861,
+  "sha256": "290f378b8df45eb76cb23c49263537c69db54a16d0b58207b37af07b54e6e3ea"
+ },
+ {
+  "path": "store/art/current/play/es/04_06_practice.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 247152,
+  "sha256": "eb04e102239bceb3819c0db1a8659b1722969dddc79e6e90af33dab321df7653"
+ },
+ {
+  "path": "store/art/current/play/es/05_11_daily.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 273348,
+  "sha256": "f000fa25f7a1feabdaedd04ad598da0963a9689d07e788f508266d9472e44f83"
+ },
+ {
+  "path": "store/art/current/play/es/06_07_dark_quiz.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1080,
+  "height": 1920,
+  "bytes": 276399,
+  "sha256": "1c647f1c0fa4f265b31d5a6bb1b7f68449f49fc11c1e1e59a2690d02a142a956"
+ },
+ {
+  "path": "store/art/current/play/es/feature.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 1024,
+  "height": 500,
+  "bytes": 90342,
+  "sha256": "fd5033b8237ed901189f5bf67d3cb43a6232bfecdd12c198b0be940fb6a96f08"
+ },
+ {
+  "path": "store/art/current/play/es/icon-512x512.png",
+  "surface": "play",
+  "locale": "es",
+  "width": 512,
+  "height": 512,
+  "bytes": 20119,
+  "sha256": "7395e41b32bcdee8c56d51bc79a8bf1778d251bfe842991f0d49e6aaec1ba7ca"
+ },
+ {
+  "path": "store/art/current/play10/ar/01_02_quiz.png",
+  "surface": "play10",
+  "locale": "ar",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 409037,
+  "sha256": "23335b76caa726d4b011066d894ff819d84f085d9317e87c1c29f66ad71bd48b"
+ },
+ {
+  "path": "store/art/current/play10/ar/02_04_exam.png",
+  "surface": "play10",
+  "locale": "ar",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 331576,
+  "sha256": "bb4905d745886d69c324bc3d16c975c36cea70860e5462a33e5b2308d65f53f5"
+ },
+ {
+  "path": "store/art/current/play10/ar/03_05_stats.png",
+  "surface": "play10",
+  "locale": "ar",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 215623,
+  "sha256": "05af48fe5838b1498d58df415d6a4ee7a315f44a840e5e8ef8aa777ef0276b2b"
+ },
+ {
+  "path": "store/art/current/play10/ar/04_06_practice.png",
+  "surface": "play10",
+  "locale": "ar",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 316032,
+  "sha256": "77a9618f073e60f4eda94e20236700588bde25ecf6748eb8daa09ba573804915"
+ },
+ {
+  "path": "store/art/current/play10/ar/05_11_daily.png",
+  "surface": "play10",
+  "locale": "ar",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 360128,
+  "sha256": "32aec462d430ad7b5a5d2e140649da84509197edb075661fab55964c6e31db2c"
+ },
+ {
+  "path": "store/art/current/play10/ar/06_07_dark_quiz.png",
+  "surface": "play10",
+  "locale": "ar",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 358155,
+  "sha256": "c0f69480c59d5b8957219b260484d29f769e41fc964345f149234a8dbbed56a7"
+ },
+ {
+  "path": "store/art/current/play10/en/01_02_quiz.png",
+  "surface": "play10",
+  "locale": "en",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 443175,
+  "sha256": "e061e652b79d025b3f7916fdca75c150d72893b7fa3dd80cfa8d9ca2fe92ee4f"
+ },
+ {
+  "path": "store/art/current/play10/en/02_04_exam.png",
+  "surface": "play10",
+  "locale": "en",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 345487,
+  "sha256": "0cca576f1e374d673c53d40e0a6936645f3ab5e6c69f30a43ef62ab69e618623"
+ },
+ {
+  "path": "store/art/current/play10/en/03_05_stats.png",
+  "surface": "play10",
+  "locale": "en",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 241208,
+  "sha256": "27014925f0056de23b7cf4aedadcf7a18514508aee236d6faedd49343775ad31"
+ },
+ {
+  "path": "store/art/current/play10/en/04_06_practice.png",
+  "surface": "play10",
+  "locale": "en",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 340532,
+  "sha256": "67ba182c8b35133c4454bc5929673282a10ff4f11072edbce526f936a29effa6"
+ },
+ {
+  "path": "store/art/current/play10/en/05_11_daily.png",
+  "surface": "play10",
+  "locale": "en",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 382558,
+  "sha256": "b7dc8e0201f51f897a417268f327a5ea00f981df7a671d377af0cebc9a8ed0b3"
+ },
+ {
+  "path": "store/art/current/play10/en/06_07_dark_quiz.png",
+  "surface": "play10",
+  "locale": "en",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 370882,
+  "sha256": "3e3cf2236f73bdca4d1cf4746640d5cbc2bf172ff206cbe625668c8da8189e44"
+ },
+ {
+  "path": "store/art/current/play10/es/01_02_quiz.png",
+  "surface": "play10",
+  "locale": "es",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 455487,
+  "sha256": "39fb8b70add796adc612a66b7fa2cbc976ee6e218d657cc7202030c3f21ec540"
+ },
+ {
+  "path": "store/art/current/play10/es/02_04_exam.png",
+  "surface": "play10",
+  "locale": "es",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 397596,
+  "sha256": "87ecc5eebeb32c23a59b4097491ff3dcbf9c07a729cdd060a960365d8f91ee66"
+ },
+ {
+  "path": "store/art/current/play10/es/03_05_stats.png",
+  "surface": "play10",
+  "locale": "es",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 247512,
+  "sha256": "35ac9319560ebdb916d09ea2f03402bf6c220bf02b98bfe06a31ea24f36cf295"
+ },
+ {
+  "path": "store/art/current/play10/es/04_06_practice.png",
+  "surface": "play10",
+  "locale": "es",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 353699,
+  "sha256": "5490bc0b2e4df010381a69b6cb78238c9f87f08e63535c4bb0708a511a1a1049"
+ },
+ {
+  "path": "store/art/current/play10/es/05_11_daily.png",
+  "surface": "play10",
+  "locale": "es",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 388345,
+  "sha256": "583964416a7f8f010b9a755ea8a432f49db3abf6a131619bbff46696da9fc39c"
+ },
+ {
+  "path": "store/art/current/play10/es/06_07_dark_quiz.png",
+  "surface": "play10",
+  "locale": "es",
+  "width": 1600,
+  "height": 2560,
+  "bytes": 395914,
+  "sha256": "68dfa657d4f7099d3ed6e1de9ffc5f5877fc610a7edaef33780f8d6b7053c7e7"
+ },
+ {
+  "path": "store/art/current/play7/ar/01_02_quiz.png",
+  "surface": "play7",
+  "locale": "ar",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 290452,
+  "sha256": "4512023a70f866d612a0af8c04d131c5292a38d96c6959732053753969c68c29"
+ },
+ {
+  "path": "store/art/current/play7/ar/02_04_exam.png",
+  "surface": "play7",
+  "locale": "ar",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 227965,
+  "sha256": "8847a772fe588146bdd6e9555923eb19eb9db2ce4b9d69fda206e99bde96627f"
+ },
+ {
+  "path": "store/art/current/play7/ar/03_05_stats.png",
+  "surface": "play7",
+  "locale": "ar",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 148917,
+  "sha256": "2c8d93e98bccfa2708d388000af92e381f54040e63e6425b27c8dd85690523a1"
+ },
+ {
+  "path": "store/art/current/play7/ar/04_06_practice.png",
+  "surface": "play7",
+  "locale": "ar",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 217611,
+  "sha256": "2970785d5c4051e59b0e69a2652e6a223d3c447bea4b89fa6273e97562f66b4a"
+ },
+ {
+  "path": "store/art/current/play7/ar/05_11_daily.png",
+  "surface": "play7",
+  "locale": "ar",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 254038,
+  "sha256": "1017375979d3996c0cda2fde0aa8ea300688bafb6e2ac31fa6bb34f20b78d6a7"
+ },
+ {
+  "path": "store/art/current/play7/ar/06_07_dark_quiz.png",
+  "surface": "play7",
+  "locale": "ar",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 252454,
+  "sha256": "d33b93209650eeca7b609ba4468319093f2d0d9a9d25ab2b53a40be401cf6657"
+ },
+ {
+  "path": "store/art/current/play7/en/01_02_quiz.png",
+  "surface": "play7",
+  "locale": "en",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 316053,
+  "sha256": "5a7e223257f2fb9a36ed59589c24b113aa3c01b7c3acaf18b4cecd360e27cc79"
+ },
+ {
+  "path": "store/art/current/play7/en/02_04_exam.png",
+  "surface": "play7",
+  "locale": "en",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 241931,
+  "sha256": "8a2392eb2a87939ccead5e92bc7b5c444900526893de9ecce7caccdc4d1d169b"
+ },
+ {
+  "path": "store/art/current/play7/en/03_05_stats.png",
+  "surface": "play7",
+  "locale": "en",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 168037,
+  "sha256": "d427ba51d00ba38c96d2b19364673f0116c5c669f6277c1d2e9271c85fe60644"
+ },
+ {
+  "path": "store/art/current/play7/en/04_06_practice.png",
+  "surface": "play7",
+  "locale": "en",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 239456,
+  "sha256": "fbece102ac29acd98de4bbfe158906f20621cb664dcd2a1b1ff509588ebd7b16"
+ },
+ {
+  "path": "store/art/current/play7/en/05_11_daily.png",
+  "surface": "play7",
+  "locale": "en",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 272032,
+  "sha256": "04e06c9ad6816b4ed78f065b0ed0840de34887ff308a7139f1ffd73c505757d7"
+ },
+ {
+  "path": "store/art/current/play7/en/06_07_dark_quiz.png",
+  "surface": "play7",
+  "locale": "en",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 263144,
+  "sha256": "7d971c78030eec7cd771f47dddc76ade60560cab6c2116c03b29db88cf0ec680"
+ },
+ {
+  "path": "store/art/current/play7/es/01_02_quiz.png",
+  "surface": "play7",
+  "locale": "es",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 324405,
+  "sha256": "63c2d4abe8b95ca2e9bbd8e52d9cce5ed1a44ddcc43210a0442e48658291e643"
+ },
+ {
+  "path": "store/art/current/play7/es/02_04_exam.png",
+  "surface": "play7",
+  "locale": "es",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 277606,
+  "sha256": "d91c2fd2eb5b02197b1921ca56bdddd3a1662f5b3265e4312b73f7ec5e6fe85a"
+ },
+ {
+  "path": "store/art/current/play7/es/03_05_stats.png",
+  "surface": "play7",
+  "locale": "es",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 173010,
+  "sha256": "f91dee39a2dfb867d3c68f9e6d28e3c4c08b4d8e87d214823c93dce604069459"
+ },
+ {
+  "path": "store/art/current/play7/es/04_06_practice.png",
+  "surface": "play7",
+  "locale": "es",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 248643,
+  "sha256": "7b20ae2c10c047d62331e3c09cc73c4af697c077363952ed918a9e6142dbfd0a"
+ },
+ {
+  "path": "store/art/current/play7/es/05_11_daily.png",
+  "surface": "play7",
+  "locale": "es",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 274930,
+  "sha256": "b8dd55c52700826dd842feb8abbb2903f9b518308e36d4f23e136bf0d2854318"
+ },
+ {
+  "path": "store/art/current/play7/es/06_07_dark_quiz.png",
+  "surface": "play7",
+  "locale": "es",
+  "width": 1200,
+  "height": 1920,
+  "bytes": 281618,
+  "sha256": "cdffd2515c2d9fd6f2497082d59f59f82cb950b76c03284b59df024868327245"
+ },
+ {
+  "path": "store/art/current/promotional/ar/header.png",
+  "surface": "promotional",
+  "locale": "ar",
+  "width": 3840,
+  "height": 1646,
+  "bytes": 357940,
+  "sha256": "6c5a4ae4fe5c09394fdf12f65a3cd49e53cc51b399bcc979ce24337590a78395"
+ },
+ {
+  "path": "store/art/current/promotional/ar/search.png",
+  "surface": "promotional",
+  "locale": "ar",
+  "width": 3840,
+  "height": 2560,
+  "bytes": 559434,
+  "sha256": "ea0e5e839137c5d4b34bf67175750a9197d160e998cabc7e626021004dcf8e31"
+ },
+ {
+  "path": "store/art/current/promotional/en/header.png",
+  "surface": "promotional",
+  "locale": "en",
+  "width": 3840,
+  "height": 1646,
+  "bytes": 381130,
+  "sha256": "655568077bc018e4182c659fad4dc1f32ac68261c7c57c96a1f2c127fd826aa2"
+ },
+ {
+  "path": "store/art/current/promotional/en/search.png",
+  "surface": "promotional",
+  "locale": "en",
+  "width": 3840,
+  "height": 2560,
+  "bytes": 569281,
+  "sha256": "b99e4e39308950dabcfd85147384bca53188db4401a3f96067d6175a3959d431"
+ },
+ {
+  "path": "store/art/current/promotional/es/header.png",
+  "surface": "promotional",
+  "locale": "es",
+  "width": 3840,
+  "height": 1646,
+  "bytes": 380450,
+  "sha256": "56a05949b73567183f197976e05ca1a67246554758cc5aad0572095a5d77619e"
+ },
+ {
+  "path": "store/art/current/promotional/es/search.png",
+  "surface": "promotional",
+  "locale": "es",
+  "width": 3840,
+  "height": 2560,
+  "bytes": 577528,
+  "sha256": "82a3b7e1e3c4572f0b48323072b01879563f9cc2c9c739da47b0ae3f2f0d0d7c"
+ },
+ {
+  "path": "store/art/current/small/ar/01_02_quiz.png",
+  "surface": "small",
+  "locale": "ar",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 394314,
+  "sha256": "1a1389ecab1a67bd570e68eb92c73319cad5d45c086ab787981e31c3d681293e"
+ },
+ {
+  "path": "store/art/current/small/ar/02_04_exam.png",
+  "surface": "small",
+  "locale": "ar",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 321636,
+  "sha256": "909378ebfc6c9b4db9a0fe6d131c8e785f71f2d7c91158d6ba3d95d8cd0dc872"
+ },
+ {
+  "path": "store/art/current/small/ar/03_05_stats.png",
+  "surface": "small",
+  "locale": "ar",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 207329,
+  "sha256": "87e7b7a2e359ae9ad8e50b85b5e01ecea4ac8f9f84c4ed1a72c2ab652c9cc3d2"
+ },
+ {
+  "path": "store/art/current/small/ar/04_06_practice.png",
+  "surface": "small",
+  "locale": "ar",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 302563,
+  "sha256": "9e89e71835f65208101452a6c4c175aec279a77cc0f47f9ec35161a5b27e7d2d"
+ },
+ {
+  "path": "store/art/current/small/ar/05_11_daily.png",
+  "surface": "small",
+  "locale": "ar",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 346556,
+  "sha256": "d69ab3930bbb64d68cf6d96426eb7962f5cc05f5e3a45f4cd29fd88feffaa31d"
+ },
+ {
+  "path": "store/art/current/small/ar/06_07_dark_quiz.png",
+  "surface": "small",
+  "locale": "ar",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 344393,
+  "sha256": "80446c816ca7c3c5fbc5e89832e71295eba729878ddff5320c7a08ea53060b36"
+ },
+ {
+  "path": "store/art/current/small/en/01_02_quiz.png",
+  "surface": "small",
+  "locale": "en",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 425598,
+  "sha256": "80e98ff72170b8a9af560c10fe49a6acadc66fce72783ea70d3436777552150d"
+ },
+ {
+  "path": "store/art/current/small/en/02_04_exam.png",
+  "surface": "small",
+  "locale": "en",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 327159,
+  "sha256": "1032a6041874057c3ac52ad235975d75708ff70c90e157066d7b0fb471da08eb"
+ },
+ {
+  "path": "store/art/current/small/en/03_05_stats.png",
+  "surface": "small",
+  "locale": "en",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 229924,
+  "sha256": "983db8fe4c84a891e02d98bb20758cae6313bcf662be8d0d399577778277216a"
+ },
+ {
+  "path": "store/art/current/small/en/04_06_practice.png",
+  "surface": "small",
+  "locale": "en",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 326814,
+  "sha256": "ff5cbd084dd62b5b2fb1a0f0c18f5189f962445185e64bc1fc8ab5b72b719d11"
+ },
+ {
+  "path": "store/art/current/small/en/05_11_daily.png",
+  "surface": "small",
+  "locale": "en",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 369373,
+  "sha256": "bb87bf609102dc1c0bd01efd57e520b0dae45046b582d7217ccd17e137e497df"
+ },
+ {
+  "path": "store/art/current/small/en/06_07_dark_quiz.png",
+  "surface": "small",
+  "locale": "en",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 353256,
+  "sha256": "6a11892e22b5c88fa2bec4f91c04702de26e8e3b7f055502b768cedbe17543bb"
+ },
+ {
+  "path": "store/art/current/small/es/01_02_quiz.png",
+  "surface": "small",
+  "locale": "es",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 432880,
+  "sha256": "d6fae1a328b52511729775c8e9498703499ce601333eb1cd3e658a0699dc6e44"
+ },
+ {
+  "path": "store/art/current/small/es/02_04_exam.png",
+  "surface": "small",
+  "locale": "es",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 372363,
+  "sha256": "149be365bb28bf9eac00cb4a83612a71e1f9396d7344a41886411d6ae929e156"
+ },
+ {
+  "path": "store/art/current/small/es/03_05_stats.png",
+  "surface": "small",
+  "locale": "es",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 236726,
+  "sha256": "27f0b835cf49d351846fc6b214ae73cbe38298914982e68d4f3dc0a114752d82"
+ },
+ {
+  "path": "store/art/current/small/es/04_06_practice.png",
+  "surface": "small",
+  "locale": "es",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 338541,
+  "sha256": "3cbb50f8b2333df60827f3cc00076d914d087d5c18932507eb246d544298cc81"
+ },
+ {
+  "path": "store/art/current/small/es/05_11_daily.png",
+  "surface": "small",
+  "locale": "es",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 373132,
+  "sha256": "deea3ba0fc582fb4c219b5a5e972dfd04d5b499f1f4130a03fae7238c9b67b4e"
+ },
+ {
+  "path": "store/art/current/small/es/06_07_dark_quiz.png",
+  "surface": "small",
+  "locale": "es",
+  "width": 1179,
+  "height": 2556,
+  "bytes": 371296,
+  "sha256": "f5e14d3b7c363549ef58f790fb35099f392c6513eab691a56230775ad1bac90a"
+ }
 ]

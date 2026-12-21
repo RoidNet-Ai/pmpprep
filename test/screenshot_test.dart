@@ -52,9 +52,33 @@ Future<void> _loadFonts() async {
   await l.load();
 }
 
-ThemeData _withArabic(ThemeData t) => t.copyWith(
-  textTheme: t.textTheme.apply(fontFamilyFallback: const ['NotoNaskh']),
-);
+// A widget test's default family is the engine's box-drawing test font, so any
+// style that names no family renders as solid blocks - the primary button did,
+// in English and in Arabic. A phone uses Roboto for exactly those styles, so
+// the capture names it and the frame shows what the phone shows.
+ThemeData _captureTheme(ThemeData t) {
+  final family = _lang == 'ar' ? 'NotoNaskh' : 'Roboto';
+  final fallback = _lang == 'ar' ? const ['Roboto'] : const ['NotoNaskh'];
+  TextStyle button(TextStyle base) =>
+      base.copyWith(fontFamily: family, fontFamilyFallback: fallback);
+  return t.copyWith(
+    textTheme: t.textTheme.apply(fontFamily: family, fontFamilyFallback: fallback),
+    filledButtonTheme: FilledButtonThemeData(
+      style: (t.filledButtonTheme.style ?? const ButtonStyle()).copyWith(
+        textStyle: WidgetStatePropertyAll(
+          button(const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: (t.outlinedButtonTheme.style ?? const ButtonStyle()).copyWith(
+        textStyle: WidgetStatePropertyAll(
+          button(const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ),
+  );
+}
 
 String _lang = 'en';
 Brightness _bright = Brightness.light;
@@ -81,7 +105,7 @@ Future<void> _pumpScreen(
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: _withArabic(AppTheme.build(_bright)),
+        theme: _captureTheme(AppTheme.build(_bright)),
         locale: Locale(_lang),
         supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
