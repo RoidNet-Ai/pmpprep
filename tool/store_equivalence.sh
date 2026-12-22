@@ -84,12 +84,21 @@ adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install f
 # Force-stop first and wait for the launch: `am start` on a running activity
 # brings it to the front and drops the extras, so the seed silently does not
 # apply and the screen is the unseeded one.
-adbq shell am force-stop "$PKG" >/dev/null 2>&1
-sleep 2
-adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
-wait_marker "Pass your PMP exam" || exit 1
+# The seeded launch is not reliable on the first try: twice in four runs the app
+# came up unseeded and the chip read "Device language". Relaunch until the seed
+# is actually in effect, and only then capture - the chip assertion decides,
+# not a sleep.
+seeded=0
+for attempt in 1 2 3; do
+  adbq shell am force-stop "$PKG" >/dev/null 2>&1
+  sleep 3
+  adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
+  wait_marker "Pass your PMP exam" || continue
+  if assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English"; then seeded=1; break; fi
+  echo "seed not applied on attempt $attempt; relaunching"
+done
+[ "$seeded" = "1" ] || { echo "::error::shot seed never took effect after 3 launches"; exit 1; }
 grab debug_onboarding || exit 1
-assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English" || exit 1
 
 # Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
 if ! command -v compare >/dev/null 2>&1; then
