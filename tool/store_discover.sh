@@ -108,7 +108,7 @@ shot() {
 tap_text() {
   local want="$1" b
   dump_ui
-  b=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -F "text=\"$want\"" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
+  b=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -E "text=\"$want\"|content-desc=\"$want\"" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
   [ -n "$b" ] || { echo "no node with text '$want'"; return 1; }
   set -- $(printf '%s' "$b" | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/')
   adbq shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) >/dev/null 2>&1
