@@ -1,0 +1,104 @@
+name: Store capture discovery (read-only)
+
+# Boots the release APK on a real emulator and dumps what is actually on screen:
+# the UI hierarchy at every size the store sets need, plus a raw screenshot. It
+# captures nothing for a store set and writes nothing outside its artifact.
+# Its job is evidence: the labels a walk must assert on come from here, not from
+# the app's source strings, because the label on screen is what the walk can see.
+
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: 'Comma-separated UI languages (en,ar,es)'
+        type: string
+        required: true
+        default: 'en'
+      surface:
+        description: 'both | phone | tablet'
+        type: string
+        required: false
+        default: 'both'
+
+jobs:
+  phone:
+    if: ${{ inputs.surface == 'both' || inputs.surface == 'phone' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build release APK for the emulator (x86_64)
+        run: flutter build apk --release --target-platform android-x64 --no-pub
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Discover on emulator (phone)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="1290x2796:480" bash tool/store_discover.sh "${{ inputs.langs }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-discover-phone
+          path: store-discover/
+          if-no-files-found: warn
+
+  tablet:
+    if: ${{ inputs.surface == 'both' || inputs.surface == 'tablet' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build release APK for the emulator (x86_64)
+        run: flutter build apk --release --target-platform android-x64 --no-pub
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Discover on emulator (tablet)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="2048x2732:320" bash tool/store_discover.sh "${{ inputs.langs }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-discover-tablet
+          path: store-discover/
+          if-no-files-found: warn
