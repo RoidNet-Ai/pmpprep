@@ -135,6 +135,10 @@ walk_after_onboarding() {
   done
   if tap_text "Build my plan" >/dev/null 2>&1; then
     sleep 6
+    # Building the plan lands on the about/disclaimer screen, which has to be
+    # acknowledged before the app is usable. It is legal text, never a frame.
+    tap_text "I understand" >/dev/null 2>&1 || true
+    sleep 5
     shot "${tag}_03_board"
   fi
   read -r w h < <(timeout 30 adb shell wm size | tr -d '\r' | sed -E 's/.*: *([0-9]+)x([0-9]+).*/\1 \2/')
