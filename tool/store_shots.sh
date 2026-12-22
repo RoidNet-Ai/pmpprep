@@ -28,19 +28,39 @@ mkdir -p "$OUT" "$OUT/rejected"
 APK="${APK:-build/app/outputs/flutter-apk/app-debug.apk}"
 LANGS="${1:-en,ar,es}"
 SIZES="${SIZES:-1290x2796:480,1179x2556:480,2048x2732:320}"
-# route|marker, where the marker is a string only that screen carries
-ROUTES="${ROUTES:-/home|Milestone: exam day
-/exam|Mock exam
-/practice|Practice
-/review|Mistakes
-/stats|Stats
-/search|Search
-/settings|Settings}"
+# route|en|ar|es, where each marker is a string that screen renders and no
+# other does. Every one was read from a dump the app itself produced, not from
+# the string table's key names: practice's title is "Study tasks", not
+# "Practice", and stats' is "Your stats", not "Stats". A marker guessed from a
+# route name rejected a correct screen 34 times.
+#
+# /home is deliberately absent: its board carries "400 free questions open" and
+# a to-do card offering "100 free", and no image may contain "free". It stays
+# out until a state is found where that wording is honestly absent.
+# /search is absent too: its dump exposes no text at all beyond "Back", so
+# nothing on it can prove which screen came up.
+ROUTES="${ROUTES:-/exam|Exam simulator|محاكي الاختبار|Simulador de examen
+/practice|Study tasks|مهام الدراسة|Tareas de estudio
+/review|No missed questions. Nice work.|لا توجد أسئلة خاطئة. عمل ممتاز.|No hay preguntas falladas. Buen trabajo.
+/stats|Your stats|إحصاءاتك|Tus datos
+/settings|Settings|الإعدادات|Ajustes}"
 BAD=0
 
+# The old dump is deleted first, and the pull is checked. When the dump failed
+# and the previous file survived, the marker check read the screen before it and
+# reported "screen does not contain", which is a wrong answer to a question the
+# harness could not actually ask. A check that cannot see must say so.
 dump_ui() {
-  adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  local attempt
+  for attempt in 1 2 3; do
+    rm -f "$OUT/ui.xml"
+    adbq shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+    adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    if [ -s "$OUT/ui.xml" ] && grep -q '<hierarchy' "$OUT/ui.xml"; then return 0; fi
+    sleep 2
+  done
+  return 1
 }
 # </dev/null here too: this adb inherits the route loop's stdin and eats the
 # remaining routes. A stub adb in a local test does not read stdin, which is
@@ -71,7 +91,7 @@ shot_route() {
   # focused window alone cannot tell "the app crashed" from "the intent failed".
   local started
   started=$(timeout 60 adb shell am start -W -n "$ACTIVITY" --ez shot true \
-    --es shot_locale "$lang" --es shot_route "$route" --es shot_theme dark < /dev/null 2>&1)
+    --es shot_locale "$lang" --es shot_route "$route" --es shot_theme light < /dev/null 2>&1)
   echo "$started" | tr -d '\r' | grep -E "Status|Error|Warning|Activity" | head -3
   # Poll for the app window instead of checking once: a debug build takes longer
   # to come up than a fixed six seconds allows, and every route failed on that.
@@ -84,7 +104,10 @@ shot_route() {
   if ! echo "$(focus)" | grep -q "$PKG"; then
     echo "::error::$tag: app not foreground ($(focus))"; BAD=$((BAD+1)); return 1
   fi
-  dump_ui
+  if ! dump_ui; then
+    echo "::error::$tag: could not read the screen (uiautomator dump failed 3 times)"
+    BAD=$((BAD+1)); return 1
+  fi
   if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
     echo "::error::$tag: screen does not contain '$marker'"
     cp "$OUT/ui.xml" "$OUT/rejected/NOT_$tag.xml" 2>/dev/null
@@ -112,11 +135,31 @@ for L in ${LANGS//,/ }; do
     adbq shell wm size "$PX" >/dev/null 2>&1
     adbq shell wm density "$DPI" >/dev/null 2>&1
     sleep 3
-    while IFS='|' read -r route marker; do
+    while IFS='|' read -r route m_en m_ar m_es; do
       [ -z "${route:-}" ] && continue
+      case "$L" in
+        en) marker="$m_en" ;;
+        ar) marker="$m_ar" ;;
+        es) marker="$m_es" ;;
+        *)  marker="$m_en" ;;
+      esac
+      echo "$marker" >> "$OUT/markers.used"
       shot_route "$L" "$PX" "$route" "$marker" || true
     done <<< "$ROUTES"
   done
 done
+# A marker nobody can match and a screen that never came up must not look the
+# same, so every marker used has to appear in at least one dump this run. A typo
+# in a marker fails here instead of passing quietly as a screen that did not
+# open.
+if [ -s "$OUT/markers.used" ]; then
+  while IFS= read -r m; do
+    [ -z "$m" ] && continue
+    if ! grep -rqF -- "$m" "$OUT"/*.xml "$OUT"/rejected/*.xml 2>/dev/null; then
+      echo "::error::marker '$m' appears in no dump this run"
+      BAD=$((BAD+1))
+    fi
+  done < <(sort -u "$OUT/markers.used")
+fi
 echo "done, failures=$BAD"
 [ "$BAD" = "0" ] || exit 1
