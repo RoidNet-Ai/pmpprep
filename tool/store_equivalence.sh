@@ -24,15 +24,11 @@ adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 grab() {
   timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
   echo "$1 $(wc -c < "$OUT/$1.png") bytes"
-  # A splash screen is a small icon on white. Refuse to hand one over as a
-  # capture: the screen being compared has to carry real content.
-  # A splash is a small icon on a near-white page, so the test is mean
-  # brightness: a dark theme has a low contrast and was rejected by a contrast
-  # test that had nothing to do with being a splash.
-  local mean
-  mean=$(convert "$OUT/$1.png" -colorspace Gray -format "%[fx:mean]" info: 2>/dev/null)
-  echo "$1 mean brightness $mean"
-  awk -v m="$mean" 'BEGIN { exit !(m < 0.85) }' || { echo "::error::$1 looks like a splash or a blank screen"; return 1; }
+  # No brightness test: a light-theme page is bright (the onboarding screen
+  # measures 0.89 mean) and a dark one is dark, so any single threshold rejects
+  # a real screen. The splash guard is the marker poll on a fresh dump above:
+  # if the hierarchy shows the screen's own text, the app is on that screen.
+  echo "$1 captured"
 }
 
 # A debug build is slower to start, and a splash screen is not the screen being
