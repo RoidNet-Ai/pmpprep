@@ -21,6 +21,17 @@ adbq shell wm size "$PX" >/dev/null 2>&1
 adbq shell wm density "$DPI" >/dev/null 2>&1
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 
+# The language chip is blanked out of the pixel diff, so it is asserted here on
+# its own: exactly one chip is selected and it is the one the seed asks for.
+# Blanking a region without checking it is how a comparison quietly stops
+# covering part of the screen.
+assert_selected_chip() {
+  local dump="$1" want="$2" sel
+  sel=$(grep -o '<node [^>]*selected="true"[^>]*>' "$dump" 2>/dev/null | grep -o 'content-desc="[^"]*"' | head -1 | sed 's/content-desc="//; s/"$//')
+  echo "selected chip: '$sel' (expected '$want')"
+  [ "$sel" = "$want" ] || { echo "::error::selected chip is '$sel', expected '$want'"; return 1; }
+}
+
 grab() {
   timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
   echo "$1 $(wc -c < "$OUT/$1.png") bytes"
@@ -42,11 +53,13 @@ wait_marker() {
     # leaves the old /sdcard/ui.xml, the pull then succeeds on that stale file,
     # and the marker is found on a screen the device is no longer showing. That
     # is how this check passed twice while the capture was still the splash.
-    rm -f "$OUT/ui.xml"
-    adbq shell rm -f /sdcard/ui.xml >/dev/null 2>&1
-    adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-    adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
-    if [ -s "$OUT/ui.xml" ] && grep -q -F -- "$want" "$OUT/ui.xml"; then
+    # A fresh path per attempt, not a cleared fixed one: clearing depends on
+    # remembering to clear, and a dump left from the previous screen satisfied
+    # this marker on a screen the app was no longer showing.
+    local dump="$OUT/ui_${want// /_}_$i.xml"
+    adbq shell uiautomator dump "/sdcard/ui_$i.xml" >/dev/null 2>&1
+    adbq pull "/sdcard/ui_$i.xml" "$dump" >/dev/null 2>&1
+    if [ -s "$dump" ] && grep -q -F -- "$want" "$dump"; then
       echo "marker '$want' after ${i} polls"
       sleep 6
       return 0
@@ -63,6 +76,7 @@ adbq install -r "$RELEASE_APK" >/dev/null 2>&1 || { echo "::error::release insta
 adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
 grab release_onboarding || exit 1
+assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "Device language" || exit 1
 
 # Debug build: the same screen, reached through the app's own shot route.
 adbq uninstall "$PKG" >/dev/null 2>&1
@@ -70,6 +84,7 @@ adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install f
 adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
 grab debug_onboarding || exit 1
+assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English" || exit 1
 
 # Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
 if ! command -v compare >/dev/null 2>&1; then
