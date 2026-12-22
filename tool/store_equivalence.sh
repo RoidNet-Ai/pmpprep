@@ -30,16 +30,20 @@ grab() { timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo 
 wait_marker() {
   local want="$1" i
   for i in $(seq 1 40); do
+    # Delete the previous dump first: a failed pull leaves the old file behind,
+    # and grepping it found the marker from the previous capture. That is how
+    # this check passed while the screen was still the splash.
+    rm -f "$OUT/ui.xml"
     adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
-    if grep -q -F -- "$want" "$OUT/ui.xml" 2>/dev/null; then
+    if [ -s "$OUT/ui.xml" ] && grep -q -F -- "$want" "$OUT/ui.xml"; then
       echo "marker '$want' after ${i} polls"
-      sleep 3
+      sleep 6
       return 0
     fi
     sleep 2
   done
-  echo "::error::never saw '$want' on screen"
+  echo "::error::never saw '$want' on a fresh dump"
   return 1
 }
 
