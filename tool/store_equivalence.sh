@@ -102,8 +102,11 @@ for attempt in 1 2 3 4 5 6; do
   timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/debug_dark.png" 2>/dev/null
   db=$(brightness "$OUT/debug_dark.png")
   echo "debug dark attempt $attempt: brightness $db"
-  if awk -v b="$db" 'BEGIN { exit !(b < 0.50) }'; then seeded=1; break; fi
-  echo "seed not in effect on attempt $attempt (screen is not dark)"
+  # Relative, not absolute: this app's dark theme is dark surfaces under white
+  # text and a bright purple card, and it measures 0.576 where the light screen
+  # measures 0.89. An absolute threshold of 0.50 rejected six real dark screens.
+  if awk -v d="$db" -v l="$rel_b" 'BEGIN { exit !(d < l - 0.15) }'; then seeded=1; break; fi
+  echo "seed not in effect on attempt $attempt (brightness $db vs light $rel_b)"
 done
 [ "$seeded" = "1" ] || { echo "::error::shot_theme dark never took effect after 6 launches; the seed is not reliable"; exit 1; }
 assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English" || echo "(chip label informational; the theme is what proves the seed)"
