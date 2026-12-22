@@ -30,8 +30,7 @@ dump_ui() {
 
 focus() { timeout 60 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true; }
 
-wait_boot() {
-  local i
+wait_boot() {  local i
   adbq wait-for-device
   for i in $(seq 1 90); do
     if [ "$(timeout 30 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
@@ -103,6 +102,34 @@ shot() {
   [ "$rc" = "0" ] || BAD=$((BAD+1))
 }
 
+# Tap a node by its exact text, using the bounds uiautomator reports. The label
+# is the only handle a walk has on a Flutter screen, so it is read from the
+# dump rather than guessed as a fraction of the screen.
+tap_text() {
+  local want="$1" b
+  dump_ui
+  b=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -F "text=\"$want\"" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
+  [ -n "$b" ] || { echo "no node with text '$want'"; return 1; }
+  set -- $(printf '%s' "$b" | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/')
+  adbq shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) >/dev/null 2>&1
+  echo "tapped '$want'"
+}
+
+# Past onboarding: press Continue, then walk the bottom bar one position at a
+# time so every screen the app offers is on the record before a walk is written.
+walk_after_onboarding() {
+  local tag="$1" w h i
+  tap_text "Continue" || return 1
+  sleep 4
+  shot "${tag}_03_after_continue"
+  read -r w h < <(timeout 30 adb shell wm size | tr -d '\r' | sed -E 's/.*: *([0-9]+)x([0-9]+).*/\1 \2/')
+  for i in 1 2 3 4 5; do
+    adbq shell input tap $(( w * i / 6 )) $(( h - 60 )) >/dev/null 2>&1
+    sleep 3
+    shot "${tag}_04_tab$i"
+  done
+}
+
 wait_boot
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
@@ -119,6 +146,7 @@ for L in ${LANGS//,/ }; do
     sleep 2
     adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
     shot "${L}_${PX}_01_launch"
+    walk_after_onboarding "${L}_${PX}" || true
     adbq shell input keyevent KEYCODE_BACK >/dev/null 2>&1
     sleep 3
     adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
