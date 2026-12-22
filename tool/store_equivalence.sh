@@ -100,8 +100,8 @@ TOTAL=$(identify -format "%[fx:w*h]" "$OUT/release_onboarding.png" 2>/dev/null)
 # and shows English selected, the release build is unseeded and shows Device
 # language selected. That is the shot mode working, not a rendering difference,
 # and it is the only region where the two screens legitimately disagree.
-convert "$OUT/release_onboarding.png" -fill white -draw "rectangle 0,1400 1290,1650" "$OUT/release_cmp.png"
-convert "$OUT/debug_onboarding.png"   -fill white -draw "rectangle 0,1400 1290,1650" "$OUT/debug_cmp.png"
+convert "$OUT/release_onboarding.png" -fill white -draw "rectangle 0,1760 1290,2100" "$OUT/release_cmp.png"
+convert "$OUT/debug_onboarding.png"   -fill white -draw "rectangle 0,1760 1290,2100" "$OUT/debug_cmp.png"
 DIFF=$(compare -metric AE -fuzz 2% "$OUT/release_cmp.png" "$OUT/debug_cmp.png" "$OUT/diff.png" 2>&1 | tr -d '\n')
 echo "differing pixels: $DIFF of $TOTAL"
 PCT=$(awk -v d="$DIFF" -v t="$TOTAL" 'BEGIN { if (t > 0) printf "%.4f", 100*d/t; else print "100" }')
