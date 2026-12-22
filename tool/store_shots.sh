@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# pmpprep store captures, from the real app on a real emulator.
+#
+# This app ships its own screenshot path: MainActivity exposes the launch
+# intent's extras over a "roidnet/launch" channel and lib/core/debug/shot_mode.dart
+# seeds the app past onboarding, the disclaimer and the first paywall, then
+# routes to the screen asked for. So a capture is one launch per screen, not a
+# tap-through: there is no onboarding to navigate, no paywall to close and no
+# state to carry between screens. Language comes from the same extras.
+#
+# The build is debug because the shot mode is debug-only. The app sets
+# debugShowCheckedModeBanner false, so a debug build carries no banner, and the
+# screens are the app's own widgets either way: this is not a mock, a staged
+# screen or an assembled frame.
+#
+# Gates kept from the nclexrn harness: the app must own the window, the screen
+# must contain a string only that screen carries, no capture may be flat, and no
+# capture may contain a banned token (price, free tier, or a success promise).
+set -uo pipefail
+adbq() { timeout 90 adb "$@" || echo "adb timeout: $*"; }
+PKG="${PKG:-com.roidnet.pmpprep}"
+ACTIVITY="${ACTIVITY:-com.roidnet.pmpprep/.MainActivity}"
+OUT=store-shots
+mkdir -p "$OUT" "$OUT/rejected"
+APK="${APK:-build/app/outputs/flutter-apk/app-debug.apk}"
+LANGS="${1:-en,ar,es}"
+SIZES="${SIZES:-1290x2796:480,1179x2556:480,2048x2732:320}"
+# route|marker, where the marker is a string only that screen carries
+ROUTES="${ROUTES:-/home|Milestone: exam day
+/exam|Mock exam
+/practice|Practice
+/review|Mistakes
+/stats|Stats
+/search|Search
+/settings|Settings}"
+BAD=0
+
+dump_ui() {
+  adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+}
+focus() { timeout 60 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true; }
+labels() {
+  grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
+    | grep -oE '(content-desc|text)="[^"]*"' | sed -E 's/^(content-desc|text)="//; s/"$//' | grep -v '^$' | sort -u
+}
+banned() {
+  local bad
+  for bad in "free" "Free" "FREE" "مجان" "price" "Price" "precio" "gratis" "discount" "offer" "Pro removes" "pass your PMP"; do
+    if grep -q -F -- "$bad" "$OUT/ui.xml" 2>/dev/null; then echo "$bad"; return 1; fi
+  done
+  return 0
+}
+flat() {
+  # A uniform frame is a launcher, a blank screen or a frozen app.
+  convert "$1" -colorspace Gray -format "%[fx:standard_deviation]" info: 2>/dev/null | awk '{exit !($1 < 0.03)}'
+}
+
+shot_route() {
+  local lang="$1" px="$2" route="$3" marker="$4" name tag hit
+  tag="${lang}_${px}_$(echo "$route" | tr '/' '_' | sed 's/^_//')"
+  adbq shell am force-stop "$PKG" >/dev/null 2>&1
+  sleep 1
+  adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale "$lang" \
+    --es shot_route "$route" --es shot_theme dark >/dev/null 2>&1
+  sleep 6
+  if ! echo "$(focus)" | grep -q "$PKG"; then
+    echo "::error::$tag: app not foreground ($(focus))"; BAD=$((BAD+1)); return 1
+  fi
+  dump_ui
+  if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
+    echo "::error::$tag: screen does not contain '$marker'"
+    cp "$OUT/ui.xml" "$OUT/rejected/NOT_$tag.xml" 2>/dev/null
+    timeout 90 adb exec-out screencap -p > "$OUT/rejected/$tag.png" 2>/dev/null
+    BAD=$((BAD+1)); return 1
+  fi
+  if ! hit=$(banned); then
+    echo "::error::$tag: banned token '$hit' on screen"
+    cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$tag.xml" 2>/dev/null
+    BAD=$((BAD+1)); return 1
+  fi
+  timeout 90 adb exec-out screencap -p > "$OUT/$tag.png" 2>/dev/null
+  if flat "$OUT/$tag.png"; then
+    echo "::error::$tag: flat frame"; BAD=$((BAD+1)); rm -f "$OUT/$tag.png"; return 1
+  fi
+  echo "ok $tag ($(wc -c < "$OUT/$tag.png") bytes)"
+}
+
+adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
+adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+
+for L in ${LANGS//,/ }; do
+  for S in ${SIZES//,/ }; do
+    PX="${S%%:*}"; DPI="${S##*:}"
+    adbq shell wm size "$PX" >/dev/null 2>&1
+    adbq shell wm density "$DPI" >/dev/null 2>&1
+    sleep 3
+    while IFS='|' read -r route marker; do
+      [ -z "${route:-}" ] && continue
+      shot_route "$L" "$PX" "$route" "$marker" || true
+    done <<< "$ROUTES"
+  done
+done
+echo "done, failures=$BAD"
+[ "$BAD" = "0" ] || exit 1

@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Is the debug build a fair proxy for the release build?
+#
+# The capture path needs a debug build, because the app's shot mode is
+# debug-only. That is only honest if the debug build draws the same pixels as
+# the release build. This proves it on the one screen both can reach: the
+# onboarding screen, which the release build reaches by launching normally and
+# the debug build reaches by route.
+set -uo pipefail
+adbq() { timeout 90 adb "$@" || echo "adb timeout: $*"; }
+PKG="${PKG:-com.roidnet.pmpprep}"
+ACTIVITY="${ACTIVITY:-com.roidnet.pmpprep/.MainActivity}"
+OUT=store-equiv
+mkdir -p "$OUT"
+DEBUG_APK="${DEBUG_APK:-build/app/outputs/flutter-apk/app-debug.apk}"
+RELEASE_APK="${RELEASE_APK:-build/app/outputs/flutter-apk/app-release.apk}"
+SIZE="${SIZE:-1290x2796:480}"
+
+PX="${SIZE%%:*}"; DPI="${SIZE##*:}"
+adbq shell wm size "$PX" >/dev/null 2>&1
+adbq shell wm density "$DPI" >/dev/null 2>&1
+adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+
+grab() { timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo "$1 $(wc -c < "$OUT/$1.png") bytes"; }
+
+# Release build: launched normally, lands on onboarding because nothing is seeded.
+adbq uninstall "$PKG" >/dev/null 2>&1
+adbq install -r "$RELEASE_APK" >/dev/null 2>&1 || { echo "::error::release install failed"; exit 1; }
+adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 14
+grab release_onboarding
+
+# Debug build: the same screen, reached through the app's own shot route.
+adbq uninstall "$PKG" >/dev/null 2>&1
+adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install failed"; exit 1; }
+adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding >/dev/null 2>&1
+sleep 14
+grab debug_onboarding
+
+# Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
+if ! command -v compare >/dev/null 2>&1; then
+  echo "::error::ImageMagick compare missing"; exit 1
+fi
+TOTAL=$(identify -format "%[fx:w*h]" "$OUT/release_onboarding.png" 2>/dev/null)
+DIFF=$(compare -metric AE -fuzz 2% "$OUT/release_onboarding.png" "$OUT/debug_onboarding.png" "$OUT/diff.png" 2>&1 | tr -d '\n')
+echo "differing pixels: $DIFF of $TOTAL"
+PCT=$(awk -v d="$DIFF" -v t="$TOTAL" 'BEGIN { if (t > 0) printf "%.4f", 100*d/t; else print "100" }')
+echo "differing share: $PCT%"
+if awk -v p="$PCT" 'BEGIN { exit !(p > 0.5) }'; then
+  echo "::error::debug and release differ on $PCT% of pixels; the debug path is not a fair proxy"
+  exit 1
+fi
+echo "debug build draws the same screen as the release build"

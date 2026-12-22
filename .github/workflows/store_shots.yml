@@ -1,0 +1,129 @@
+name: Store captures from the real build (emulator)
+
+# Two jobs, in order. The first proves the debug build draws the same screen as
+# the release build, because the app's screenshot path is debug-only and that is
+# only honest if the pixels match. The second captures the screens with it.
+# Nothing here uploads to any store.
+
+on:
+  push:
+    branches:
+      - 'store/**'
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: 'Comma-separated UI languages (en,ar,es)'
+        type: string
+        required: false
+        default: 'en,ar,es'
+      surface:
+        description: 'both | phone | tablet'
+        type: string
+        required: false
+        default: 'both'
+
+jobs:
+  equivalence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build release APK (x86_64)
+        run: flutter build apk --release --target-platform android-x64 --no-pub
+      - name: Build debug APK (x86_64)
+        run: flutter build apk --debug --target-platform android-x64 --no-pub
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Prove debug draws the same as release
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: bash tool/store_equivalence.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-equiv
+          path: store-equiv/
+          if-no-files-found: warn
+
+  captures:
+    needs: equivalence
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build debug APK (x86_64)
+        run: flutter build apk --debug --target-platform android-x64 --no-pub
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install ImageMagick for the flat-frame gate
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Capture on emulator (phone)
+        if: ${{ inputs.surface == '' || inputs.surface == 'both' || inputs.surface == 'phone' }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="1290x2796:480,1179x2556:480" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-phone
+          path: store-shots/
+          if-no-files-found: warn
+      - name: Capture on emulator (tablet)
+        if: ${{ inputs.surface == '' || inputs.surface == 'both' || inputs.surface == 'tablet' }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-tablet
+          path: store-shots/
+          if-no-files-found: warn
