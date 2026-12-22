@@ -21,7 +21,16 @@ adbq shell wm size "$PX" >/dev/null 2>&1
 adbq shell wm density "$DPI" >/dev/null 2>&1
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 
-grab() { timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo "$1 $(wc -c < "$OUT/$1.png") bytes"; }
+grab() {
+  timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
+  echo "$1 $(wc -c < "$OUT/$1.png") bytes"
+  # A splash screen is a small icon on white. Refuse to hand one over as a
+  # capture: the screen being compared has to carry real content.
+  local sd
+  sd=$(convert "$OUT/$1.png" -colorspace Gray -format "%[fx:standard_deviation]" info: 2>/dev/null)
+  echo "$1 standard deviation $sd"
+  awk -v s="$sd" 'BEGIN { exit !(s > 0.10) }' || { echo "::error::$1 looks like a splash or a blank screen"; return 1; }
+}
 
 # A debug build is slower to start, and a splash screen is not the screen being
 # compared: the first attempt captured the splash and reported a 33% difference
@@ -30,10 +39,12 @@ grab() { timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo 
 wait_marker() {
   local want="$1" i
   for i in $(seq 1 40); do
-    # Delete the previous dump first: a failed pull leaves the old file behind,
-    # and grepping it found the marker from the previous capture. That is how
-    # this check passed while the screen was still the splash.
+    # Delete the previous dump on BOTH sides first. A failed `uiautomator dump`
+    # leaves the old /sdcard/ui.xml, the pull then succeeds on that stale file,
+    # and the marker is found on a screen the device is no longer showing. That
+    # is how this check passed twice while the capture was still the splash.
     rm -f "$OUT/ui.xml"
+    adbq shell rm -f /sdcard/ui.xml >/dev/null 2>&1
     adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
     if [ -s "$OUT/ui.xml" ] && grep -q -F -- "$want" "$OUT/ui.xml"; then
@@ -52,14 +63,14 @@ adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$RELEASE_APK" >/dev/null 2>&1 || { echo "::error::release install failed"; exit 1; }
 adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
-grab release_onboarding
+grab release_onboarding || exit 1
 
 # Debug build: the same screen, reached through the app's own shot route.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install failed"; exit 1; }
 adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
-grab debug_onboarding
+grab debug_onboarding || exit 1
 
 # Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
 if ! command -v compare >/dev/null 2>&1; then
