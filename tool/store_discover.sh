@@ -119,9 +119,16 @@ tap_text() {
 # time so every screen the app offers is on the record before a walk is written.
 walk_after_onboarding() {
   local tag="$1" w h i
-  tap_text "Continue" || return 1
-  sleep 4
-  shot "${tag}_03_after_continue"
+  # Onboarding is more than one step: the language screen, then "What are you
+  # preparing for?", and there may be more. Press Continue until it is gone,
+  # dumping each step, instead of assuming one press reaches the app.
+  for i in 1 2 3 4 5; do
+    tap_text "Continue" || break
+    sleep 4
+    shot "${tag}_03_after_continue$i"
+    dump_ui
+    grep -q 'content-desc="Continue"\|text="Continue"' "$OUT/ui.xml" 2>/dev/null || break
+  done
   read -r w h < <(timeout 30 adb shell wm size | tr -d '\r' | sed -E 's/.*: *([0-9]+)x([0-9]+).*/\1 \2/')
   for i in 1 2 3 4 5; do
     adbq shell input tap $(( w * i / 6 )) $(( h - 60 )) >/dev/null 2>&1
