@@ -42,7 +42,10 @@ dump_ui() {
   adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
 }
-focus() { timeout 60 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true; }
+# </dev/null here too: this adb inherits the route loop's stdin and eats the
+# remaining routes. A stub adb in a local test does not read stdin, which is
+# exactly why the loop looked fine locally and ran once per size on the runner.
+focus() { timeout 60 adb shell dumpsys window < /dev/null 2>/dev/null | grep -m1 mCurrentFocus || true; }
 labels() {
   grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
     | grep -oE '(content-desc|text)="[^"]*"' | sed -E 's/^(content-desc|text)="//; s/"$//' | grep -v '^$' | sort -u
@@ -82,7 +85,7 @@ shot_route() {
     cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$tag.xml" 2>/dev/null
     BAD=$((BAD+1)); return 1
   fi
-  timeout 90 adb exec-out screencap -p > "$OUT/$tag.png" 2>/dev/null
+  timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/$tag.png" 2>/dev/null
   if flat "$OUT/$tag.png"; then
     echo "::error::$tag: flat frame"; BAD=$((BAD+1)); rm -f "$OUT/$tag.png"; return 1
   fi
