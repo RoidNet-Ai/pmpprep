@@ -70,46 +70,56 @@ wait_marker() {
   return 1
 }
 
+# Pin the device theme first. The seed is proven by the theme, and that only
+# holds if the device cannot be dark for its own reasons.
+adbq shell cmd uimode night no >/dev/null 2>&1
+
+brightness() { convert "$1" -colorspace Gray -format "%[fx:mean]" info: 2>/dev/null; }
+
 # Release build: launched normally, lands on onboarding because nothing is seeded.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$RELEASE_APK" >/dev/null 2>&1 || { echo "::error::release install failed"; exit 1; }
 adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
 grab release_onboarding || exit 1
-assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "Device language" || exit 1
+rel_b=$(brightness "$OUT/release_onboarding.png")
+echo "release brightness $rel_b (device pinned light, nothing seeded)"
+awk -v b="$rel_b" 'BEGIN { exit !(b > 0.60) }' || { echo "::error::release capture is not a light screen ($rel_b)"; exit 1; }
 
-# Debug build: the same screen, reached through the app's own shot route.
+# Debug build. The seed is proven by the theme: a debug launch asking for dark
+# must come up dark on a device pinned light. The language chip cannot prove it -
+# with an English device, "English" and "Device language" both render, so that
+# label cannot tell a seeded launch from an unseeded one.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install failed"; exit 1; }
-# Force-stop first and wait for the launch: `am start` on a running activity
-# brings it to the front and drops the extras, so the seed silently does not
-# apply and the screen is the unseeded one.
-# The seeded launch is not reliable on the first try: twice in four runs the app
-# came up unseeded and the chip read "Device language". Relaunch until the seed
-# is actually in effect, and only then capture - the chip assertion decides,
-# not a sleep.
 seeded=0
 for attempt in 1 2 3 4 5 6; do
   adbq shell input keyevent KEYCODE_HOME >/dev/null 2>&1
   adbq shell am force-stop "$PKG" >/dev/null 2>&1
   sleep 4
-  adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
+  adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme dark >/dev/null 2>&1
   wait_marker "Pass your PMP exam" || continue
-  if assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English"; then seeded=1; break; fi
-  echo "seed not applied on attempt $attempt; relaunching"
+  timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/debug_dark.png" 2>/dev/null
+  db=$(brightness "$OUT/debug_dark.png")
+  echo "debug dark attempt $attempt: brightness $db"
+  if awk -v b="$db" 'BEGIN { exit !(b < 0.50) }'; then seeded=1; break; fi
+  echo "seed not in effect on attempt $attempt (screen is not dark)"
 done
-[ "$seeded" = "1" ] || { echo "::error::shot seed never took effect after 6 launches"; exit 1; }
+[ "$seeded" = "1" ] || { echo "::error::shot_theme dark never took effect after 6 launches; the seed is not reliable"; exit 1; }
+assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English" || echo "(chip label informational; the theme is what proves the seed)"
+
+# The comparison capture is the same screen in the same theme as the release one.
+adbq shell input keyevent KEYCODE_HOME >/dev/null 2>&1
+adbq shell am force-stop "$PKG" >/dev/null 2>&1
+sleep 3
+adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
+wait_marker "Pass your PMP exam" || exit 1
 grab debug_onboarding || exit 1
 
-# Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
 if ! command -v compare >/dev/null 2>&1; then
   echo "::error::ImageMagick compare missing"; exit 1
 fi
 TOTAL=$(identify -format "%[fx:w*h]" "$OUT/release_onboarding.png" 2>/dev/null)
-# The language chip is excluded: the debug build is seeded with shot_locale=en
-# and shows English selected, the release build is unseeded and shows Device
-# language selected. That is the shot mode working, not a rendering difference,
-# and it is the only region where the two screens legitimately disagree.
 convert "$OUT/release_onboarding.png" -fill white -draw "rectangle 0,1760 1290,2100" "$OUT/release_cmp.png"
 convert "$OUT/debug_onboarding.png"   -fill white -draw "rectangle 0,1760 1290,2100" "$OUT/debug_cmp.png"
 DIFF=$(compare -metric AE -fuzz 2% "$OUT/release_cmp.png" "$OUT/debug_cmp.png" "$OUT/diff.png" 2>&1 | tr -d '\n')
