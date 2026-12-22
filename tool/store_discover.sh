@@ -139,6 +139,12 @@ walk_after_onboarding() {
     # acknowledged before the app is usable. It is legal text, never a frame.
     tap_text "I understand" >/dev/null 2>&1 || true
     sleep 5
+    # A first run opens the paywall on top of the board. It carries price copy
+    # and can never be a frame; Close is the way past it. It can come back.
+    for i in 1 2 3; do
+      tap_text "Close" >/dev/null 2>&1 || break
+      sleep 4
+    done
     shot "${tag}_03_board"
   fi
   read -r w h < <(timeout 30 adb shell wm size | tr -d '\r' | sed -E 's/.*: *([0-9]+)x([0-9]+).*/\1 \2/')
