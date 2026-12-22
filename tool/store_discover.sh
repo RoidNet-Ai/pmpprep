@@ -4,11 +4,15 @@
 # screenshot at each size. No store frame is produced here, so nothing it finds
 # can end up in a set without being looked at first.
 #
-# The first version of this reported success with a launcher ANR on screen: it
-# slept a fixed 12 seconds and never checked that the app was the focused
-# window, so "the screenshot exists" was the only thing that had been proven.
-# Now the launch is polled until the app owns the window, an ANR dialog is
-# dismissed if one appears, and a screen that never comes up fails the step.
+# Three defects this script has already had, each of which produced a green run
+# with nothing in it:
+#   1. A fixed 12-second sleep instead of waiting for the app to own the window.
+#   2. Dismissing an ANR by matching the focused window, when the dialog's text
+#      lives in the hierarchy and the focus string never carries it.
+#   3. Ending with `echo done`, so a step that never found the app still exited 0
+#      and the job went green.
+# Now: wait for boot, suppress system error dialogs, poll for the app window,
+# clear any dialog by its own text, count failures, and exit non-zero if any.
 set -uo pipefail
 adbq() { timeout 90 adb "$@" || echo "adb timeout: $*"; }
 PKG="${PKG:-com.roidnet.pmpprep}"
@@ -17,6 +21,7 @@ mkdir -p "$OUT"
 APK="${APK:-build/app/outputs/flutter-apk/app-release.apk}"
 LANGS="${1:-en}"
 SIZES="${SIZES:-1290x2796:480}"
+BAD=0
 
 dump_ui() {
   adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -25,27 +30,49 @@ dump_ui() {
 
 focus() { timeout 60 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true; }
 
-dismiss_dialog() {
-  local f
-  f=$(focus)
-  case "$f" in
-    *"isn't responding"*|*"Not Responding"*|*"System UI"*)
-      echo "dismissing system dialog: $f"
+wait_boot() {
+  local i
+  adbq wait-for-device
+  for i in $(seq 1 90); do
+    if [ "$(timeout 30 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+      echo "boot completed after ${i}s"
+      sleep 25
+      return 0
+    fi
+    sleep 2
+  done
+  echo "::error::emulator never reported boot completed"
+  BAD=$((BAD+1)); return 1
+}
+
+# Clear a system dialog by tapping the button its own hierarchy names. The
+# focus string is not reliable here: the dialog's text is in the node tree.
+clear_dialog() {
+  local i btn
+  for i in 1 2 3; do
+    dump_ui
+    grep -q "isn't responding\|Not Responding\|has stopped" "$OUT/ui.xml" 2>/dev/null || return 0
+    btn=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -F 'text="Wait"' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
+    if [ -n "$btn" ]; then
+      set -- $(printf '%s' "$btn" | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/')
+      echo "tapping Wait at $(( ($1+$3)/2 )),$(( ($2+$4)/2 ))"
+      adbq shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) >/dev/null 2>&1
+    else
       adbq shell input keyevent KEYCODE_BACK >/dev/null 2>&1
-      sleep 2
-      ;;
-  esac
+    fi
+    sleep 3
+  done
 }
 
 wait_for_app() {
   local i f
-  for i in $(seq 1 20); do
+  for i in $(seq 1 25); do
     f=$(focus)
     case "$f" in
       *"$PKG"*) echo "app focused after ${i}s"; return 0 ;;
     esac
-    dismiss_dialog
-    if [ "$i" = "6" ] || [ "$i" = "14" ]; then
+    clear_dialog
+    if [ "$i" = "6" ] || [ "$i" = "15" ]; then
       echo "relaunching (focus: $f)"
       adbq shell am force-stop "$PKG" >/dev/null 2>&1
       adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
@@ -59,13 +86,9 @@ wait_for_app() {
 labels() {
   dump_ui
   { grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
-      | grep -o 'content-desc="[^"]*"' \
-      | grep -v 'content-desc=""' \
-      | sed 's/content-desc="//; s/"$//'
+      | grep -o 'content-desc="[^"]*"' | grep -v 'content-desc=""' | sed 's/content-desc="//; s/"$//'
     grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
-      | grep -o 'text="[^"]*"' \
-      | grep -v 'text=""' \
-      | sed 's/text="//; s/"$//'
+      | grep -o 'text="[^"]*"' | grep -v 'text=""' | sed 's/text="//; s/"$//'
   } | sort -u
 }
 
@@ -77,9 +100,11 @@ shot() {
   labels > "$OUT/$1.txt"
   echo "--- $1 rc=$rc ($(wc -c < "$OUT/$1.png") bytes, $(wc -l < "$OUT/$1.txt") labels)"
   head -30 "$OUT/$1.txt"
+  [ "$rc" = "0" ] || BAD=$((BAD+1))
 }
 
-adbq shell settings put global airplane_mode_on 1 >/dev/null 2>&1
+wait_boot
+adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
 adbq shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
 adbq shell wm dismiss-keyguard >/dev/null 2>&1
@@ -100,4 +125,5 @@ for L in ${LANGS//,/ }; do
     shot "${L}_${PX}_02_second"
   done
 done
-echo "done"
+echo "done, failures=$BAD"
+[ "$BAD" = "0" ] || exit 1
