@@ -89,15 +89,16 @@ adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install f
 # is actually in effect, and only then capture - the chip assertion decides,
 # not a sleep.
 seeded=0
-for attempt in 1 2 3; do
+for attempt in 1 2 3 4 5 6; do
+  adbq shell input keyevent KEYCODE_HOME >/dev/null 2>&1
   adbq shell am force-stop "$PKG" >/dev/null 2>&1
-  sleep 3
+  sleep 4
   adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
   wait_marker "Pass your PMP exam" || continue
   if assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English"; then seeded=1; break; fi
   echo "seed not applied on attempt $attempt; relaunching"
 done
-[ "$seeded" = "1" ] || { echo "::error::shot seed never took effect after 3 launches"; exit 1; }
+[ "$seeded" = "1" ] || { echo "::error::shot seed never took effect after 6 launches"; exit 1; }
 grab debug_onboarding || exit 1
 
 # Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
