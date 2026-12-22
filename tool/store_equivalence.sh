@@ -26,10 +26,13 @@ grab() {
   echo "$1 $(wc -c < "$OUT/$1.png") bytes"
   # A splash screen is a small icon on white. Refuse to hand one over as a
   # capture: the screen being compared has to carry real content.
-  local sd
-  sd=$(convert "$OUT/$1.png" -colorspace Gray -format "%[fx:standard_deviation]" info: 2>/dev/null)
-  echo "$1 standard deviation $sd"
-  awk -v s="$sd" 'BEGIN { exit !(s > 0.10) }' || { echo "::error::$1 looks like a splash or a blank screen"; return 1; }
+  # A splash is a small icon on a near-white page, so the test is mean
+  # brightness: a dark theme has a low contrast and was rejected by a contrast
+  # test that had nothing to do with being a splash.
+  local mean
+  mean=$(convert "$OUT/$1.png" -colorspace Gray -format "%[fx:mean]" info: 2>/dev/null)
+  echo "$1 mean brightness $mean"
+  awk -v m="$mean" 'BEGIN { exit !(m < 0.85) }' || { echo "::error::$1 looks like a splash or a blank screen"; return 1; }
 }
 
 # A debug build is slower to start, and a splash screen is not the screen being
@@ -68,7 +71,7 @@ grab release_onboarding || exit 1
 # Debug build: the same screen, reached through the app's own shot route.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install failed"; exit 1; }
-adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding >/dev/null 2>&1
+adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
 grab debug_onboarding || exit 1
 
