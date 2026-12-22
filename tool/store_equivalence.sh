@@ -81,7 +81,12 @@ assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "De
 # Debug build: the same screen, reached through the app's own shot route.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install failed"; exit 1; }
-adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
+# Force-stop first and wait for the launch: `am start` on a running activity
+# brings it to the front and drops the extras, so the seed silently does not
+# apply and the screen is the unseeded one.
+adbq shell am force-stop "$PKG" >/dev/null 2>&1
+sleep 2
+adbq shell am start -W -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding --es shot_theme light >/dev/null 2>&1
 wait_marker "Pass your PMP exam" || exit 1
 grab debug_onboarding || exit 1
 assert_selected_chip "$(ls -t "$OUT"/ui_Pass_your_PMP_exam_*.xml | head -1)" "English" || exit 1
