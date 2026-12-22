@@ -9,6 +9,16 @@ on:
   push:
     branches:
       - 'store/**'
+    # The gate is about whether the debug build renders what the release build
+    # renders, so it has to run whenever the app or the capture path can change
+    # that: lib/ (a new screen or a changed route), the capture tooling, the
+    # shot-mode entry point, or this file. It does not run for docs or art
+    # commits, which cannot affect it.
+    paths:
+      - 'lib/**'
+      - 'android/app/src/main/**'
+      - 'tool/**'
+      - '.github/workflows/store_shots.yml'
   workflow_dispatch:
     inputs:
       langs:
@@ -24,12 +34,10 @@ on:
 
 jobs:
   equivalence:
-    # The gate is proven for this app: on 2026-12-22 it passed at 0.0132% with
-    # the language chip blanked and asserted separately. It runs on demand and
-    # not on every push, so iteration does not wait eight minutes for a result
-    # that cannot change unless the build does. Re-run it whenever the app's
-    # rendering or the capture path changes.
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    # Proven for this app on 2026-12-22 at 0.0132% differing with the language
+    # chip blanked and asserted separately. It still runs on every push that
+    # touches lib/, the capture path or this file, because a check that is
+    # absent on the run that matters reads exactly like a check that passed.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
