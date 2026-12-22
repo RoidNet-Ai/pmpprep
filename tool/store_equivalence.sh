@@ -23,18 +23,38 @@ adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 
 grab() { timeout 90 adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo "$1 $(wc -c < "$OUT/$1.png") bytes"; }
 
+# A debug build is slower to start, and a splash screen is not the screen being
+# compared: the first attempt captured the splash and reported a 33% difference
+# that was only the app still starting. Wait for a label the screen itself
+# carries, and fail loudly if it never appears.
+wait_marker() {
+  local want="$1" i
+  for i in $(seq 1 40); do
+    adbq shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adbq pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    if grep -q -F -- "$want" "$OUT/ui.xml" 2>/dev/null; then
+      echo "marker '$want' after ${i} polls"
+      sleep 3
+      return 0
+    fi
+    sleep 2
+  done
+  echo "::error::never saw '$want' on screen"
+  return 1
+}
+
 # Release build: launched normally, lands on onboarding because nothing is seeded.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$RELEASE_APK" >/dev/null 2>&1 || { echo "::error::release install failed"; exit 1; }
 adbq shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-sleep 14
+wait_marker "Pass your PMP exam" || exit 1
 grab release_onboarding
 
 # Debug build: the same screen, reached through the app's own shot route.
 adbq uninstall "$PKG" >/dev/null 2>&1
 adbq install -r "$DEBUG_APK" >/dev/null 2>&1 || { echo "::error::debug install failed"; exit 1; }
 adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale en --es shot_route /onboarding >/dev/null 2>&1
-sleep 14
+wait_marker "Pass your PMP exam" || exit 1
 grab debug_onboarding
 
 # Compare. AE counts differing pixels; fuzz 2% ignores antialiasing noise.
