@@ -123,12 +123,20 @@ walk_after_onboarding() {
   # preparing for?", and there may be more. Press Continue until it is gone,
   # dumping each step, instead of assuming one press reaches the app.
   for i in 1 2 3 4 5; do
+    # Onboarding asks a test date and a daily goal; a step that needs a choice
+    # before Continue does anything gets one here. Both taps are optional.
+    tap_text "Within a month" >/dev/null 2>&1 || true
+    tap_text "20" >/dev/null 2>&1 || true
     tap_text "Continue" || break
     sleep 4
     shot "${tag}_03_after_continue$i"
     dump_ui
     grep -q 'content-desc="Continue"\|text="Continue"' "$OUT/ui.xml" 2>/dev/null || break
   done
+  if tap_text "Build my plan" >/dev/null 2>&1; then
+    sleep 6
+    shot "${tag}_03_board"
+  fi
   read -r w h < <(timeout 30 adb shell wm size | tr -d '\r' | sed -E 's/.*: *([0-9]+)x([0-9]+).*/\1 \2/')
   for i in 1 2 3 4 5; do
     adbq shell input tap $(( w * i / 6 )) $(( h - 60 )) >/dev/null 2>&1
