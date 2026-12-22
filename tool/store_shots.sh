@@ -17,7 +17,10 @@
 # must contain a string only that screen carries, no capture may be flat, and no
 # capture may contain a banned token (price, free tier, or a success promise).
 set -uo pipefail
-adbq() { timeout 90 adb "$@" || echo "adb timeout: $*"; }
+# </dev/null on every adb call: inside the `while read route` loop an adb
+# command that inherits the loop's stdin swallows the remaining routes, so the
+# loop ran once per size and only the first route was ever attempted.
+adbq() { timeout 90 adb "$@" < /dev/null || echo "adb timeout: $*"; }
 PKG="${PKG:-com.roidnet.pmpprep}"
 ACTIVITY="${ACTIVITY:-com.roidnet.pmpprep/.MainActivity}"
 OUT=store-shots
