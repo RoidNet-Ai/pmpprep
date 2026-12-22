@@ -7,12 +7,6 @@ name: Store capture discovery (read-only)
 # the app's source strings, because the label on screen is what the walk can see.
 
 on:
-  # A workflow that exists only on a branch cannot be dispatched by name: the
-  # dispatch endpoint resolves the file on the default branch first. Push is the
-  # trigger that works from a branch, so a push to a store branch runs it.
-  push:
-    branches:
-      - 'store/**'
   workflow_dispatch:
     inputs:
       langs:
