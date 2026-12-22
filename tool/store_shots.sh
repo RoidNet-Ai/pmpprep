@@ -66,10 +66,21 @@ shot_route() {
   local lang="$1" px="$2" route="$3" marker="$4" name tag hit
   tag="${lang}_${px}_$(echo "$route" | tr '/' '_' | sed 's/^_//')"
   adbq shell am force-stop "$PKG" >/dev/null 2>&1
-  sleep 1
-  adbq shell am start -n "$ACTIVITY" --ez shot true --es shot_locale "$lang" \
-    --es shot_route "$route" --es shot_theme dark >/dev/null 2>&1
-  sleep 6
+  sleep 2
+  # Keep am start's own output: a launch that never happened says why, and the
+  # focused window alone cannot tell "the app crashed" from "the intent failed".
+  local started
+  started=$(timeout 60 adb shell am start -W -n "$ACTIVITY" --ez shot true \
+    --es shot_locale "$lang" --es shot_route "$route" --es shot_theme dark < /dev/null 2>&1)
+  echo "$started" | tr -d '\r' | grep -E "Status|Error|Warning|Activity" | head -3
+  # Poll for the app window instead of checking once: a debug build takes longer
+  # to come up than a fixed six seconds allows, and every route failed on that.
+  local i f
+  for i in $(seq 1 15); do
+    f=$(focus)
+    case "$f" in *"$PKG"*) break ;; esac
+    sleep 2
+  done
   if ! echo "$(focus)" | grep -q "$PKG"; then
     echo "::error::$tag: app not foreground ($(focus))"; BAD=$((BAD+1)); return 1
   fi
