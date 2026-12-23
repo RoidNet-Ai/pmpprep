@@ -236,6 +236,38 @@ tap_row() {
 # moment the app marks it, so a picker that requires clickable="true" finds
 # nothing on the pass after the first - which is exactly how the walk stalled on
 # question 1 while the screen was showing four options.
+# Tap the first clickable node whose text or content-desc contains one of the
+# words. A dialog title is not a button: the ladder below has to press the
+# control, not the heading that names it.
+tap_clickable_label() {
+  local xy
+  dump_ui || return 1
+  xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep 'clickable="true"' \
+    | grep -F -e "$1" -e "${2:-}" -e "${3:-}" -e "${4:-}" -e "${5:-}" -e "${6:-}" \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 \
+    | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
+    | awk '{printf "%d %d", int(($1+$3)/2), int(($2+$4)/2)}')
+  [ -n "$xy" ] || return 1
+  echo "tap clickable -> $xy"
+  tap_point "${xy%% *}" "${xy##* }" "clickable" || return 1
+}
+# A session is a pushed route with no bottom navigation: the walk has to come
+# back out before it reaches for a tab, and a plain BACK can land on a dialog
+# with no tabs behind it. Confirm anything that asks, then check the tab is
+# really on screen.
+back_to_shell() {
+  local i
+  for i in 1 2 3 4; do
+    dump_ui || return 1
+    grep -q -F -- "$stats_nav" "$OUT/ui.xml" && return 0
+    if tap_clickable_label "End session" "End" "Quit" "Leave" "Exit" "Discard"; then
+      sleep 2; continue
+    fi
+    timeout 30 adb shell input keyevent 4 < /dev/null; sleep 2
+  done
+  dump_ui && grep -q -F -- "$stats_nav" "$OUT/ui.xml"
+}
+
 tap_option() {
   local w h xy
   read -r w h < <(screen_size)
@@ -484,6 +516,9 @@ session_frames() {
   done
   # The session's own numbers, logged before any frame: this is what makes the
   # stats frame checkable against what the run actually did.
+  # Out of the session first: run 51462140650 tapped the option correctly and
+  # then looked for the stats tab from inside the session, where no tab exists.
+  back_to_shell || echo "  session: could not get back to a tabbed screen"
   tap_label "$stats_nav" || { echo "::error::$tag: no stats tab"; BAD=$((BAD+1)); return 1; }
   sleep 2
   dump_ui && echo "  stats screen: $(labels | tr '\n' '|' | cut -c1-240)"
