@@ -141,6 +141,126 @@ shot_route() {
   echo "ok $tag ($(wc -c < "$OUT/$tag.png") bytes)"
 }
 
+# ---- taps: this app is captured one launch per screen, so until the session
+# frames there was nothing to tap. These exist only for the session walk.
+screen_size() {
+  timeout 60 adb shell wm size < /dev/null | tr -d '\r' | awk '
+    /Override size/ { split($3,b,"x"); ow=b[1]; oh=b[2] }
+    /Physical size/ { split($3,a,"x"); pw=a[1]; ph=a[2] }
+    END { if (ow != "") print ow, oh; else print pw, ph }'
+}
+# A launch that never reaches the front says why: pid, resumed activity, and the
+# app's own log. A screenshot of the launcher tells none of that.
+wait_foreground() {
+  local tag="$1" i
+  for i in $(seq 1 15); do
+    case "$(focus)" in *"$PKG"*) return 0 ;; esac
+    sleep 2
+  done
+  echo "::error::$tag: app not foreground ($(focus))"
+  echo "  pid: $(adbq shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
+  echo "  resumed: $(timeout 30 adb shell dumpsys activity activities </dev/null 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')"
+  timeout 30 adb logcat -d -t 400 </dev/null 2>/dev/null | grep -iE "roidnet\.pmpprep|flutter|AndroidRuntime|FATAL" | tail -20 | sed 's/^/  log: /'
+  return 1
+}
+tap_label() {
+  local label="$1" xy
+  dump_ui || return 1
+  xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -i -F -- "$label" \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 \
+    | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
+    | awk '{printf "%d %d", int(($1+$3)/2), int(($2+$4)/2)}')
+  [ -n "$xy" ] || { echo "MISS label '$label'"; return 1; }
+  echo "tap '$label' -> $xy"
+  timeout 60 adb shell input tap "${xy%% *}" "${xy##* }" < /dev/null; sleep 1
+}
+# The first row that behaves like a card or an answer option: most of the width,
+# shorter than a fifth of the screen, inside the content area. A fraction would
+# be a guess about layout, and this app lays out right to left in Arabic.
+tap_row() {
+  local w h xy
+  read -r w h < <(screen_size)
+  dump_ui || return 1
+  xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep 'clickable="true"' \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
+    | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
+    | awk -v w="$w" -v h="$h" '{ ww=$3-$1; hh=$4-$2;
+        if (ww > w*0.55 && hh > 0 && hh < h*0.22 && $2 > h*0.12 && $4 < h*0.88)
+          printf "%d %d %d\n", $2, int(($1+$3)/2), int(($2+$4)/2) }' \
+    | sort -n | head -1 | awk '{print $2, $3}')
+  [ -n "$xy" ] || { echo "MISS: no row in the dump"; return 1; }
+  echo "row -> $xy"
+  timeout 60 adb shell input tap "${xy%% *}" "${xy##* }" < /dev/null; sleep 1
+}
+# Capture the screen that is already up, with the same gates as shot_route.
+capture_now() {
+  local tag="$1" marker="$2" hit
+  dump_ui || { echo "::error::$tag: could not read the screen"; BAD=$((BAD+1)); return 1; }
+  cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
+  if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
+    echo "::error::$tag: screen does not contain '$marker'"
+    cp "$OUT/ui.xml" "$OUT/rejected/NOT_$tag.xml" 2>/dev/null; BAD=$((BAD+1)); return 1
+  fi
+  if ! hit=$(banned); then
+    echo "::error::$tag: banned token '$hit' on screen"
+    cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$tag.xml" 2>/dev/null; BAD=$((BAD+1)); return 1
+  fi
+  timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/$tag.png" 2>/dev/null
+  if flat "$OUT/$tag.png"; then echo "::error::$tag: flat frame"; BAD=$((BAD+1)); rm -f "$OUT/$tag.png"; return 1; fi
+  echo "ok $tag ($(wc -c < "$OUT/$tag.png") bytes)"
+}
+
+# ---- the session frames -------------------------------------------------------
+# /stats and /review cannot be shot the way every other screen is. applyShotExtras
+# rewrites progress_v1 on every launch that carries --ez shot true, so a harness
+# that relaunches per route erases the history it just answered and those two
+# screens would always show a fresh install. They are shot from one launch that
+# stays up: open study tasks, answer a real session, then tap through to Stats
+# and Review. Nothing is seeded and no app code changes.
+QUESTIONS="${QUESTIONS:-16}"
+session_frames() {
+  local lang="$1" px="$2" tag="$1_$2_session" check next finish practice_mark stats_nav stats_mark review_nav review_mark i
+  case "$lang" in
+    ar) check="تحقق"; next="التالي"; finish="إنهاء"; practice_mark="مهام الدراسة"
+        stats_nav="الإحصاءات"; stats_mark="إحصاءاتك"; review_nav="المراجعة"; review_mark="المراجعة" ;;
+    es) check="Comprobar"; next="Siguiente"; finish="Terminar"; practice_mark="Tareas de estudio"
+        stats_nav="Datos"; stats_mark="Tus datos"; review_nav="Repaso"; review_mark="Repaso" ;;
+    *)  check="Check"; next="Next"; finish="Finish"; practice_mark="Study tasks"
+        stats_nav="Stats"; stats_mark="Your stats"; review_nav="Review"; review_mark="Review" ;;
+  esac
+  echo "----- session $tag at $(date -u +%H:%M:%S) -----"
+  adbq shell am force-stop "$PKG" >/dev/null 2>&1; sleep 2
+  timeout 60 adb shell am start -W -n "$ACTIVITY" --ez shot true \
+    --es shot_locale "$lang" --es shot_route "/practice" --es shot_theme light < /dev/null 2>&1 \
+    | tr -d '\r' | grep -E "Status|Error" | head -2
+  wait_foreground "$tag" || { BAD=$((BAD+1)); return 1; }
+  dump_ui && grep -q -F -- "$practice_mark" "$OUT/ui.xml" \
+    || { echo "::error::$tag: study tasks did not open"; BAD=$((BAD+1)); return 1; }
+  tap_row || { echo "::error::$tag: no mode card to open"; BAD=$((BAD+1)); return 1; }
+  sleep 3
+  for i in $(seq 1 "$QUESTIONS"); do
+    tap_row || { echo "::error::$tag: no answer row on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
+    sleep 1
+    tap_label "$check" >/dev/null || true; sleep 1
+    if ! tap_label "$next" >/dev/null; then
+      tap_label "$finish" >/dev/null || { echo "::error::$tag: no next control after question $i"; BAD=$((BAD+1)); break; }
+    fi
+    sleep 2
+  done
+  # The session's own numbers, logged before any frame: this is what makes the
+  # stats frame checkable against what the run actually did.
+  tap_label "$stats_nav" || { echo "::error::$tag: no stats tab"; BAD=$((BAD+1)); return 1; }
+  sleep 2
+  dump_ui && echo "  stats screen: $(labels | tr '\n' '|' | cut -c1-240)"
+  echo "$stats_mark" >> "$OUT/markers.used"
+  capture_now "${tag}_stats" "$stats_mark"
+  tap_label "$review_nav" || { echo "::error::$tag: no review tab"; BAD=$((BAD+1)); return 1; }
+  sleep 2
+  dump_ui && echo "  review screen: $(labels | tr '\n' '|' | cut -c1-240)"
+  echo "$review_mark" >> "$OUT/markers.used"
+  capture_now "${tag}_review" "$review_mark"
+}
+
 adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 
@@ -158,9 +278,13 @@ for L in ${LANGS//,/ }; do
         es) marker="$m_es" ;;
         *)  marker="$m_en" ;;
       esac
+      case "$route" in
+        /stats|/review) continue ;;   # shot from the session walk below
+      esac
       echo "$marker" >> "$OUT/markers.used"
       shot_route "$L" "$PX" "$route" "$marker" || true
     done <<< "$ROUTES"
+    session_frames "$L" "$PX"
   done
 done
 # A marker nobody can match and a screen that never came up must not look the
