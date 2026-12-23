@@ -14,16 +14,17 @@ on:
     # that: lib/ (a new screen or a changed route), the capture tooling, the
     # shot-mode entry point, or this file. It does not run for docs or art
     # commits, which cannot affect it.
+    # Only files that can change what the emulator draws. GitHub rejects a
+    # workflow that defines both paths and paths-ignore for one event, so the
+    # capture scripts are named one by one rather than excluding the frame plan
+    # from a blanket tool/**: copy is not a capture input and must not spend a
+    # run.
     paths:
       - 'lib/**'
       - 'android/app/src/main/**'
-      - 'tool/**'
+      - 'tool/store_shots.sh'
+      - 'tool/store_equivalence.sh'
       - '.github/workflows/store_shots.yml'
-    # Copy is not a capture input: a commit that only rewrites the frame plan
-    # cannot change what the emulator draws, so it must not spend a run.
-    paths-ignore:
-      - 'tool/creative-*.json'
-      - 'store/art/**'
   workflow_dispatch:
     inputs:
       langs:
