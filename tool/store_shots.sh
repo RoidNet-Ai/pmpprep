@@ -102,7 +102,18 @@ shot_route() {
     sleep 2
   done
   if ! echo "$(focus)" | grep -q "$PKG"; then
-    echo "::error::$tag: app not foreground ($(focus))"; BAD=$((BAD+1)); return 1
+    echo "::error::$tag: app not foreground ($(focus))"
+    # A launch that did not reach the front has to say why. A process that is
+    # gone, a crash in the app's own log, and an activity that is resumed but
+    # not focused are three different faults, and a screenshot of the launcher
+    # tells none of them apart. The tablet pass failed fifteen times on this and
+    # the log could only report the launcher.
+    echo "  pid: $(adbq shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
+    echo "  resumed: $(timeout 30 adb shell dumpsys activity activities 2>/dev/null \
+      | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')"
+    timeout 30 adb logcat -d -t 400 2>/dev/null \
+      | grep -iE "roidnet\.pmpprep|flutter|AndroidRuntime|FATAL" | tail -25 | sed 's/^/  log: /'
+    BAD=$((BAD+1)); return 1
   fi
   if ! dump_ui; then
     echo "::error::$tag: could not read the screen (uiautomator dump failed 3 times)"
