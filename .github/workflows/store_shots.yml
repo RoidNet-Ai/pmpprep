@@ -19,6 +19,11 @@ on:
       - 'android/app/src/main/**'
       - 'tool/**'
       - '.github/workflows/store_shots.yml'
+    # Copy is not a capture input: a commit that only rewrites the frame plan
+    # cannot change what the emulator draws, so it must not spend a run.
+    paths-ignore:
+      - 'tool/creative-*.json'
+      - 'store/art/**'
   workflow_dispatch:
     inputs:
       langs:

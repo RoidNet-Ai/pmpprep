@@ -20,7 +20,7 @@
     "Pick a mode,",
     "start in one tap"
    ],
-   "cap": "Random 20, hard questions, diagnostic",
+   "cap": "From quick drills to a timed diagnostic",
    "copy_status": "capture-checked"
   },
   {
@@ -31,7 +31,7 @@
     "Accuracy by domain",
     "in one view"
    ],
-   "cap": "People, Process, Business, Agile",
+   "cap": "Tracked category by category",
    "copy_status": "capture-checked"
   },
   {
@@ -53,7 +53,7 @@
     "Your language,",
     "your daily goal"
    ],
-   "cap": "English, Arabic or Spanish",
+   "cap": "Change language and goal any time",
    "copy_status": "capture-checked"
   }
  ],
@@ -77,7 +77,7 @@
     "اختر وضعاً",
     "وابدأ بلمسة"
    ],
-   "cap": "أسئلة عشوائية وصعبة واختبار تشخيصي",
+   "cap": "من التدريب السريع إلى اختبار كامل",
    "copy_status": "capture-checked"
   },
   {
@@ -88,7 +88,7 @@
     "دقة الإجابة لكل قسم",
     "في مكان واحد"
    ],
-   "cap": "الأشخاص والعمليات وبيئة الأعمال",
+   "cap": "دقة كل قسم تتحدث مع تقدمك",
    "copy_status": "capture-checked"
   },
   {
@@ -110,7 +110,7 @@
     "لغتك",
     "وهدفك اليومي"
    ],
-   "cap": "العربية أو الإنجليزية أو الإسبانية",
+   "cap": "غيّر اللغة والهدف في أي وقت",
    "copy_status": "capture-checked"
   }
  ],
@@ -134,7 +134,7 @@
     "Elige un modo",
     "y empieza"
    ],
-   "cap": "Aleatorio, difíciles y prueba diagnóstica",
+   "cap": "Repasos rápidos o prueba completa",
    "copy_status": "capture-checked"
   },
   {
@@ -145,7 +145,7 @@
     "Precisión por área",
     "en una vista"
    ],
-   "cap": "Personas, Procesos y Entorno de negocio",
+   "cap": "Se actualiza según avanzas",
    "copy_status": "capture-checked"
   },
   {
@@ -167,7 +167,7 @@
     "Tu idioma,",
     "tu meta diaria"
    ],
-   "cap": "Español, inglés o árabe",
+   "cap": "Cambia idioma y meta",
    "copy_status": "capture-checked"
   }
  ]
