@@ -59,7 +59,22 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Build release APK (x86_64)
-        run: flutter build apk --release --target-platform android-x64 --no-pub
+        # Known transient: Maven Central and the Gradle plugin portal have
+        # failed to serve a kotlin BOM twice on this repo (runs 51203816926 and
+        # 51213142895), and each time the job died before the emulator started.
+        # That is infrastructure, not a script defect, so it gets a retry here
+        # rather than a change to what the harness does.
+        run: |
+          for i in 1 2 3; do
+            echo "attempt $i"
+            if flutter build apk --release --target-platform android-x64 --no-pub; then
+              exit 0
+            fi
+            echo "::warning::release build attempt $i failed, retrying after 30s"
+            sleep 30
+          done
+          echo "::error::release build failed three times; the last error is above"
+          exit 1
       - name: Build debug APK (x86_64)
         run: flutter build apk --debug --target-platform android-x64 --no-pub
       - name: Enable KVM
