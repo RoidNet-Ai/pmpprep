@@ -284,8 +284,13 @@ kill_taskbar() {
   # overlays leave it up, the launcher itself is the only thing left to stop.
   # Nothing here goes home: every screen is opened with am start.
   if taskbar_visible; then
-    echo "  taskbar still up after settings and overlays: disabling its window owner"
-    adbq shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
+    # The taskbar belongs to the launcher process, so stopping that process takes
+    # the taskbar with it. Disabling the package does too, and it was the first
+    # attempt, but the system then falls back to "Pixel is starting..." and the
+    # app came up behind it: a capture run failed that way on 2026-12-23. A
+    # force-stop leaves the launcher installed and restartable.
+    echo "  taskbar still up after settings and overlays: stopping its window owner"
+    adbq shell am force-stop com.google.android.apps.nexuslauncher >/dev/null 2>&1
     sleep 3
   fi
   if taskbar_visible; then echo "::warning::launcher taskbar is still on screen"; else echo "  taskbar: off"; fi
