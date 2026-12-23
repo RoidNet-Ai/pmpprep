@@ -1,116 +1,174 @@
 {
-  "_note": "Frame plan for pmpprep. The route each slot is shot from is fixed; the copy is written for what that screen is per issue #22 and must be checked against the capture before any frame is treated as done (copy_status). Captions avoid success promises, prices and the free tier, per the user's rules. Slot 0 (the board) is deferred: the board carries the app's own free-tier wording, which no image may contain, and the current seed cannot reach a board without it. Nine slots remain.",
-  "en": [
-    {
-      "cap_file": "01_board",
-      "capture": "home",
-      "copy_status": "deferred-home-pending-seed",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "Your whole plan",
-        "on one board"
-      ],
-      "cap": "People, Process, Business Environment",
-      "deferred_reason": "home board carries the app own \"400 free questions open\" and \"100 free\" copy; out of this batch until the debug seed can seed progress or a paid state"
-    },
-    {
-      "cap_file": "02_question",
-      "capture": "practice",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "Every answer,",
-        "explained"
-      ],
-      "cap": "Why each option is right or wrong"
-    },
-    {
-      "cap_file": "03_mock",
-      "capture": "exam",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "A 180-question",
-        "mock exam"
-      ],
-      "cap": "Timed, with the real passing score"
-    },
-    {
-      "cap_file": "04_practice",
-      "capture": "practice",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "Drill one",
-        "domain at a time"
-      ],
-      "cap": "2000 questions across four domains"
-    },
-    {
-      "cap_file": "05_review",
-      "capture": "review",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "Your mistakes,",
-        "kept in one place"
-      ],
-      "cap": "Re-drill what you missed"
-    },
-    {
-      "cap_file": "06_stats",
-      "capture": "stats",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "See where",
-        "you stand"
-      ],
-      "cap": "Progress by domain"
-    },
-    {
-      "cap_file": "07_search",
-      "capture": "search",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "Find any question",
-        "again"
-      ],
-      "cap": "Search and saved questions"
-    },
-    {
-      "cap_file": "08_plan",
-      "capture": "home",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "A daily plan",
-        "that follows you"
-      ],
-      "cap": "A small habit beats a last-minute cram"
-    },
-    {
-      "cap_file": "09_dark",
-      "capture": "home_dark",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "Dark mode",
-        "for late study"
-      ],
-      "cap": "Same board, easier at night"
-    },
-    {
-      "cap_file": "10_settings",
-      "capture": "settings",
-      "copy_status": "pending-capture-check",
-      "eyebrow": "PMP Board: Exam Prep 2027",
-      "head": [
-        "English, Arabic",
-        "and Spanish"
-      ],
-      "cap": "Questions stay in English, like the test"
-    }
-  ]
+ "_note": "Frame plan for pmpprep, phone set (1290x2796). Five frames per language, one per route the app can reach in a real build: exam, practice, stats, review, settings. Every capture is a real screen of the running app from run 51196533582 (branch store/discover-pmpprep), light theme, seeded locale; the copy here was checked line by line against that capture before the frame was composed (copy_status capture-checked). Out of this batch on purpose: the board (home) carries the app's own free-tier wording, which no image may contain, and needs the seed extension before it can be shot honestly; /search is not wired in this build. Nothing here promises a score, a price or a free tier.",
+ "en": [
+  {
+   "capture": "exam",
+   "cap_file": "exam",
+   "eyebrow": "PMP EXAM PREP",
+   "head": [
+    "A full mock exam,",
+    "180 questions"
+   ],
+   "cap": "Timed like the real paper",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "practice",
+   "cap_file": "practice",
+   "eyebrow": "STUDY MODES",
+   "head": [
+    "Pick a mode,",
+    "start in one tap"
+   ],
+   "cap": "Random 20, hard questions, diagnostic",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "stats",
+   "cap_file": "stats",
+   "eyebrow": "YOUR PROGRESS",
+   "head": [
+    "Accuracy by domain",
+    "in one view"
+   ],
+   "cap": "People, Process, Business, Agile",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "review",
+   "cap_file": "review",
+   "eyebrow": "REVIEW",
+   "head": [
+    "Missed and bookmarked",
+    "questions together"
+   ],
+   "cap": "Go back over what you got wrong",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "settings",
+   "cap_file": "settings",
+   "eyebrow": "MADE FOR YOU",
+   "head": [
+    "Your language,",
+    "your daily goal"
+   ],
+   "cap": "English, Arabic or Spanish",
+   "copy_status": "capture-checked"
+  }
+ ],
+ "ar": [
+  {
+   "capture": "exam",
+   "cap_file": "exam",
+   "eyebrow": "تحضير اختبار PMP",
+   "head": [
+    "اختبار محاكاة كامل",
+    "بـ180 سؤالاً"
+   ],
+   "cap": "بوقت محدد مثل الاختبار الحقيقي",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "practice",
+   "cap_file": "practice",
+   "eyebrow": "أوضاع الدراسة",
+   "head": [
+    "اختر وضعاً",
+    "وابدأ بلمسة"
+   ],
+   "cap": "أسئلة عشوائية وصعبة واختبار تشخيصي",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "stats",
+   "cap_file": "stats",
+   "eyebrow": "تقدمك",
+   "head": [
+    "دقة الإجابة لكل قسم",
+    "في مكان واحد"
+   ],
+   "cap": "الأشخاص والعمليات وبيئة الأعمال",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "review",
+   "cap_file": "review",
+   "eyebrow": "المراجعة",
+   "head": [
+    "الأسئلة الخاطئة",
+    "والمحفوظة معاً"
+   ],
+   "cap": "ارجع إلى ما أخطأت فيه",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "settings",
+   "cap_file": "settings",
+   "eyebrow": "مصمم لك",
+   "head": [
+    "لغتك",
+    "وهدفك اليومي"
+   ],
+   "cap": "العربية أو الإنجليزية أو الإسبانية",
+   "copy_status": "capture-checked"
+  }
+ ],
+ "es": [
+  {
+   "capture": "exam",
+   "cap_file": "exam",
+   "eyebrow": "PREPARACIÓN PMP",
+   "head": [
+    "Un simulacro completo",
+    "de 180 preguntas"
+   ],
+   "cap": "Cronometrado como el examen real",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "practice",
+   "cap_file": "practice",
+   "eyebrow": "MODOS DE ESTUDIO",
+   "head": [
+    "Elige un modo",
+    "y empieza"
+   ],
+   "cap": "Aleatorio, difíciles y prueba diagnóstica",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "stats",
+   "cap_file": "stats",
+   "eyebrow": "TU PROGRESO",
+   "head": [
+    "Precisión por área",
+    "en una vista"
+   ],
+   "cap": "Personas, Procesos y Entorno de negocio",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "review",
+   "cap_file": "review",
+   "eyebrow": "REPASO",
+   "head": [
+    "Falladas y guardadas",
+    "en un solo lugar"
+   ],
+   "cap": "Vuelve sobre lo que fallaste",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "settings",
+   "cap_file": "settings",
+   "eyebrow": "HECHO PARA TI",
+   "head": [
+    "Tu idioma,",
+    "tu meta diaria"
+   ],
+   "cap": "Español, inglés o árabe",
+   "copy_status": "capture-checked"
+  }
+ ]
 }
