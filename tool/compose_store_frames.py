@@ -237,6 +237,7 @@ def main():
         rtl = lang == "ar"
         sizes = set_sizes(cfg[lang], geo, rtl)
         print("type sizes:", [round(f.size) for f in sizes])
+        made, missing = [], []
         for i, c in enumerate(cfg[lang], 1):
             cap = os.path.join(src_dir, "%s_%s_%s.png" % (lang, geo["w"], c["capture"]))
             if not os.path.exists(cap):
@@ -245,11 +246,25 @@ def main():
                 hits = glob.glob(os.path.join(src_dir, "%s_*_%s.png" % (lang, c["capture"])))
                 if not hits:
                     print("MISSING capture for frame %02d %s" % (i, c["capture"]))
+                    missing.append(c["capture"])
                     continue
                 cap = hits[0]
             out = os.path.join(out_dir, "%02d_%s.png" % (i, c["cap_file"]))
             compose(cap, out, geo, c["eyebrow"], c["head"], c["cap"], rtl, sizes)
-            print(out)
+            if not os.path.exists(out):
+                missing.append(c["capture"])
+            else:
+                made.append(out)
+                print(out)
+        # A set that loses a language or a frame must fail here rather than ship
+        # short: the count is the claim, and a quiet nine-frame set reads like a
+        # ten-frame one in every listing that follows.
+        expected = len(cfg[lang])
+        if missing or len(made) != expected:
+            print("::error::set short for %s: %d of %d frames composed, missing %s"
+                  % (lang, len(made), expected, ", ".join(missing) or "none named"))
+            sys.exit(1)
+        print("set complete for %s: %d frames" % (lang, len(made)))
     print(dst)
 
 
