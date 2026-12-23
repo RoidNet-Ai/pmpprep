@@ -1,45 +1,116 @@
 {
- "_note": "Frame plan for pmpprep. The route each slot is shot from is fixed; the copy is written for what that screen is per issue #22 and must be checked against the capture before any frame is treated as done (copy_status). Captions avoid success promises, prices and the free tier, per the user's rules.",
- "en": [
-  {"cap_file": "01_board", "capture": "home", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["Your whole plan", "on one board"],
-   "cap": "People, Process, Business Environment"},
-  {"cap_file": "02_question", "capture": "practice", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["Every answer,", "explained"],
-   "cap": "Why each option is right or wrong"},
-  {"cap_file": "03_mock", "capture": "exam", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["A 180-question", "mock exam"],
-   "cap": "Timed, with the real passing score"},
-  {"cap_file": "04_practice", "capture": "practice", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["Drill one", "domain at a time"],
-   "cap": "2000 questions across four domains"},
-  {"cap_file": "05_review", "capture": "review", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["Your mistakes,", "kept in one place"],
-   "cap": "Re-drill what you missed"},
-  {"cap_file": "06_stats", "capture": "stats", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["See where", "you stand"],
-   "cap": "Progress by domain"},
-  {"cap_file": "07_search", "capture": "search", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["Find any question", "again"],
-   "cap": "Search and saved questions"},
-  {"cap_file": "08_plan", "capture": "home", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["A daily plan", "that follows you"],
-   "cap": "A small habit beats a last-minute cram"},
-  {"cap_file": "09_dark", "capture": "home_dark", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["Dark mode", "for late study"],
-   "cap": "Same board, easier at night"},
-  {"cap_file": "10_settings", "capture": "settings", "copy_status": "pending-capture-check",
-   "eyebrow": "PMP Board: Exam Prep 2027",
-   "head": ["English, Arabic", "and Spanish"],
-   "cap": "Questions stay in English, like the test"}
- ]
+  "_note": "Frame plan for pmpprep. The route each slot is shot from is fixed; the copy is written for what that screen is per issue #22 and must be checked against the capture before any frame is treated as done (copy_status). Captions avoid success promises, prices and the free tier, per the user's rules. Slot 0 (the board) is deferred: the board carries the app's own free-tier wording, which no image may contain, and the current seed cannot reach a board without it. Nine slots remain.",
+  "en": [
+    {
+      "cap_file": "01_board",
+      "capture": "home",
+      "copy_status": "deferred-home-pending-seed",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "Your whole plan",
+        "on one board"
+      ],
+      "cap": "People, Process, Business Environment",
+      "deferred_reason": "home board carries the app own \"400 free questions open\" and \"100 free\" copy; out of this batch until the debug seed can seed progress or a paid state"
+    },
+    {
+      "cap_file": "02_question",
+      "capture": "practice",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "Every answer,",
+        "explained"
+      ],
+      "cap": "Why each option is right or wrong"
+    },
+    {
+      "cap_file": "03_mock",
+      "capture": "exam",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "A 180-question",
+        "mock exam"
+      ],
+      "cap": "Timed, with the real passing score"
+    },
+    {
+      "cap_file": "04_practice",
+      "capture": "practice",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "Drill one",
+        "domain at a time"
+      ],
+      "cap": "2000 questions across four domains"
+    },
+    {
+      "cap_file": "05_review",
+      "capture": "review",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "Your mistakes,",
+        "kept in one place"
+      ],
+      "cap": "Re-drill what you missed"
+    },
+    {
+      "cap_file": "06_stats",
+      "capture": "stats",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "See where",
+        "you stand"
+      ],
+      "cap": "Progress by domain"
+    },
+    {
+      "cap_file": "07_search",
+      "capture": "search",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "Find any question",
+        "again"
+      ],
+      "cap": "Search and saved questions"
+    },
+    {
+      "cap_file": "08_plan",
+      "capture": "home",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "A daily plan",
+        "that follows you"
+      ],
+      "cap": "A small habit beats a last-minute cram"
+    },
+    {
+      "cap_file": "09_dark",
+      "capture": "home_dark",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "Dark mode",
+        "for late study"
+      ],
+      "cap": "Same board, easier at night"
+    },
+    {
+      "cap_file": "10_settings",
+      "capture": "settings",
+      "copy_status": "pending-capture-check",
+      "eyebrow": "PMP Board: Exam Prep 2027",
+      "head": [
+        "English, Arabic",
+        "and Spanish"
+      ],
+      "cap": "Questions stay in English, like the test"
+    }
+  ]
 }

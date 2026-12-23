@@ -24,7 +24,7 @@ adbq() { timeout 90 adb "$@" < /dev/null || echo "adb timeout: $*"; }
 PKG="${PKG:-com.roidnet.pmpprep}"
 ACTIVITY="${ACTIVITY:-com.roidnet.pmpprep/.MainActivity}"
 OUT=store-shots
-mkdir -p "$OUT" "$OUT/rejected"
+mkdir -p "$OUT" "$OUT/rejected" "$OUT/dumps"
 APK="${APK:-build/app/outputs/flutter-apk/app-debug.apk}"
 LANGS="${1:-en,ar,es}"
 SIZES="${SIZES:-1290x2796:480,1179x2556:480,2048x2732:320}"
@@ -108,6 +108,10 @@ shot_route() {
     echo "::error::$tag: could not read the screen (uiautomator dump failed 3 times)"
     BAD=$((BAD+1)); return 1
   fi
+  # Keep the dump that passed, not only the ones that failed: the marker
+  # coverage check at the end reads these, and a run that keeps only rejected
+  # dumps cannot show that its own markers matched anything.
+  cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
   if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
     echo "::error::$tag: screen does not contain '$marker'"
     cp "$OUT/ui.xml" "$OUT/rejected/NOT_$tag.xml" 2>/dev/null
@@ -155,7 +159,7 @@ done
 if [ -s "$OUT/markers.used" ]; then
   while IFS= read -r m; do
     [ -z "$m" ] && continue
-    if ! grep -rqF -- "$m" "$OUT"/*.xml "$OUT"/rejected/*.xml 2>/dev/null; then
+    if ! grep -rqF -- "$m" "$OUT"/dumps/*.xml "$OUT"/rejected/*.xml 2>/dev/null; then
       echo "::error::marker '$m' appears in no dump this run"
       BAD=$((BAD+1))
     fi
