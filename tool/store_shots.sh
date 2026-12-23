@@ -43,6 +43,8 @@ ROUTES="${ROUTES:-/exam|Exam simulator|محاكي الاختبار|Simulador de 
 /practice|Study tasks|مهام الدراسة|Tareas de estudio
 /review|No missed questions. Nice work.|لا توجد أسئلة خاطئة. عمل ممتاز.|No hay preguntas falladas. Buen trabajo.
 /stats|Your stats|إحصاءاتك|Tus datos
+/guides|Study guides|ادلة الدراسة|Guias de estudio
+/whatsnew|This release|ما الجديد|Esta version
 /settings|Settings|الإعدادات|Ajustes}"
 BAD=0
 
