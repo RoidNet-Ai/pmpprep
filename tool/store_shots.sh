@@ -240,8 +240,11 @@ tap_option() {
   local w h xy
   read -r w h < <(screen_size)
   dump_ui || return 1
+  # The letter lives in content-desc on this app's quiz screen, not in text: the
+  # dump reads content-desc="A&#10;The motivation levels..." and a picker that
+  # only looked at text= found nothing while four options were on screen.
   xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" \
-    | grep -E 'text="[A-D](&#10;| )' \
+    | grep -E '(text|content-desc)="[A-D](&#10;| )' \
     | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
     | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
     | awk -v w="$w" -v h="$h" '{ ww=$3-$1; hh=$4-$2;
