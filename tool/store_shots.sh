@@ -291,9 +291,13 @@ session_frames() {
   for i in $(seq 1 "$QUESTIONS"); do
     tap_row || { echo "::error::$tag: no answer row on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
     sleep 1
-    tap_label "$check" >/dev/null || true; sleep 1
+    tap_label "$check" >/dev/null || true; sleep 2
+    # After Check the explanation panel pushes Next below the fold, so a tap
+    # that cannot see it never finds it: the same fault the nclexrn harness
+    # fixed with a scroll before the Next tap.
+    timeout 60 adb shell input swipe 1024 2000 1024 1200 300 < /dev/null; sleep 2
     if ! tap_label "$next" >/dev/null; then
-      tap_label "$finish" >/dev/null || { echo "::error::$tag: no next control after question $i"; BAD=$((BAD+1)); break; }
+      tap_label "$finish" >/dev/null || { echo "::error::$tag: no next control after question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
     fi
     sleep 2
   done
