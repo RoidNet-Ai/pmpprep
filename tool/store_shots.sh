@@ -175,6 +175,20 @@ tap_point() {
   echo "$label: neither coordinate space changed the screen"
   return 1
 }
+# After a tap the app can be mid-transition: a dump taken then has no text at
+# all, and every later tap in the walk reports "no row" against a screen nobody
+# could see. This waits for the screen to have something to read, bounded, and
+# says so when it never does.
+settle() {
+  local i
+  for i in $(seq 1 6); do
+    dump_ui || { sleep 1; continue; }
+    if [ -n "$(labels)" ]; then return 0; fi
+    sleep 1
+  done
+  echo "::warning::screen stayed unreadable after a tap"
+  return 1
+}
 tap_label() {
   local label="$1" xy
   dump_ui || return 1
@@ -289,8 +303,9 @@ session_frames() {
   tap_row || { echo "::error::$tag: no mode card to open"; BAD=$((BAD+1)); return 1; }
   sleep 3
   for i in $(seq 1 "$QUESTIONS"); do
-    tap_row || { echo "::error::$tag: no answer row on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
-    sleep 1
+    settle
+    tap_row || { cp "$OUT/ui.xml" "$OUT/rejected/SESSION_Q${i}_$tag.xml" 2>/dev/null; echo "::error::$tag: no answer row on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
+    settle
     tap_label "$check" >/dev/null || true; sleep 2
     # After Check the explanation panel pushes Next below the fold, so a tap
     # that cannot see it never finds it: the same fault the nclexrn harness
