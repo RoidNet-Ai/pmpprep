@@ -163,6 +163,37 @@ wait_foreground() {
   timeout 30 adb logcat -d -t 400 </dev/null 2>/dev/null | grep -iE "roidnet\.pmpprep|flutter|AndroidRuntime|FATAL" | tail -20 | sed 's/^/  log: /'
   return 1
 }
+# Tap a point given in the override space, and if nothing on screen changed,
+# try the same point scaled into the physical display. Which space `input tap`
+# reads differs by device image, and the tablet pass sets a wm size override, so
+# on that profile every tap landed nowhere: the run log showed the same row
+# coordinate twice with the screen unchanged.
+phys_scale() {
+  local pw ph ow oh
+  read -r ow oh < <(screen_size)
+  read -r pw ph < <(timeout 60 adb shell wm size < /dev/null | tr -d '\r' | awk '/Physical size/ { split($3,a,"x"); print a[1], a[2] }')
+  awk -v pw="${pw:-0}" -v ph="${ph:-0}" -v ow="${ow:-0}" -v oh="${oh:-0}" 'BEGIN { if (ow > 0 && pw > 0) printf "%.4f %.4f", pw/ow, ph/oh; else print "1 1" }'
+}
+ui_sig() {
+  grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null | grep -o 'content-desc="[^"]*"' | grep -v 'content-desc=""' | md5sum | cut -d' ' -f1
+}
+tap_point() {
+  local ox="$1" oy="$2" label="${3:-point}" sx sy px py before after
+  read -r sx sy < <(phys_scale)
+  px=$(awk -v x="$ox" -v s="$sx" 'BEGIN{printf "%d", x*s}')
+  py=$(awk -v y="$oy" -v s="$sy" 'BEGIN{printf "%d", y*s}')
+  dump_ui || return 1
+  before=$(ui_sig)
+  timeout 60 adb shell input tap "$ox" "$oy" < /dev/null; sleep 2; dump_ui
+  after=$(ui_sig)
+  if [ "$before" != "$after" ]; then echo "$label: override coords worked"; return 0; fi
+  echo "$label: override unchanged, trying physical ($px $py)"
+  timeout 60 adb shell input tap "$px" "$py" < /dev/null; sleep 2; dump_ui
+  after=$(ui_sig)
+  if [ "$before" != "$after" ]; then echo "$label: physical coords worked"; return 0; fi
+  echo "$label: neither coordinate space changed the screen"
+  return 1
+}
 tap_label() {
   local label="$1" xy
   dump_ui || return 1
@@ -172,7 +203,7 @@ tap_label() {
     | awk '{printf "%d %d", int(($1+$3)/2), int(($2+$4)/2)}')
   [ -n "$xy" ] || { echo "MISS label '$label'"; return 1; }
   echo "tap '$label' -> $xy"
-  timeout 60 adb shell input tap "${xy%% *}" "${xy##* }" < /dev/null; sleep 1
+  tap_point "${xy%% *}" "${xy##* }" "$label" || return 1
 }
 # The first row that behaves like a card or an answer option: most of the width,
 # shorter than a fifth of the screen, inside the content area. A fraction would
@@ -190,7 +221,7 @@ tap_row() {
     | sort -n | head -1 | awk '{print $2, $3}')
   [ -n "$xy" ] || { echo "MISS: no row in the dump"; return 1; }
   echo "row -> $xy"
-  timeout 60 adb shell input tap "${xy%% *}" "${xy##* }" < /dev/null; sleep 1
+  tap_point "${xy%% *}" "${xy##* }" "row" || return 1
 }
 # Capture the screen that is already up, with the same gates as shot_route.
 capture_now() {
