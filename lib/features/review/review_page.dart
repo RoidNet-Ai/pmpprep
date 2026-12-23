@@ -103,10 +103,10 @@ class _QuestionList extends ConsumerWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              subtitle: Text(
+              subtitle: Directionality(textDirection: TextDirection.ltr, child: Text(
                 q.source,
                 style: Theme.of(context).textTheme.labelSmall,
-              ),
+              )),
               trailing: IconButton(
                 icon: const Icon(Icons.bookmark_remove_outlined),
                 onPressed: () =>
