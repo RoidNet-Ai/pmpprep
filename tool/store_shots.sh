@@ -224,8 +224,38 @@ tap_row() {
   tap_point "${xy%% *}" "${xy##* }" "row" || return 1
 }
 # Capture the screen that is already up, with the same gates as shot_route.
+# The tablet image runs a launcher taskbar, and the app's window sat above it:
+# the captured practice frame carried the Gmail, Chrome and YouTube icons across
+# the bottom, over the app's own navigation labels. A frame like that shows the
+# device's launcher and covers text, which is two of the rules at once.
+#
+# Immersive mode asks the system to hide its bars; assert_fullscreen then checks
+# the app's root node against the display and refuses the frame if the app still
+# does not own it, so a taskbar that ignores immersive mode fails loudly instead
+# of shipping inside a screenshot.
+hide_system_bars() {
+  adbq shell settings put global policy_control immersive.full=* >/dev/null 2>&1
+  adbq shell settings put global policy_control immersive.status=* >/dev/null 2>&1
+  sleep 2
+}
+restore_system_bars() {
+  adbq shell settings put global policy_control null >/dev/null 2>&1
+}
+assert_fullscreen() {
+  local tag="$1" w h root bx by
+  read -r w h < <(screen_size)
+  dump_ui || return 1
+  root=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | head -1 | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"')
+  bx=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\3/')
+  by=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
+  if [ "${bx:-0}" = "$w" ] && [ "${by:-0}" = "$h" ]; then echo "fullscreen ok ${w}x${h}"; return 0; fi
+  echo "::error::$tag: app does not own the display: root ${bx:-?}x${by:-?} vs display ${w}x${h}"
+  cp "$OUT/ui.xml" "$OUT/rejected/NOTFULL_$tag.xml" 2>/dev/null
+  BAD=$((BAD+1)); return 1
+}
 capture_now() {
   local tag="$1" marker="$2" hit
+  assert_fullscreen "$tag" || return 1
   dump_ui || { echo "::error::$tag: could not read the screen"; BAD=$((BAD+1)); return 1; }
   cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
   if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
@@ -301,6 +331,7 @@ for L in ${LANGS//,/ }; do
     adbq shell wm size "$PX" >/dev/null 2>&1
     adbq shell wm density "$DPI" >/dev/null 2>&1
     sleep 3
+    hide_system_bars
     while IFS='|' read -r route m_en m_ar m_es; do
       [ -z "${route:-}" ] && continue
       case "$L" in
@@ -331,5 +362,6 @@ if [ -s "$OUT/markers.used" ]; then
     fi
   done < <(sort -u "$OUT/markers.used")
 fi
+restore_system_bars
 echo "done, failures=$BAD"
 [ "$BAD" = "0" ] || exit 1
