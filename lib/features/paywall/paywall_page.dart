@@ -14,7 +14,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/project_board.dart';
 
 /// Where the paywall was opened from. Only used to pick the headline.
-enum PaywallSource { onboarding, result, limit, settings }
+enum PaywallSource { onboarding, result, limit, pro, settings }
 
 class PaywallArgs {
   const PaywallArgs({
@@ -192,6 +192,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     // in the app was Arabic-Indic.
     final langCode = Localizations.localeOf(context).languageCode;
     final headline = switch (widget.args.source) {
+      // A Pro mode is not an exhausted allowance. Both used to arrive here as
+      // PaywallSource.limit, so tapping a Pro mode told the reader they had used
+      // today's free mock exam when they had not used one at all.
+      PaywallSource.pro => context.tr('paywallProTitle'),
       PaywallSource.limit => context.tr('paywallLimitTitle'),
       PaywallSource.result => context.tr('paywallResultTitle'),
       _ => context.tr('paywallTitle'),

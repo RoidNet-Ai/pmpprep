@@ -38,10 +38,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _limitHit()) {
+      final blocked = mounted ? _blockedBy() : null;
+      if (blocked != null) {
         context.pushReplacement(
           '/paywall',
-          extra: const PaywallArgs(source: PaywallSource.limit),
+          extra: PaywallArgs(source: blocked),
         );
       }
     });
@@ -86,17 +87,27 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   }
 
   /// Free tier: weak-area drills are Pro, and one full mock exam per day.
-  bool _limitHit() {
-    if (!ref.read(billingProvider).gating) return false;
-    if (config.proOnly) return true;
+  ///
+  /// Returns the reason this screen cannot run for a free user, or null when it
+  /// can. The reason is what the paywall's headline says, so it has to be the
+  /// real one: a Pro mode is not an exhausted allowance, and a headline that
+  /// names the wrong reason tells the reader something untrue about their own
+  /// account.
+  PaywallSource? _blockedBy() {
+    if (!ref.read(billingProvider).gating) return null;
+    if (config.proOnly) return PaywallSource.pro;
     // Backstop: a deep link or restored route carrying locked bank
-    // questions never renders them for a free user.
+    // questions never renders them for a free user. That one is the free
+    // question allowance, so it keeps the limit headline.
     final gate = ref.read(freeTierGateProvider);
     if (gate != null && config.questions.any(gate.isKnownLocked)) {
-      return true;
+      return PaywallSource.limit;
     }
-    return config.mode == QuizMode.exam &&
-        ref.read(progressProvider).mocksToday >= AppConfig.freeMocksPerDay;
+    if (config.mode == QuizMode.exam &&
+        ref.read(progressProvider).mocksToday >= AppConfig.freeMocksPerDay) {
+      return PaywallSource.limit;
+    }
+    return null;
   }
 
   void _next() {
