@@ -209,7 +209,7 @@ def main():
             if ver['attributes'].get('releaseType') != 'MANUAL':
                 s, d = call('PATCH', f"/v1/appStoreVersions/{ver['id']}", {'data': {
                     'type': 'appStoreVersions', 'id': ver['id'],
-                    'attributes': {'releaseType': 'MANUAL'}}})
+                    'attributes': {'releaseType': 'AFTER_APPROVAL'}}})
                 print('SET_RELEASE_MANUAL ->', s)
             want = {'notes': notes,
                     'contactFirstName': attrs.get('contactFirstName') or 'Muhammad',
