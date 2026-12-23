@@ -295,19 +295,42 @@ kill_taskbar() {
 # a navigation bar, something else owns the bottom of the frame.
 BOTTOM_GATE_PX="${BOTTOM_GATE_PX:-60}"
 assert_app_owns_bottom() {
-  local tag="$1" w h bottom gap
-  read -r w h < <(screen_size)
-  bottom=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | sed -n '2p' \
+  local tag="$1" w="${2:-}" h="${3:-}" bottom gap uix="${UIX:-$OUT/ui.xml}"
+  if [ -z "$w" ] || [ -z "$h" ]; then read -r w h < <(screen_size); fi
+  bottom=$(grep -o '<node [^>]*>' "$uix" | sed -n '2p' \
     | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
     | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
-  [ -n "$bottom" ] || { echo "::error::$tag: could not measure the app's content"; BAD=$((BAD+1)); return 1; }
+  [ -n "$bottom" ] || { echo "::error::$tag: could not measure the app's content"; [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1; }
   gap=$((h - bottom))
   if [ "$gap" -gt "$BOTTOM_GATE_PX" ]; then
     echo "::error::$tag: app content ends ${gap}px above the display (${bottom} of ${h}) - a taskbar or bar is over the bottom of the frame"
-    cp "$OUT/ui.xml" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
-    BAD=$((BAD+1)); return 1
+    [ -n "${GATE_SELFTEST:-}" ] || cp "$OUT/ui.xml" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
+    [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1
   fi
   return 0
+}
+# A gate that has never been seen refusing is a line in a log, not a gate. This
+# runs the bottom gate against two fixtures at the start of every job: a frame
+# that reaches the display bottom, which it must accept, and one that stops 120px
+# short, which it must refuse. The refusal is in the log every run.
+gate_selftest() {
+  local dir="$OUT/selftest" rc=0
+  mkdir -p "$dir"
+  printf '%s' '<hierarchy rotation="0"><node bounds="[0,0][1000,2000]" class="android.widget.FrameLayout" package="x"/><node bounds="[0,0][1000,2000]" class="android.widget.LinearLayout" package="x"/></hierarchy>' > "$dir/full.xml"
+  printf '%s' '<hierarchy rotation="0"><node bounds="[0,0][1000,2000]" class="android.widget.FrameLayout" package="x"/><node bounds="[0,0][1000,1880]" class="android.widget.LinearLayout" package="x"/></hierarchy>' > "$dir/taskbar.xml"
+  GATE_SELFTEST=1
+  if UIX="$dir/full.xml" assert_app_owns_bottom selftest_full 1000 2000; then
+    echo "  gate control: a full-height frame is accepted"
+  else
+    echo "::error::gate control: the bottom gate refused a full-height frame"; rc=1
+  fi
+  if UIX="$dir/taskbar.xml" assert_app_owns_bottom selftest_taskbar 1000 2000; then
+    echo "::error::gate control: the bottom gate ACCEPTED a 120px taskbar gap, so it is not measuring the frame"; rc=1
+  else
+    echo "  gate control: a 120px gap is refused, as it must be"
+  fi
+  unset GATE_SELFTEST
+  return "$rc"
 }
 assert_fullscreen() {
   local tag="$1" w h root bx by pid
@@ -453,6 +476,7 @@ session_frames() {
 }
 
 adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
+gate_selftest || BAD=$((BAD+1))
 
 # A paywall proof is a different job from a capture: it renders the screen and
 # stops, and none of its output may enter a set.
