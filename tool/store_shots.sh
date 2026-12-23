@@ -73,8 +73,19 @@ labels() {
     | grep -oE '(content-desc|text)="[^"]*"' | sed -E 's/^(content-desc|text)="//; s/"$//' | grep -v '^$' | sort -u
 }
 banned() {
+  # Two lists, because the rule is about claims and not vocabulary: money inside
+  # a question or an explanation is the subject matter of an exam, while the
+  # app's own pricing copy must never be in a frame. Bare price/discount/free
+  # were refusing real questions in the other two harnesses (eight answered
+  # frames in asvabprep), so they are gone; the shapes the app's own money copy
+  # takes remain, in each language the app ships.
   local bad
-  for bad in "free" "Free" "FREE" "مجان" "price" "Price" "precio" "gratis" "discount" "offer" "Pro removes" "pass your PMP"; do
+  for bad in \
+    "Test Ad" "Ad Choices" "Sponsored" \
+    "Free trial" "free trial" "Go Pro" "Upgrade to" "Subscribe" "subscription" \
+    "per week" "per month" "per year" "% off" "Save 50" "Save 40" "limited offer" \
+    "مجان" "gratis" "Gratis" "GRATIS" "precio" "سعر" "اشترك" \
+    "Pro removes" "pass your PMP"; do
     if grep -q -F -- "$bad" "$OUT/ui.xml" 2>/dev/null; then echo "$bad"; return 1; fi
   done
   return 0
