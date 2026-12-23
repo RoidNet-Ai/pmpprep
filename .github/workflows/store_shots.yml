@@ -76,7 +76,21 @@ jobs:
           echo "::error::release build failed three times; the last error is above"
           exit 1
       - name: Build debug APK (x86_64)
-        run: flutter build apk --debug --target-platform android-x64 --no-pub
+        # Same transient as the release build: Gradle could not resolve
+        # org.jetbrains.kotlin:kotlin-gradle-plugins-bom through the plugin
+        # portal and Maven Central in run 51240532606, and the job died before
+        # the emulator started. Three attempts, then fail loudly.
+        run: |
+          for i in 1 2 3; do
+            echo "attempt $i"
+            if flutter build apk --debug --target-platform android-x64 --no-pub; then
+              exit 0
+            fi
+            echo "::warning::debug build attempt $i failed, retrying after 30s"
+            sleep 30
+          done
+          echo "::error::debug build failed three times; the last error is above"
+          exit 1
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -119,7 +133,21 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Build debug APK (x86_64)
-        run: flutter build apk --debug --target-platform android-x64 --no-pub
+        # Same transient as the release build: Gradle could not resolve
+        # org.jetbrains.kotlin:kotlin-gradle-plugins-bom through the plugin
+        # portal and Maven Central in run 51240532606, and the job died before
+        # the emulator started. Three attempts, then fail loudly.
+        run: |
+          for i in 1 2 3; do
+            echo "attempt $i"
+            if flutter build apk --debug --target-platform android-x64 --no-pub; then
+              exit 0
+            fi
+            echo "::warning::debug build attempt $i failed, retrying after 30s"
+            sleep 30
+          done
+          echo "::error::debug build failed three times; the last error is above"
+          exit 1
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
