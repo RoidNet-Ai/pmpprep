@@ -95,26 +95,7 @@ shot_route() {
   echo "$started" | tr -d '\r' | grep -E "Status|Error|Warning|Activity" | head -3
   # Poll for the app window instead of checking once: a debug build takes longer
   # to come up than a fixed six seconds allows, and every route failed on that.
-  local i f
-  for i in $(seq 1 15); do
-    f=$(focus)
-    case "$f" in *"$PKG"*) break ;; esac
-    sleep 2
-  done
-  if ! echo "$(focus)" | grep -q "$PKG"; then
-    echo "::error::$tag: app not foreground ($(focus))"
-    # A launch that did not reach the front has to say why. A process that is
-    # gone, a crash in the app's own log, and an activity that is resumed but
-    # not focused are three different faults, and a screenshot of the launcher
-    # tells none of them apart. The tablet pass failed fifteen times on this and
-    # the log could only report the launcher.
-    echo "  pid: $(adbq shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
-    echo "  resumed: $(timeout 30 adb shell dumpsys activity activities 2>/dev/null \
-      | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')"
-    timeout 30 adb logcat -d -t 400 2>/dev/null \
-      | grep -iE "roidnet\.pmpprep|flutter|AndroidRuntime|FATAL" | tail -25 | sed 's/^/  log: /'
-    BAD=$((BAD+1)); return 1
-  fi
+  wait_foreground "$tag" || { BAD=$((BAD+1)); return 1; }
   if ! dump_ui; then
     echo "::error::$tag: could not read the screen (uiautomator dump failed 3 times)"
     BAD=$((BAD+1)); return 1
@@ -242,9 +223,17 @@ restore_system_bars() {
   adbq shell settings put global policy_control null >/dev/null 2>&1
 }
 assert_fullscreen() {
-  local tag="$1" w h root bx by
+  local tag="$1" w h root bx by pid
   read -r w h < <(screen_size)
-  dump_ui || return 1
+  if ! dump_ui; then
+    echo "::error::$tag: never launched - no screen to measure (uiautomator dump failed 3 times)"
+    BAD=$((BAD+1)); return 1
+  fi
+  pid=$(adbq shell pidof "$PKG" 2>/dev/null | tr -d '\r')
+  if [ -z "$pid" ]; then
+    echo "::error::$tag: never launched - the app has no process; focus says $(focus)"
+    BAD=$((BAD+1)); return 1
+  fi
   root=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | head -1 | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"')
   bx=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\3/')
   by=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')

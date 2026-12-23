@@ -154,9 +154,17 @@ jobs:
           arch: x86_64
           profile: pixel_tablet
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          # Known transient: two tablet boots failed to bring the app up at all
+          # while a third, on the same harness, captured five frames cleanly. The
+          # failing logs carry "Failed to find ColorBuffer" and "Failed to bind to
+          # texture: invalid color buffer" under swiftshader_indirect, so this
+          # profile renders with -gpu off and the capture gets one retry. A boot
+          # that cannot find a color buffer is not a fact about the app.
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu off
           script: |
-            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"
+            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}" \
+              || { echo "::warning::tablet capture failed, retrying once on the same emulator"; \
+                   SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
