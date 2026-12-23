@@ -257,6 +257,58 @@ hide_system_bars() {
 restore_system_bars() {
   adbq shell settings put global policy_control null >/dev/null 2>&1
 }
+# Android 12L and later put the launcher's own taskbar along the bottom of a
+# large display. It is the launcher's window, not a system bar, so immersive mode
+# leaves it up and the app's window simply ends above it. On 2026-12-23 three
+# frames were accepted with the app drawer, Gmail, Chrome, YouTube, Photos and
+# Messages inside them: the old gate measured the dump's root node, which spans
+# the whole display whether or not the taskbar is there.
+#
+# A store screenshot showing other companies' apps reads as a phone someone was
+# using, so the taskbar is turned off and the frame is refused while any of it is
+# still on screen.
+taskbar_visible() {
+  adbq shell dumpsys window windows 2>/dev/null | grep -qiE 'Window\{[^}]*(Taskbar|taskbar)' && return 0
+  return 1
+}
+kill_taskbar() {
+  adbq shell settings put global enable_taskbar 0 >/dev/null 2>&1
+  adbq shell settings put secure taskbar_enabled 0 >/dev/null 2>&1
+  adbq shell cmd overlay list 2>/dev/null | grep -i taskbar | sed 's/^/  taskbar overlay: /'
+  for o in com.android.internal.systemui.navbar.taskbar \
+           com.google.android.apps.nexuslauncher.taskbar; do
+    adbq shell cmd overlay disable "$o" >/dev/null 2>&1
+  done
+  sleep 2
+  # The taskbar window belongs to the launcher, so when the settings and the
+  # overlays leave it up, the launcher itself is the only thing left to stop.
+  # Nothing here goes home: every screen is opened with am start.
+  if taskbar_visible; then
+    echo "  taskbar still up after settings and overlays: disabling its window owner"
+    adbq shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
+    sleep 3
+  fi
+  if taskbar_visible; then echo "::warning::launcher taskbar is still on screen"; else echo "  taskbar: off"; fi
+}
+# The dump's first node is the display, so it proves nothing about the app. The
+# second is the app's own content: if it stops short of the display by more than
+# a navigation bar, something else owns the bottom of the frame.
+BOTTOM_GATE_PX="${BOTTOM_GATE_PX:-60}"
+assert_app_owns_bottom() {
+  local tag="$1" w h bottom gap
+  read -r w h < <(screen_size)
+  bottom=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | sed -n '2p' \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
+    | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
+  [ -n "$bottom" ] || { echo "::error::$tag: could not measure the app's content"; BAD=$((BAD+1)); return 1; }
+  gap=$((h - bottom))
+  if [ "$gap" -gt "$BOTTOM_GATE_PX" ]; then
+    echo "::error::$tag: app content ends ${gap}px above the display (${bottom} of ${h}) - a taskbar or bar is over the bottom of the frame"
+    cp "$OUT/ui.xml" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
+    BAD=$((BAD+1)); return 1
+  fi
+  return 0
+}
 assert_fullscreen() {
   local tag="$1" w h root bx by pid
   read -r w h < <(screen_size)
@@ -281,6 +333,7 @@ capture_now() {
   local tag="$1" marker="$2" hit
   assert_fullscreen "$tag" || return 1
   dump_ui || { echo "::error::$tag: could not read the screen"; BAD=$((BAD+1)); return 1; }
+  assert_app_owns_bottom "$tag" || return 1
   cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
   if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
     echo "::error::$tag: screen does not contain '$marker'"
@@ -304,13 +357,13 @@ capture_now() {
 # and Review. Nothing is seeded and no app code changes.
 QUESTIONS="${QUESTIONS:-16}"
 session_frames() {
-  local lang="$1" px="$2" tag="$1_$2_session" check next finish practice_mark stats_nav stats_mark review_nav review_mark i
+  local lang="$1" px="$2" tag="$1_$2_session" check next finish practice_mark practice_card stats_nav stats_mark review_nav review_mark i
   case "$lang" in
-    ar) check="تحقق"; next="التالي"; finish="إنهاء"; practice_mark="مهام الدراسة"
+    ar) check="تحقق"; next="التالي"; finish="إنهاء"; practice_mark="مهام الدراسة"; practice_card="عشوائي 20"
         stats_nav="الإحصاءات"; stats_mark="إحصاءاتك"; review_nav="المراجعة"; review_mark="المراجعة" ;;
-    es) check="Comprobar"; next="Siguiente"; finish="Terminar"; practice_mark="Tareas de estudio"
+    es) check="Comprobar"; next="Siguiente"; finish="Terminar"; practice_mark="Tareas de estudio"; practice_card="Aleatorio 20"
         stats_nav="Datos"; stats_mark="Tus datos"; review_nav="Repaso"; review_mark="Repaso" ;;
-    *)  check="Check"; next="Next"; finish="Finish"; practice_mark="Study tasks"
+    *)  check="Check"; next="Next"; finish="Finish"; practice_mark="Study tasks"; practice_card="Random 20"
         stats_nav="Stats"; stats_mark="Your stats"; review_nav="Review"; review_mark="Review" ;;
   esac
   echo "----- session $tag at $(date -u +%H:%M:%S) -----"
@@ -321,8 +374,18 @@ session_frames() {
   wait_foreground "$tag" || { BAD=$((BAD+1)); return 1; }
   dump_ui && grep -q -F -- "$practice_mark" "$OUT/ui.xml" \
     || { echo "::error::$tag: study tasks did not open"; BAD=$((BAD+1)); return 1; }
-  tap_row || { echo "::error::$tag: no mode card to open"; BAD=$((BAD+1)); return 1; }
+  # Open the mode by its own label. tap_row picked the first card-shaped node
+  # below 12% of the height, a band meant to skip the app bar; on a tall tablet
+  # the first card starts above that band, so the walk opened "Hard questions",
+  # which is a Pro mode, and a paywall stood in front of the whole session.
+  tap_label "$practice_card" || { echo "::error::$tag: no '$practice_card' card to open (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); return 1; }
   sleep 3
+  settle
+  if ! grep -q -F -- "$check" "$OUT/ui.xml"; then
+    cp "$OUT/ui.xml" "$OUT/rejected/NOSESSION_$tag.xml" 2>/dev/null
+    echo "::error::$tag: no question screen after opening '$practice_card' (screen: $(labels | tr '\n' '|' | cut -c1-240))"
+    BAD=$((BAD+1)); return 1
+  fi
   for i in $(seq 1 "$QUESTIONS"); do
     settle
     # Check on screen means the question is unmarked: tap an option. Without it
@@ -365,6 +428,7 @@ for L in ${LANGS//,/ }; do
     adbq shell wm density "$DPI" >/dev/null 2>&1
     sleep 3
     hide_system_bars
+    kill_taskbar
     while IFS='|' read -r route m_en m_ar m_es; do
       [ -z "${route:-}" ] && continue
       case "$L" in
