@@ -218,6 +218,27 @@ tap_row() {
   echo "row -> $xy"
   tap_point "${xy%% *}" "${xy##* }" "row" || return 1
 }
+# An answer row carries its own letter: "A", "B", "C", "D" followed by the
+# option text, in the dump as text="A&#10;...". It stops being clickable the
+# moment the app marks it, so a picker that requires clickable="true" finds
+# nothing on the pass after the first - which is exactly how the walk stalled on
+# question 1 while the screen was showing four options.
+tap_option() {
+  local w h xy
+  read -r w h < <(screen_size)
+  dump_ui || return 1
+  xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" \
+    | grep -E 'text="[A-D](&#10;| )' \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
+    | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
+    | awk -v w="$w" -v h="$h" '{ ww=$3-$1; hh=$4-$2;
+        if (ww > w*0.55 && hh > 0 && hh < h*0.22 && $2 > h*0.12 && $4 < h*0.88)
+          printf "%d %d %d\n", $2, int(($1+$3)/2), int(($2+$4)/2) }' \
+    | sort -n | head -1 | awk '{print $2, $3}')
+  [ -n "$xy" ] || { echo "MISS: no answer option in the dump"; return 1; }
+  echo "option -> $xy"
+  tap_point "${xy%% *}" "${xy##* }" "option" || return 1
+}
 # Capture the screen that is already up, with the same gates as shot_route.
 # The tablet image runs a launcher taskbar, and the app's window sat above it:
 # the captured practice frame carried the Gmail, Chrome and YouTube icons across
@@ -304,8 +325,12 @@ session_frames() {
   sleep 3
   for i in $(seq 1 "$QUESTIONS"); do
     settle
-    tap_row || { cp "$OUT/ui.xml" "$OUT/rejected/SESSION_Q${i}_$tag.xml" 2>/dev/null; echo "::error::$tag: no answer row on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
-    settle
+    # Check on screen means the question is unmarked: tap an option. Without it
+    # the answer is already marked and tapping would only re-select.
+    if grep -q -F -- "$check" "$OUT/ui.xml"; then
+      tap_option || { cp "$OUT/ui.xml" "$OUT/rejected/SESSION_Q${i}_$tag.xml" 2>/dev/null; echo "::error::$tag: no answer option on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
+      settle
+    fi
     tap_label "$check" >/dev/null || true; sleep 2
     # After Check the explanation panel pushes Next below the fold, so a tap
     # that cannot see it never finds it: the same fault the nclexrn harness
