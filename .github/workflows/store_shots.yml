@@ -32,6 +32,11 @@ on:
         type: string
         required: false
         default: 'en,ar,es'
+      proof:
+        description: 'paywall (render proof only, not a capture) | empty'
+        type: string
+        required: false
+        default: ''
       surface:
         description: 'both | phone | tablet'
         type: string
@@ -190,9 +195,9 @@ jobs:
           # that cannot find a color buffer is not a fact about the app.
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu off
           script: |
-            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}" \
+            PROOF="${{ inputs.proof }}" SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}" \
               || { echo "::warning::tablet capture failed, retrying once on the same emulator"; \
-                   SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"; }
+                   PROOF="${{ inputs.proof }}" SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

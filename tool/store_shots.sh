@@ -348,6 +348,40 @@ capture_now() {
   echo "ok $tag ($(wc -c < "$OUT/$tag.png") bytes)"
 }
 
+# ---- paywall render proof -----------------------------------------------------
+# Not a store frame, and it must never become one: the paywall's own body carries
+# the word Free, so capture_now's banned-token gate refuses it. That is why this
+# has its own capture. It exists to see a new paywall source render before the
+# same change is repeated in every app that shares the template.
+proof_paywall() {
+  local lang="$1" px="$2" tag="proof_paywall_$1" pro_card mark
+  case "$lang" in
+    ar) pro_card="الأسئلة الصعبة"; mark="جزء من" ;;
+    es) pro_card="Preguntas difíciles"; mark="parte de Pro" ;;
+    *)  pro_card="Hard questions"; mark="part of Pro" ;;
+  esac
+  echo "----- paywall proof $tag at $(date -u +%H:%M:%S) -----"
+  adbq shell am force-stop "$PKG" >/dev/null 2>&1; sleep 2
+  timeout 60 adb shell am start -W -n "$ACTIVITY" --ez shot true \
+    --es shot_locale "$lang" --es shot_route "/practice" --es shot_theme light < /dev/null 2>&1 \
+    | tr -d '\r' | grep -E "Status|Error" | head -2
+  wait_foreground "$tag" || { BAD=$((BAD+1)); return 1; }
+  settle
+  tap_label "$pro_card" || { echo "::error::$tag: no '$pro_card' card (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); return 1; }
+  sleep 4
+  settle
+  dump_ui || { BAD=$((BAD+1)); return 1; }
+  if ! grep -q -F -- "$mark" "$OUT/ui.xml"; then
+    cp "$OUT/ui.xml" "$OUT/rejected/PROOF_$tag.xml" 2>/dev/null
+    echo "::error::$tag: no Pro headline on screen (screen: $(labels | tr '\n' '|' | cut -c1-240))"
+    BAD=$((BAD+1)); return 1
+  fi
+  cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
+  assert_app_owns_bottom "$tag" || return 1
+  timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/$tag.png" 2>/dev/null
+  echo "ok $tag ($(wc -c < "$OUT/$tag.png") bytes) headline: $(labels | tr '\n' '|' | cut -c1-160)"
+}
+
 # ---- the session frames -------------------------------------------------------
 # /stats and /review cannot be shot the way every other screen is. applyShotExtras
 # rewrites progress_v1 on every launch that carries --ez shot true, so a harness
@@ -419,6 +453,26 @@ session_frames() {
 }
 
 adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
+
+# A paywall proof is a different job from a capture: it renders the screen and
+# stops, and none of its output may enter a set.
+if [ "${PROOF:-}" = "paywall" ]; then
+  for L in ${LANGS//,/ }; do
+    for S in ${SIZES//,/ }; do
+      PX="${S%%:*}"; DPI="${S##*:}"
+      adbq shell wm size "$PX" >/dev/null 2>&1
+      adbq shell wm density "$DPI" >/dev/null 2>&1
+      sleep 3
+      hide_system_bars
+      kill_taskbar
+      proof_paywall "$L" "$PX"
+    done
+  done
+  restore_system_bars
+  echo "done, failures=$BAD"
+  [ "$BAD" = "0" ] || exit 1
+  exit 0
+fi
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 
 for L in ${LANGS//,/ }; do
