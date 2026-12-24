@@ -168,8 +168,15 @@ phys_scale() {
   read -r pw ph < <(timeout 60 adb shell wm size < /dev/null | tr -d '\r' | awk '/Physical size/ { split($3,a,"x"); print a[1], a[2] }')
   awk -v pw="${pw:-0}" -v ph="${ph:-0}" -v ow="${ow:-0}" -v oh="${oh:-0}" 'BEGIN { if (ow > 0 && pw > 0) printf "%.4f %.4f", pw/ow, ph/oh; else print "1 1" }'
 }
+# What is on screen, from BOTH attributes. Hashing content-desc alone made a
+# tap that answered a question look like a tap that did nothing: the feedback
+# card is drawn with text= and carries no content-desc, so the signature did not
+# move, the picker reported "neither coordinate space changed the screen", and
+# run 51467583954 gave up on question 1 of a session it had already answered.
 ui_sig() {
-  grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null | grep -o 'content-desc="[^"]*"' | grep -v 'content-desc=""' | md5sum | cut -d' ' -f1
+  grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
+    | grep -oE '(content-desc|text)="[^"]*"' | grep -vE '="[[:space:]]*"' \
+    | md5sum | cut -d' ' -f1
 }
 tap_point() {
   local ox="$1" oy="$2" label="${3:-point}" sx sy px py before after
