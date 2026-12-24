@@ -200,13 +200,22 @@ tap_point() {
 # could see. This waits for the screen to have something to read, bounded, and
 # says so when it never does.
 settle() {
-  local i
-  for i in $(seq 1 6); do
+  local i prev="" cur
+  for i in $(seq 1 8); do
     dump_ui || { sleep 1; continue; }
-    if [ -n "$(labels)" ]; then return 0; fi
+    [ -n "$(labels)" ] || { sleep 1; continue; }
+    cur=$(ui_sig)
+    # A screen that is still moving is not a screen that can be tapped: the
+    # bounds in this dump are where the widgets were a moment ago. Run
+    # 51488469419 read the option row at y 921 on one size and y 773 on another
+    # in the same session, tapped those coordinates, and nothing happened -
+    # the quiz route was still animating in. Two identical signatures in a row
+    # means the layout has stopped moving.
+    if [ -n "$prev" ] && [ "$cur" = "$prev" ]; then return 0; fi
+    prev="$cur"
     sleep 1
   done
-  echo "::warning::screen stayed unreadable after a tap"
+  echo "::warning::screen never stopped changing after a tap"
   return 1
 }
 tap_label() {
