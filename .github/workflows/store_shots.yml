@@ -179,3 +179,50 @@ jobs:
           name: store-shots-phone
           path: store-shots/
           if-no-files-found: warn
+
+  tablet:
+    # Restored rather than deleted: a green run with no tablet job reports a
+    # tablet set it never produced. The blocker was the launcher's taskbar on a
+    # large display - the launcher's own window, which immersive mode does not
+    # cover - so this job runs on API 30, before that taskbar existed. It is the
+    # same harness and the same capture lane as the phone job; if it cannot
+    # produce a clean frame the run goes red with the gate's message.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build APK for the emulator
+        run: flutter build apk --profile --target-platform android-x64 --dart-define=CAPTURE_BARS=true
+      - name: Install ImageMagick for the flat-frame gate
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capture on emulator (tablet)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu off
+          script: |
+            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-tablet
+          path: store-shots/
+          if-no-files-found: warn
