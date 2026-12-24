@@ -86,7 +86,7 @@ banned() {
     "per week" "per month" "per year" "% off" "Save 50" "Save 40" "limited offer" \
     "مجان" "gratis" "Gratis" "GRATIS" "precio" "سعر" "اشترك" \
     "Pro removes" "pass your PMP"; do
-    if grep -q -F -- "$bad" "$OUT/ui.xml" 2>/dev/null; then echo "$bad"; return 1; fi
+    if label_has "$bad" 2>/dev/null; then echo "$bad"; return 1; fi
   done
   return 0
 }
@@ -117,7 +117,7 @@ shot_route() {
   # coverage check at the end reads these, and a run that keeps only rejected
   # dumps cannot show that its own markers matched anything.
   cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
-  if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
+  if ! label_has "$marker"; then
     echo "::error::$tag: screen does not contain '$marker'"
     cp "$OUT/ui.xml" "$OUT/rejected/NOT_$tag.xml" 2>/dev/null
     timeout 90 adb exec-out screencap -p > "$OUT/rejected/$tag.png" 2>/dev/null
@@ -218,10 +218,23 @@ settle() {
   echo "::warning::screen never stopped changing after a tap"
   return 1
 }
+# A label match has to be inside an attribute VALUE. grep -F over the raw dump
+# matches attribute names as well, and every node carries checkable="false": so
+# "Check" matched the root node, tap_label tapped the middle of the question
+# instead of the button, and every "is the answer marked yet" test was true on
+# every screen. That is what made four sessions in a row look like an app that
+# would not mark an answer.
+label_nodes() {
+  grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
+    | grep -E "(text|content-desc)=\"[^\"]*$(printf '%s' "$1" | sed 's/[][\\.*^$(){}?+|/]/\\&/g')"
+}
+label_has() {
+  [ -n "$(label_nodes "$1")" ]
+}
 tap_label() {
   local label="$1" xy
   dump_ui || return 1
-  xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | grep -i -F -- "$label" \
+  xy=$(label_nodes "$label" \
     | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 \
     | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
     | awk '{printf "%d %d", int(($1+$3)/2), int(($2+$4)/2)}')
@@ -275,13 +288,13 @@ back_to_shell() {
   local i
   for i in 1 2 3 4; do
     dump_ui || return 1
-    grep -q -F -- "$stats_nav" "$OUT/ui.xml" && return 0
+    label_has "$stats_nav" && return 0
     if tap_clickable_label "End session" "End" "Quit" "Leave" "Exit" "Discard"; then
       sleep 2; continue
     fi
     timeout 30 adb shell input keyevent 4 < /dev/null; sleep 2
   done
-  dump_ui && grep -q -F -- "$stats_nav" "$OUT/ui.xml"
+  dump_ui && label_has "$stats_nav"
 }
 
 tap_option() {
@@ -435,7 +448,7 @@ capture_now() {
   dump_ui || { echo "::error::$tag: could not read the screen"; BAD=$((BAD+1)); return 1; }
   assert_app_owns_bottom "$tag" || return 1
   cp "$OUT/ui.xml" "$OUT/dumps/$tag.xml" 2>/dev/null
-  if ! grep -q -F -- "$marker" "$OUT/ui.xml"; then
+  if ! label_has "$marker"; then
     echo "::error::$tag: screen does not contain '$marker'"
     cp "$OUT/ui.xml" "$OUT/rejected/NOT_$tag.xml" 2>/dev/null; BAD=$((BAD+1)); return 1
   fi
@@ -471,7 +484,7 @@ proof_paywall() {
   sleep 4
   settle
   dump_ui || { BAD=$((BAD+1)); return 1; }
-  if ! grep -q -F -- "$mark" "$OUT/ui.xml"; then
+  if ! label_has "$mark"; then
     cp "$OUT/ui.xml" "$OUT/rejected/PROOF_$tag.xml" 2>/dev/null
     echo "::error::$tag: no Pro headline on screen (screen: $(labels | tr '\n' '|' | cut -c1-240))"
     BAD=$((BAD+1)); return 1
@@ -506,7 +519,7 @@ session_frames() {
     --es shot_locale "$lang" --es shot_route "/practice" --es shot_theme light < /dev/null 2>&1 \
     | tr -d '\r' | grep -E "Status|Error" | head -2
   wait_foreground "$tag" || { BAD=$((BAD+1)); return 1; }
-  dump_ui && grep -q -F -- "$practice_mark" "$OUT/ui.xml" \
+  dump_ui && label_has "$practice_mark" \
     || { echo "::error::$tag: study tasks did not open"; BAD=$((BAD+1)); return 1; }
   # Open the mode by its own label. tap_row picked the first card-shaped node
   # below 12% of the height, a band meant to skip the app bar; on a tall tablet
@@ -515,7 +528,7 @@ session_frames() {
   tap_label "$practice_card" || { echo "::error::$tag: no '$practice_card' card to open (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); return 1; }
   sleep 3
   settle
-  if ! grep -q -F -- "$check" "$OUT/ui.xml"; then
+  if ! label_has "$check"; then
     cp "$OUT/ui.xml" "$OUT/rejected/NOSESSION_$tag.xml" 2>/dev/null
     echo "::error::$tag: no question screen after opening '$practice_card' (screen: $(labels | tr '\n' '|' | cut -c1-240))"
     BAD=$((BAD+1)); return 1
@@ -524,7 +537,7 @@ session_frames() {
     settle
     # Check on screen means the question is unmarked: tap an option. Without it
     # the answer is already marked and tapping would only re-select.
-    if grep -q -F -- "$check" "$OUT/ui.xml"; then
+    if label_has "$check"; then
       tap_option || { cp "$OUT/ui.xml" "$OUT/rejected/SESSION_Q${i}_$tag.xml" 2>/dev/null; echo "::error::$tag: no answer option on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
       settle
     fi
@@ -533,7 +546,7 @@ session_frames() {
     # nothing was marked, so the option tap did not land and it is tried again
     # rather than walking on to a Next that does not exist.
     dump_ui
-    if grep -q -F -- "$check" "$OUT/ui.xml"; then
+    if label_has "$check"; then
       echo "  question $i: still unmarked after Check; tapping the option again"
       tap_option >/dev/null 2>&1 || true
       tap_label "$check" >/dev/null || true; sleep 2
