@@ -544,7 +544,11 @@ session_frames() {
     # fixed with a scroll before the Next tap.
     timeout 60 adb shell input swipe 1024 2000 1024 1200 300 < /dev/null; sleep 2
     if ! tap_label "$next" >/dev/null; then
-      tap_label "$finish" >/dev/null || { echo "::error::$tag: no next control after question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
+      tap_label "$finish" >/dev/null || {
+        timeout 60 adb exec-out screencap -p > "$OUT/rejected/SESSION_AFTER_Q${i}_$tag.png" 2>/dev/null
+        cp "$OUT/ui.xml" "$OUT/rejected/SESSION_AFTER_Q${i}_$tag.xml" 2>/dev/null
+        echo "::error::$tag: no next control after question $i (screen: $(labels | tr '\n' '|' | cut -c1-200)); the screen is kept as rejected/SESSION_AFTER_Q${i}_$tag.png"
+        BAD=$((BAD+1)); break; }
     fi
     sleep 2
   done
