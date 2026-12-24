@@ -298,9 +298,23 @@ back_to_shell() {
 }
 
 tap_option() {
-  local w h xy
+  local w h xy kp
   read -r w h < <(screen_size)
   dump_ui || return 1
+  # The bank's own answer first. Tapping the topmost row is tapping option A,
+  # which makes "did this question get answered correctly" a property of the
+  # bank rather than of the answers: the accuracy in the stats frame would be
+  # whatever A happens to score, and a frame that advertises a low score is a
+  # frame that should not ship. answer_point.py reads the question off the dump,
+  # finds it in the bank, and returns the row carrying the correct choice.
+  if kp=$(python3 tool/answer_point.py "$OUT/ui.xml" assets/questions 2>/dev/null); then
+    echo "option -> $kp (the bank's answer)"
+    timeout 60 adb shell input tap "${kp%% *}" "${kp##* }" < /dev/null
+    sleep 2
+    return 0
+  fi
+  echo "  no bank match for this question: falling back to the topmost row"
+
   # The letter lives in content-desc on this app's quiz screen, not in text: the
   # dump reads content-desc="A&#10;The motivation levels..." and a picker that
   # only looked at text= found nothing while four options were on screen.
