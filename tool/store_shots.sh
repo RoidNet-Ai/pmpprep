@@ -292,7 +292,15 @@ tap_option() {
     | sort -n | head -1 | awk '{print $2, $3}')
   [ -n "$xy" ] || { echo "MISS: no answer option in the dump"; return 1; }
   echo "option -> $xy"
-  tap_point "${xy%% *}" "${xy##* }" "option" || return 1
+  # Answering in this app is two taps: the option is selected, then Check
+  # reveals the result. A selection changes no text on the screen, so
+  # tap_point's "did the screen change" test can only fail here - and in run
+  # 51481151663 it did, three times, on questions that had been answered
+  # correctly. The option tap is taken as done; whether the answer registered is
+  # checked by the Check step that follows it.
+  timeout 60 adb shell input tap "${xy%% *}" "${xy##* }" < /dev/null
+  sleep 2
+  return 0
 }
 # Capture the screen that is already up, with the same gates as shot_route.
 # The tablet image runs a launcher taskbar, and the app's window sat above it:
@@ -512,6 +520,16 @@ session_frames() {
       settle
     fi
     tap_label "$check" >/dev/null || true; sleep 2
+    # After a marked answer the button says Next; while it still says Check,
+    # nothing was marked, so the option tap did not land and it is tried again
+    # rather than walking on to a Next that does not exist.
+    dump_ui
+    if grep -q -F -- "$check" "$OUT/ui.xml"; then
+      echo "  question $i: still unmarked after Check; tapping the option again"
+      tap_option >/dev/null 2>&1 || true
+      tap_label "$check" >/dev/null || true; sleep 2
+      dump_ui
+    fi
     # After Check the explanation panel pushes Next below the fold, so a tap
     # that cannot see it never finds it: the same fault the nclexrn harness
     # fixed with a scroll before the Next tap.
