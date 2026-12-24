@@ -123,8 +123,24 @@ if ! command -v compare >/dev/null 2>&1; then
   echo "::error::ImageMagick compare missing"; exit 1
 fi
 TOTAL=$(identify -format "%[fx:w*h]" "$OUT/release_onboarding.png" 2>/dev/null)
-convert "$OUT/release_onboarding.png" -fill white -draw "rectangle 0,1760 1290,2100" "$OUT/release_cmp.png"
-convert "$OUT/debug_onboarding.png"   -fill white -draw "rectangle 0,1760 1290,2100" "$OUT/debug_cmp.png"
+# The status bar carries the clock, and a clock a minute apart is not a
+# difference between two builds. In run 51522939357 it was the whole of the
+# 92,868 differing pixels: every one of them sat inside the top 72 rows, and the
+# diff's bounding box was exactly that strip. Its height comes from the device's
+# own inset rather than a constant, and if that read fails it is computed from
+# the density and says so, because a silent constant here is the class of bug
+# this whole file exists to catch.
+STATUS_BAR=$(timeout 60 adb shell dumpsys window 2>/dev/null | tr -d '\r' \
+  | grep -m1 -o 'mStableInsets=Rect([0-9]*, [0-9]*' | grep -o '[0-9]*$')
+if [ -n "$STATUS_BAR" ]; then
+  echo "status bar height from mStableInsets: ${STATUS_BAR}px"
+else
+  DPI=$(timeout 60 adb shell wm density 2>/dev/null | tr -d '\r' | grep -o '[0-9]*$')
+  STATUS_BAR=$(awk -v d="${DPI:-480}" 'BEGIN{printf "%d", 24*d/160}')
+  echo "status bar height: dumpsys gave nothing, so 24dp at ${DPI:-480}dpi = ${STATUS_BAR}px"
+fi
+convert "$OUT/release_onboarding.png" -fill white -draw "rectangle 0,1760 1290,2100" -fill white -draw "rectangle 0,0 1290,$STATUS_BAR" "$OUT/release_cmp.png"
+convert "$OUT/debug_onboarding.png"   -fill white -draw "rectangle 0,1760 1290,2100" -fill white -draw "rectangle 0,0 1290,$STATUS_BAR" "$OUT/debug_cmp.png"
 DIFF=$(compare -metric AE -fuzz 2% "$OUT/release_cmp.png" "$OUT/debug_cmp.png" "$OUT/diff.png" 2>&1 | tr -d '\n')
 echo "differing pixels: $DIFF of $TOTAL"
 PCT=$(awk -v d="$DIFF" -v t="$TOTAL" 'BEGIN { if (t > 0) printf "%.4f", 100*d/t; else print "100" }')
