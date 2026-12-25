@@ -110,10 +110,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      subtitle: Directionality(textDirection: TextDirection.ltr, child: Text(
-                        q.source,
-                        style: Theme.of(context).textTheme.labelSmall,
-                      )),
+                      subtitle: Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          q.source,
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                      ),
                     ),
                   ),
               ],

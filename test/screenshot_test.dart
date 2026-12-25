@@ -43,7 +43,9 @@ Future<void> _loadFonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];
   final icons = root == null || root.isEmpty
       ? null
-      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+      : File(
+          '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+        );
   if (icons == null || !icons.existsSync()) {
     throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
   }
