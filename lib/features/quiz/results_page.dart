@@ -94,10 +94,13 @@ class ResultsPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Directionality(textDirection: TextDirection.ltr, child: Text(
-                        outcome.config.questions[i].question,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      )),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          outcome.config.questions[i].question,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         '✗ ${outcome.config.questions[i].choices[outcome.answers[i] ?? 0]}',
