@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: store/finish-2026-12-26
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -18,11 +18,11 @@ jobs:
       - run: flutter pub get
       - name: Format and push branch
         run: |
-          dart format lib test
+          dart format lib test integration_test test_driver
           git config user.name "RoidNet CI"
           git config user.email "ci@roidnet.com"
-          git checkout -b format/dart-2026-12-20
-          git add lib test
+          git add lib test integration_test test_driver
           git diff --cached --stat
-          git commit -m "style: dart format lib and test"
-          git push origin format/dart-2026-12-20
+          git commit -m "style: dart format" || echo "nothing to format"
+          git pull --rebase
+          git push
