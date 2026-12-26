@@ -17,7 +17,7 @@ def font_file(weight):
     # Full Almarai variable font (all Arabic presentation forms + Latin).
     path = '/tmp/Almarai-var.ttf'
     if not os.path.exists(path):
-        url = 'https://github.com/google/fonts/raw/main/ofl/almarai/Almarai%5Bwght%5D.ttf'
+        url = 'https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai%5Bwght%5D.ttf'
         open(path,'wb').write(requests.get(url, timeout=120).content)
     return path
 
