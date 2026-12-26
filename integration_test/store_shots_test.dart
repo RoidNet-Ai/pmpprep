@@ -96,7 +96,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       final bytes = await binding.takeScreenshot('${_lang}_${_px}_$name');
       final dir = Directory(
-        '/sdcard/Android/data/com.roidnet.pmpprep/files/shots',
+        '/data/user/0/com.roidnet.pmpprep/files/shots',
       );
       await dir.create(recursive: true);
       await File('${dir.path}/${_lang}_${_px}_$name.png').writeAsBytes(bytes);
