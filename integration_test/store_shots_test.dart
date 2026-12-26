@@ -188,7 +188,7 @@ void main() {
     }
 
     await shot('session_results');
-    await tapText(L['home']!);
+    await go('/home');
     await settle(1500);
     // Stats via its tooltip icon on the board.
     final statsIcon = find.byTooltip(L['stats']!);
