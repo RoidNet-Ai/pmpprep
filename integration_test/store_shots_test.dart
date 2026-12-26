@@ -79,20 +79,11 @@ void main() {
 
     Future<void> settle([int ms = 1200]) async {
       await tester.pump(Duration(milliseconds: ms));
-      try {
-        await tester.pumpAndSettle(
-          const Duration(milliseconds: 100),
-          EnginePhase.sendSemanticsUpdate,
-          const Duration(seconds: 3),
-        );
-      } catch (_) {
-        await tester.pump(const Duration(milliseconds: 500));
-      }
+      await tester.pump(const Duration(milliseconds: 400));
     }
 
     Future<void> shot(String name) async {
       await settle(600);
-      await binding.convertFlutterSurfaceToImage();
       await tester.pump(const Duration(milliseconds: 300));
       final bytes = await binding.takeScreenshot('${_lang}_${_px}_$name');
       final dir = Directory(
@@ -118,6 +109,7 @@ void main() {
       await settle(900);
     }
 
+    await binding.convertFlutterSurfaceToImage();
     final L = _labels[_lang]!;
     await settle(2500);
 
