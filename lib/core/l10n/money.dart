@@ -9,7 +9,6 @@
 //
 // The decimals therefore come from the currency and the digits from the locale,
 // both through intl's CLDR data, rather than from a list of special cases here.
-import 'package:intl/intl.dart';
 
 import 'digits.dart';
 import '../format.dart';
