@@ -12,10 +12,11 @@
     },
     {
       "out": "02_quiz.png",
-      "source": "store/frames/apple/en/02_quiz.png",
+      "source": "test/screenshots/en/02_quiz.png",
       "headline": {
         "en": "See why an answer works"
-      }
+      },
+      "note": "the explanation state the shipped card shows is not reached by a tap: tapping a choice leaves the frame identical (checked 2026-12-26), so this card still shows the question without the explanation"
     },
     {
       "out": "03_exam.png",
@@ -36,8 +37,8 @@
       "headline": {
         "en": "Find your weakest area"
       },
-      "source_missing": true,
-      "note": "shipped card is the home board with a weakest-area banner; no committed capture shows that state"
+      "note": "home board scrolled to the weakest-area card",
+      "source": "test/screenshots/en/12_weak.png"
     },
     {
       "out": "06_stats.png",
@@ -72,9 +73,9 @@
       "headline": {
         "en": "Keep key questions handy"
       },
-      "source_missing": true,
-      "note": "shipped card is the Review screen; no committed capture shows it"
+      "note": "the review queue",
+      "source": "test/screenshots/en/13_review.png"
     }
   ],
-  "_mapping": "Matched by composing each capture and diffing against the shipped frame (phone/en). Two shipped cards have no committed capture at all."
+  "_mapping": "Matched by composing each capture and diffing against the shipped frame (phone/en). Cards whose state no capture reached were added to test/screenshot_test.dart on 2026-12-26 (12_weak, 13_review, 14_answered)."
 }

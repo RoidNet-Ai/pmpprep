@@ -12,6 +12,7 @@ import 'package:pmpprep/features/quiz/quiz_page.dart';
 import 'package:pmpprep/features/quiz/session.dart';
 import 'package:pmpprep/features/stats/stats_page.dart';
 import 'package:pmpprep/features/practice/practice_page.dart';
+import 'package:pmpprep/features/review/review_page.dart';
 import 'package:pmpprep/features/search/search_page.dart';
 import 'package:pmpprep/features/settings/settings_page.dart';
 import 'package:pmpprep/core/models/question.dart';
@@ -224,6 +225,14 @@ void main() {
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('01_home');
 
+      // The home board below the fold: the weakest-area card and the work
+      // packages. The shipped store card for "Find your weakest area" shows
+      // this state, and no capture reached it before.
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -560));
+      await tester.pumpAndSettle();
+      await shot('12_weak');
+      await _pumpScreen(tester, const HomePage(), prefs);
+
       // Rule 1b: a pass that asked for a language must show that language on screen.
       // A pass that rendered the app default instead did not run.
       if (_lang == 'ar') {
@@ -279,6 +288,11 @@ void main() {
       await shot('09_search');
       await _pumpScreen(tester, const SettingsPage(), prefs);
       await shot('10_settings');
+
+      // The review queue, which is what the shipped "Keep key questions handy"
+      // card shows and which no capture reached before.
+      await _pumpScreen(tester, const ReviewPage(), prefs);
+      await shot('13_review');
 
       final dq = general.skip(7).take(5).toList();
       await _pumpScreen(
