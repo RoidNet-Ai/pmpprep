@@ -29,13 +29,6 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: {channel: stable, flutter-version: 3.50.3, cache: true}
       - run: flutter pub get
-      - name: Build debug APK (x86_64)
-        run: |
-          for i in 1 2 3; do
-            if flutter build apk --debug --target-platform android-x64 --no-pub; then exit 0; fi
-            sleep 30
-          done
-          exit 1
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -56,6 +49,7 @@ jobs:
             adb shell wm size "$PX"
             adb shell wm density "$DPI"
             sleep 3
+            set -o pipefail
             mkdir -p store-shots
             flutter drive --driver=test_driver/integration_test.dart --target=integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX="$PX" 2>&1 | tee drive.log
             ls -la store-shots/
