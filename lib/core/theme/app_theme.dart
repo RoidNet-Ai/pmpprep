@@ -75,6 +75,14 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      // Name the family the app already draws with. With no fontFamily at all,
+      // the widget tree has no family to resolve, and the Flutter test binding
+      // falls back to Ahem: every glyph a solid block, so the store captures
+      // were composed with bars where the labels should be. Roboto is Android's
+      // own default and iOS falls back to the system face, so the device is
+      // unchanged; what changes is that the tree names a family the capture
+      // harness can load.
+      fontFamily: 'Roboto',
       // Task-card shape: medium corners and a visible outline, like a
       // card pinned on a board — not the soft 16px generic tile.
       cardTheme: CardThemeData(
