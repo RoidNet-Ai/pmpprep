@@ -91,7 +91,16 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          // The family is named, not left to the platform. On a device an
+          // unnamed style inherits Roboto and looks right; in a widget test it
+          // inherits the binding's Ahem, which draws every glyph as a solid
+          // block - so a captured frame of this button is two white bars and
+          // nothing in the pipeline notices.
+          textStyle: const TextStyle(
+            fontFamily: 'Roboto',
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
         ),
       ),
@@ -100,7 +109,11 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(
+            fontFamily: 'Roboto',
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       appBarTheme: const AppBarTheme(centerTitle: false),
