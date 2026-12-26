@@ -51,7 +51,7 @@ SIZES="${SIZES:-1290x2796:480,1179x2556:480,2048x2732:320}"
 # the company behind the app. /home stays out for its free-tier wording, and
 # /search because its dump carries no text that proves which screen came up.
 # /stats and /review are shot from the session walk below, never by launch.
-ROUTES="${ROUTES:-/onboarding|What are you preparing for?|لماذا تستعد؟|¿Para qué te preparas?
+ROUTES="${ROUTES:-/onboarding|Pass your PMP exam|اجتز اختبار PMP|Aprueba tu examen PMP
 /exam|Exam simulator|محاكي الاختبار|Simulador de examen
 /practice|Study tasks|مهام الدراسة|Tareas de estudio
 /guides|Study guides|ادلة الدراسة|Guias de estudio}"
@@ -149,6 +149,7 @@ shot_route() {
     cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$tag.xml" 2>/dev/null
     BAD=$((BAD+1)); return 1
   fi
+  sleep 2; settle
   timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/$tag.png" 2>/dev/null
   if flat "$OUT/$tag.png"; then
     echo "::error::$tag: flat frame"; BAD=$((BAD+1)); rm -f "$OUT/$tag.png"; return 1
@@ -682,8 +683,14 @@ session_frames() {
     # After Check the explanation panel pushes Next below the fold, so a tap
     # that cannot see it never finds it: the same fault the nclexrn harness
     # fixed with a scroll before the Next tap.
-    read -r _sw _sh < <(screen_size); timeout 60 adb shell input swipe $((_sw/2)) $((_sh*3/4)) $((_sw/2)) $((_sh/3)) 300 < /dev/null; sleep 2
-    if ! tap_label "$next" >/dev/null; then
+    _found=0
+    for _try in 1 2 3; do
+      read -r _sw _sh < <(screen_size); timeout 60 adb shell input swipe $((_sw/2)) $((_sh*3/4)) $((_sw/2)) $((_sh/3)) 300 < /dev/null; sleep 2
+      if tap_label "$next" >/dev/null; then _found=1; break; fi
+      dump_ui
+      if label_has "$finish"; then break; fi
+    done
+    if [ "$_found" = "0" ]; then
       tap_label "$finish" >/dev/null || {
         timeout 60 adb exec-out screencap -p > "$OUT/rejected/SESSION_AFTER_Q${i}_$tag.png" 2>/dev/null
         cp "$OUT/ui.xml" "$OUT/rejected/SESSION_AFTER_Q${i}_$tag.xml" 2>/dev/null
@@ -704,7 +711,18 @@ session_frames() {
   # Out of the session first: run 51462140650 tapped the option correctly and
   # then looked for the stats tab from inside the session, where no tab exists.
   back_to_shell || echo "  session: could not get back to a tabbed screen"
-  tap_label "$stats_nav" || { echo "::error::$tag: no stats tab"; BAD=$((BAD+1)); return 1; }
+  case "$lang" in
+    ar) board_nav="اللوحة" ;;
+    es) board_nav="Tablero" ;;
+    *) board_nav="Board" ;;
+  esac
+  tap_label "$board_nav" || { echo "::error::$tag: no board tab"; BAD=$((BAD+1)); return 1; }
+  sleep 2; settle
+  read -r _sw _sh < <(screen_size)
+  _iy=$((28 * ${DPI:-320} / 160))
+  if [ "$lang" = "ar" ]; then _ix=$((_sw * 55 / 1000)); else _ix=$((_sw * 945 / 1000)); fi
+  echo "  stats icon tap $_ix $_iy"
+  timeout 60 adb shell input tap "$_ix" "$_iy" < /dev/null; sleep 3; settle
   sleep 2
   dump_ui && echo "  stats screen: $(labels | tr '\n' '|' | cut -c1-240)"
   echo "$stats_mark" >> "$OUT/markers.used"
