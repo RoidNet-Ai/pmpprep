@@ -113,42 +113,49 @@ void main() {
     for (final q in all) {
       if (!catIds.contains(q.categoryId)) catIds.add(q.categoryId);
     }
-    // The exam below says 42 of 50, and the app writes an attempt for every
-    // question an exam asked before it writes the result. So 50 questions are
-    // answered and 42 are right, spread across every category so the accuracy
-    // table is a real table rather than two rows and two dashes.
+    // The seed is the shipped store set's own numbers, read off its cards:
+    // stats says 27/2000 answered at 56% accuracy, People 79% and Process 31%,
+    // Business Environment and Agile & Hybrid untouched, and the exam history
+    // row says 42/50 passed on 2026-12-18. 14 answered with 11 right is 79%,
+    // 13 answered with 4 right is 31%, and 27 answered with 15 right is 56% -
+    // so the four figures agree with each other and with the exam row.
+    //
+    // The exam row is a record, not 50 more attempts: the shipped card shows a
+    // 42/50 exam beside 27 answered questions, which only holds if the exam did
+    // not write attempts. Seeding 50 attempts instead would print 50/2000 and
+    // 84%, which is a different app than the one in the store.
     final demoAttempts = <String, int>{};
     final demoCorrect = <String, int>{};
     final demoMissed = <String, int>{};
-    const answeredTotal = 50;
-    const rightTotal = 42;
-    // A learner who is perfect in three of four domains after fifty questions
-    // is a fabricated profile. The same 42 of 50 spread unevenly: strong, then
-    // weaker, which is what a stats screen is for.
-    const rightPattern = [10, 11, 12, 9];
-    final perCat = catIds.isEmpty ? 1 : (answeredTotal / catIds.length).floor();
-    var answeredLeft = answeredTotal;
-    var rightLeft = rightTotal;
+    // answered, right, per category, in bank order.
+    const seedPlan = [
+      [14, 11], // People    - 79%
+      [13, 4], //  Process   - 31%
+      [0, 0], //   Business Environment - no answers, the card prints a dash
+      [0, 0], //   Agile & Hybrid       - no answers
+    ];
     for (var c = 0; c < catIds.length; c++) {
       final qs = all.where((q) => q.categoryId == catIds[c]).toList();
-      final take = c == catIds.length - 1
-          ? answeredLeft
-          : (perCat < answeredLeft ? perCat : answeredLeft);
-      final planned = c < rightPattern.length ? rightPattern[c] : take;
-      final right = c == catIds.length - 1
-          ? rightLeft
-          : (planned < rightLeft ? planned : rightLeft);
+      final take = c < seedPlan.length ? seedPlan[c][0] : 0;
+      final right = c < seedPlan.length ? seedPlan[c][1] : 0;
       for (var i = 0; i < take && i < qs.length; i++) {
         demoAttempts[qs[i].id] = 1;
         if (i < right) {
           demoCorrect[qs[i].id] = 1;
-        } else {
-          demoMissed[qs[i].id] = 0;
         }
       }
-      answeredLeft -= take;
-      rightLeft -= right;
-      if (answeredLeft <= 0) break;
+    }
+    // The review card shows "Missed questions (3)" beside "Bookmarked (0)". The
+    // missed queue is missedStreak.keys, and a question leaves it after two
+    // correct answers, so three of the twelve wrong answers are still queued and
+    // nine were cleared. Seeding all twelve would print (12).
+    var queued = 0;
+    for (final q in all) {
+      if (queued >= 3) break;
+      if (demoAttempts.containsKey(q.id) && !demoCorrect.containsKey(q.id)) {
+        demoMissed[q.id] = 0;
+        queued++;
+      }
     }
     // The exam in the history row was taken on a past date, so it carries one.
     const examTaken = '2026-12-18';
@@ -157,7 +164,9 @@ void main() {
         'attempts': demoAttempts,
         'correct': demoCorrect,
         'missedStreak': demoMissed,
-        'bookmarks': <String>[],
+        // The shipped review card reads "Bookmarked (6)", so six questions are
+        // saved. They are not on the missed tab, which is the one the card shows.
+        'bookmarks': all.take(6).map((q) => q.id).toList(),
         'exams': <dynamic>[
           {
             'categoryId': 'mixed',
@@ -228,10 +237,15 @@ void main() {
       // The home board below the fold: the weakest-area card and the work
       // packages. The shipped store card for "Find your weakest area" shows
       // this state, and no capture reached it before.
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -560));
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -610));
       await tester.pumpAndSettle();
       await shot('12_weak');
       await _pumpScreen(tester, const HomePage(), prefs);
+      // The review queue, captured here rather than after the quiz: answering a
+      // question wrongly adds it to the missed queue, so a capture later in the
+      // run shows one more than the seed and the frame stops matching the card.
+      await _pumpScreen(tester, const ReviewPage(), prefs);
+      await shot('13_review');
 
       // Rule 1b: a pass that asked for a language must show that language on screen.
       // A pass that rendered the app default instead did not run.
@@ -289,10 +303,6 @@ void main() {
       await _pumpScreen(tester, const SettingsPage(), prefs);
       await shot('10_settings');
 
-      // The review queue, which is what the shipped "Keep key questions handy"
-      // card shows and which no capture reached before.
-      await _pumpScreen(tester, const ReviewPage(), prefs);
-      await shot('13_review');
 
       final dq = general.skip(7).take(5).toList();
       await _pumpScreen(
