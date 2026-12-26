@@ -1,0 +1,80 @@
+{
+  "_note": "Headlines transcribed from the frames shipped in store/art/current on 2026-12-26; en only so far. source names the capture the card is drawn from.",
+  "_verified_by": "store/make_frames.py --verify diffs each composed frame against the shipped one.",
+  "frames": [
+    {
+      "out": "01_home.png",
+      "source": "store/frames/apple/en/02_quiz.png",
+      "headline": {
+        "en": "2,000 questions, 4 domains."
+      },
+      "note": "shipped card is the People quiz screen, not the home board"
+    },
+    {
+      "out": "02_quiz.png",
+      "source": "store/frames/apple/en/02_quiz.png",
+      "headline": {
+        "en": "See why an answer works"
+      }
+    },
+    {
+      "out": "03_exam.png",
+      "source": "store/frames/apple/en/03_exam.png",
+      "headline": {
+        "en": "180-question mock exam"
+      }
+    },
+    {
+      "out": "04_practice.png",
+      "source": "store/frames/apple/en/05_practice.png",
+      "headline": {
+        "en": "Practise 4 domains"
+      }
+    },
+    {
+      "out": "05_weak.png",
+      "headline": {
+        "en": "Find your weakest area"
+      },
+      "source_missing": true,
+      "note": "shipped card is the home board with a weakest-area banner; no committed capture shows that state"
+    },
+    {
+      "out": "06_stats.png",
+      "source": "store/frames/apple/en/04_stats.png",
+      "headline": {
+        "en": "See progress by domain"
+      }
+    },
+    {
+      "out": "07_search.png",
+      "source": "store/frames/apple/en/08_search.png",
+      "headline": {
+        "en": "Find questions quickly"
+      }
+    },
+    {
+      "out": "08_daily.png",
+      "source": "store/frames/apple/en/10_daily.png",
+      "headline": {
+        "en": "Set your daily study goal"
+      }
+    },
+    {
+      "out": "09_dark.png",
+      "source": "store/frames/apple/en/07_dark_home.png",
+      "headline": {
+        "en": "Study in dark mode"
+      }
+    },
+    {
+      "out": "10_bookmarks.png",
+      "headline": {
+        "en": "Keep key questions handy"
+      },
+      "source_missing": true,
+      "note": "shipped card is the Review screen; no committed capture shows it"
+    }
+  ],
+  "_mapping": "Matched by composing each capture and diffing against the shipped frame (phone/en). Two shipped cards have no committed capture at all."
+}
