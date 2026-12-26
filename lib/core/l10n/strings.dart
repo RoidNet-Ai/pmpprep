@@ -156,6 +156,7 @@ class Strings {
       'reviewCleared': 'Removed from missed after two correct answers in a row',
 
       // Search
+      'searchTitle': 'Search',
       'searchHint': 'Search questions, domains, terms...',
       'searchEmpty': 'No matches. Try another word.',
 
@@ -442,6 +443,7 @@ Watch for: questions where the 'agile' answer and the 'process' answer both look
       'reviewEmptyBookmarks': 'Aún no hay guardadas. Toca el icono de marcador en cualquier pregunta.',
       'reviewCleared':
           'Se quita de falladas tras dos respuestas correctas seguidas',
+      'searchTitle': 'Buscar',
       'searchHint': 'Busca preguntas, temas, reglas...',
       'searchEmpty': 'Sin resultados. Prueba con otra palabra.',
       'statsTitle': 'Tus datos',
@@ -716,6 +718,7 @@ Atencion a: preguntas donde la respuesta 'agil' y la de 'proceso' parecen correc
       'reviewEmptyBookmarks':
           'لا توجد أسئلة محفوظة بعد. اضغط على أيقونة الحفظ في أي سؤال.',
       'reviewCleared': 'يُزال من الخاطئة بعد إجابتين صحيحتين متتاليتين',
+      'searchTitle': 'بحث',
       'searchHint': 'ابحث في الأسئلة والمجالات والمصطلحات...',
       'searchEmpty': 'لا نتائج. جرّب كلمة أخرى.',
       'statsTitle': 'إحصاءاتك',
