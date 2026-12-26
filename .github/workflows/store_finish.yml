@@ -1,6 +1,9 @@
 name: Store finish captures + compose (135)
 on:
   workflow_dispatch:
+  push:
+    branches: ['store/finish-2026-12-26']
+    paths: ['.github/workflows/store_finish.yml','tool/store_shots.sh','tool/compose_final.py','lib/app.dart']
 permissions:
   contents: write
 jobs:
