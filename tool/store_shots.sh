@@ -77,7 +77,19 @@ dump_ui() {
 # </dev/null here too: this adb inherits the route loop's stdin and eats the
 # remaining routes. A stub adb in a local test does not read stdin, which is
 # exactly why the loop looked fine locally and ran once per size on the runner.
-focus() { timeout 60 adb shell dumpsys window < /dev/null 2>/dev/null | grep -m1 mCurrentFocus || true; }
+# Two fields, because one of them lies by being empty. On the API 34 image this
+# run uses, `mCurrentFocus` reads null while the app is fully drawn and resumed
+# (18:30-18:32 on 2026-12-26, every route: "mCurrentFocus=null" next to
+# "topResumedActivity=...pmpprep/.MainActivity" and "Fully drawn ... +5s859ms").
+# A gate that only reads the first field calls a running app "not foreground"
+# and throws away every frame of a good run. Either field naming the app is the
+# app owning the screen; the launcher naming it is not.
+focus() {
+  {
+    timeout 60 adb shell dumpsys window < /dev/null 2>/dev/null | grep -m1 -E 'mCurrentFocus|mFocusedWindow'
+    timeout 60 adb shell dumpsys activity activities < /dev/null 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity'
+  } | tr '\n' ' '
+}
 labels() {
   grep -o '<node [^>]*>' "$OUT/ui.xml" 2>/dev/null \
     | grep -oE '(content-desc|text)="[^"]*"' | sed -E 's/^(content-desc|text)="//; s/"$//' | grep -v '^$' | sort -u
@@ -172,8 +184,17 @@ quiet_network() {
 }
 wait_foreground() {
   local tag="$1" i
-  for i in $(seq 1 15); do
-    case "$(focus)" in *"$PKG"*) return 0 ;; esac
+  for i in $(seq 1 20); do
+    case "$(focus)" in
+      *"$PKG"*)
+        # Owning the window is not the same as having drawn: the splash screen
+        # belongs to the app too. A dump with words on it is the screen, so the
+        # frame is only taken from a screen that has something to read.
+        if dump_ui && [ -n "$(labels)" ]; then
+          echo "app in front with text after ~$((i * 2))s"
+          return 0
+        fi ;;
+    esac
     sleep 2
   done
   echo "::error::$tag: app not foreground ($(focus))"
