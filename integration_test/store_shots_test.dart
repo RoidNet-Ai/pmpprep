@@ -144,6 +144,10 @@ void main() {
     await shot('session_question');
 
     for (var i = 1; i <= 20; i++) {
+      if (i > 1) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, 1600));
+        await settle(600);
+      }
       // Current stem: the longest visible Text that is in the bank.
       String? stem;
       for (final e in find.byType(Text).evaluate()) {
