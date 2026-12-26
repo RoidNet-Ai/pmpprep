@@ -272,7 +272,16 @@ void main() {
       // unscrolled it is the same screen with the explanation below the fold,
       // which is why this frame read as the wrong state rather than the wrong
       // content.
-      final hq2 = hazmat.take(5).toList();
+      // The shipped card is a specific question, so the capture names it rather
+      // than taking whichever one a category happens to yield first: the id is
+      // pm-r-051, "Execution is about to start, but stakeholders disagree on
+      // objectives, roles and communication." A capture that takes the first of
+      // a category is not reproducible by construction.
+      const pinnedId = 'pm-r-051';
+      final hq2 = <Question>[
+        ...hazmat.where((q) => q.id == pinnedId).take(1),
+        ...hazmat.where((q) => q.id != pinnedId).take(4),
+      ];
       await _pumpScreen(
         tester,
         QuizPage(
@@ -323,9 +332,12 @@ void main() {
 
       _bright = Brightness.light;
       await _pumpScreen(tester, const SearchPage(), prefs);
-      await tester.enterText(find.byType(TextField), 'brake');
+      // The shipped card shows "Start practice (184)", a count the page loads
+      // after the query. At 400ms the button was still a skeleton of grey bars,
+      // which is a picture of the app mid-load rather than of the app.
+      await tester.enterText(find.byType(TextField), 'project');
       await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 400)),
+        () => Future<void>.delayed(const Duration(milliseconds: 1200)),
       );
       await tester.pumpAndSettle();
       await shot('09_search');
