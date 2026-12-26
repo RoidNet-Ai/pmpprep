@@ -51,9 +51,8 @@ jobs:
             sleep 3
             set -o pipefail
             mkdir -p store-shots
-            adb shell mkdir -p /sdcard/Android/data/com.roidnet.pmpprep/files/shots
             flutter test integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX="$PX" 2>&1 | tee drive.log
-            adb pull /sdcard/Android/data/com.roidnet.pmpprep/files/shots/. store-shots/ || true
+            for f in $(adb shell run-as com.roidnet.pmpprep ls files/shots); do adb exec-out run-as com.roidnet.pmpprep cat "files/shots/$f" > "store-shots/$f"; done
             ls -la store-shots/
             test "$(ls store-shots/*.png | wc -l)" = "10" 
       - uses: actions/upload-artifact@v4
