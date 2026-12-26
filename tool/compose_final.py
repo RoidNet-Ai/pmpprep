@@ -75,7 +75,12 @@ def compose(lang, px, screen):
     if not cap: raise SystemExit(f'MISSING capture {lang} {px} {key}')
     shot = Image.open(cap).convert('RGB')
     W,H = [int(x) for x in px.split('x')]
-    assert shot.size == (W,H), (cap, shot.size, px)
+    assert shot.size[0] == W and shot.size[1] <= H, (cap, shot.size, px)
+    if shot.size != (W,H):
+        # Emulator surface excludes the system nav area on some canvases;
+        # extend the app's own bottom-edge colour, screen itself untouched.
+        padded = Image.new('RGB', (W,H), shot.getpixel((4, shot.size[1]-4)))
+        padded.paste(shot, (0,0)); shot = padded
     img = bg(W,H); d = ImageDraw.Draw(img)
     # headline zone
     head_h = int(H*0.185)
