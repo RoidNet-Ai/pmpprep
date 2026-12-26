@@ -651,7 +651,20 @@ session_frames() {
   capture_now "${tag}_review" "$review_mark"
 }
 
-adbq install -r "$APK" || { echo "::error::install failed"; exit 1; }
+# An install that fails must stop the run. `adbq` ends in `|| echo`, so its exit
+# status is always 0: on 2026-12-26 the tablet job installed nothing ("failed to
+# stat ... app-debug.apk: No such file or directory") and every frame after it
+# failed with "Activity class does not exist", which reads like an app that will
+# not launch rather than an APK that was never there.
+if [ ! -s "$APK" ]; then
+  echo "::error::no APK at $APK - the build step and this script disagree about which file to install"
+  exit 1
+fi
+if ! timeout 180 adb install -r "$APK" < /dev/null 2>&1 | tee /tmp/install.log | grep -q '^Success'; then
+  echo "::error::install failed: $(tail -3 /tmp/install.log | tr '\n' ' ')"
+  exit 1
+fi
+echo "installed $APK"
 quiet_network
 gate_selftest || BAD=$((BAD+1))
 
