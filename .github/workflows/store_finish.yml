@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['store/finish-2026-12-26']
-    paths: ['.github/workflows/store_finish.yml','tool/store_shots.sh','tool/compose_final.py','lib/app.dart']
+    paths: ['.github/workflows/store_finish.yml']
 permissions:
   contents: write
 jobs:
@@ -14,21 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {canvas: '1290x2796:480', label: apple-iphone, lang: en}
-          - {canvas: '1290x2796:480', label: apple-iphone, lang: ar}
-          - {canvas: '1290x2796:480', label: apple-iphone, lang: es}
-          - {canvas: '2048x2732:320', label: apple-ipad, lang: en}
-          - {canvas: '2048x2732:320', label: apple-ipad, lang: ar}
-          - {canvas: '2048x2732:320', label: apple-ipad, lang: es}
-          - {canvas: '1080x1920:420', label: play-phone, lang: en}
-          - {canvas: '1080x1920:420', label: play-phone, lang: ar}
-          - {canvas: '1080x1920:420', label: play-phone, lang: es}
-          - {canvas: '1200x1920:320', label: play-7in, lang: en}
-          - {canvas: '1200x1920:320', label: play-7in, lang: ar}
-          - {canvas: '1200x1920:320', label: play-7in, lang: es}
-          - {canvas: '1600x2560:320', label: play-10in, lang: en}
-          - {canvas: '1600x2560:320', label: play-10in, lang: ar}
-          - {canvas: '1600x2560:320', label: play-10in, lang: es}
+          - {canvas: '1290x2796:480', label: apple-iphone, api: 34, lang: en}
+          - {canvas: '1290x2796:480', label: apple-iphone, api: 34, lang: ar}
+          - {canvas: '1290x2796:480', label: apple-iphone, api: 34, lang: es}
+          - {canvas: '2048x2732:320', label: apple-ipad, api: 31, lang: en}
+          - {canvas: '2048x2732:320', label: apple-ipad, api: 31, lang: ar}
+          - {canvas: '2048x2732:320', label: apple-ipad, api: 31, lang: es}
+          - {canvas: '1080x1920:420', label: play-phone, api: 34, lang: en}
+          - {canvas: '1080x1920:420', label: play-phone, api: 34, lang: ar}
+          - {canvas: '1080x1920:420', label: play-phone, api: 34, lang: es}
+          - {canvas: '1200x1920:320', label: play-7in, api: 31, lang: en}
+          - {canvas: '1200x1920:320', label: play-7in, api: 31, lang: ar}
+          - {canvas: '1200x1920:320', label: play-7in, api: 31, lang: es}
+          - {canvas: '1600x2560:320', label: play-10in, api: 31, lang: en}
+          - {canvas: '1600x2560:320', label: play-10in, api: 31, lang: ar}
+          - {canvas: '1600x2560:320', label: play-10in, api: 31, lang: es}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -52,7 +52,7 @@ jobs:
       - name: Capture ${{ matrix.label }} ${{ matrix.lang }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
