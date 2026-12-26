@@ -1,5 +1,7 @@
 # How this app's store captures are produced
 
+**The gate first: `STORE_SHOTS=1`.** Every one of these sets was believed to need a device or a runner because the golden test is skipped unless `STORE_SHOTS=1` is set, and a skipped test reads in a CI log as "no tests" rather than "no device". It is a test gate, not a feature flag. Set it and the app's own pages render at phone size in about a minute, with no emulator and no store account.
+
 Three things get called "a capture run", and only one of them needs a device.
 
 1. **goldens written by a widget test** - the app's own pages rendered at phone
