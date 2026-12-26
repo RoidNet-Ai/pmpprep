@@ -239,22 +239,27 @@ def main():
                 img.save(play_path)
                 wrote.append(play_path)
             if not wrote:
-                row["wrote"] = "nothing: --target %s does not cover %s/%s" % (
-                    args.target, surface, args.locale)
+                row["wrote"] = ("nothing: --target none only composes"
+                                if args.target == "none" else
+                                "nothing: --target %s does not cover %s/%s"
+                                % (args.target, surface, args.locale))
             else:
                 row["wrote"] = wrote
         results.append(row)
         print(json.dumps(row))
 
-    if not args.verify:
+    if args.verify:
+        print("worst mad: %.2f of %d frames; %d have no source capture"
+              % (worst, len(frames) - missing, missing))
+    elif args.target != "none":
         man = {"composer": "store/make_frames.py", "surface": surface,
                "locale": args.locale, "design": "PHONE_DESIGN",
                "frames": results}
         json.dump(man, open(MANIFEST, "w"), indent=2)
         print("manifest: %s" % MANIFEST)
     else:
-        print("worst mad: %.2f of %d frames; %d have no source capture"
-              % (worst, len(frames) - missing, missing))
+        print("composed %d frames, wrote nothing (--target none)"
+              % (len(frames) - missing))
 
 
 if __name__ == "__main__":
