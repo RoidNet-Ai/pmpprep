@@ -138,10 +138,13 @@ jobs:
       # a canvas that fails does not cost the others their frames.
       fail-fast: false
       matrix:
-        canvas:
-          - '1320x2868:480'
-          - '1179x2556:480'
-          - '1080x1920:420'
+        include:
+          - canvas: '1320x2868:480'
+            label: apple-1320x2868
+          - canvas: '1179x2556:480'
+            label: apple-1179x2556
+          - canvas: '1080x1920:420'
+            label: play-1080x1920
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -191,7 +194,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: store-shots-${{ strategy.job-index }}-${{ replace(matrix.canvas, ':', 'dpi') }}
+          name: store-shots-${{ matrix.label }}
           path: store-shots/
           if-no-files-found: warn
 
