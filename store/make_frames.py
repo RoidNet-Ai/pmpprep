@@ -14,6 +14,11 @@ the difference is a design difference to report, not a constant to tune.
   python3 store/make_frames.py --target play         # write the Play upload path
   python3 store/make_frames.py --target both         # both, deliberately
 
+The manifest travels with the art: a `store` write regenerates store/art_manifest.txt in the
+same run, through scripts/art_manifest.py, so a commit that changes a shipping frame always
+carries the manifest change. A manifest written in a separate commit is a manifest that gets
+forgotten, and the gate then describes the bytes that used to be there.
+
 TWO TARGETS, and they are separate on purpose. `store` replaces art that already ships, so it
 must not run until the composed set is good enough to replace it. `play` adds frames to
 fastlane/metadata/android/<locale>/images/phoneScreenshots, where none exist today, and leaves
@@ -196,6 +201,7 @@ def main():
     frames = copy["frames"]
     results, worst = [], 0.0
     missing = 0
+    manifest_dirty = False
     for frame in frames:
         headline = frame["headline"][args.locale]
         if frame.get("source_missing"):
@@ -226,6 +232,7 @@ def main():
                 os.makedirs(os.path.dirname(shipped_path), exist_ok=True)
                 img.save(shipped_path)
                 wrote.append(shipped_path)
+                manifest_dirty = True
             if args.target in ("play", "both") and surface == "play":
                 # fastlane/metadata/android is the path deliver reads for a Play
                 # listing; the repo spells the locales two ways depending on the
@@ -252,6 +259,11 @@ def main():
         print("worst mad: %.2f of %d frames; %d have no source capture"
               % (worst, len(frames) - missing, missing))
     elif args.target != "none":
+        if manifest_dirty:
+            # The sha manifest describes the art; regenerate it here so the two
+            # cannot leave in different commits.
+            rc = os.system("python3 scripts/art_manifest.py --write .")
+            print("art_manifest: %s" % ("rewritten" if rc == 0 else "FAILED rc=%d" % rc))
         man = {"composer": "store/make_frames.py", "surface": surface,
                "locale": args.locale, "design": "PHONE_DESIGN",
                "frames": results}

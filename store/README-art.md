@@ -31,3 +31,14 @@ the shipped cards show a screen state the committed captures do not contain.
 
 Surfaces other than phone, and the ar and es locales, are declared in the script
 and in the copy file but are not yet composed or verified.
+
+## The manifest travels with the art
+
+A `--target store` run regenerates `store/art_manifest.txt` in the same run, through
+`scripts/art_manifest.py` (the shared implementation, vendored here so the composer can call
+it). A commit that changes a shipping frame therefore always carries the manifest change:
+a manifest written in a separate commit is one that gets forgotten, and the gate then
+describes the bytes that used to be there.
+
+    python3 scripts/art_manifest.py --check .    # what CI runs
+    python3 scripts/art_manifest.py --write .    # what the composer runs after a store write
