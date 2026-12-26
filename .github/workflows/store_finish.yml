@@ -1,13 +1,17 @@
 name: Store finish captures + compose (135)
 on:
   workflow_dispatch:
-  push:
-    branches: ['store/finish-2026-12-26']
-    paths: ['.github/workflows/store_finish.yml']
+    inputs:
+      only:
+        description: 'Comma labels to run (e.g. apple-ipad-ar,play-7in-es); empty = all + compose'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
   capture:
+    if: ${{ inputs.only == '' || contains(inputs.only, format('{0}-{1}', matrix.label, matrix.lang)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
@@ -67,6 +71,7 @@ jobs:
           path: store-shots/
           if-no-files-found: warn
   compose:
+    if: ${{ inputs.only == '' }}
     needs: capture
     runs-on: ubuntu-latest
     timeout-minutes: 30
