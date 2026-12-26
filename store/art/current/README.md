@@ -1,5 +1,15 @@
 # Current store art
 
+> **This folder is the set. The goldens are its input.**
+>
+> The composer reproduces the composed set in this folder, not the goldens. The goldens are
+> captures, which are the composer's input, and they are never shipped. If the composer and this
+> folder disagree, this folder is what a shopper sees and the composer is wrong. Do not treat
+> `test/goldens/` as a set to be shipped, and do not regenerate this folder from goldens alone
+> without checking it against what is here.
+>
+> Recorded 26 Dec 2026, on the owner's decision, so this does not get reopened.
+
 1.3.0+4, captured from `0596048`. AR, EN, ES. 126 RGB PNGs.
 
 | Path under this folder | Per locale | Pixels |

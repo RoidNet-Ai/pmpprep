@@ -1,0 +1,174 @@
+{
+ "_note": "Frame plan for pmpprep, phone set (1290x2796). Five frames per language, one per route the app can reach in a real build: exam, practice, stats, review, settings. Every capture is a real screen of the running app from run 51196533582 (branch store/discover-pmpprep), light theme, seeded locale; the copy here was checked line by line against that capture before the frame was composed (copy_status capture-checked). Out of this batch on purpose: the board (home) carries the app's own free-tier wording, which no image may contain, and needs the seed extension before it can be shot honestly; /search is not wired in this build. Nothing here promises a score, a price or a free tier.",
+ "en": [
+  {
+   "capture": "exam",
+   "cap_file": "exam",
+   "eyebrow": "PMP EXAM PREP",
+   "head": [
+    "A full mock exam,",
+    "180 questions"
+   ],
+   "cap": "Timed like the real paper",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "practice",
+   "cap_file": "practice",
+   "eyebrow": "STUDY MODES",
+   "head": [
+    "Pick a mode,",
+    "start in one tap"
+   ],
+   "cap": "From quick drills to a timed diagnostic",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "stats",
+   "cap_file": "stats",
+   "eyebrow": "YOUR PROGRESS",
+   "head": [
+    "Accuracy by domain",
+    "in one view"
+   ],
+   "cap": "Tracked category by category",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "review",
+   "cap_file": "review",
+   "eyebrow": "REVIEW",
+   "head": [
+    "Missed and bookmarked",
+    "questions together"
+   ],
+   "cap": "Go back over what you got wrong",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "settings",
+   "cap_file": "settings",
+   "eyebrow": "MADE FOR YOU",
+   "head": [
+    "Your language,",
+    "your daily goal"
+   ],
+   "cap": "Change language and goal any time",
+   "copy_status": "capture-checked"
+  }
+ ],
+ "ar": [
+  {
+   "capture": "exam",
+   "cap_file": "exam",
+   "eyebrow": "تحضير اختبار PMP",
+   "head": [
+    "اختبار محاكاة كامل",
+    "بـ180 سؤالاً"
+   ],
+   "cap": "بوقت محدد مثل الاختبار الحقيقي",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "practice",
+   "cap_file": "practice",
+   "eyebrow": "أوضاع الدراسة",
+   "head": [
+    "اختر وضعاً",
+    "وابدأ بلمسة"
+   ],
+   "cap": "من التدريب السريع إلى اختبار كامل",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "stats",
+   "cap_file": "stats",
+   "eyebrow": "تقدمك",
+   "head": [
+    "دقة الإجابة لكل قسم",
+    "في مكان واحد"
+   ],
+   "cap": "دقة كل قسم تتحدث مع تقدمك",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "review",
+   "cap_file": "review",
+   "eyebrow": "المراجعة",
+   "head": [
+    "الأسئلة الخاطئة",
+    "والمحفوظة معاً"
+   ],
+   "cap": "ارجع إلى ما أخطأت فيه",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "settings",
+   "cap_file": "settings",
+   "eyebrow": "مصمم لك",
+   "head": [
+    "لغتك",
+    "وهدفك اليومي"
+   ],
+   "cap": "غيّر اللغة والهدف في أي وقت",
+   "copy_status": "capture-checked"
+  }
+ ],
+ "es": [
+  {
+   "capture": "exam",
+   "cap_file": "exam",
+   "eyebrow": "PREPARACIÓN PMP",
+   "head": [
+    "Un simulacro completo",
+    "de 180 preguntas"
+   ],
+   "cap": "Cronometrado como el examen real",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "practice",
+   "cap_file": "practice",
+   "eyebrow": "MODOS DE ESTUDIO",
+   "head": [
+    "Elige un modo",
+    "y empieza"
+   ],
+   "cap": "Repasos rápidos o prueba completa",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "stats",
+   "cap_file": "stats",
+   "eyebrow": "TU PROGRESO",
+   "head": [
+    "Precisión por área",
+    "en una vista"
+   ],
+   "cap": "Se actualiza según avanzas",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "review",
+   "cap_file": "review",
+   "eyebrow": "REPASO",
+   "head": [
+    "Falladas y guardadas",
+    "en un solo lugar"
+   ],
+   "cap": "Vuelve sobre lo que fallaste",
+   "copy_status": "capture-checked"
+  },
+  {
+   "capture": "settings",
+   "cap_file": "settings",
+   "eyebrow": "HECHO PARA TI",
+   "head": [
+    "Tu idioma,",
+    "tu meta diaria"
+   ],
+   "cap": "Cambia idioma y meta",
+   "copy_status": "capture-checked"
+  }
+ ]
+}
