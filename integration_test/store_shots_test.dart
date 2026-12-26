@@ -94,7 +94,6 @@ void main() {
       await binding.convertFlutterSurfaceToImage();
       await tester.pump(const Duration(milliseconds: 300));
       await binding.takeScreenshot('${_lang}_${_px}_$name');
-      await binding.revertFlutterImage();
       await tester.pump(const Duration(milliseconds: 300));
       // ignore: avoid_print
       print('SHOT ${_lang}_${_px}_$name');
