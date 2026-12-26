@@ -166,6 +166,8 @@ void main() {
         await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
         await settle(700);
         await shot('session_answered');
+        await tester.drag(find.byType(ListView).first, const Offset(0, -1400));
+        await settle(700);
       }
       final next = find.text(L['next']!);
       final finish = find.text(L['finish']!);
