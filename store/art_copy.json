@@ -12,11 +12,11 @@
     },
     {
       "out": "02_quiz.png",
-      "source": "test/screenshots/en/02_quiz.png",
+      "source": "test/screenshots/en/14_explanation.png",
       "headline": {
         "en": "See why an answer works"
       },
-      "note": "the explanation state the shipped card shows is not reached by a tap: tapping a choice leaves the frame identical (checked 2026-12-26), so this card still shows the question without the explanation"
+      "note": "answered question scrolled to its explanation, which is the state the shipped card shows"
     },
     {
       "out": "03_exam.png",

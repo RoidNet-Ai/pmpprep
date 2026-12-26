@@ -266,6 +266,35 @@ void main() {
       await _pumpScreen(tester, QuizPage(config: quiz), prefs);
       await answered(qs, 'people', false);
       await shot('02_quiz');
+      // The shipped "See why an answer works" card is the answered question
+      // scrolled down to its explanation - the question text is cut off at the
+      // top of the card and the per-option reasoning fills the rest. Captured
+      // unscrolled it is the same screen with the explanation below the fold,
+      // which is why this frame read as the wrong state rather than the wrong
+      // content.
+      final hq2 = hazmat.take(5).toList();
+      await _pumpScreen(
+        tester,
+        QuizPage(
+          config: QuizConfig(
+            title: catTitle(lang, 'process'),
+            questions: hq2,
+            mode: QuizMode.practice,
+            categoryId: 'process',
+          ),
+        ),
+        prefs,
+      );
+      // Tap the choice but not the button: the button advances to the next
+      // question, and the explanation belongs to this one. Tapping the choice
+      // is what reveals it; it is below the fold until the page is scrolled.
+      final q2 = hq2.first;
+      final pick2 = (q2.answerIndex + 1) % q2.choices.length;
+      await tester.tap(find.text(q2.choices[pick2]));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -520));
+      await tester.pumpAndSettle();
+      await shot('14_explanation');
       await _pumpScreen(tester, const ExamPage(), prefs);
       await shot('04_exam');
       await _pumpScreen(tester, const StatsPage(), prefs);
