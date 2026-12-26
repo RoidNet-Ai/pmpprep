@@ -149,6 +149,12 @@ shot_route() {
     cp "$OUT/ui.xml" "$OUT/rejected/BANNED_$tag.xml" 2>/dev/null
     BAD=$((BAD+1)); return 1
   fi
+  if [ "$route" = "/practice" ]; then
+    read -r _sw _sh < <(screen_size)
+    timeout 60 adb shell input swipe $((_sw/2)) $((_sh*7/10)) $((_sw/2)) $((_sh*3/10)) 300 < /dev/null; sleep 2
+    timeout 60 adb shell input swipe $((_sw/2)) $((_sh*7/10)) $((_sw/2)) $((_sh*3/10)) 300 < /dev/null; sleep 2
+    dump_ui || true
+  fi
   sleep 2; settle
   timeout 90 adb exec-out screencap -p < /dev/null > "$OUT/$tag.png" 2>/dev/null
   if flat "$OUT/$tag.png"; then
@@ -450,7 +456,6 @@ tap_option() {
 # of shipping inside a screenshot.
 hide_system_bars() {
   adbq shell settings put global policy_control immersive.full=* >/dev/null 2>&1
-  adbq shell settings put global policy_control immersive.status=* >/dev/null 2>&1
   sleep 2
 }
 restore_system_bars() {
