@@ -48,6 +48,7 @@ void main() {
         'disclaimerAccepted': true,
         'welcomeShown': true,
         'firstPaywallShown': true,
+        'resultPaywallShown': true,
         'themeCode': 'light',
         'localeCode': _lang,
         'dailyGoal': 20,
@@ -116,15 +117,17 @@ void main() {
     await settle(2500);
 
     await go('/onboarding');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+    await settle(700);
     await shot('onboarding');
     await go('/exam');
     await shot('exam');
     await go('/practice');
     // Rest on whole domain cards, not a clipped next card.
     final list = find.byType(ListView).first;
-    await tester.drag(list, const Offset(0, -900));
+    await tester.drag(list, const Offset(0, -1600));
     await settle(700);
-    await tester.drag(list, const Offset(0, -900));
+    await tester.drag(list, const Offset(0, -1600));
     await settle(700);
     await shot('practice');
     await go('/guides');
@@ -151,7 +154,7 @@ void main() {
         }
       }
       expect(stem, isNotNull, reason: 'question $i stem not found');
-      final wrong = i % 4 == 0;
+      final wrong = i % 4 == 1;
       final choice = wrong ? wrongByStem[stem]! : correctByStem[stem]!;
       final choiceFinder = find.text(choice);
       await tester.ensureVisible(choiceFinder.first);
@@ -159,7 +162,11 @@ void main() {
       await tester.tap(choiceFinder.first);
       await settle(500);
       await tapText(L['check']!);
-      if (i == 1) await shot('session_answered');
+      if (i == 1) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
+        await settle(700);
+        await shot('session_answered');
+      }
       final next = find.text(L['next']!);
       final finish = find.text(L['finish']!);
       if (next.evaluate().isNotEmpty) {
