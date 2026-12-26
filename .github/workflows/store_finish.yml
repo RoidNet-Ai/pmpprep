@@ -51,7 +51,7 @@ jobs:
             set -o pipefail
             mkdir -p store-shots
             flutter test integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX=${{ matrix.canvas }} 2>&1 | tee drive.log
-            for f in $(adb shell run-as com.roidnet.pmpprep ls files/shots | tr -d '\r'); do adb exec-out run-as com.roidnet.pmpprep cat "files/shots/$f" > "store-shots/$f"; done
+            python3 -c "import re,base64,collections; d=collections.defaultdict(dict); [d[m.group(1)].__setitem__(int(m.group(2)),m.group(4)) for m in re.finditer(r'SHOTCHUNK (\S+) (\d+)/(\d+) ([A-Za-z0-9+/=]+)',open('drive.log').read())]; [open('store-shots/'+k+'.png','wb').write(base64.b64decode(''.join(v[i] for i in sorted(v)))) for k,v in d.items()]; print(sorted(d))"
             ls -la store-shots/
             test "$(ls store-shots/*.png | wc -l)" = "10" 
       - uses: actions/upload-artifact@v4
