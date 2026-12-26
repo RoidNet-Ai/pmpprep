@@ -12,6 +12,34 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// A CI release build must carry a complete signing key. Falling back to the debug
+// certificate produces an artifact that is either rejected at upload or accepted
+// once and pinned to a key that must never sign anything, and nothing downstream
+// can tell the difference. Local builds keep the fallback; CI does not.
+val signingKeyParts = listOf("storePassword", "keyAlias", "keyPassword", "storeFile")
+val missingSigningKeyParts = signingKeyParts.filter { keystoreProperties.getProperty(it).isNullOrBlank() }
+val isCiBuild: Boolean = System.getenv("CI") == "true" || System.getenv("GITHUB_ACTIONS") == "true"
+val releaseTaskRequested: Boolean =
+    gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+if (isCiBuild && releaseTaskRequested) {
+    if (!keystorePropertiesFile.exists()) {
+        throw GradleException(
+            "SIGNING: a CI release build has no signing key. android/key.properties is missing," +
+                " so the release would be signed with the debug certificate. Missing: " +
+                missingSigningKeyParts.joinToString(", ") +
+                ". Set the keystore secrets (storePassword, keyAlias, keyPassword, storeFile) so" +
+                " the release workflow writes a complete android/key.properties.",
+        )
+    }
+    if (missingSigningKeyParts.isNotEmpty()) {
+        throw GradleException(
+            "SIGNING: a CI release build has an incomplete signing key. android/key.properties is" +
+                " present and lacks: " + missingSigningKeyParts.joinToString(", ") +
+                ". The release would be signed with the debug certificate.",
+        )
+    }
+}
+
 // Use the same resolved ID for the release manifest and its build guard.
 // Pinned real pmpprep ID is the fallback; ADMOB_APP_ID_ANDROID may override.
 val releaseAdmobAppId = providers.environmentVariable("ADMOB_APP_ID_ANDROID")
