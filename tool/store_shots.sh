@@ -188,18 +188,23 @@ quiet_network() {
 # 51991753263 shot that dialog as all 33 frames of the Play canvas, in all three
 # languages, and every one of them was refused for the right reason.
 dialog_up() {
-  labels 2>/dev/null | grep -qiE "isn't responding|is not responding|Close app|لا يستجيب|no responde"
+  labels 2>/dev/null | grep -qiE "isn't responding|is not responding|لا يستجيب|no responde"
 }
+# No find_node in this copy of the lane: the taps here go through label_has and
+# tap_label, which read the dump the same way. The first version of this called
+# find_node, which only exists in the other harness, and every route died on
+# "find_node: command not found" while a dialog was up.
 dismiss_dialog() {
-  local c
-  c=$(find_node 'Wait|انتظر|Esperar|Close app|إغلاق التطبيق|Cerrar')
-  if [ -n "$c" ]; then
-    echo "  a system dialog is in front: dismissing it at $c"
-    timeout 60 adb shell input tap $c < /dev/null 2>/dev/null; sleep 3
-    return 0
-  fi
-  echo "  a system dialog is in front and carries no button this walk can name"
-  return 1
+  local lbl
+  for lbl in "Wait" "انتظر" "Esperar" "Close app" "إغلاق التطبيق" "Cerrar"; do
+    if label_has "$lbl"; then
+      echo "  a system dialog is in front: tapping '$lbl'"
+      tap_label "$lbl" >/dev/null 2>&1 && { sleep 3; return 0; }
+    fi
+  done
+  echo "  a system dialog is in front and carries no button this walk can name; pressing back"
+  timeout 30 adb shell input keyevent 4 < /dev/null 2>/dev/null; sleep 2
+  return 0
 }
 
 wait_foreground() {
@@ -712,6 +717,10 @@ if ! timeout 180 adb install -r "$APK" < /dev/null 2>&1 | tee /tmp/install.log |
 fi
 echo "installed $APK"
 quiet_network
+# The launcher is the process that ANRs on this image and its dialog is what the
+# last run photographed. Nothing here presses HOME - every screen is opened with
+# am start - so the launcher is stopped once and not needed again.
+adbq shell am force-stop com.google.android.apps.nexuslauncher >/dev/null 2>&1
 gate_selftest || BAD=$((BAD+1))
 
 # A paywall proof is a different job from a capture: it renders the screen and
