@@ -13,6 +13,13 @@
 # screens are the app's own widgets either way: this is not a mock, a staged
 # screen or an assembled frame.
 #
+# A workflow that dies before it creates a job looks exactly like a workflow that
+# was never triggered: no jobs, no logs, one red line in the runs list. On
+# 2026-12-26 this file's workflow did that because an artifact name used
+# replace(), which GitHub does not accept there; the dispatch API named the line
+# and the push run said nothing. When a capture run shows no jobs, ask the
+# dispatch endpoint for the parse error before you read the script.
+#
 # Gates kept from the nclexrn harness: the app must own the window, the screen
 # must contain a string only that screen carries, no capture may be flat, and no
 # capture may contain a banned token (price, free tier, or a success promise).
