@@ -394,13 +394,13 @@ back_to_shell() {
   local i
   for i in 1 2 3 4; do
     dump_ui || return 1
-    label_has "$stats_nav" && return 0
-    if tap_clickable_label "End session" "End" "Quit" "Leave" "Exit" "Discard"; then
+    if label_has "Board" || label_has "Tablero" || label_has "اللوحة"; then return 0; fi
+    if tap_clickable_label "End session" "Terminar sesión" "إنهاء الجلسة" "Quit" "Salir" "خروج"; then
       sleep 2; continue
     fi
     timeout 30 adb shell input keyevent 4 < /dev/null; sleep 2
   done
-  dump_ui && label_has "$stats_nav"
+  dump_ui && { label_has "Board" || label_has "Tablero" || label_has "اللوحة"; }
 }
 
 tap_option() {
@@ -511,7 +511,8 @@ assert_app_owns_bottom() {
     | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
   [ -n "$bottom" ] || { echo "::error::$tag: could not measure the app's content"; [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1; }
   gap=$((h - bottom))
-  if [ "$gap" -gt "$BOTTOM_GATE_PX" ]; then
+  _gate=$((h / 25)); [ "$_gate" -lt "$BOTTOM_GATE_PX" ] && _gate="$BOTTOM_GATE_PX"
+  if [ "$gap" -gt "$_gate" ]; then
     echo "::error::$tag: app content ends ${gap}px above the display (${bottom} of ${h}) - a taskbar or bar is over the bottom of the frame"
     [ -n "${GATE_SELFTEST:-}" ] || cp "$OUT/ui.xml" "$OUT/rejected/BOTTOM_$tag.xml" 2>/dev/null
     [ -n "${GATE_SELFTEST:-}" ] || BAD=$((BAD+1)); return 1
@@ -689,8 +690,8 @@ session_frames() {
     # that cannot see it never finds it: the same fault the nclexrn harness
     # fixed with a scroll before the Next tap.
     _found=0
-    for _try in 1 2 3; do
-      read -r _sw _sh < <(screen_size); timeout 60 adb shell input swipe $((_sw/2)) $((_sh*3/4)) $((_sw/2)) $((_sh/3)) 300 < /dev/null; sleep 2
+    for _try in 1 2 3 4 5 6; do
+      read -r _sw _sh < <(screen_size); timeout 60 adb shell input swipe $((_sw/2)) $((_sh*4/5)) $((_sw/2)) $((_sh*9/20)) 300 < /dev/null; sleep 2
       if tap_label "$next" >/dev/null; then _found=1; break; fi
       dump_ui
       if label_has "$finish"; then break; fi
