@@ -97,7 +97,7 @@ def compose(lang, px, screen):
     ef = font(FBD, max(28,int(W*0.032)), 700)
     et = shape(EYEBROW[lang], lang)
     d.text(((W-d.textlength(et,font=ef,**kw(lang)))/2, int(H*0.028)), et, font=ef, fill=AMBER, **kw(lang))
-    size = int(W*0.088)
+    size = int(min(W*0.088, H*0.052))
     while size > 30:
         hf = font(FB, size, 800)
         lines = wrap(d, heads[lang], hf, int(W*0.88), lang)
