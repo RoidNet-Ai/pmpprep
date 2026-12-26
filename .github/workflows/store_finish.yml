@@ -1,0 +1,80 @@
+name: Store finish captures + compose (135)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {canvas: '1290x2796:480', label: apple-iphone}
+          - {canvas: '2048x2732:320', label: apple-ipad}
+          - {canvas: '1080x1920:420', label: play-phone}
+          - {canvas: '1200x1920:320', label: play-7in}
+          - {canvas: '1600x2560:320', label: play-10in}
+        lang: [en, ar, es]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: 3.50.3, cache: true}
+      - run: flutter pub get
+      - name: Build debug APK (x86_64)
+        run: |
+          for i in 1 2 3; do
+            if flutter build apk --debug --target-platform android-x64 --no-pub; then exit 0; fi
+            sleep 30
+          done
+          exit 1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Capture ${{ matrix.label }} ${{ matrix.lang }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="${{ matrix.canvas }}" bash tool/store_shots.sh "${{ matrix.lang }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap-${{ matrix.label }}-${{ matrix.lang }}
+          path: store-shots/
+          if-no-files-found: warn
+  compose:
+    needs: capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+      - run: pip install --quiet pillow requests arabic-reshaper python-bidi
+      - run: python3 tool/compose_final.py captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-135
+          path: store/art/final-2026-12-26/
+      - name: Commit composed set to branch
+        run: |
+          git config user.name "RoidNet"
+          git config user.email "info@roidnet.com"
+          git add store/art/final-2026-12-26
+          git commit -m "store: final 135 composed set from real emulator captures (Almarai headlines)" || echo "nothing to commit"
+          git push
