@@ -63,7 +63,13 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: |
-            SIZES="${{ matrix.canvas }}" bash tool/store_shots.sh "${{ matrix.lang }}"
+            PX="${{ matrix.canvas }}"; PX="${PX%%:*}"; DPI="${{ matrix.canvas }}"; DPI="${DPI##*:}"
+            adb shell wm size "$PX"
+            adb shell wm density "$DPI"
+            sleep 3
+            mkdir -p store-shots
+            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX="$PX" 2>&1 | tee drive.log
+            ls -la store-shots/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
