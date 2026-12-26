@@ -161,6 +161,10 @@ void main() {
       final wrong = i % 4 == 1;
       final choice = wrong ? wrongByStem[stem]! : correctByStem[stem]!;
       final choiceFinder = find.text(choice);
+      for (var k = 0; k < 5 && choiceFinder.evaluate().isEmpty; k++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -800));
+        await settle(500);
+      }
       await tester.ensureVisible(choiceFinder.first);
       await settle(350);
       await tester.tap(choiceFinder.first);
