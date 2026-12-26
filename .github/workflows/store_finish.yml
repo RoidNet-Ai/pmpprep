@@ -51,6 +51,7 @@ jobs:
             sleep 3
             set -o pipefail
             mkdir -p store-shots
+            adb shell mkdir -p /sdcard/Android/data/com.roidnet.pmpprep/files/shots
             flutter test integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX="$PX" 2>&1 | tee drive.log
             adb pull /sdcard/Android/data/com.roidnet.pmpprep/files/shots/. store-shots/ || true
             ls -la store-shots/
