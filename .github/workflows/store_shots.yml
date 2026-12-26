@@ -1,0 +1,228 @@
+name: Store captures from the real build (emulator)
+
+# Two jobs, in order. The first proves the debug build draws the same screen as
+# the release build, because the app's screenshot path is debug-only and that is
+# only honest if the pixels match. The second captures the screens with it.
+# Nothing here uploads to any store.
+#
+# Phone only, and that is a decision rather than an omission: on the 2048x2732
+# AVD Android's launcher draws its own taskbar along the bottom of the display.
+# It is the launcher's window, not a system bar, so immersive mode does not cover
+# it and no setting removes it - the frame comes back with 120px of another
+# application's interface across the bottom, which the bottom gate refuses. The
+# same ruling was applied to asvabprep and realestateprep.
+
+on:
+  push:
+    branches:
+      - 'store/**'
+    # The gate is about whether the debug build renders what the release build
+    # renders, so it has to run whenever the app or the capture path can change
+    # that: lib/ (a new screen or a changed route), the capture tooling, the
+    # shot-mode entry point, or this file. It does not run for docs or art
+    # commits, which cannot affect it.
+    # Only files that can change what the emulator draws. GitHub rejects a
+    # workflow that defines both paths and paths-ignore for one event, so the
+    # capture scripts are named one by one rather than excluding the frame plan
+    # from a blanket tool/**: copy is not a capture input and must not spend a
+    # run.
+    paths:
+      - 'lib/**'
+      - 'android/app/src/main/**'
+      - 'tool/store_shots.sh'
+      - 'tool/store_equivalence.sh'
+      - '.github/workflows/store_shots.yml'
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: 'Comma-separated UI languages (en,ar,es)'
+        type: string
+        required: false
+        default: 'en,ar,es'
+      proof:
+        description: 'paywall (render proof only, not a capture) | empty'
+        type: string
+        required: false
+        default: ''
+
+jobs:
+  equivalence:
+    # Proven for this app on 2026-12-22 at 0.0132% differing with the language
+    # chip blanked and asserted separately. It still runs on every push that
+    # touches lib/, the capture path or this file, because a check that is
+    # absent on the run that matters reads exactly like a check that passed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build release APK (x86_64)
+        # Known transient: Maven Central and the Gradle plugin portal have
+        # failed to serve a kotlin BOM twice on this repo (runs 51203816926 and
+        # 51213142895), and each time the job died before the emulator started.
+        # That is infrastructure, not a script defect, so it gets a retry here
+        # rather than a change to what the harness does.
+        run: |
+          for i in 1 2 3; do
+            echo "attempt $i"
+            if flutter build apk --release --target-platform android-x64 --no-pub; then
+              exit 0
+            fi
+            echo "::warning::release build attempt $i failed, retrying after 30s"
+            sleep 30
+          done
+          echo "::error::release build failed three times; the last error is above"
+          exit 1
+      - name: Build debug APK (x86_64)
+        # Same transient as the release build: Gradle could not resolve
+        # org.jetbrains.kotlin:kotlin-gradle-plugins-bom through the plugin
+        # portal and Maven Central in run 51240532606, and the job died before
+        # the emulator started. Three attempts, then fail loudly.
+        run: |
+          for i in 1 2 3; do
+            echo "attempt $i"
+            if flutter build apk --debug --target-platform android-x64 --no-pub; then
+              exit 0
+            fi
+            echo "::warning::debug build attempt $i failed, retrying after 30s"
+            sleep 30
+          done
+          echo "::error::debug build failed three times; the last error is above"
+          exit 1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Prove debug draws the same as release
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: bash tool/store_equivalence.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-equiv
+          path: store-equiv/
+          if-no-files-found: warn
+
+  captures:
+    needs: [equivalence]
+    if: ${{ always() && (needs.equivalence.result == 'success' || needs.equivalence.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build debug APK (x86_64)
+        # Same transient as the release build: Gradle could not resolve
+        # org.jetbrains.kotlin:kotlin-gradle-plugins-bom through the plugin
+        # portal and Maven Central in run 51240532606, and the job died before
+        # the emulator started. Three attempts, then fail loudly.
+        run: |
+          for i in 1 2 3; do
+            echo "attempt $i"
+            if flutter build apk --debug --target-platform android-x64 --no-pub; then
+              exit 0
+            fi
+            echo "::warning::debug build attempt $i failed, retrying after 30s"
+            sleep 30
+          done
+          echo "::error::debug build failed three times; the last error is above"
+          exit 1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install ImageMagick for the flat-frame gate
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Capture on emulator (phone)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            SIZES="1290x2796:480,1179x2556:480" bash tool/store_shots.sh "${{ inputs.langs || 'en,ar,es' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-phone
+          path: store-shots/
+          if-no-files-found: warn
+
+  tablet:
+    # Restored rather than deleted: a green run with no tablet job reports a
+    # tablet set it never produced. The blocker was the launcher's taskbar on a
+    # large display - the launcher's own window, which immersive mode does not
+    # cover - so this job runs on API 30, before that taskbar existed. It is the
+    # same harness and the same capture lane as the phone job; if it cannot
+    # produce a clean frame the run goes red with the gate's message.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build APK for the emulator
+        run: flutter build apk --profile --target-platform android-x64 --dart-define=CAPTURE_BARS=true
+      - name: Install ImageMagick for the flat-frame gate
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capture on emulator (tablet)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu off
+          script: |
+            SIZES="2048x2732:320" bash tool/store_shots.sh "${{ inputs.langs || 'en' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-tablet
+          path: store-shots/
+          if-no-files-found: warn
