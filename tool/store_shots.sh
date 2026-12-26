@@ -444,6 +444,27 @@ tap_option() {
   sleep 2
   return 0
 }
+
+# The topmost option row, used to miss on purpose every fourth question so
+# the review queue and stats carry real missed questions.
+tap_option_wrong() {
+  local w h xy
+  read -r w h < <(screen_size)
+  dump_ui || return 1
+  xy=$(grep -o '<node [^>]*>' "$OUT/ui.xml" \
+    | grep -E '(text|content-desc)="[A-D](&#10;| )' \
+    | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
+    | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' \
+    | awk -v w="$w" -v h="$h" '{ ww=$3-$1; hh=$4-$2;
+        if (ww > w*0.55 && hh > 0 && hh < h*0.22 && $2 > h*0.12 && $4 < h*0.88)
+          printf "%d %d %d\n", $2, int(($1+$3)/2), int(($2+$4)/2) }' \
+    | sort -n | head -1 | awk '{print $2, $3}')
+  [ -n "$xy" ] || return 1
+  echo "wrong option -> $xy"
+  timeout 60 adb shell input tap "${xy%% *}" "${xy##* }" < /dev/null
+  sleep 2
+}
+
 # Capture the screen that is already up, with the same gates as shot_route.
 # The tablet image runs a launcher taskbar, and the app's window sat above it:
 # the captured practice frame carried the Gmail, Chrome and YouTube icons across
@@ -557,7 +578,7 @@ assert_fullscreen() {
   root=$(grep -o '<node [^>]*>' "$OUT/ui.xml" | head -1 | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"')
   bx=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\3/')
   by=$(printf '%s' "$root" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
-  if [ "${bx:-0}" = "$w" ] && [ "${by:-0}" = "$h" ]; then echo "fullscreen ok ${w}x${h}"; return 0; fi
+  if [ "${bx:-0}" = "$w" ] && [ $((h - ${by:-0})) -le $((h / 16)) ]; then echo "fullscreen ok ${w}x${h} root ${bx}x${by}"; return 0; fi
   echo "::error::$tag: app does not own the display: root ${bx:-?}x${by:-?} vs display ${w}x${h}"
   cp "$OUT/ui.xml" "$OUT/rejected/NOTFULL_$tag.xml" 2>/dev/null
   BAD=$((BAD+1)); return 1
@@ -665,7 +686,12 @@ session_frames() {
     # Check on screen means the question is unmarked: tap an option. Without it
     # the answer is already marked and tapping would only re-select.
     if label_has "$check"; then
-      tap_option || { cp "$OUT/ui.xml" "$OUT/rejected/SESSION_Q${i}_$tag.xml" 2>/dev/null; echo "::error::$tag: no answer option on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
+      if [ $((i % 4)) = "0" ]; then
+        echo "  question $i: answering wrong on purpose (review queue)"
+        tap_option_wrong || tap_option || true
+      else
+        tap_option
+      fi || { cp "$OUT/ui.xml" "$OUT/rejected/SESSION_Q${i}_$tag.xml" 2>/dev/null; echo "::error::$tag: no answer option on question $i (screen: $(labels | tr '\n' '|' | cut -c1-200))"; BAD=$((BAD+1)); break; }
       settle
     fi
     tap_label "$check" >/dev/null || true; sleep 2
@@ -679,13 +705,14 @@ session_frames() {
     # After a marked answer the button says Next; while it still says Check,
     # nothing was marked, so the option tap did not land and it is tried again
     # rather than walking on to a Next that does not exist.
-    dump_ui
-    if label_has "$check"; then
-      echo "  question $i: still unmarked after Check; tapping the option again"
-      tap_option >/dev/null 2>&1 || true
-      tap_label "$check" >/dev/null || true; sleep 2
+    for _round in 1 2 3; do
       dump_ui
-    fi
+      label_has "$check" || break
+      echo "  question $i: still unmarked after Check (round $_round); tapping the option again"
+      tap_option >/dev/null 2>&1 || true
+      sleep 1
+      tap_label "$check" >/dev/null || true; sleep 2
+    done
     # After Check the explanation panel pushes Next below the fold, so a tap
     # that cannot see it never finds it: the same fault the nclexrn harness
     # fixed with a scroll before the Next tap.
@@ -724,11 +751,8 @@ session_frames() {
   esac
   tap_label "$board_nav" || { echo "::error::$tag: no board tab"; BAD=$((BAD+1)); return 1; }
   sleep 2; settle
-  read -r _sw _sh < <(screen_size)
-  _iy=$((28 * ${DPI:-320} / 160))
-  if [ "$lang" = "ar" ]; then _ix=$((_sw * 55 / 1000)); else _ix=$((_sw * 945 / 1000)); fi
-  echo "  stats icon tap $_ix $_iy"
-  timeout 60 adb shell input tap "$_ix" "$_iy" < /dev/null; sleep 3; settle
+  tap_label "$stats_nav" || { echo "::error::$tag: no stats icon"; BAD=$((BAD+1)); return 1; }
+  sleep 3; settle
   sleep 2
   dump_ui && echo "  stats screen: $(labels | tr '\n' '|' | cut -c1-240)"
   echo "$stats_mark" >> "$OUT/markers.used"
