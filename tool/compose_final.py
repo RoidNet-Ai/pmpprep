@@ -23,7 +23,7 @@ def font_file(weight):
     return path
 
 def font(path, size, weight):
-    f = ImageFont.truetype(path, size)
+    f = ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.RAQM)
     try: f.set_variation_by_axes([weight])
     except Exception: pass
     return f
@@ -31,7 +31,9 @@ def font(path, size, weight):
 FB = font_file(800); FBD = font_file(700)
 
 def shape(text, lang):
-    return get_display(arabic_reshaper.reshape(text)) if lang == 'ar' else text
+    return text  # libraqm shapes Arabic from base codepoints
+def kw(lang):
+    return {'direction':'rtl','language':'ar'} if lang=='ar' else {}
 
 SCREENS = [
  ('question',   'session_question', {'en':'2,000 questions, 4 domains','ar':'2000 سؤال في 4 مجالات','es':'2000 preguntas, 4 dominios'}),
@@ -72,7 +74,7 @@ def wrap(draw, text, font, maxw, lang):
     words = text.split(); lines=[]; cur=''
     for wd in words:
         trial = (cur+' '+wd).strip()
-        if draw.textlength(shape(trial,lang), font=font) <= maxw or not cur: cur=trial
+        if draw.textlength(shape(trial,lang), font=font, **kw(lang)) <= maxw or not cur: cur=trial
         else: lines.append(cur); cur=wd
     if cur: lines.append(cur)
     return lines
@@ -94,17 +96,17 @@ def compose(lang, px, screen):
     head_h = int(H*0.185)
     ef = font(FBD, max(28,int(W*0.032)), 700)
     et = shape(EYEBROW[lang], lang)
-    d.text(((W-d.textlength(et,font=ef))/2, int(H*0.028)), et, font=ef, fill=AMBER)
+    d.text(((W-d.textlength(et,font=ef,**kw(lang)))/2, int(H*0.028)), et, font=ef, fill=AMBER, **kw(lang))
     size = int(W*0.088)
     while size > 30:
         hf = font(FB, size, 800)
         lines = wrap(d, heads[lang], hf, int(W*0.88), lang)
-        if len(lines) <= 2 and all(d.textlength(shape(l,lang),font=hf) <= W*0.9 for l in lines): break
+        if len(lines) <= 2 and all(d.textlength(shape(l,lang),font=hf,**kw(lang)) <= W*0.9 for l in lines): break
         size -= 6
     lh = int(size*1.18); y = int(H*0.028)+int(W*0.032)+int(H*0.018)
     for l in lines:
         t = shape(l,lang)
-        d.text(((W-d.textlength(t,font=hf))/2, y), t, font=hf, fill=WHITE); y += lh
+        d.text(((W-d.textlength(t,font=hf,**kw(lang)))/2, y), t, font=hf, fill=WHITE, **kw(lang)); y += lh
     bar_w = int(W*0.11); d.rounded_rectangle([(W-bar_w)//2, y+int(H*0.008),(W+bar_w)//2, y+int(H*0.008)+max(8,int(H*0.006))], radius=6, fill=AMBER)
     # device: whole screen, fits under headline zone
     avail_h = H - head_h - int(H*0.035)
@@ -134,9 +136,9 @@ def feature(lang):
     x = 56 if lang!='ar' else W-56
     anchor = 'la' if lang!='ar' else 'ra'
     f1 = font(FB,74,800); f2 = font(FBD,40,700); f3 = font(FBD,36,700)
-    d.text((x,120), shape(t1,lang), font=f1, fill=WHITE, anchor=anchor)
-    d.text((x,225), shape(t2,lang), font=f2, fill=AMBER, anchor=anchor)
-    d.text((x,295), shape(t3,lang), font=f3, fill=(220,218,240), anchor=anchor)
+    d.text((x,120), shape(t1,lang), font=f1, fill=WHITE, anchor=anchor, **kw(lang))
+    d.text((x,225), shape(t2,lang), font=f2, fill=AMBER, anchor=anchor, **kw(lang))
+    d.text((x,295), shape(t3,lang), font=f3, fill=(220,218,240), anchor=anchor, **kw(lang))
     # phone on the opposite side
     ph = 440; pw = int(ph*1080/1920)
     px0 = W-pw-70 if lang!='ar' else 70; py0 = 42
