@@ -2,37 +2,26 @@ name: Store finish captures + compose (135)
 on:
   workflow_dispatch:
     inputs:
-      only:
-        description: 'Comma labels to run (e.g. apple-ipad-ar,play-7in-es); empty = all + compose'
+      matrix:
+        description: 'JSON matrix include list'
         type: string
         required: false
-        default: ''
+        default: '[{"canvas": "1290x2796:480", "label": "apple-iphone", "api": 34, "lang": "en"}, {"canvas": "1290x2796:480", "label": "apple-iphone", "api": 34, "lang": "ar"}, {"canvas": "1290x2796:480", "label": "apple-iphone", "api": 34, "lang": "es"}, {"canvas": "2048x2732:320", "label": "apple-ipad", "api": 31, "lang": "en"}, {"canvas": "2048x2732:320", "label": "apple-ipad", "api": 31, "lang": "ar"}, {"canvas": "2048x2732:320", "label": "apple-ipad", "api": 31, "lang": "es"}, {"canvas": "1080x1920:420", "label": "play-phone", "api": 34, "lang": "en"}, {"canvas": "1080x1920:420", "label": "play-phone", "api": 34, "lang": "ar"}, {"canvas": "1080x1920:420", "label": "play-phone", "api": 34, "lang": "es"}, {"canvas": "1200x1920:320", "label": "play-7in", "api": 31, "lang": "en"}, {"canvas": "1200x1920:320", "label": "play-7in", "api": 31, "lang": "ar"}, {"canvas": "1200x1920:320", "label": "play-7in", "api": 31, "lang": "es"}, {"canvas": "1600x2560:320", "label": "play-10in", "api": 31, "lang": "en"}, {"canvas": "1600x2560:320", "label": "play-10in", "api": 31, "lang": "ar"}, {"canvas": "1600x2560:320", "label": "play-10in", "api": 31, "lang": "es"}]'
+      compose:
+        description: 'Run compose after captures'
+        type: boolean
+        required: false
+        default: true
 permissions:
   contents: write
 jobs:
   capture:
-    if: ${{ inputs.only == '' || contains(inputs.only, format('{0}-{1}', matrix.label, matrix.lang)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {canvas: '1290x2796:480', label: apple-iphone, api: 34, lang: en}
-          - {canvas: '1290x2796:480', label: apple-iphone, api: 34, lang: ar}
-          - {canvas: '1290x2796:480', label: apple-iphone, api: 34, lang: es}
-          - {canvas: '2048x2732:320', label: apple-ipad, api: 31, lang: en}
-          - {canvas: '2048x2732:320', label: apple-ipad, api: 31, lang: ar}
-          - {canvas: '2048x2732:320', label: apple-ipad, api: 31, lang: es}
-          - {canvas: '1080x1920:420', label: play-phone, api: 34, lang: en}
-          - {canvas: '1080x1920:420', label: play-phone, api: 34, lang: ar}
-          - {canvas: '1080x1920:420', label: play-phone, api: 34, lang: es}
-          - {canvas: '1200x1920:320', label: play-7in, api: 31, lang: en}
-          - {canvas: '1200x1920:320', label: play-7in, api: 31, lang: ar}
-          - {canvas: '1200x1920:320', label: play-7in, api: 31, lang: es}
-          - {canvas: '1600x2560:320', label: play-10in, api: 31, lang: en}
-          - {canvas: '1600x2560:320', label: play-10in, api: 31, lang: ar}
-          - {canvas: '1600x2560:320', label: play-10in, api: 31, lang: es}
+        include: ${{ fromJson(inputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -77,7 +66,7 @@ jobs:
           path: store-shots/
           if-no-files-found: warn
   compose:
-    if: ${{ inputs.only == '' }}
+    if: ${{ inputs.compose }}
     needs: capture
     runs-on: ubuntu-latest
     timeout-minutes: 30
