@@ -4,6 +4,8 @@ on:
     inputs:
       run1: {description: 'first capture run id', type: string, required: true}
       run2: {description: 'second capture run id', type: string, required: true}
+      run3: {description: 'third capture run id', type: string, required: false, default: ''}
+      run4: {description: 'fourth capture run id', type: string, required: false, default: ''}
 permissions:
   contents: write
   actions: read
@@ -26,6 +28,22 @@ jobs:
           path: captures
           merge-multiple: true
           run-id: ${{ inputs.run2 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run3 != '' }}
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run3 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run4 != '' }}
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run4 }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: ls captures | wc -l && ls captures
       - run: pip install --quiet pillow requests arabic-reshaper python-bidi
