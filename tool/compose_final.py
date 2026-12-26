@@ -15,9 +15,10 @@ NAVY = (30, 27, 75); NAVY2 = (23, 20, 58); AMBER = (245, 158, 11); WHITE = (255,
 
 def font_file(weight):
     # Full Almarai variable font (all Arabic presentation forms + Latin).
-    path = '/tmp/Almarai-var.ttf'
+    name = 'Almarai-ExtraBold.ttf' if weight >= 800 else 'Almarai-Bold.ttf'
+    path = f'/tmp/{name}'
     if not os.path.exists(path):
-        url = 'https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai%5Bwght%5D.ttf'
+        url = f'https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/{name}'
         open(path,'wb').write(requests.get(url, timeout=120).content)
     return path
 
