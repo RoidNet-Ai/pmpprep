@@ -182,6 +182,26 @@ quiet_network() {
   sleep 3
   echo "network: airplane_mode_on=$(adbq shell settings get global airplane_mode_on 2>/dev/null | tr -d '\r')"
 }
+# The launcher's own "Pixel Launcher isn't responding" dialog sits on top of the
+# app without taking the resumed activity, so a gate that asks "is the app
+# resumed" says yes while the frame is a dialog about another application. Run
+# 51991753263 shot that dialog as all 33 frames of the Play canvas, in all three
+# languages, and every one of them was refused for the right reason.
+dialog_up() {
+  labels 2>/dev/null | grep -qiE "isn't responding|is not responding|Close app|لا يستجيب|no responde"
+}
+dismiss_dialog() {
+  local c
+  c=$(find_node 'Wait|انتظر|Esperar|Close app|إغلاق التطبيق|Cerrar')
+  if [ -n "$c" ]; then
+    echo "  a system dialog is in front: dismissing it at $c"
+    timeout 60 adb shell input tap $c < /dev/null 2>/dev/null; sleep 3
+    return 0
+  fi
+  echo "  a system dialog is in front and carries no button this walk can name"
+  return 1
+}
+
 wait_foreground() {
   local tag="$1" i
   for i in $(seq 1 20); do
@@ -191,6 +211,11 @@ wait_foreground() {
         # belongs to the app too. A dump with words on it is the screen, so the
         # frame is only taken from a screen that has something to read.
         if dump_ui && [ -n "$(labels)" ]; then
+          if dialog_up; then
+            dismiss_dialog || { BAD=$((BAD+1)); return 1; }
+            sleep 2
+            continue
+          fi
           echo "app in front with text after ~$((i * 2))s"
           return 0
         fi ;;
@@ -709,6 +734,7 @@ if [ "${PROOF:-}" = "paywall" ]; then
   exit 0
 fi
 adbq shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+adbq shell settings put secure anr_show_background 0 >/dev/null 2>&1
 
 for L in ${LANGS//,/ }; do
   for S in ${SIZES//,/ }; do
