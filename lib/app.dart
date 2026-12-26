@@ -115,13 +115,41 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => Theme(
-        data: AppTheme.forLocale(
+      builder: (context, child) {
+        final theme = AppTheme.forLocale(
           Theme.of(context),
           Localizations.localeOf(context),
-        ),
-        child: _FirstRunGate(child: child!),
-      ),
+        );
+        final media = MediaQuery.of(context);
+        // Tablet layout: at 600dp and wider the content column is centered
+        // at a readable width with slightly larger text, instead of the
+        // phone layout stretched across the whole display. Phone widths
+        // are untouched.
+        final tablet = media.size.width >= 600;
+        Widget content = child!;
+        if (tablet) {
+          content = ColoredBox(
+            color: theme.scaffoldBackgroundColor,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 920),
+                child: content,
+              ),
+            ),
+          );
+        }
+        return Theme(
+          data: theme,
+          child: MediaQuery(
+            data: media.copyWith(
+              textScaler: tablet
+                  ? const TextScaler.linear(1.12)
+                  : media.textScaler,
+            ),
+            child: _FirstRunGate(child: content),
+          ),
+        );
+      },
     );
   }
 }
