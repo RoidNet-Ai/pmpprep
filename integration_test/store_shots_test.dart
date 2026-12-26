@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -38,6 +39,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('store shots $_lang $_px', (tester) async {
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       'progress_v1',
