@@ -1,0 +1,44 @@
+name: Store compose from capture runs
+on:
+  workflow_dispatch:
+    inputs:
+      run1: {description: 'first capture run id', type: string, required: true}
+      run2: {description: 'second capture run id', type: string, required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run1 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run2 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: ls captures | wc -l && ls captures
+      - run: pip install --quiet pillow requests arabic-reshaper python-bidi
+      - run: python3 tool/compose_final.py captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-135
+          path: store/art/final-2026-12-26/
+      - name: Commit composed set to branch
+        run: |
+          git config user.name "RoidNet"
+          git config user.email "info@roidnet.com"
+          git add store/art/final-2026-12-26
+          git commit -m "store: final 135 composed set from real emulator captures (Almarai headlines)" || echo "nothing to commit"
+          git pull --rebase
+          git push
