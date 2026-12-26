@@ -14,8 +14,16 @@ OUT = 'store/art/final-2026-12-26'
 NAVY = (30, 27, 75); NAVY2 = (23, 20, 58); AMBER = (245, 158, 11); WHITE = (255,255,255)
 
 def font_file(weight):
-    css = requests.get(f'https://fonts.googleapis.com/css2?family=Almarai:wght@{weight}',
-                       headers={'User-Agent': 'Mozilla/5.0'}, timeout=60).text
+    # text= subset with every glyph we draw (Arabic + Latin + digits);
+    # the default CSS first block is a latin-only subset (tofu for Arabic).
+    import urllib.parse
+    chars = ('ابتثجحخدذرزسشصضطظعغفقكلمنهويةؤئإأآلآلألإلاًٌٍَُِّّْٰ'
+             'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+             '0123456789.,·-áéíóúñ¡!¿?')
+    q = urllib.parse.quote(chars)
+    css = requests.get(
+        f'https://fonts.googleapis.com/css2?family=Almarai:wght@{weight}&text={q}',
+        headers={'User-Agent': 'curl/7.0'}, timeout=60).text
     url = re.findall(r'url\((https://[^)]+)\)', css)[0]
     path = f'/tmp/Almarai-{weight}.ttf'
     open(path,'wb').write(requests.get(url, timeout=60).content)
