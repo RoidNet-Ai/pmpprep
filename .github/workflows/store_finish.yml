@@ -51,7 +51,7 @@ jobs:
             set -o pipefail
             mkdir -p store-shots
             flutter test integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX=${{ matrix.canvas }} 2>&1 | tee drive.log
-            for f in $(adb shell run-as com.roidnet.pmpprep ls files/shots); do adb exec-out run-as com.roidnet.pmpprep cat "files/shots/$f" > "store-shots/$f"; done
+            for f in $(adb shell run-as com.roidnet.pmpprep ls files/shots | tr -d '\r'); do adb exec-out run-as com.roidnet.pmpprep cat "files/shots/$f" > "store-shots/$f"; done
             ls -la store-shots/
             test "$(ls store-shots/*.png | wc -l)" = "10" 
       - uses: actions/upload-artifact@v4
