@@ -9,8 +9,19 @@ Design constants below were measured off the shipped frames (store/art/current),
 not chosen. Where the composer cannot match a shipped frame the diff says so and
 the difference is a design difference to report, not a constant to tune.
 
-  python3 store/make_frames.py --verify      # compose and diff against what ships
-  SHIPPED=1 python3 store/make_frames.py     # write into store/art/current
+  python3 store/make_frames.py --verify              # compose and diff, writes nothing
+  python3 store/make_frames.py --target store        # write store/art/current
+  python3 store/make_frames.py --target play         # write the Play upload path
+  python3 store/make_frames.py --target both         # both, deliberately
+
+TWO TARGETS, and they are separate on purpose. `store` replaces art that already ships, so it
+must not run until the composed set is good enough to replace it. `play` adds frames to
+fastlane/metadata/android/<locale>/images/phoneScreenshots, where none exist today, and leaves
+store/art and the feature graphics alone. Different risk, so different switch.
+
+The play target is written but unused: the composer currently reproduces the shipped phone/en
+set at 10.4-25.2 mean difference, and publishing its output would put two different pictures of
+the same screens in the upload path and the store tree. Align first, publish second.
 """
 import argparse
 import json
@@ -170,6 +181,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true",
                     help="compose in memory and diff against store/art/current")
+    ap.add_argument("--target", choices=("none", "store", "play", "both"),
+                    default="none",
+                    help="where to write; none only composes (the default)")
     ap.add_argument("--surface", default="phone")
     ap.add_argument("--locale", default="en")
     args = ap.parse_args()
@@ -207,11 +221,28 @@ def main():
             else:
                 row["error"] = "no shipped frame to compare"
         else:
-            if os.environ.get("SHIPPED") != "1":
-                sys.exit("refusing to write: set SHIPPED=1")
-            os.makedirs(os.path.dirname(shipped_path), exist_ok=True)
-            img.save(shipped_path)
-            row["wrote"] = shipped_path
+            wrote = []
+            if args.target in ("store", "both"):
+                os.makedirs(os.path.dirname(shipped_path), exist_ok=True)
+                img.save(shipped_path)
+                wrote.append(shipped_path)
+            if args.target in ("play", "both") and surface == "play":
+                # fastlane/metadata/android is the path deliver reads for a Play
+                # listing; the repo spells the locales two ways depending on the
+                # tree (metadata/android uses ar and es-ES, store/fastlane/
+                # screenshots uses ar-SA and es-MX), and this writes the former.
+                play_locale = {"en": "en-US", "ar": "ar", "es": "es-ES"}[args.locale]
+                play_path = os.path.join(
+                    ROOT, "fastlane", "metadata", "android", play_locale,
+                    "images", "phoneScreenshots", frame["out"])
+                os.makedirs(os.path.dirname(play_path), exist_ok=True)
+                img.save(play_path)
+                wrote.append(play_path)
+            if not wrote:
+                row["wrote"] = "nothing: --target %s does not cover %s/%s" % (
+                    args.target, surface, args.locale)
+            else:
+                row["wrote"] = wrote
         results.append(row)
         print(json.dumps(row))
 

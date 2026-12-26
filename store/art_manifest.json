@@ -1,0 +1,68 @@
+{
+  "composer": "store/make_frames.py",
+  "surface": "phone",
+  "locale": "en",
+  "design": "PHONE_DESIGN",
+  "frames": [
+    {
+      "frame": "phone/en/01_home.png",
+      "headline": "2,000 questions, 4 domains.",
+      "source": "store/frames/apple/en/02_quiz.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/02_quiz.png",
+      "headline": "See why an answer works",
+      "source": "test/screenshots/en/02_quiz.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/03_exam.png",
+      "headline": "180-question mock exam",
+      "source": "store/frames/apple/en/03_exam.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/04_practice.png",
+      "headline": "Practise 4 domains",
+      "source": "store/frames/apple/en/05_practice.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/05_weak.png",
+      "headline": "Find your weakest area",
+      "source": "test/screenshots/en/12_weak.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/06_stats.png",
+      "headline": "See progress by domain",
+      "source": "store/frames/apple/en/04_stats.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/07_search.png",
+      "headline": "Find questions quickly",
+      "source": "store/frames/apple/en/08_search.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/08_daily.png",
+      "headline": "Set your daily study goal",
+      "source": "store/frames/apple/en/10_daily.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/09_dark.png",
+      "headline": "Study in dark mode",
+      "source": "store/frames/apple/en/07_dark_home.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    },
+    {
+      "frame": "phone/en/10_bookmarks.png",
+      "headline": "Keep key questions handy",
+      "source": "test/screenshots/en/13_review.png",
+      "wrote": "nothing: --target none does not cover phone/en"
+    }
+  ]
+}
