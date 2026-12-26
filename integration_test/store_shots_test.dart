@@ -83,7 +83,7 @@ void main() {
         await tester.pumpAndSettle(
           const Duration(milliseconds: 100),
           EnginePhase.sendSemanticsUpdate,
-          const Duration(seconds: 8),
+          const Duration(seconds: 3),
         );
       } catch (_) {
         await tester.pump(const Duration(milliseconds: 500));
