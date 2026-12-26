@@ -6,7 +6,7 @@ on:
         description: 'JSON matrix include list'
         type: string
         required: false
-        default: '[{"canvas": "1290x2796:480", "label": "apple-iphone", "api": 34, "lang": "en"}, {"canvas": "1290x2796:480", "label": "apple-iphone", "api": 34, "lang": "ar"}, {"canvas": "1290x2796:480", "label": "apple-iphone", "api": 34, "lang": "es"}, {"canvas": "2048x2732:320", "label": "apple-ipad", "api": 31, "lang": "en"}, {"canvas": "2048x2732:320", "label": "apple-ipad", "api": 31, "lang": "ar"}, {"canvas": "2048x2732:320", "label": "apple-ipad", "api": 31, "lang": "es"}, {"canvas": "1080x1920:420", "label": "play-phone", "api": 34, "lang": "en"}, {"canvas": "1080x1920:420", "label": "play-phone", "api": 34, "lang": "ar"}, {"canvas": "1080x1920:420", "label": "play-phone", "api": 34, "lang": "es"}, {"canvas": "1200x1920:320", "label": "play-7in", "api": 31, "lang": "en"}, {"canvas": "1200x1920:320", "label": "play-7in", "api": 31, "lang": "ar"}, {"canvas": "1200x1920:320", "label": "play-7in", "api": 31, "lang": "es"}, {"canvas": "1600x2560:320", "label": "play-10in", "api": 31, "lang": "en"}, {"canvas": "1600x2560:320", "label": "play-10in", "api": 31, "lang": "ar"}, {"canvas": "1600x2560:320", "label": "play-10in", "api": 31, "lang": "es"}]'
+        default: '[{"canvas": "1290x2796", "dpi": 480, "label": "apple-iphone", "api": 34, "lang": "en"}, {"canvas": "1290x2796", "dpi": 480, "label": "apple-iphone", "api": 34, "lang": "ar"}, {"canvas": "1290x2796", "dpi": 480, "label": "apple-iphone", "api": 34, "lang": "es"}, {"canvas": "2048x2732", "dpi": 320, "label": "apple-ipad", "api": 31, "lang": "en"}, {"canvas": "2048x2732", "dpi": 320, "label": "apple-ipad", "api": 31, "lang": "ar"}, {"canvas": "2048x2732", "dpi": 320, "label": "apple-ipad", "api": 31, "lang": "es"}, {"canvas": "1080x1920", "dpi": 420, "label": "play-phone", "api": 34, "lang": "en"}, {"canvas": "1080x1920", "dpi": 420, "label": "play-phone", "api": 34, "lang": "ar"}, {"canvas": "1080x1920", "dpi": 420, "label": "play-phone", "api": 34, "lang": "es"}, {"canvas": "1200x1920", "dpi": 320, "label": "play-7in", "api": 31, "lang": "en"}, {"canvas": "1200x1920", "dpi": 320, "label": "play-7in", "api": 31, "lang": "ar"}, {"canvas": "1200x1920", "dpi": 320, "label": "play-7in", "api": 31, "lang": "es"}, {"canvas": "1600x2560", "dpi": 320, "label": "play-10in", "api": 31, "lang": "en"}, {"canvas": "1600x2560", "dpi": 320, "label": "play-10in", "api": 31, "lang": "ar"}, {"canvas": "1600x2560", "dpi": 320, "label": "play-10in", "api": 31, "lang": "es"}]'
       compose:
         description: 'Run compose after captures'
         type: boolean
@@ -45,13 +45,12 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: |
-            PX="${{ matrix.canvas }}"; PX="${PX%%:*}"; DPI="${{ matrix.canvas }}"; DPI="${DPI##*:}"
-            adb shell wm size "$PX"
-            adb shell wm density "$DPI"
+            adb shell wm size ${{ matrix.canvas }}
+            adb shell wm density ${{ matrix.dpi }}
             sleep 3
             set -o pipefail
             mkdir -p store-shots
-            flutter test integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX="$PX" 2>&1 | tee drive.log
+            flutter test integration_test/store_shots_test.dart -d emulator-5554 --dart-define=LANG=${{ matrix.lang }} --dart-define=PX=${{ matrix.canvas }} 2>&1 | tee drive.log
             for f in $(adb shell run-as com.roidnet.pmpprep ls files/shots); do adb exec-out run-as com.roidnet.pmpprep cat "files/shots/$f" > "store-shots/$f"; done
             ls -la store-shots/
             test "$(ls store-shots/*.png | wc -l)" = "10" 
