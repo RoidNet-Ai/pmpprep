@@ -12,8 +12,13 @@ on:
         type: boolean
         required: false
         default: true
+      run1: {description: 'compose from run id 1', type: string, required: false, default: ''}
+      run2: {description: 'compose from run id 2', type: string, required: false, default: ''}
+      run3: {description: 'compose from run id 3', type: string, required: false, default: ''}
+      run4: {description: 'compose from run id 4', type: string, required: false, default: ''}
 permissions:
   contents: write
+  actions: read
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -61,17 +66,50 @@ jobs:
           path: store-shots/
           if-no-files-found: warn
   compose:
-    if: ${{ inputs.compose }}
+    if: ${{ always() && inputs.compose }}
     needs: capture
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.run1 == '' }}
         with:
           pattern: cap-*
           path: captures
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run1 != '' }}
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run1 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run2 != '' }}
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run2 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run3 != '' }}
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run3 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.run4 != '' }}
+        with:
+          pattern: cap-*
+          path: captures
+          merge-multiple: true
+          run-id: ${{ inputs.run4 }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: pip install --quiet pillow requests arabic-reshaper python-bidi
       - run: python3 tool/compose_final.py captures
       - uses: actions/upload-artifact@v4
@@ -84,4 +122,5 @@ jobs:
           git config user.email "info@roidnet.com"
           git add store/art/final-2026-12-26
           git commit -m "store: final 135 composed set from real emulator captures (Almarai headlines)" || echo "nothing to commit"
+          git pull --rebase
           git push
