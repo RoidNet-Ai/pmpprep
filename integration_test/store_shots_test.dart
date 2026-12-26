@@ -2,7 +2,6 @@
 // a real 20-question session answered through the UI, real stats/review.
 // Driven by flutter drive; screenshots land via the driver callback.
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,11 +85,14 @@ void main() {
       await settle(600);
       await tester.pump(const Duration(milliseconds: 300));
       final bytes = await binding.takeScreenshot('${_lang}_${_px}_$name');
-      final dir = Directory(
-        '/data/user/0/com.roidnet.pmpprep/files/shots',
-      );
-      await dir.create(recursive: true);
-      await File('${dir.path}/${_lang}_${_px}_$name.png').writeAsBytes(bytes);
+      final b64 = base64Encode(bytes);
+      const chunk = 8000;
+      final parts = (b64.length / chunk).ceil();
+      for (var i = 0; i < parts; i++) {
+        final end = (i + 1) * chunk > b64.length ? b64.length : (i + 1) * chunk;
+        // ignore: avoid_print
+        print('SHOTCHUNK ${_lang}_${_px}_$name $i/$parts ${b64.substring(i * chunk, end)}');
+      }
       await tester.pump(const Duration(milliseconds: 300));
       // ignore: avoid_print
       print('SHOT ${_lang}_${_px}_$name');
