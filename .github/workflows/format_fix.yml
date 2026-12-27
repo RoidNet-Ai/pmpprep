@@ -24,5 +24,6 @@ jobs:
           git add lib test integration_test test_driver
           git diff --cached --stat
           git commit -m "style: dart format" || echo "nothing to format"
+          git stash -u || true
           git pull --rebase
           git push
