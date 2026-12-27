@@ -19,19 +19,34 @@ const _px = String.fromEnvironment('PX', defaultValue: '1080x1920');
 
 const _labels = <String, Map<String, String>>{
   'en': {
-    'random': 'Random 20', 'check': 'Check', 'next': 'Next',
-    'finish': 'Finish', 'guide': 'People', 'stats': 'Stats',
-    'review': 'Review', 'home': 'Back to home',
+    'random': 'Random 20',
+    'check': 'Check',
+    'next': 'Next',
+    'finish': 'Finish',
+    'guide': 'People',
+    'stats': 'Stats',
+    'review': 'Review',
+    'home': 'Back to home',
   },
   'es': {
-    'random': 'Aleatorio 20', 'check': 'Comprobar', 'next': 'Siguiente',
-    'finish': 'Terminar', 'guide': 'Personas', 'stats': 'Datos',
-    'review': 'Repaso', 'home': 'Volver al inicio',
+    'random': 'Aleatorio 20',
+    'check': 'Comprobar',
+    'next': 'Siguiente',
+    'finish': 'Terminar',
+    'guide': 'Personas',
+    'stats': 'Datos',
+    'review': 'Repaso',
+    'home': 'Volver al inicio',
   },
   'ar': {
-    'random': 'عشوائي 20', 'check': 'تحقق', 'next': 'التالي',
-    'finish': 'إنهاء', 'guide': 'الاشخاص', 'stats': 'الإحصاءات',
-    'review': 'المراجعة', 'home': 'العودة إلى الرئيسية',
+    'random': 'عشوائي 20',
+    'check': 'تحقق',
+    'next': 'التالي',
+    'finish': 'إنهاء',
+    'guide': 'الاشخاص',
+    'stats': 'الإحصاءات',
+    'review': 'المراجعة',
+    'home': 'العودة إلى الرئيسية',
   },
 };
 
@@ -92,7 +107,9 @@ void main() {
       for (var i = 0; i < parts; i++) {
         final end = (i + 1) * chunk > b64.length ? b64.length : (i + 1) * chunk;
         // ignore: avoid_print
-        print('SHOTCHUNK ${_lang}_${_px}_$name $i/$parts ${b64.substring(i * chunk, end)}');
+        print(
+          'SHOTCHUNK ${_lang}_${_px}_$name $i/$parts ${b64.substring(i * chunk, end)}',
+        );
       }
       await tester.pump(const Duration(milliseconds: 300));
       // ignore: avoid_print

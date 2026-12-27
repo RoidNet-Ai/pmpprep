@@ -29,8 +29,8 @@ String formatMoney(
   // not USD1.15. intl gives the right decimals; the formatter is made in
   // lib/core/format.dart, and the app's own digit rule still applies to the result.
   final text = localizeDigits(
-      formatCurrency(amount, 'en',
-          name: currencyCode, symbol: '$currencyCode '),
-      locale.split('_').first);
+    formatCurrency(amount, 'en', name: currencyCode, symbol: '$currencyCode '),
+    locale.split('_').first,
+  );
   return approximate ? '\u2248 $text' : text;
 }

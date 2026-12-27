@@ -344,7 +344,6 @@ void main() {
       await _pumpScreen(tester, const SettingsPage(), prefs);
       await shot('10_settings');
 
-
       final dq = general.skip(7).take(5).toList();
       await _pumpScreen(
         tester,
