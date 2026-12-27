@@ -16,6 +16,8 @@ on:
       - "pubspec.lock"
       - "analysis_options.yaml"
       - ".github/workflows/**"
+      - "store/**"
+      - "fastlane/**"
   pull_request:
     paths:
       - "ios/**"
@@ -26,6 +28,8 @@ on:
       - "pubspec.lock"
       - "analysis_options.yaml"
       - ".github/workflows/**"
+      - "store/**"
+      - "fastlane/**"
 
 permissions:
   contents: read
